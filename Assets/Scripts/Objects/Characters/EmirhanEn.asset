@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 470fb6c5335bc13458a113281cbef4f7, type: 3}
+  m_Name: EmirhanEn
+  m_EditorClassIdentifier: Assembly-CSharp::Character.CharacterData
+  charName: Emirhan
+  surname: En
+  gender: Erkek
+  prefab: {fileID: 5729867197776701876, guid: b49b6b4d6d99a2d48b56ee5b992f2156, type: 3}
+  isDiseased: 1
+  observableResults:
+  - def: {fileID: 11400000, guid: 452a3952975ffe4469598025d7a9a186, type: 2}
+    result: {fileID: -6411436462227155991, guid: 780a7516e79053e4a9b0d09c994319fe, type: 3}
+  valuableResults:
+  - def: {fileID: 11400000, guid: 1b59c99dc87f7f2439a42d49eb470379, type: 2}
+    result: "A blood ethanol concentration of 8x10\xB9\xB2  g/L was detected."

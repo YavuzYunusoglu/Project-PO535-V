@@ -7,7 +7,7 @@ namespace Core
     public class EventManager : MonoBehaviour
     {
         public static EventManager Instance;
-        private event Action onGameStarted;
+        public event Action onGameStarted;
 
         private void Awake()
         {

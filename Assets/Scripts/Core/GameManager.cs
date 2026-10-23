@@ -1,4 +1,5 @@
 using Character;
+using Day;
 using Inspect;
 using UnityEngine;
 
@@ -32,15 +33,15 @@ namespace Core
         
         
         //------------- Core -------------\\
-
-        public void DayOver()
-        {
-            uiManager.ShowDayOverPanel();
-        }
             
         private void StartGame()
         {
-            EventManager.Instance.StartGame();
+            CoreEventManager.Instance.StartGame();
+        }
+
+        public void NextDay()
+        {
+            CoreEventManager.Instance.SkipDay();
         }
         
         void Awake()

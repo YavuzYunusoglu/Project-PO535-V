@@ -1,13 +1,13 @@
 ﻿using System;
 using UnityEngine;
-using UnityEngine.Events;
 
 namespace Core
 {
-    public class EventManager : MonoBehaviour
+    public class CoreEventManager : MonoBehaviour
     {
-        public static EventManager Instance;
+        public static CoreEventManager Instance;
         public event Action onGameStarted;
+        public event Action onSkippedDay;
 
         private void Awake()
         {
@@ -17,6 +17,11 @@ namespace Core
                 Destroy(this);
         }
 
+        public void SkipDay()
+        {
+            onSkippedDay?.Invoke();
+        }
+        
         public void StartGame()
         {
             onGameStarted?.Invoke();

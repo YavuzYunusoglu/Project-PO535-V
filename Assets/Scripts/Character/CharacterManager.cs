@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Core;
+using Day;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -13,10 +14,10 @@ namespace Character
         public List<CharacterData> quarantinedCharacters;
         public List<CharacterData> queueCharacters = new List<CharacterData>();
         
-        public int diseasedQuarantined = 0;
-        public int undiseasedQuarantined = 0;
-        public int diseasedReleased = 0;
-        public int undiseasedReleased = 0;
+        private int diseasedQuarantined = 0;
+        private int undiseasedQuarantined = 0;
+        private int diseasedReleased = 0;
+        private int undiseasedReleased = 0;
         
         public int currentCharacterIndex;
         public CharacterData currentCharacter;
@@ -24,19 +25,19 @@ namespace Character
         //------------- Events Setup -------------\\
         private void OnEnable()
         {
-            EventManager.Instance.onGameStarted += SetupManager;
+            CoreEventManager.Instance.onGameStarted += SetupManager;
+            CoreEventManager.Instance.onSkippedDay += SetupManager;
             
         }
 
 
         private void OnDisable()
         {
-            EventManager.Instance.onGameStarted -= SetupManager;
+            CoreEventManager.Instance.onGameStarted -= SetupManager;
+            CoreEventManager.Instance.onSkippedDay -= SetupManager;
         }
 
-        private void Awake()
-        {
-        }
+        
 
        public void QuarantineCharacter()
        {
@@ -50,12 +51,15 @@ namespace Character
            quarantinedCharacters.Add(currentCharacter);
            queueCharacters.Remove(currentCharacter);
            var selectedCharacter =  characters.Find(c => c.data == currentCharacter);
+           characters.Remove(selectedCharacter);
            Destroy(selectedCharacter.gameObject);
            
            // Day over if it is last character
            if (GameManager.Instance.characterManager.queueCharacters.Count <= 0)
            {
-               GameManager.Instance.DayOver();
+               var results = new DayResults(diseasedQuarantined, undiseasedQuarantined, diseasedReleased, undiseasedReleased);
+               currentCharacter = null;
+               GameManager.Instance.dayManager.DayOver(results);
                return;
            }
            //Contunie if it is not
@@ -75,13 +79,16 @@ namespace Character
            // Remove character
            queueCharacters.Remove(currentCharacter);
            var selectedCharacter =  characters.Find(c => c.data == currentCharacter);
+           characters.Remove(selectedCharacter);
            Destroy(selectedCharacter.gameObject);
            
            
            // Day over if it is last character
            if (GameManager.Instance.characterManager.queueCharacters.Count <= 0)
            {
-               GameManager.Instance.DayOver();
+               var results = new DayResults(diseasedQuarantined, undiseasedQuarantined, diseasedReleased, undiseasedReleased);
+               currentCharacter = null;
+               GameManager.Instance.dayManager.DayOver(results);
                return;
            }
            
@@ -95,6 +102,10 @@ namespace Character
        {
            InstantiateCharacter();
            GameManager.Instance.uiManager.ShowCharacterInformations();
+           diseasedQuarantined = 0;
+           undiseasedQuarantined = 0;
+           diseasedReleased = 0;
+           undiseasedReleased = 0;
        }
        
        

@@ -20,7 +20,9 @@ namespace Core
         [Header("Valuable UI Referances")]
         [SerializeField]
         private GameObject valuablePanel;
+        [SerializeField]
         private TextMeshProUGUI valuableHeader;
+        [SerializeField]
         private TextMeshProUGUI valuableDescription;
         
         
@@ -50,17 +52,26 @@ namespace Core
         //------------- Events Setup -------------\\
         private void OnEnable()
         {
-            EventManager.Instance.onGameStarted += ShowRules;
+            CoreEventManager.Instance.onGameStarted += StartDay;
+            CoreEventManager.Instance.onSkippedDay += StartDay;
         }
 
 
 
         private void OnDisable()
         {
-            EventManager.Instance.onGameStarted -= ShowRules;
+            CoreEventManager.Instance.onGameStarted -= StartDay;
+            CoreEventManager.Instance.onSkippedDay -= StartDay;
         }
         
         //------------- Core Code -------------\\
+
+        public void StartDay()
+        {
+            ShowRules();
+            CloseDayOverPanel();
+        }
+        
 
         public void ShowDayOverPanel(DayResults results)
         {
@@ -70,6 +81,12 @@ namespace Core
                                       $"You let {results.undiseasedQuarantined} people who weren't diseased inside" +
                                       $"\nYou didn't let the {results.diseasedReleased} diseased people in" +
                                       $"\nYou didn't let the {results.undiseasedReleased} people who weren't diseased in";
+        }
+        public void CloseDayOverPanel()
+        {
+            dayOverPanel.SetActive(false);
+            dayOverHeader.text = string.Empty;
+            dayOverDescription.text = string.Empty;
         }
 
         public void ShowCharacterInformations()
@@ -83,7 +100,9 @@ namespace Core
         
         
         private void ShowRules()
-        {
+        {    
+            foreach (Transform child in ruleView.GetComponent<ScrollRect>().content)
+                Destroy(child.gameObject);
             foreach (var rule in GameManager.Instance.dayManager.currentDay.rules) // Loop for get rule datas.
             {
                 var content = GameObject.Instantiate(ruleContentPrefab, ruleView.GetComponent<ScrollRect>().content); // Create the rule content panel.
@@ -91,7 +110,11 @@ namespace Core
                 content.transform.GetChild(1).GetComponent<TextMeshProUGUI>().text = rule.description; // Set rule description.
             }
         }
-        
+
+        public void OnNextDayRequested()
+        {
+            GameManager.Instance.dayManager.NextDay();
+        }
         
         public void OnObservableTestRequested(ObservableResult result)
         {

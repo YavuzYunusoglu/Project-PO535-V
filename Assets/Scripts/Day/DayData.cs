@@ -12,5 +12,6 @@ namespace Day
         public int dayNumber;
         public List<EventData> events;
         public List<Rule> rules;
+        public DayResults results;
     }
 }

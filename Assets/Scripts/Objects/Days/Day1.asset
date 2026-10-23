@@ -17,6 +17,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 44d5c24b0b3351a4a862f4459c67364e, type: 2}
   - {fileID: 11400000, guid: c41d4f7a00b236d4eb9969b749e8abb6, type: 2}
   - {fileID: 11400000, guid: c894cd1edb8e60a47bed2577521f9495, type: 2}
+  - {fileID: 11400000, guid: 72c508287fce8fd4e8bbd98a2ab0f7f7, type: 2}
   dayNumber: 1
   events: []
   rules:

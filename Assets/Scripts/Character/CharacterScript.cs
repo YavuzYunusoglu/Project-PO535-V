@@ -6,7 +6,6 @@ namespace Character
     public class CharacterScript : MonoBehaviour
     {
         public CharacterData data;
-        public GameObject EyeTestObject;
 
         public void ShowEyeTest()
         {

@@ -1,4 +1,5 @@
-﻿using Inspect;
+﻿using Day;
+using Inspect;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -12,29 +13,37 @@ namespace Core
         
         //------------- Observable Refs -------------\\
         [Header("Observable UI Referances")]
-        public Image observableImage;
+        [SerializeField]
+        private Image observableImage;
         
         //------------- Valuable Refs -------------\\
         [Header("Valuable UI Referances")]
-        public GameObject valuablePanel;
-        public TextMeshProUGUI valuableHeader;
-        public TextMeshProUGUI valuableDescription;
+        [SerializeField]
+        private GameObject valuablePanel;
+        private TextMeshProUGUI valuableHeader;
+        private TextMeshProUGUI valuableDescription;
         
         
         //------------- Rule Refs -------------\\
         [Header("Rules UI Referances")] 
-        public GameObject ruleView; 
-        public GameObject ruleContentPrefab;
+        [SerializeField]
+        private GameObject ruleView; 
+        [SerializeField]
+        private GameObject ruleContentPrefab;
         
         //------------- Character Refs -------------\\
         [Header("CharacterInfo UI Referances")] 
-        public TextMeshProUGUI characterInfo;
+        [SerializeField]
+        private TextMeshProUGUI characterInfo;
         
         //------------- Day Over Refs -------------\\
         [Header("Day Over UI Referances")] 
-        public GameObject dayOverPanel;
-        public TextMeshProUGUI dayOverHeader;
-        public TextMeshProUGUI dayOverDescription;
+        [SerializeField]
+        private GameObject dayOverPanel;
+        [SerializeField]
+        private TextMeshProUGUI dayOverHeader;
+        [SerializeField]
+        private TextMeshProUGUI dayOverDescription;
         
         
         
@@ -53,15 +62,14 @@ namespace Core
         
         //------------- Core Code -------------\\
 
-        public void ShowDayOverPanel()
+        public void ShowDayOverPanel(DayResults results)
         {
             dayOverPanel.SetActive(true);
             dayOverHeader.text = $"Day {GameManager.Instance.dayManager.currentDay.dayNumber} Over";
-            var cr = GameManager.Instance.characterManager;
-            dayOverDescription.text = $"You let {cr.diseasedQuarantined} diseased people in\n" +
-                                      $"You let {cr.undiseasedQuarantined} people who weren't diseased inside" +
-                                      $"\nYou didn't let the {cr.diseasedReleased} diseased people in" +
-                                      $"\nYou didn't let the {cr.undiseasedReleased} people who weren't diseased in";
+            dayOverDescription.text = $"You let {results.diseasedQuarantined} diseased people in\n" +
+                                      $"You let {results.undiseasedQuarantined} people who weren't diseased inside" +
+                                      $"\nYou didn't let the {results.diseasedReleased} diseased people in" +
+                                      $"\nYou didn't let the {results.undiseasedReleased} people who weren't diseased in";
         }
 
         public void ShowCharacterInformations()

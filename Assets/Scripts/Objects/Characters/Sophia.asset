@@ -23,3 +23,7 @@ MonoBehaviour:
   valuableResults:
   - def: {fileID: 11400000, guid: 1b59c99dc87f7f2439a42d49eb470379, type: 2}
     result: A blood ethanol concentration of 0 g/L was detected.
+  arrivalDialogue: {fileID: 0}
+  interrogationDialogue: {fileID: -1416789560179772880, guid: 1213d7716c7e8a24bb5c2ce07e377c62, type: 2}
+  quarantineDialogue: {fileID: 0}
+  releaseDialogue: {fileID: 0}

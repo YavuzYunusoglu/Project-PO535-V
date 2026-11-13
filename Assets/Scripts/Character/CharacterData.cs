@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using DialogueSystem;
 using Inspect;
 using UnityEngine;
 
@@ -18,6 +19,16 @@ namespace Character
 
         public List<ObservableResult> observableResults = new();
         public List<ValuableResult> valuableResults = new();
+
+        [Header("Dialogues")]
+        [Tooltip("Plays when the character arrives.")]
+        public DialogueGraph arrivalDialogue;
+        [Tooltip("Plays with the Interrogate test button.")]
+        public DialogueGraph interrogationDialogue;
+        [Tooltip("Reaction before the character is quarantined.")]
+        public DialogueGraph quarantineDialogue;
+        [Tooltip("Reaction before the character is released.")]
+        public DialogueGraph releaseDialogue;
 
         public ValuableResult GetValuableResult(TestData _testName)  // Finds valuable results.
             => valuableResults.Find(r => r.def == _testName);

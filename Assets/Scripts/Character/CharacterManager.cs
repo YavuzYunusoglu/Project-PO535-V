@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using Core;
 using Day;
-using Unity.VisualScripting;
 using UnityEngine;
 
 namespace Character
@@ -121,6 +120,7 @@ namespace Character
             {
                 currentCharacter = queueCharacters[0];
             }
+            CoreEventManager.Instance.CharacterArrived(currentCharacter); // Arrival dialogue etc.
         }
     }
 }

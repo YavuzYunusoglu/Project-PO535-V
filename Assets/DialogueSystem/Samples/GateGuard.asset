@@ -1,0 +1,177 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-1416789560179772880
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34565b5222f96a944a4ce848eec18d8e, type: 3}
+  m_Name: "Kap\u0131 muhaf\u0131z\u0131"
+  m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueGraph
+  id: gate_guard
+  title: "Kap\u0131 muhaf\u0131z\u0131"
+  startNodeId: n_6eiqkrmls4
+  nodes:
+  - rid: 7206699701336801486
+  - rid: 7206699701336801487
+  - rid: 7206699701336801488
+  - rid: 7206699701336801489
+  - rid: 7206699701336801490
+  - rid: 7206699701336801491
+  - rid: 7206699701336801492
+  - rid: 7206699701336801493
+  - rid: 7206699701336801494
+  database: {fileID: 11400000}
+  startNodePosition: {x: -216, y: 0}
+  extraJson: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 7206699701336801486
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_6eiqkrmls4
+        onEnterEventKey: 
+        editorPosition: {x: 0, y: 0}
+        extraJson: 
+        speaker: "Muhaf\u0131z"
+        text: "Dur! \u015Eehre girmek isteyen herkes buradan ge\xE7er."
+        next: n_70kenn31vk
+        emotion: 
+        voiceClip: {fileID: 0}
+    - rid: 7206699701336801487
+      type: {class: ActionNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_70kenn31vk
+        onEnterEventKey: 
+        editorPosition: {x: 360, y: 0}
+        extraJson: 
+        actions:
+        - type: set
+          variable: status
+          op: =
+          value: '"government"'
+          extraJson: 
+        next: n_721dq0a0xo
+    - rid: 7206699701336801488
+      type: {class: ConditionNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_721dq0a0xo
+        onEnterEventKey: 
+        editorPosition: {x: 720, y: 0}
+        extraJson: 
+        condition: status == "government"
+        ifTrue: n_6eiqktybt5
+        ifFalse: n_72b5vtghjq
+    - rid: 7206699701336801489
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_6eiqktybt5
+        onEnterEventKey: 
+        editorPosition: {x: 1080, y: -115}
+        extraJson: 
+        choices:
+        - text: Sen kimsin?
+          condition: 
+          maxPicks: 0
+          next: n_6eiqkhsxq6
+          isExit: 0
+          extraJson: 
+        - text: "\u015Eehirde neler oluyor?"
+          condition: 
+          maxPicks: 1
+          next: n_6eiqkm03t7
+          isExit: 0
+          extraJson: 
+        - text: "Sen benim kim oldu\u011Fumu biliyor musun?"
+          condition: status == "Government"
+          maxPicks: 1
+          next: n_6eiqk6nsl8
+          isExit: 0
+          extraJson: 
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7206699701336801490
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_72b5vtghjq
+        onEnterEventKey: 
+        editorPosition: {x: 1080, y: 115}
+        extraJson: 
+        speaker: "Muhaf\u0131z"
+        text: "Sen burdan ge\xE7emen"
+        next: 
+        emotion: 
+        voiceClip: {fileID: 0}
+    - rid: 7206699701336801491
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_6eiqkhsxq6
+        onEnterEventKey: 
+        editorPosition: {x: 1440, y: -230}
+        extraJson: 
+        speaker: "Muhaf\u0131z"
+        text: "Kral\u0131n muhaf\u0131z\u0131y\u0131m. Yirmi y\u0131ld\u0131r bu
+          kap\u0131y\u0131 bekliyorum."
+        next: n_6eiqkovws9
+        emotion: 
+        voiceClip: {fileID: 0}
+    - rid: 7206699701336801492
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_6eiqkm03t7
+        onEnterEventKey: 
+        editorPosition: {x: 1459, y: -50}
+        extraJson: 
+        speaker: "Muhaf\u0131z"
+        text: "Kuzeyde kurt s\xFCr\xFCleri g\xF6r\xFClm\xFC\u015F. Dikkatli ol."
+        next: n_6eiqkovws9
+        emotion: 
+        voiceClip: {fileID: 0}
+    - rid: 7206699701336801493
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_6eiqk6nsl8
+        onEnterEventKey: 
+        editorPosition: {x: 1440, y: 230}
+        extraJson: 
+        speaker: "Muhaf\u0131z"
+        text: "Peki. Ba\u015F\u0131n\u0131 belaya sokma."
+        next: n_6eiqkovws9
+        emotion: 
+        voiceClip: {fileID: 0}
+    - rid: 7206699701336801494
+      type: {class: EndNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_6eiqkovws9
+        onEnterEventKey: 
+        editorPosition: {x: 1800, y: 0}
+        extraJson: 
+        result: passed_gate
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c6dd8bf69880604696d7416d01b77e9, type: 3}
+  m_Name: GateGuard
+  m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueDatabase
+  variables:
+  - name: status
+    type: 3
+    value: 
+    extraJson: 
+  dialogues:
+  - {fileID: -1416789560179772880}
+  sourceJsonPath: Assets/DialogueSystem/Samples/GateGuard.unity.dialogue.json
+  autoSync: 1
+  exportUnityData: 0
+  extraJson: 

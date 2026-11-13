@@ -1,22 +1,40 @@
 using System;
 using System.Collections.Generic;
 using Core;
+using Dialogue;
 using UnityEngine;
 
 namespace Inspect
 {
     public class TestManager : MonoBehaviour
     {
+        //------------- Refs -------------\\
+        [Tooltip("Optional. Plays reaction dialogues before decisions and runs the interrogation.")]
+        [SerializeField]
+        private CharacterDialogueBridge dialogueBridge;
+
         public void OnQuarantineRequested() // Triggers quarantine character event.
         {
-            GameManager.Instance.characterManager.QuarantineCharacter();
+            if (dialogueBridge != null)
+                dialogueBridge.RequestQuarantine(); // Reaction dialogue first, then quarantine.
+            else
+                GameManager.Instance.characterManager.QuarantineCharacter();
         }
 
         public void OnReleaseRequested() // Triggers release character event.
         {
-            GameManager.Instance.characterManager.ReleaseCharacter();
+            if (dialogueBridge != null)
+                dialogueBridge.RequestRelease(); // Reaction dialogue first, then release.
+            else
+                GameManager.Instance.characterManager.ReleaseCharacter();
         }
-        
+
+        public void OnInterrogateRequested() // Starts the interrogation dialogue of the current character.
+        {
+            if (dialogueBridge != null)
+                dialogueBridge.Interrogate();
+        }
+
         public void OnObservableTestRequested(string testName) // Triggers observable test request.
         {
             foreach (var item in GameManager.Instance.characterManager.currentCharacter.observableResults)

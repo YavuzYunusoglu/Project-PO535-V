@@ -94,8 +94,8 @@ namespace Core
             var cc = GameManager.Instance.characterManager.currentCharacter;
             characterInfo.text =
                 $"Name: {cc.charName}" +
-                $"\nSurname: {cc.surname}" +
-                $"\nGender: {cc.gender}";
+                $"\n\nSurname: {cc.surname}" +
+                $"\n\nGender: {cc.gender}";
         }
         
         

@@ -1,0 +1,381 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-5841309907265989470
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34565b5222f96a944a4ce848eec18d8e, type: 3}
+  m_Name: Walter Taylor
+  m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueGraph
+  id: walter_taylor
+  title: Walter Taylor
+  startNodeId: n_cpeswuy3p2j
+  nodes:
+  - rid: 7206699812198285613
+  - rid: 7206699812198285614
+  - rid: 7206699812198285615
+  - rid: 7206699812198285616
+  - rid: 7206699812198285617
+  - rid: 7206699812198285618
+  - rid: 7206699812198285619
+  - rid: 7206699812198285620
+  - rid: 7206699812198285621
+  - rid: 7206699812198285622
+  - rid: 7206699812198285623
+  - rid: 7206699812198285624
+  - rid: 7206699812198285625
+  database: {fileID: 11400000}
+  sourceLanguage: tr
+  languages: []
+  startNodePosition: {x: -216.00002, y: 0}
+  extraJson: '{"character":"walter_taylor"}'
+  references:
+    version: 2
+    RefIds:
+    - rid: 7206699812198285613
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_cpeswuy3p2j
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 0, y: 0}
+        extraJson: 
+        speaker: walter_taylor
+        text: "K\u0131z\u0131m..."
+        next: n_cq6pt25x42n
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7206699812198285614
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_cq6pt25x42n
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 360, y: 0}
+        extraJson: 
+        choices:
+        - text: "Ne oldu k\u0131z\u0131na?"
+          condition: 
+          maxPicks: 0
+          next: n_d0iuwn8ms2t
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_cq6pt25x42n.o_cq6ptw90f2o"}'
+        - text: "\u0130yi misin ne oldu?"
+          condition: 
+          maxPicks: 0
+          next: n_d0iuwn8ms2t
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_cq6pt25x42n.o_cqdets0hx2q"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7206699812198285615
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_d0iuwn8ms2t
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 720, y: 0}
+        extraJson: 
+        speaker: walter_taylor
+        text: "K\u0131z\u0131m nerede? Ailemden sadece k\u0131z\u0131m kald\u0131
+          geriye. L\xFCtfen k\u0131z\u0131m\u0131 g\xF6rmeme izin verin."
+        next: n_d27u0gy2f2y
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7206699812198285616
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_d27u0gy2f2y
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1080, y: 0}
+        extraJson: 
+        choices:
+        - text: "K\u0131z\u0131na da sana da bakaca\u011F\u0131z, e\u011Fer ikiniz
+            de vir\xFCs kapmad\u0131ysan\u0131z g\xFCn\xFCn sonunda yine kavu\u015Fursunuz."
+          condition: 
+          maxPicks: 0
+          next: n_huhmx2fte4
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_d27u0gy2f2y.o_d27u05n4k2z"}'
+        - text: Ailene ne oldu?
+          condition: 
+          maxPicks: 0
+          next: n_hula6ni8o6
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_d27u0gy2f2y.o_hty2vhbky1"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7206699812198285617
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_huhmx2fte4
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: -115}
+        extraJson: 
+        speaker: walter_taylor
+        text: "L\xFCtfen bir an \xF6nce bak\u0131n ve rahat b\u0131rak\u0131n. K\u0131z\u0131ma
+          kavu\u015Fmak istiyorum bensiz \xE7ok korkar o."
+        next: n_i556ork2vs
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7206699812198285618
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_hula6ni8o6
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: 115}
+        extraJson: 
+        speaker: walter_taylor
+        text: "2 g\xFCn \xF6nceydi. Sabah uyand\u0131\u011F\u0131mda e\u015Fim yan\u0131mda
+          arkas\u0131n\u0131 d\xF6nm\xFC\u015F ve hareket etmeden yat\u0131yordu.
+          Uyuyor sanm\u0131\u015Ft\u0131m. 5 saat ge\xE7ti k\u0131z\u0131m a\u011Flayarak
+          yan\u0131ma geldi abisinin konu\u015Fmad\u011F\u0131n\u0131 s\xF6yledi.
+          O sabah ikisi de g\xF6z\xFCn\xFC a\xE7amad\u0131..."
+        next: n_hzx4l18cra
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7206699812198285619
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_i556ork2vs
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1815, y: -215}
+        extraJson: 
+        choices:
+        - text: ( Kan Testi Yap )
+          condition: 
+          maxPicks: 1
+          next: n_i556ob7set
+          isExit: 0
+          eventKey: blood_test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_i556ork2vs.o1"}'
+        - text: "( \u0130drar Testi )"
+          condition: 
+          maxPicks: 1
+          next: n_i556ob7set
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_i556ork2vs.o2"}'
+        - text: "( Nab\u0131z Testi )"
+          condition: 
+          maxPicks: 1
+          next: n_i556ob7set
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_i556ork2vs.o_wmk1sfuc92j"}'
+        - text: "( G\xF6z Testi )"
+          condition: 
+          maxPicks: 1
+          next: n_i556ob7set
+          isExit: 0
+          eventKey: eye_Test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_i556ork2vs.o_wmkiwl6v52m"}'
+        - text: ( Cilt Testi )
+          condition: 
+          maxPicks: 1
+          next: n_i556ob7set
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_i556ork2vs.o_wmpc5mbon2p"}'
+        - text: ( El Testi )
+          condition: 
+          maxPicks: 1
+          next: n_i556ob7set
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_i556ork2vs.o_wmpttwi5w2s"}'
+        - text: ( Test Yapmadan Devam Et )
+          condition: 
+          maxPicks: 1
+          next: n_i556ob7set
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_i556ork2vs.o_wnruf4uvp2v"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7206699812198285620
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_hzx4l18cra
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1800, y: 199}
+        extraJson: 
+        choices:
+        - text: "Neden \xF6ld\xFCler?"
+          condition: 
+          maxPicks: 0
+          next: n_i0ntuuwccg
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_hzx4l18cra.o_hzx4lcw6ub"}'
+        - text: "Sen ne yapt\u0131n \xF6ld\xFCklerini anlay\u0131nca?"
+          condition: 
+          maxPicks: 0
+          next: n_i067dzr9oe
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_hzx4l18cra.o_i067de967d"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7206699812198285621
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_i556ob7set
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2283, y: -215}
+        extraJson: 
+        choices:
+        - text: Karantinaya Al
+          condition: 
+          maxPicks: 0
+          next: n_kbuq8nkcg2
+          isExit: 0
+          eventKey: quarantine_character
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_i556ob7set.o1"}'
+        - text: "Serbest B\u0131rak"
+          condition: 
+          maxPicks: 0
+          next: n_kbuq8nkcg2
+          isExit: 0
+          eventKey: release_character
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_i556ob7set.o2"}'
+        - text: Yeni Bir Test Yap
+          condition: 
+          maxPicks: 2
+          next: n_i556ork2vs
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_i556ob7set.o_xhozqyxb84u"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7206699812198285622
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_i067dzr9oe
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2283, y: 245}
+        extraJson: 
+        speaker: walter_taylor
+        text: "Bah\xE7emize yan yana g\xF6md\xFCm. Bu sorular\u0131 sorup neden yaral\u0131yorsun
+          beni tekrar."
+        next: n_i34i9z1bxi
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7206699812198285623
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_i0ntuuwccg
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2283, y: 15}
+        extraJson: 
+        speaker: walter_taylor
+        text: "Bilmiyorum. 1 hafta devam etti. S\u0131radan bir so\u011Fuk alg\u0131nl\u0131\u011F\u0131
+          diye d\xFC\u015F\xFCnm\xFC\u015Ft\xFCm. Neden \xF6ld\xFCler bilmiyorum."
+        next: n_i556ork2vs
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7206699812198285624
+      type: {class: EndNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_kbuq8nkcg2
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2643, y: -100}
+        extraJson: 
+        result: 
+    - rid: 7206699812198285625
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_i34i9z1bxi
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2643, y: 130}
+        extraJson: 
+        speaker: walter_taylor
+        text: "S\u0131radan bir so\u011Fuk alg\u0131nl\u0131\u011F\u0131 gibi d\xFC\u015F\xFCnm\xFC\u015Ft\xFCm
+          hastal\u0131klar\u0131n\u0131. 1 hafta b\xF6yle devam etti."
+        next: n_i556ork2vs
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c6dd8bf69880604696d7416d01b77e9, type: 3}
+  m_Name: WalterTaylow
+  m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueDatabase
+  jsonVersion: 2
+  characters:
+  - id: walter_taylor
+    name: Walter Taylor
+    color: '#fae500'
+    extraJson: 
+  variables: []
+  dialogues:
+  - {fileID: -5841309907265989470}
+  sourceJsonPath: C:/Users/aeria/Downloads/PM535-T Dialogue System-Walter Taylor.dialogue.json
+  autoSync: 1
+  exportUnityData: 0
+  extraJson: '{"format":"umlstudio-dialogue","version":2,"project":"PM535-T Dialogue
+    System"}'

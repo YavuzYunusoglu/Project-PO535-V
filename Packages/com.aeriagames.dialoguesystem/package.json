@@ -1,0 +1,27 @@
+{
+  "name": "com.aeriagames.dialoguesystem",
+  "version": "1.0.0",
+  "displayName": "Dialogue System",
+  "description": "Node based dialogue system. Imports and exports web editor dialogue JSON files, has a visual graph editor, choice limits, variables, choice events (UnityEvent or [DialogueEvent] methods), translations and a ready to use uGUI dialogue box.",
+  "unity": "6000.0",
+  "author": {
+    "name": "Aeria Games"
+  },
+  "keywords": [
+    "dialogue",
+    "conversation",
+    "localization",
+    "graph"
+  ],
+  "dependencies": {
+    "com.unity.nuget.newtonsoft-json": "3.2.1",
+    "com.unity.ugui": "2.0.0"
+  },
+  "samples": [
+    {
+      "displayName": "Basic Example",
+      "description": "Two example dialogue JSON files (variables, conditions, choice limits). Import them with Tools > Dialogue System > Import JSON.",
+      "path": "Samples~/BasicExample"
+    }
+  ]
+}

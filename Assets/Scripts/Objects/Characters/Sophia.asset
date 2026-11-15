@@ -16,14 +16,14 @@ MonoBehaviour:
   surname: Taylor
   gender: Woman
   prefab: {fileID: 5729867197776701876, guid: fec514ffa5d650a4d86d23dbe688525c, type: 3}
-  isDiseased: 0
+  isDiseased: 1
   observableResults:
   - def: {fileID: 11400000, guid: 452a3952975ffe4469598025d7a9a186, type: 2}
-    result: {fileID: 5821306622539316528, guid: bcbc3f70961b21442a0eb44530f9e993, type: 3}
+    result: {fileID: 1789296225450767332, guid: bccee4e1b28d4bb4c95a08f2fcd61b8d, type: 3}
   valuableResults:
   - def: {fileID: 11400000, guid: 1b59c99dc87f7f2439a42d49eb470379, type: 2}
     result: A blood ethanol concentration of 0 g/L was detected.
-  arrivalDialogue: {fileID: 0}
-  interrogationDialogue: {fileID: -1416789560179772880, guid: 1213d7716c7e8a24bb5c2ce07e377c62, type: 2}
+  arrivalDialogue: {fileID: 2093586333557370973, guid: 284451b4fa856044e969fecf566bcdcd, type: 2}
+  interrogationDialogue: {fileID: 9197601408698368283, guid: 00e3f6e5f1912cc4f845ff9757901940, type: 2}
   quarantineDialogue: {fileID: 0}
   releaseDialogue: {fileID: 0}

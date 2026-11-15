@@ -60,12 +60,15 @@ namespace Inspect
 
         public void OnCloseObservableTestRequested()
         {
-            GameManager.Instance.uiManager.OnCloseObservableTestRequested(); // Close panel request
         }
-        
+
+        public void OnCloseResultsRequested()
+        {
+            GameManager.Instance.uiManager.OnCloseObservableTestRequested(); // Close panel request
+            GameManager.Instance.uiManager.OnCloseValuableTestRequested(); // Close panel request
+        }
         public void OnCloseValuableTestRequested()
         {
-            GameManager.Instance.uiManager.OnCloseValuableTestRequested(); // Close panel request
         }
     }
 }

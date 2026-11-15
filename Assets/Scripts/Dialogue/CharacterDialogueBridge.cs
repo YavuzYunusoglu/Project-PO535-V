@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using Character;
 using Core;
 using DialogueSystem;
@@ -26,6 +27,8 @@ namespace Dialogue
         private bool injectCharacterVariables = true;
 
         private CoreEventManager events;
+        // A decision made while a dialogue runs (e.g. from a choice event). Applied when the dialogue ends.
+        private Action pendingDecision;
 
         private DialogueRunner Runner => runner != null ? runner : DialogueRunner.Main;
         private CharacterManager Characters => GameManager.Instance.characterManager;
@@ -42,6 +45,8 @@ namespace Dialogue
         private void OnDisable()
         {
             if (events != null) events.onCharacterArrived -= OnCharacterArrived;
+            if (Runner != null) Runner.OnDialogueEnded -= OnDialogueEndedWithDecision;
+            pendingDecision = null;
         }
 
         //------------- Triggers -------------\\
@@ -68,16 +73,52 @@ namespace Dialogue
         public void RequestQuarantine()
         {
             var character = Characters.currentCharacter;
-            if (character == null || IsBusy) return;
-            Play(character, playDecisionDialogues ? character.quarantineDialogue : null, _ => Characters.QuarantineCharacter());
+            if (character == null) return;
+            Decide(character, () => Play(character, playDecisionDialogues ? character.quarantineDialogue : null, _ => Characters.QuarantineCharacter()));
         }
 
         // Plays the reaction dialogue, then releases.
         public void RequestRelease()
         {
             var character = Characters.currentCharacter;
-            if (character == null || IsBusy) return;
-            Play(character, playDecisionDialogues ? character.releaseDialogue : null, _ => Characters.ReleaseCharacter());
+            if (character == null) return;
+            Decide(character, () => Play(character, playDecisionDialogues ? character.releaseDialogue : null, _ => Characters.ReleaseCharacter()));
+        }
+
+        // Runs the decision now, or after the running dialogue ends (a choice event can request it mid dialogue).
+        private void Decide(CharacterData character, Action decision)
+        {
+            if (!IsBusy)
+            {
+                decision();
+                return;
+            }
+            if (pendingDecision != null)
+            {
+                Debug.LogWarning($"[Dialogue] A decision for {character.charName} is already waiting for the dialogue to end. Ignored.", this);
+                return;
+            }
+            // Only if the same character is still there when the dialogue ends.
+            pendingDecision = () =>
+            {
+                if (Characters.currentCharacter == character) decision();
+            };
+            Runner.OnDialogueEnded += OnDialogueEndedWithDecision;
+        }
+
+        private void OnDialogueEndedWithDecision(DialogueGraph graph, string result)
+        {
+            Runner.OnDialogueEnded -= OnDialogueEndedWithDecision;
+            // Next frame: the ended dialogue still runs its result bindings and callback.
+            StartCoroutine(RunPendingDecision());
+        }
+
+        private IEnumerator RunPendingDecision()
+        {
+            yield return null;
+            var decision = pendingDecision;
+            pendingDecision = null;
+            decision?.Invoke();
         }
 
         // For result bindings (e.g. passed_gate -> ReleaseWithoutReaction). Skips the reaction dialogue.

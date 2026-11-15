@@ -1,0 +1,97 @@
+{
+  "variables": [
+    {
+      "name": "status",
+      "value": ""
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "gate_guard",
+      "title": "Kapı muhafızı",
+      "start": "n_6eiqkrmls4",
+      "nodes": [
+        {
+          "id": "n_6eiqkrmls4",
+          "type": "line",
+          "speaker": "Muhafız",
+          "text": "Dur! Şehre girmek isteyen herkes buradan geçer.",
+          "next": "n_70kenn31vk"
+        },
+        {
+          "id": "n_70kenn31vk",
+          "type": "action",
+          "actions": [
+            {
+              "type": "set",
+              "variable": "status",
+              "op": "=",
+              "value": "\"Government\""
+            }
+          ],
+          "next": "n_721dq0a0xo"
+        },
+        {
+          "id": "n_721dq0a0xo",
+          "type": "condition",
+          "condition": "status == \"government\"",
+          "ifTrue": "n_6eiqktybt5",
+          "ifFalse": "n_72b5vtghjq"
+        },
+        {
+          "id": "n_6eiqktybt5",
+          "type": "choice",
+          "choices": [
+            {
+              "text": "Sen kimsin?",
+              "next": "n_6eiqkhsxq6"
+            },
+            {
+              "text": "Şehirde neler oluyor?",
+              "maxPicks": 1,
+              "next": "n_6eiqkm03t7"
+            },
+            {
+              "text": "Sen benim kim olduğumu biliyor musun?",
+              "condition": "status == \"Government\"",
+              "maxPicks": 1,
+              "next": "n_6eiqk6nsl8"
+            }
+          ]
+        },
+        {
+          "id": "n_72b5vtghjq",
+          "type": "line",
+          "speaker": "Muhafız",
+          "text": "Sen burdan geçemen"
+        },
+        {
+          "id": "n_6eiqkhsxq6",
+          "type": "line",
+          "speaker": "Muhafız",
+          "text": "Kralın muhafızıyım. Yirmi yıldır bu kapıyı bekliyorum.",
+          "next": "n_6eiqktybt5"
+        },
+        {
+          "id": "n_6eiqkm03t7",
+          "type": "line",
+          "speaker": "Muhafız",
+          "text": "Kuzeyde kurt sürüleri görülmüş. Dikkatli ol.",
+          "next": "n_6eiqktybt5"
+        },
+        {
+          "id": "n_6eiqk6nsl8",
+          "type": "line",
+          "speaker": "Muhafız",
+          "text": "Peki. Başını belaya sokma.",
+          "next": "n_6eiqkovws9"
+        },
+        {
+          "id": "n_6eiqkovws9",
+          "type": "end",
+          "result": "passed_gate"
+        }
+      ]
+    }
+  ]
+}

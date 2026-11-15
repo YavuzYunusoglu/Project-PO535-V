@@ -1,5 +1,14 @@
 {
   "dependencies": {
+    "com.aeriagames.dialoguesystem": {
+      "version": "file:com.aeriagames.dialoguesystem",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {
+        "com.unity.nuget.newtonsoft-json": "3.2.1",
+        "com.unity.ugui": "2.0.0"
+      }
+    },
     "com.unity.2d.animation": {
       "version": "13.0.4",
       "depth": 0,

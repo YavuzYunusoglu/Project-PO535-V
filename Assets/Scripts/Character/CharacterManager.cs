@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Core;
 using Day;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace Character
 {
@@ -113,6 +114,8 @@ namespace Character
             if(queueCharacters.Count == 0) return;
             var data = queueCharacters[0];
             var instCharacter = GameObject.Instantiate(data.prefab, GameObject.Find("Characters").transform);
+            instCharacter.GetComponent<RectTransform>().sizeDelta = new Vector2(584.3449f, 584.3449f);
+            instCharacter.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, 168.15f);
             
             characters.Add(instCharacter.GetComponent<CharacterScript>());
             instCharacter.gameObject.SetActive(true);
@@ -121,6 +124,7 @@ namespace Character
                 currentCharacter = queueCharacters[0];
             }
             CoreEventManager.Instance.CharacterArrived(currentCharacter); // Arrival dialogue etc.
+            GameManager.Instance.testManager.OnInterrogateRequested();
         }
     }
 }

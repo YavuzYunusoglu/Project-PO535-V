@@ -1,0 +1,126 @@
+{
+  "format": "umlstudio-dialogue",
+  "version": 2,
+  "project": "Sample",
+  "characters": [
+    {
+      "id": "guest",
+      "name": "Alex Morgan",
+      "color": "#f5a623"
+    }
+  ],
+  "variables": [],
+  "dialogues": [
+    {
+      "id": "guest",
+      "title": "Alex Morgan",
+      "character": "guest",
+      "start": "n_iv6bgfi161",
+      "nodes": [
+        {
+          "id": "n_iv6bgfi161",
+          "type": "line",
+          "speaker": "guest",
+          "text": "Where am I? Where is my father?",
+          "emotion": "afraid",
+          "next": "n_ix3lnwcqca"
+        },
+        {
+          "id": "n_ix3lnwcqca",
+          "type": "choice",
+          "options": [
+            {
+              "id": "n_ix3lnwcqca.o_ix3lnyxhpb",
+              "text": "It is fine, this is just a check.",
+              "next": "n_iyr8s42p7l"
+            },
+            {
+              "id": "n_ix3lnwcqca.o_ixxhqmlqbi",
+              "text": "SN",
+              "next": "n_iyy5l58pmn"
+            }
+          ]
+        },
+        {
+          "id": "n_iyr8s42p7l",
+          "type": "line",
+          "speaker": "guest",
+          "text": "1",
+          "next": "n_ize9y21smq"
+        },
+        {
+          "id": "n_iyy5l58pmn",
+          "type": "line",
+          "speaker": "guest",
+          "text": "T",
+          "next": "n_j08nhp6cly"
+        },
+        {
+          "id": "n_ize9y21smq",
+          "type": "choice",
+          "options": [
+            {
+              "id": "n_ize9y21smq.o_ize9ygfyqr",
+              "text": "A",
+              "next": "n_izt5j8935w"
+            },
+            {
+              "id": "n_ize9y21smq.o_izi7ix8pwt",
+              "text": "B",
+              "next": "n_izi7ijpuxu"
+            }
+          ]
+        },
+        {
+          "id": "n_j08nhp6cly",
+          "type": "choice",
+          "options": [
+            {
+              "id": "n_j08nhp6cly.o_ize9ygfyqr",
+              "text": "A",
+              "next": "n_j0hl107oh12"
+            },
+            {
+              "id": "n_j08nhp6cly.o_izi7ix8pwt",
+              "text": "B",
+              "next": "n_j0gtd4z9g11"
+            }
+          ]
+        },
+        {
+          "id": "n_izi7ijpuxu",
+          "type": "line",
+          "speaker": "guest",
+          "text": "3",
+          "next": "n_6eiqkovws9"
+        },
+        {
+          "id": "n_izt5j8935w",
+          "type": "line",
+          "speaker": "guest",
+          "text": "2",
+          "next": "n_6eiqkovws9"
+        },
+        {
+          "id": "n_j0hl107oh12",
+          "type": "line",
+          "speaker": "guest",
+          "text": "6",
+          "next": "n_6eiqkovws9"
+        },
+        {
+          "id": "n_j0gtd4z9g11",
+          "type": "line",
+          "speaker": "guest",
+          "text": "T",
+          "next": "n_6eiqkovws9"
+        },
+        {
+          "id": "n_6eiqkovws9",
+          "type": "end",
+          "result": "passed_gate"
+        }
+      ]
+    }
+  ]
+}

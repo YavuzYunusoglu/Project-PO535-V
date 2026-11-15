@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 862cf93fbf038074c97d430a1d383d7d, type: 3}
+  m_Name: DialogueSettings
+  m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueSettings
+  languages:
+  - code: tr
+    displayName: "T\xFCrk\xE7e"
+    answersLeftFormat: 'Kalan soru: {0}'
+  - code: en
+    displayName: English
+    answersLeftFormat: 'Questions left: {0}'
+  defaultLanguage: tr
+  rememberLanguage: 1
+  useSystemLanguage: 0
+  useTypewriter: 1
+  charactersPerSecond: 45
+  punctuationPause: 0.12
+  clickCompletesLine: 1
+  showSpeakerName: 1
+  showPortraits: 1
+  useBlips: 1
+  defaultBlip: {fileID: 0}
+  blipEveryNCharacters: 2
+  blipPitchVariation: {x: -0.05, y: 0.05}
+  blipVolume: 0.5
+  useVoiceClips: 1
+  voiceVolume: 1
+  enableHistory: 1
+  maxHistoryEntries: 100
+  clearHistoryOnDialogueStart: 0
+  showAnswersLeft: 1
+  answersLeftFormat: 'Questions left: {0}'
+  numberKeysSelectChoices: 1
+  pickCountScope: 0
+  hideViewWhileWaiting: 1
+  enableVariables: 1
+  interpolateVariables: 1
+  blockInputBehindDialogue: 1
+  speakers: []

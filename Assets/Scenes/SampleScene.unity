@@ -240,8 +240,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DayManager
   days:
   - {fileID: 11400000, guid: 7482723d62bdf2145912750c25cbeb9a, type: 2}
-  - {fileID: 11400000, guid: 07319bcb6a89cc54a805c90742637745, type: 2}
-  - {fileID: 11400000, guid: 428ef2fdf2c504b42ab9a340793a6407, type: 2}
   currentDay: {fileID: 0}
 --- !u!1 &139213545
 GameObject:
@@ -3508,7 +3506,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1741336031361167539, guid: b7f271b08bb52d14685370f4f28c869a, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 21.019989
+      value: 21.02002
       objectReference: {fileID: 0}
     - target: {fileID: 2112586678743122264, guid: b7f271b08bb52d14685370f4f28c869a, type: 3}
       propertyPath: m_IsActive

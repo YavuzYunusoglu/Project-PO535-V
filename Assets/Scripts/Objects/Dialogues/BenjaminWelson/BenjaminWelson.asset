@@ -1,0 +1,461 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c6dd8bf69880604696d7416d01b77e9, type: 3}
+  m_Name: BenjaminWelson
+  m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueDatabase
+  jsonVersion: 2
+  characters:
+  - id: oyuncu
+    name: Player
+    color: '#4f8cff'
+    extraJson: 
+  - id: benjamin_welson
+    name: Benjamin Welson
+    color: '#101e56'
+    extraJson: 
+  variables: []
+  dialogues:
+  - {fileID: 4722875362594742350}
+  sourceJsonPath: "C:/Users/Tolga/Desktop/game dev 1 d\xF6k\xFCmanlar/dialoglar/Dialogue_
+    Benjamin Welson.dialogue.json"
+  autoSync: 1
+  exportUnityData: 0
+  extraJson: '{"format":"umlstudio-dialogue","version":2,"project":"PM535-T Dialogue
+    System"}'
+--- !u!114 &4722875362594742350
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34565b5222f96a944a4ce848eec18d8e, type: 3}
+  m_Name: Benjamin Welson
+  m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueGraph
+  id: benjamin_welson_dialogue
+  title: Benjamin Welson
+  startNodeId: n_3io4u0lwv3l
+  nodes:
+  - rid: 7469472122140885231
+  - rid: 7469472122140885232
+  - rid: 7469472122140885233
+  - rid: 7469472122140885234
+  - rid: 7469472122140885235
+  - rid: 7469472122140885236
+  - rid: 7469472122140885237
+  - rid: 7469472122140885238
+  - rid: 7469472122140885239
+  - rid: 7469472122140885240
+  - rid: 7469472122140885241
+  - rid: 7469472122140885242
+  - rid: 7469472122140885243
+  - rid: 7469472122140885244
+  - rid: 7469472122140885245
+  - rid: 7469472122140885246
+  database: {fileID: 11400000}
+  sourceLanguage: tr
+  languages: []
+  startNodePosition: {x: -216.00002, y: 0}
+  extraJson: '{"character":"benjamin_welson"}'
+  references:
+    version: 2
+    RefIds:
+    - rid: 7469472122140885231
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_3io4u0lwv3l
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 0, y: 0}
+        extraJson: 
+        speaker: benjamin_welson
+        text: Hello! Hope work's going easy on you, brother.
+        next: n_3j593ryrc3n
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472122140885232
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_3j593ryrc3n
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 360, y: 0}
+        extraJson: 
+        choices:
+        - text: Hello. I hope you know why you've been brought here.
+          condition: 
+          maxPicks: 0
+          next: n_3kpbh5a763t
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_3j593ryrc3n.o_3j59380mu3o"}'
+        - text: You've been brought here for an inspection. If you're sick, you'll
+            be quarantined.
+          condition: 
+          maxPicks: 0
+          next: n_3jjpjulnx3r
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_3j593ryrc3n.o_3jjpj7jp53q"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472122140885233
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_3jjpjulnx3r
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 720, y: 115}
+        extraJson: 
+        speaker: benjamin_welson
+        text: I'm not sick. And I know why I was brought here. So you're quarantining
+          people based on symptoms that aren't even known yet, symptoms the government
+          made up?
+        next: n_3pdvckl4q48
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472122140885234
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_3kpbh5a763t
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 720, y: -115}
+        extraJson: 
+        speaker: benjamin_welson
+        text: I think I know more than you do.
+        next: n_3n4chv5n53y
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472122140885235
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_3pdvckl4q48
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1080, y: 115}
+        extraJson: 
+        choices:
+        - text: No! If you keep talking like this, I'll report you to the authorities
+            and have the necessary action taken. You can't badmouth the government.
+          condition: 
+          maxPicks: 0
+          next: n_3qk0krcid4e
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_3pdvckl4q48.o_3pdvcirzd49"}'
+        - text: What's this about? Tell me without beating around the bush.
+          condition: 
+          maxPicks: 0
+          next: n_3qiwq0u544c
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_3pdvckl4q48.o_3qiwqpwda4b"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472122140885236
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_3n4chv5n53y
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1080, y: -115}
+        extraJson: 
+        choices:
+        - text: What are you trying to say?
+          condition: 
+          maxPicks: 0
+          next: n_3jjpjulnx3r
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_3n4chv5n53y.o_3n4chm8n43z"}'
+        - text: I deal with know-it-alls like you every day. You don't know any more
+            than I do.
+          condition: 
+          maxPicks: 0
+          next: n_3jjpjulnx3r
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_3n4chv5n53y.o_3nethface41"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472122140885237
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_3qiwq0u544c
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: 115}
+        extraJson: 
+        speaker: benjamin_welson
+        text: I work for the news bulletin. The government doesn't know anything. 
+          They're doing all of this purely for their own interests.
+        next: n_3txv5ncnf4h
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472122140885238
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_3qk0krcid4e
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: -115}
+        extraJson: 
+        speaker: benjamin_welson
+        text: So you're one of the government's dogs too. Do whatever test you're
+          going to do. One day, all of you will find out.
+        next: n_4159ep4xf56
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472122140885239
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_3txv5ncnf4h
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1800, y: 115}
+        extraJson: 
+        choices:
+        - text: I hope you realize how serious what you're saying is. What are you
+            basing this on?
+          condition: 
+          maxPicks: 0
+          next: n_3wwtn30ck4n
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_3txv5ncnf4h.o_3txv5snq84i"}'
+        - text: Speak plainly!
+          condition: 
+          maxPicks: 0
+          next: n_3wpmezblp4l
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_3txv5ncnf4h.o_3wpme94rd4k"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472122140885240
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_4159ep4xf56
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1800, y: -115}
+        extraJson: 
+        choices:
+        - text: ARREST
+          condition: 
+          maxPicks: 0
+          next: n_3zwmn93l94r
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_4159ep4xf56.o_4159ew8wy57"}'
+        - text: Continue without arresting
+          condition: 
+          maxPicks: 0
+          next: n_3zwmm66eg4p
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_4159ep4xf56.o_41apnd58m59"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472122140885241
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_3wpmezblp4l
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: 345}
+        extraJson: 
+        speaker: benjamin_welson
+        text: I'm saying there may be people you're holding here unjustly. I'm saying
+          some of the published symptoms aren't true.
+        next: n_40di4057d53
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472122140885242
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_3wwtn30ck4n
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: 115}
+        extraJson: 
+        speaker: benjamin_welson
+        text: I'm aware of everything, but you're not. You do whatever you're told
+          without questioning it.
+        next: n_40di4057d53
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472122140885243
+      type: {class: EndNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_3zwmn93l94r
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: -345}
+        extraJson: 
+        result: 
+    - rid: 7469472122140885244
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_3zwmm66eg4p
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: -116}
+        extraJson: 
+        choices:
+        - text: ( Do a Blood Test )
+          condition: 
+          maxPicks: 1
+          next: n_3zwmm6pu04q
+          isExit: 0
+          eventKey: blood_test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_3zwmm66eg4p.o1"}'
+        - text: ( Urine Test )
+          condition: 
+          maxPicks: 1
+          next: n_3zwmm6pu04q
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_3zwmm66eg4p.o2"}'
+        - text: ( Pulse Test )
+          condition: 
+          maxPicks: 1
+          next: n_3zwmm6pu04q
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_3zwmm66eg4p.o_wmk1sfuc92j"}'
+        - text: ( Eye Test )
+          condition: 
+          maxPicks: 1
+          next: n_3zwmm6pu04q
+          isExit: 0
+          eventKey: eye_Test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_3zwmm66eg4p.o_wmkiwl6v52m"}'
+        - text: ( Skin Test )
+          condition: 
+          maxPicks: 1
+          next: n_3zwmm6pu04q
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_3zwmm66eg4p.o_wmpc5mbon2p"}'
+        - text: ( Hand Test )
+          condition: 
+          maxPicks: 1
+          next: n_3zwmm6pu04q
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_3zwmm66eg4p.o_wmpttwi5w2s"}'
+        - text: ( Continue Without Testing )
+          condition: 
+          maxPicks: 1
+          next: n_3zwmm6pu04q
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_3zwmm66eg4p.o_wnruf4uvp2v"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472122140885245
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_40di4057d53
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2520, y: 115}
+        extraJson: 
+        speaker: oyuncu
+        text: No matter what, I have to test you.
+        next: n_3zwmm66eg4p
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472122140885246
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_3zwmm6pu04q
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2520, y: -115}
+        extraJson: 
+        choices:
+        - text: Quarantine
+          condition: 
+          maxPicks: 0
+          next: n_3zwmn93l94r
+          isExit: 0
+          eventKey: quarantine_character
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_3zwmm6pu04q.o1"}'
+        - text: Release
+          condition: 
+          maxPicks: 0
+          next: n_3zwmn93l94r
+          isExit: 0
+          eventKey: release_character
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_3zwmm6pu04q.o2"}'
+        - text: Do Another Test
+          condition: 
+          maxPicks: 2
+          next: n_3zwmm66eg4p
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_3zwmm6pu04q.o_xhozqyxb84u"}'
+        maxTotalPicks: 0
+        limitReachedNext: 

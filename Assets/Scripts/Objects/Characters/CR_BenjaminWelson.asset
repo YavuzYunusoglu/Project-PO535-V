@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 470fb6c5335bc13458a113281cbef4f7, type: 3}
+  m_Name: CR_BenjaminWelson
+  m_EditorClassIdentifier: Assembly-CSharp::Character.CharacterData
+  charName: Benjamin
+  surname: Welson
+  gender: Male
+  prefab: {fileID: 0}
+  isDiseased: 0
+  observableResults:
+  - def: {fileID: 11400000, guid: 452a3952975ffe4469598025d7a9a186, type: 2}
+    result: {fileID: 1789296225450767332, guid: bccee4e1b28d4bb4c95a08f2fcd61b8d, type: 3}
+  valuableResults:
+  - def: {fileID: 11400000, guid: 1b59c99dc87f7f2439a42d49eb470379, type: 2}
+    result: 0
+  arrivalDialogue: {fileID: 0}
+  interrogationDialogue: {fileID: 4722875362594742350, guid: fae4ca19dd42c7842b4e55420ebb0bbc, type: 2}
+  quarantineDialogue: {fileID: 0}
+  releaseDialogue: {fileID: 0}

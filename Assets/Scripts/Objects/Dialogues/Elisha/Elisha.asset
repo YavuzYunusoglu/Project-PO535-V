@@ -1,0 +1,340 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c6dd8bf69880604696d7416d01b77e9, type: 3}
+  m_Name: Elisha
+  m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueDatabase
+  jsonVersion: 2
+  characters:
+  - id: elisha_blue
+    name: Elisha Blue
+    color: '#e426fd'
+    extraJson: 
+  variables: []
+  dialogues:
+  - {fileID: 3703863529224231151}
+  sourceJsonPath: "C:/Users/Tolga/Desktop/game dev 1 d\xF6k\xFCmanlar/dialoglar/Dialogue_
+    Elisha Blue.dialogue.json"
+  autoSync: 1
+  exportUnityData: 0
+  extraJson: '{"format":"umlstudio-dialogue","version":2,"project":"PM535-T Dialogue
+    System"}'
+--- !u!114 &3703863529224231151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34565b5222f96a944a4ce848eec18d8e, type: 3}
+  m_Name: Elisha Blue
+  m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueGraph
+  id: elisha_blue
+  title: Elisha Blue
+  startNodeId: n_bedzrirbj1a
+  nodes:
+  - rid: 7469472122140885018
+  - rid: 7469472122140885019
+  - rid: 7469472122140885020
+  - rid: 7469472122140885021
+  - rid: 7469472122140885022
+  - rid: 7469472122140885023
+  - rid: 7469472122140885024
+  - rid: 7469472122140885025
+  - rid: 7469472122140885026
+  - rid: 7469472122140885027
+  - rid: 7469472122140885028
+  database: {fileID: 11400000}
+  sourceLanguage: tr
+  languages: []
+  startNodePosition: {x: -216.00002, y: 0}
+  extraJson: '{"character":"elisha_blue"}'
+  references:
+    version: 2
+    RefIds:
+    - rid: 7469472122140885018
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_bedzrirbj1a
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 0, y: 0}
+        extraJson: 
+        speaker: elisha_blue
+        text: First thing in the morning, I was dragged from my door and brought
+          here by force. What's going on?
+        next: n_bf4lvxr691c
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472122140885019
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_bf4lvxr691c
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 360, y: 0}
+        extraJson: 
+        choices:
+        - text: We're checking whether people are sick, and we're quarantining the
+            infected ones here.
+          condition: 
+          maxPicks: 0
+          next: n_bid6rc7cx1i
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_bf4lvxr691c.o_bf4lvkwjf1d"}'
+        - text: We don't care what people want anymore, the world is going through
+            the apocalypse. You're going to be checked here.
+          condition: 
+          maxPicks: 0
+          next: n_bge2770qr1g
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_bf4lvxr691c.o_bge27ayim1f"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472122140885020
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_bge2770qr1g
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 720, y: 115}
+        extraJson: 
+        speaker: elisha_blue
+        text: What check? I'm not sick or anything, I don't want to go into quarantine.
+        next: n_bm2lgqzac1n
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472122140885021
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_bid6rc7cx1i
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 720, y: -115}
+        extraJson: 
+        speaker: elisha_blue
+        text: A disease? And what are you going to do with the sick? What does quarantine
+          even mean?
+        next: n_blf6fmx0s1k
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472122140885022
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_bm2lgqzac1n
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1080, y: 115}
+        extraJson: 
+        choices:
+        - text: We'll see.
+          condition: 
+          maxPicks: 0
+          next: n_bno9elh191r
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_bm2lgqzac1n.o_bm2lgk6ly1o"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472122140885023
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_blf6fmx0s1k
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1080, y: -115}
+        extraJson: 
+        choices:
+        - text: The sick will stay in quarantine until a cure is found. Once there's
+            a cure, they'll be treated and go back to their homes.
+          condition: 
+          maxPicks: 0
+          next: n_bno9elh191r
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_blf6fmx0s1k.o_blf6g7kv71l"}'
+        - text: You don't need to know much, just do what you're told.
+          condition: 
+          maxPicks: 0
+          next: n_bno9elh191r
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_blf6fmx0s1k.o_byw88cq7x25"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472122140885024
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_bno9elh191r
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: 0}
+        extraJson: 
+        choices:
+        - text: ( Do a Blood Test )
+          condition: 
+          maxPicks: 1
+          next: n_bno9e1daf1s
+          isExit: 0
+          eventKey: blood_test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_bno9elh191r.o1"}'
+        - text: ( Urine Test )
+          condition: 
+          maxPicks: 1
+          next: n_bno9e1daf1s
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_bno9elh191r.o2"}'
+        - text: ( Pulse Test )
+          condition: 
+          maxPicks: 1
+          next: n_bno9e1daf1s
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_bno9elh191r.o_wmk1sfuc92j"}'
+        - text: ( Eye Test )
+          condition: 
+          maxPicks: 1
+          next: n_bu7n7mnh221
+          isExit: 0
+          eventKey: eye_Test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_bno9elh191r.o_wmkiwl6v52m"}'
+        - text: ( Skin Test )
+          condition: 
+          maxPicks: 1
+          next: n_bno9e1daf1s
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_bno9elh191r.o_wmpc5mbon2p"}'
+        - text: ( Hand Test )
+          condition: 
+          maxPicks: 1
+          next: n_bvj0zizr523
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_bno9elh191r.o_wmpttwi5w2s"}'
+        - text: ( Continue Without Testing )
+          condition: 
+          maxPicks: 1
+          next: n_bno9e1daf1s
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_bno9elh191r.o_wnruf4uvp2v"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472122140885025
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_bno9e1daf1s
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1800, y: -230}
+        extraJson: 
+        choices:
+        - text: Quarantine
+          condition: 
+          maxPicks: 0
+          next: n_c0q4bh0e22d
+          isExit: 0
+          eventKey: quarantine_character
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_bno9e1daf1s.o1"}'
+        - text: Release
+          condition: 
+          maxPicks: 0
+          next: n_c0q4bh0e22d
+          isExit: 0
+          eventKey: release_character
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_bno9e1daf1s.o2"}'
+        - text: Do Another Test
+          condition: 
+          maxPicks: 2
+          next: n_bno9elh191r
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_bno9e1daf1s.o_xhozqyxb84u"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472122140885026
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_bu7n7mnh221
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1800, y: 0}
+        extraJson: 
+        speaker: elisha_blue
+        text: I used drugs, and I haven't slept, that's why my eyes look like this.
+        next: n_bno9e1daf1s
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472122140885027
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_bvj0zizr523
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1800, y: 230}
+        extraJson: 
+        speaker: elisha_blue
+        text: I have high blood pressure. My pulse is very high right now, my hands
+          might be shaking a little. If I don't take my blood pressure medication
+          I'll get worse, please just take me home already.
+        next: n_bno9e1daf1s
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472122140885028
+      type: {class: EndNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_c0q4bh0e22d
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: 0}
+        extraJson: 
+        result: 

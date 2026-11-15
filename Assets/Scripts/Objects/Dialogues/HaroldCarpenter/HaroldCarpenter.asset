@@ -1,0 +1,366 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8475239590453961160
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34565b5222f96a944a4ce848eec18d8e, type: 3}
+  m_Name: Harold Carpenter
+  m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueGraph
+  id: harold_carpenter_dialogue
+  title: Harold Carpenter
+  startNodeId: n_og9i2w4in2
+  nodes:
+  - rid: 7469472122140885193
+  - rid: 7469472122140885194
+  - rid: 7469472122140885195
+  - rid: 7469472122140885196
+  - rid: 7469472122140885197
+  - rid: 7469472122140885198
+  - rid: 7469472122140885199
+  - rid: 7469472122140885200
+  - rid: 7469472122140885201
+  - rid: 7469472122140885202
+  - rid: 7469472122140885203
+  - rid: 7469472122140885204
+  database: {fileID: 11400000}
+  sourceLanguage: tr
+  languages: []
+  startNodePosition: {x: -216.00002, y: 0}
+  extraJson: '{"character":"harold_carpenter"}'
+  references:
+    version: 2
+    RefIds:
+    - rid: 7469472122140885193
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_og9i2w4in2
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 0, y: 0}
+        extraJson: 
+        speaker: harold_carpenter
+        text: What is it? Do you realize what you're doing?
+        next: n_ohn2rf6c86
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472122140885194
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_ohn2rf6c86
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 360, y: 0}
+        extraJson: 
+        choices:
+        - text: Realize what?
+          condition: 
+          maxPicks: 0
+          next: n_15qz0m8by4
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_ohn2rf6c86.o_ohn2ridqr7"}'
+        - text: You've just been brought in for a check, calm down.
+          condition: 
+          maxPicks: 0
+          next: n_171trqb3r6
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_ohn2rf6c86.o_ohoaepask9"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472122140885195
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_15qz0m8by4
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 720, y: -115}
+        extraJson: 
+        speaker: harold_carpenter
+        text: I'm a police officer. You can't drag me out of my home by force. For
+          many years, I was the one who kept this town safe. I caught countless criminals.
+        next: n_17vk99yhha
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472122140885196
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_171trqb3r6
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 720, y: 115}
+        extraJson: 
+        speaker: harold_carpenter
+        text: What check? I don't leave my house, I live alone, there's no chance
+          I'm even sick.
+        next: n_19m1792ypd
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472122140885197
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_17vk99yhha
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1080, y: -115}
+        extraJson: 
+        choices:
+        - text: Calm down, Mr. Harold. We thank you for everything you've done for
+            this town, but for this town's future, we have to check everyone too.
+          condition: 
+          maxPicks: 0
+          next: n_1cqa9y4x5j
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_17vk99yhha.o_17vk96q22b"}'
+        - text: Nobody wants to make things difficult, sir. If you were brought here
+            by force, you were treated that way because you gave our collection officers
+            a hard time. Don't worry, if you're not sick, our teams will take you
+            back home.
+          condition: 
+          maxPicks: 0
+          next: n_1drbhi6htl
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_17vk99yhha.o_1b3yhyjmng"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472122140885198
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_19m1792ypd
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1080, y: 115}
+        extraJson: 
+        choices:
+        - text: We'll be the ones to decide that, Mr. Harold. Don't worry, if you're
+            not sick, we won't keep you here. This is a quarantine zone, just stay
+            calm and please do what's asked of you.
+          condition: 
+          maxPicks: 0
+          next: n_1freihbccn
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_19m1792ypd.o_19m17vw9ce"}'
+        - text: Don't make trouble. We're doing our job, just do what you're told.
+          condition: 
+          maxPicks: 0
+          next: n_15qz0m8by4
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_19m1792ypd.o_1hq6xvv3xp"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472122140885199
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_1cqa9y4x5j
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: -230}
+        extraJson: 
+        speaker: harold_carpenter
+        text: You don't care about this town's future or anything. How do you decide
+          people are sick when there isn't even anything certain?
+        next: n_1m04x5yk7t
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472122140885200
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_1drbhi6htl
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: 0}
+        extraJson: 
+        speaker: harold_carpenter
+        text: I don't make trouble for anyone. Do whatever you're doing and let me
+          go as soon as possible. I don't need anyone to take me home, I'll go myself.
+        next: n_1m04x5yk7t
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472122140885201
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_1freihbccn
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: 230}
+        extraJson: 
+        speaker: harold_carpenter
+        text: Do whatever you're going to do, quickly. I don't want to stay here.
+        next: n_1m04x5yk7t
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472122140885202
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_1m04x5yk7t
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1800, y: 0}
+        extraJson: 
+        choices:
+        - text: ( Do a Blood Test )
+          condition: 
+          maxPicks: 1
+          next: n_1m04xo17nu
+          isExit: 0
+          eventKey: blood_test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_1m04x5yk7t.o1"}'
+        - text: ( Urine Test )
+          condition: 
+          maxPicks: 1
+          next: n_1m04xo17nu
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_1m04x5yk7t.o2"}'
+        - text: ( Pulse Test )
+          condition: 
+          maxPicks: 1
+          next: n_1m04xo17nu
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_1m04x5yk7t.o_wmk1sfuc92j"}'
+        - text: ( Eye Test )
+          condition: 
+          maxPicks: 1
+          next: n_1m04xo17nu
+          isExit: 0
+          eventKey: eye_Test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_1m04x5yk7t.o_wmkiwl6v52m"}'
+        - text: ( Skin Test )
+          condition: 
+          maxPicks: 1
+          next: n_1m04xo17nu
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_1m04x5yk7t.o_wmpc5mbon2p"}'
+        - text: ( Hand Test )
+          condition: 
+          maxPicks: 1
+          next: n_1m04xo17nu
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_1m04x5yk7t.o_wmpttwi5w2s"}'
+        - text: ( Continue Without Testing )
+          condition: 
+          maxPicks: 1
+          next: n_1m04xo17nu
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_1m04x5yk7t.o_wnruf4uvp2v"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472122140885203
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_1m04xo17nu
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: 0}
+        extraJson: 
+        choices:
+        - text: Quarantine
+          condition: 
+          maxPicks: 0
+          next: n_1m04xeq4nv
+          isExit: 0
+          eventKey: quarantine_character
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_1m04xo17nu.o1"}'
+        - text: Release
+          condition: 
+          maxPicks: 0
+          next: n_1m04xeq4nv
+          isExit: 0
+          eventKey: release_character
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_1m04xo17nu.o2"}'
+        - text: Do Another Test
+          condition: 
+          maxPicks: 2
+          next: n_1m04x5yk7t
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_1m04xo17nu.o_xhozqyxb84u"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472122140885204
+      type: {class: EndNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_1m04xeq4nv
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2520, y: 0}
+        extraJson: 
+        result: 
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c6dd8bf69880604696d7416d01b77e9, type: 3}
+  m_Name: HaroldCarpenter
+  m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueDatabase
+  jsonVersion: 2
+  characters:
+  - id: harold_carpenter
+    name: Harold Carpenter
+    color: '#ff6b6b'
+    extraJson: 
+  variables: []
+  dialogues:
+  - {fileID: -8475239590453961160}
+  sourceJsonPath: C:/Users/Tolga/Downloads/PM535-T Dialogue System-Harold Carpenter.dialogue.json
+  autoSync: 1
+  exportUnityData: 0
+  extraJson: '{"format":"umlstudio-dialogue","version":2,"project":"PM535-T Dialogue
+    System"}'

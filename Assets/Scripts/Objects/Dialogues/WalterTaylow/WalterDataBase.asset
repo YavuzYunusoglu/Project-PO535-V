@@ -1,0 +1,381 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8364830107679246565
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34565b5222f96a944a4ce848eec18d8e, type: 3}
+  m_Name: Walter Taylor
+  m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueGraph
+  id: walter_taylor
+  title: Walter Taylor
+  startNodeId: n_cpeswuy3p2j
+  nodes:
+  - rid: 7469472122140885005
+  - rid: 7469472122140885006
+  - rid: 7469472122140885007
+  - rid: 7469472122140885008
+  - rid: 7469472122140885009
+  - rid: 7469472122140885010
+  - rid: 7469472122140885011
+  - rid: 7469472122140885012
+  - rid: 7469472122140885013
+  - rid: 7469472122140885014
+  - rid: 7469472122140885015
+  - rid: 7469472122140885016
+  - rid: 7469472122140885017
+  database: {fileID: 11400000}
+  sourceLanguage: tr
+  languages: []
+  startNodePosition: {x: -216.00002, y: 0}
+  extraJson: '{"character":"walter_taylor"}'
+  references:
+    version: 2
+    RefIds:
+    - rid: 7469472122140885005
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_cpeswuy3p2j
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 0, y: 0}
+        extraJson: 
+        speaker: walter_taylor
+        text: My daughter...
+        next: n_cq6pt25x42n
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472122140885006
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_cq6pt25x42n
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 360, y: 0}
+        extraJson: 
+        choices:
+        - text: What happened to your daughter?
+          condition: 
+          maxPicks: 0
+          next: n_d0iuwn8ms2t
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_cq6pt25x42n.o_cq6ptw90f2o"}'
+        - text: Are you okay? What happened?
+          condition: 
+          maxPicks: 0
+          next: n_d0iuwn8ms2t
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_cq6pt25x42n.o_cqdets0hx2q"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472122140885007
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_d0iuwn8ms2t
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 720, y: 0}
+        extraJson: 
+        speaker: walter_taylor
+        text: Where is my daughter? My daughter is all I have left of my family.
+          Please let me see my daughter.
+        next: n_d27u0gy2f2y
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472122140885008
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_d27u0gy2f2y
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1080, y: 0}
+        extraJson: 
+        choices:
+        - text: We'll check both you and your daughter. If neither of you has caught
+            the virus, you'll be reunited at the end of the day.
+          condition: 
+          maxPicks: 0
+          next: n_huhmx2fte4
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_d27u0gy2f2y.o_d27u05n4k2z"}'
+        - text: What happened to your family?
+          condition: 
+          maxPicks: 0
+          next: n_hula6ni8o6
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_d27u0gy2f2y.o_hty2vhbky1"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472122140885009
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_huhmx2fte4
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: -115}
+        extraJson: 
+        speaker: walter_taylor
+        text: Please check me as soon as possible and leave me alone. I want to be
+          with my daughter again, she gets so scared without me.
+        next: n_i556ork2vs
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472122140885010
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_hula6ni8o6
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: 115}
+        extraJson: 
+        speaker: walter_taylor
+        text: It was 2 days ago. When I woke up in the morning, my wife was lying
+          next to me with her back turned, not moving. I thought she was asleep.
+          5 hours passed, then my daughter came to me crying and said her big brother
+          wasn't talking. That morning, neither of them opened their eyes...
+        next: n_hzx4l18cra
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472122140885011
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_i556ork2vs
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1800, y: -115}
+        extraJson: 
+        choices:
+        - text: ( Do a Blood Test )
+          condition: 
+          maxPicks: 1
+          next: n_i556ob7set
+          isExit: 0
+          eventKey: blood_test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_i556ork2vs.o1"}'
+        - text: ( Urine Test )
+          condition: 
+          maxPicks: 1
+          next: n_i556ob7set
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_i556ork2vs.o2"}'
+        - text: ( Pulse Test )
+          condition: 
+          maxPicks: 1
+          next: n_i556ob7set
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_i556ork2vs.o_wmk1sfuc92j"}'
+        - text: ( Eye Test )
+          condition: 
+          maxPicks: 1
+          next: n_i556ob7set
+          isExit: 0
+          eventKey: eye_Test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_i556ork2vs.o_wmkiwl6v52m"}'
+        - text: ( Skin Test )
+          condition: 
+          maxPicks: 1
+          next: n_i556ob7set
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_i556ork2vs.o_wmpc5mbon2p"}'
+        - text: ( Hand Test )
+          condition: 
+          maxPicks: 1
+          next: n_i556ob7set
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_i556ork2vs.o_wmpttwi5w2s"}'
+        - text: ( Continue Without Testing )
+          condition: 
+          maxPicks: 1
+          next: n_i556ob7set
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_i556ork2vs.o_wnruf4uvp2v"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472122140885012
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_hzx4l18cra
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1800, y: 115}
+        extraJson: 
+        choices:
+        - text: Why did they die?
+          condition: 
+          maxPicks: 0
+          next: n_i0ntuuwccg
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_hzx4l18cra.o_hzx4lcw6ub"}'
+        - text: What did you do when you realized they were dead?
+          condition: 
+          maxPicks: 0
+          next: n_i067dzr9oe
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_hzx4l18cra.o_i067de967d"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472122140885013
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_i556ob7set
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: -230.66666}
+        extraJson: 
+        choices:
+        - text: Quarantine
+          condition: 
+          maxPicks: 0
+          next: n_kbuq8nkcg2
+          isExit: 0
+          eventKey: quarantine_character
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_i556ob7set.o1"}'
+        - text: Release
+          condition: 
+          maxPicks: 0
+          next: n_kbuq8nkcg2
+          isExit: 0
+          eventKey: release_character
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_i556ob7set.o2"}'
+        - text: Do Another Test
+          condition: 
+          maxPicks: 2
+          next: n_i556ork2vs
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_i556ob7set.o_xhozqyxb84u"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472122140885014
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_i067dzr9oe
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: 230}
+        extraJson: 
+        speaker: walter_taylor
+        text: I buried them side by side in our garden. Why are you hurting me all
+          over again by asking these questions?
+        next: n_i34i9z1bxi
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472122140885015
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_i0ntuuwccg
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: 0}
+        extraJson: 
+        speaker: walter_taylor
+        text: I don't know. It went on for 1 week. I thought it was just an ordinary
+          cold. I don't know why they died.
+        next: n_i556ork2vs
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472122140885016
+      type: {class: EndNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_kbuq8nkcg2
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2520, y: -115}
+        extraJson: 
+        result: 
+    - rid: 7469472122140885017
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_i34i9z1bxi
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2520, y: 115}
+        extraJson: 
+        speaker: walter_taylor
+        text: I thought their illness was just like an ordinary cold. It went on
+          like that for 1 week.
+        next: n_i556ork2vs
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c6dd8bf69880604696d7416d01b77e9, type: 3}
+  m_Name: WalterDataBase
+  m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueDatabase
+  jsonVersion: 2
+  characters:
+  - id: walter_taylor
+    name: Walter Taylor
+    color: '#fae500'
+    extraJson: 
+  variables: []
+  dialogues:
+  - {fileID: -8364830107679246565}
+  sourceJsonPath: "C:/Users/Tolga/Desktop/game dev 1 d\xF6k\xFCmanlar/dialoglar/Dialogue_
+    Walter Taylor.dialogue.json"
+  autoSync: 1
+  exportUnityData: 0
+  extraJson: '{"format":"umlstudio-dialogue","version":2,"project":"PM535-T Dialogue
+    System"}'

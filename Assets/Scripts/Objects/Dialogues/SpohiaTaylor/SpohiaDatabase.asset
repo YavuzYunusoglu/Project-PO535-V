@@ -1,0 +1,393 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c6dd8bf69880604696d7416d01b77e9, type: 3}
+  m_Name: SpohiaDatabase
+  m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueDatabase
+  jsonVersion: 2
+  characters:
+  - id: sophia_taylor
+    name: Sophia Taylor
+    color: '#ff8a65'
+    extraJson: 
+  variables: []
+  dialogues:
+  - {fileID: 3632586703550551220}
+  sourceJsonPath: "C:/Users/Tolga/Desktop/game dev 1 d\xF6k\xFCmanlar/dialoglar/Dialogue_
+    Sophia Taylor.dialogue.json"
+  autoSync: 1
+  exportUnityData: 0
+  extraJson: '{"format":"umlstudio-dialogue","version":2,"project":"PM535-T Dialogue
+    System"}'
+--- !u!114 &3632586703550551220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34565b5222f96a944a4ce848eec18d8e, type: 3}
+  m_Name: Sophia Taylor
+  m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueGraph
+  id: sophia_taylor_dialogue
+  title: Sophia Taylor
+  startNodeId: n_2s6pt3aww1d
+  nodes:
+  - rid: 7469472122140884992
+  - rid: 7469472122140884993
+  - rid: 7469472122140884994
+  - rid: 7469472122140884995
+  - rid: 7469472122140884996
+  - rid: 7469472122140884997
+  - rid: 7469472122140884998
+  - rid: 7469472122140884999
+  - rid: 7469472122140885000
+  - rid: 7469472122140885001
+  - rid: 7469472122140885002
+  - rid: 7469472122140885003
+  - rid: 7469472122140885004
+  database: {fileID: 11400000}
+  sourceLanguage: tr
+  languages: []
+  startNodePosition: {x: -216.00002, y: 0}
+  extraJson: '{"character":"sophia_taylor"}'
+  references:
+    version: 2
+    RefIds:
+    - rid: 7469472122140884992
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_2s6pt3aww1d
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 0, y: 0}
+        extraJson: 
+        speaker: sophia_taylor
+        text: Wh-Where is my dad? I'm so scared, please take me to him.
+        next: n_2tc2nwpad1h
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472122140884993
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_2tc2nwpad1h
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 360, y: 0}
+        extraJson: 
+        choices:
+        - text: Don't be afraid, little girl. You and your dad are both safe. You're
+            just going to be checked.
+          condition: 
+          maxPicks: 0
+          next: n_2ux2tk3d11n
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_2tc2nwpad1h.o_2tc2n95cr1i"}'
+        - text: You've been brought here to be checked. We're going to see if you're
+            sick.
+          condition: 
+          maxPicks: 0
+          next: n_2vm0sooh51p
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_2tc2nwpad1h.o_2u58ei9rq1k"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472122140884994
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_2ux2tk3d11n
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 720, y: -115}
+        extraJson: 
+        speaker: sophia_taylor
+        text: Please take me to my dad. Did you do something to him? Why won't you
+          let me see him?
+        next: n_2wxi2qrsc1t
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472122140884995
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_2vm0sooh51p
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 720, y: 115}
+        extraJson: 
+        speaker: sophia_taylor
+        text: I'm not sick. My mom and my brother were sick. I want my dad.
+        next: n_2xjxqct831w
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472122140884996
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_2wxi2qrsc1t
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1080, y: -115}
+        extraJson: 
+        choices:
+        - text: No, we didn't do anything to your dad. He's going to be checked too.
+            There's nothing to worry about.
+          condition: 
+          maxPicks: 0
+          next: n_31yon0lrz2h
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_2wxi2qrsc1t.o_2wxi2c5vm1u"}'
+        - text: I'm not authorized to give information about anyone else. Calm down
+            and do what you're told.
+          condition: 
+          maxPicks: 0
+          next: n_31yon0lrz2h
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_2wxi2qrsc1t.o_31yong4sh2g"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472122140884997
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_2xjxqct831w
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1080, y: 115}
+        extraJson: 
+        choices:
+        - text: What happened to your mom and your brother?
+          condition: 
+          maxPicks: 0
+          next: n_2y8sdkeye22
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_2xjxqct831w.o_2xjxqr95w1x"}'
+        - text: I heard you lost them recently. How did it happen?
+          condition: 
+          maxPicks: 0
+          next: n_2y8sdkeye22
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_2xjxqct831w.o_2xqcexkwi1z"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472122140884998
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_31yon0lrz2h
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: -115}
+        extraJson: 
+        speaker: sophia_taylor
+        text: Okay.
+        next: n_2vm0sooh51p
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472122140884999
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_2y8sdkeye22
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: 115}
+        extraJson: 
+        speaker: sophia_taylor
+        text: They killed them...
+        next: n_2z53cnsl527
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472122140885000
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_2z53cnsl527
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1800, y: 0}
+        extraJson: 
+        choices:
+        - text: What? Who killed them?
+          condition: 
+          maxPicks: 0
+          next: n_30hwjv5qv2d
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_2z53cnsl527.o_2z53cyoqc28"}'
+        - text: They were killed? Your dad said they got sick and died.
+          condition: 
+          maxPicks: 0
+          next: n_30hwjv5qv2d
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_2z53cnsl527.o_2zfasmlsk2a"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472122140885001
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_30hwjv5qv2d
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: 0}
+        extraJson: 
+        speaker: sophia_taylor
+        text: I don't know. Something got inside them and killed them. They had been
+          sneezing and coughing for 1 week.
+        next: n_352mc8vd42m
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472122140885002
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_352mc8vd42m
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2520, y: 0}
+        extraJson: 
+        choices:
+        - text: ( Do a Blood Test )
+          condition: 
+          maxPicks: 1
+          next: n_352mc4glj2n
+          isExit: 0
+          eventKey: blood_test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_352mc8vd42m.o1"}'
+        - text: ( Urine Test )
+          condition: 
+          maxPicks: 1
+          next: n_352mc4glj2n
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_352mc8vd42m.o2"}'
+        - text: ( Pulse Test )
+          condition: 
+          maxPicks: 1
+          next: n_352mc4glj2n
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_352mc8vd42m.o_wmk1sfuc92j"}'
+        - text: ( Eye Test )
+          condition: 
+          maxPicks: 1
+          next: n_352mc4glj2n
+          isExit: 0
+          eventKey: eye_Test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_352mc8vd42m.o_wmkiwl6v52m"}'
+        - text: ( Skin Test )
+          condition: 
+          maxPicks: 1
+          next: n_352mc4glj2n
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_352mc8vd42m.o_wmpc5mbon2p"}'
+        - text: ( Hand Test )
+          condition: 
+          maxPicks: 1
+          next: n_352mc4glj2n
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_352mc8vd42m.o_wmpttwi5w2s"}'
+        - text: ( Continue Without Testing )
+          condition: 
+          maxPicks: 1
+          next: n_352mc4glj2n
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_352mc8vd42m.o_wnruf4uvp2v"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472122140885003
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_352mc4glj2n
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2880, y: 0}
+        extraJson: 
+        choices:
+        - text: Quarantine
+          condition: 
+          maxPicks: 0
+          next: n_352mcst802o
+          isExit: 0
+          eventKey: quarantine_character
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_352mc4glj2n.o1"}'
+        - text: Release
+          condition: 
+          maxPicks: 0
+          next: n_352mcst802o
+          isExit: 0
+          eventKey: release_character
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_352mc4glj2n.o2"}'
+        - text: Do Another Test
+          condition: 
+          maxPicks: 2
+          next: n_352mc8vd42m
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_352mc4glj2n.o_xhozqyxb84u"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472122140885004
+      type: {class: EndNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_352mcst802o
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 3240, y: 0}
+        extraJson: 
+        result: 

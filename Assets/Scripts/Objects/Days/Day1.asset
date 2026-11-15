@@ -15,10 +15,8 @@ MonoBehaviour:
   characters:
   - {fileID: 11400000, guid: 1aa7a204349e22a4c881569ea917233b, type: 2}
   - {fileID: 11400000, guid: c550544c415e7f24fb50396da060778d, type: 2}
-  - {fileID: 11400000, guid: 44d5c24b0b3351a4a862f4459c67364e, type: 2}
-  - {fileID: 11400000, guid: c41d4f7a00b236d4eb9969b749e8abb6, type: 2}
-  - {fileID: 11400000, guid: c894cd1edb8e60a47bed2577521f9495, type: 2}
-  - {fileID: 11400000, guid: 72c508287fce8fd4e8bbd98a2ab0f7f7, type: 2}
+  - {fileID: 11400000, guid: 891579717a29c0a43a5fbd72c1f134b6, type: 2}
+  - {fileID: 11400000, guid: f53e83a93b312b14eade71123756b32f, type: 2}
   dayNumber: 1
   events: []
   rules:

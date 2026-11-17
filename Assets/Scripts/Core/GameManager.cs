@@ -9,6 +9,7 @@ namespace Core
     {
         //------------- Refs -------------\\
         public static GameManager Instance { get; private set; }
+        [SerializeField] private GameObject homeCanvas;
         
         [Header("--------MANAGERS--------")]
         public CharacterManager characterManager;
@@ -58,10 +59,12 @@ namespace Core
             }
         }
 
-        private void Start()
+        
+        public void StartGameRequested()
         {
             dayManager.Init();
             StartGame();
+            homeCanvas.SetActive(false);
         }
     }
 }

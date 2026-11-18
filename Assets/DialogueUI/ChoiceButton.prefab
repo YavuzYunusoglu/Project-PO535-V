@@ -92,10 +92,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 18
+  m_fontSize: 28
   m_fontSizeBase: 28
   m_fontWeight: 400
-  m_enableAutoSizing: 1
+  m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 28
   m_fontStyle: 0
@@ -151,6 +151,7 @@ GameObject:
   - component: {fileID: 618914301901898519}
   - component: {fileID: 7625109337411448567}
   - component: {fileID: 5430945215297419425}
+  - component: {fileID: 5130347004018155196}
   m_Layer: 0
   m_Name: ChoiceButton
   m_TagString: Untagged
@@ -276,7 +277,7 @@ MonoBehaviour:
   m_MinWidth: 500
   m_MinHeight: 62
   m_PreferredWidth: -1
-  m_PreferredHeight: 62
+  m_PreferredHeight: -1
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
@@ -295,3 +296,29 @@ MonoBehaviour:
   button: {fileID: 618914301901898519}
   label: {fileID: 6022398146335210029}
   exitTextColor: {r: 0.75, g: 0.75, b: 0.75, a: 1}
+--- !u!114 &5130347004018155196
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8114037156682023134}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59f8146938fff824cb5fd77236b75775, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.VerticalLayoutGroup
+  m_Padding:
+    m_Left: 22
+    m_Right: 22
+    m_Top: 12
+    m_Bottom: 12
+  m_ChildAlignment: 4
+  m_Spacing: 0
+  m_ChildForceExpandWidth: 1
+  m_ChildForceExpandHeight: 0
+  m_ChildControlWidth: 1
+  m_ChildControlHeight: 1
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0

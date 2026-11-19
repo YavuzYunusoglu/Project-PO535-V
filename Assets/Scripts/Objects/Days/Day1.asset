@@ -18,7 +18,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 891579717a29c0a43a5fbd72c1f134b6, type: 2}
   - {fileID: 11400000, guid: f53e83a93b312b14eade71123756b32f, type: 2}
   dayNumber: 1
-  events: []
   rules:
   - {fileID: 11400000, guid: 39c628d19da25d24e91b9095695accff, type: 2}
   - {fileID: 11400000, guid: 25b9092d4034a8d4e94500146497117d, type: 2}
+  radioData: {fileID: 11400000, guid: 10f4c9c3ee88df842ad7b5b51ce2e43b, type: 2}

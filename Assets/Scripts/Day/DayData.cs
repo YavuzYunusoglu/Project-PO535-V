@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using Character;
-using Event;
+using RadioSystem;
 using UnityEngine;
 
 namespace Day
@@ -10,8 +10,8 @@ namespace Day
     {
         public List<CharacterData> characters;
         public int dayNumber;
-        public List<EventData> events;
         public List<Rule> rules;
         public DayResults results;
+        public RadioData radioData;
     }
 }

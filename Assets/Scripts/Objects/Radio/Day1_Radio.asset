@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdcb8708ec6a0634daef2f4721bd2943, type: 3}
+  m_Name: Day1_Radio
+  m_EditorClassIdentifier: Assembly-CSharp::RadioSystem.RadioData
+  frequency: 105.4
+  lines:
+  - "H\xFCk\xFCmet yeni bir v\xFCr\xFCs\xFCn t\xFCredi\u011Fini a\xE7\u0131klad\u0131."
+  - "Uzmanlar, bula\u015Ft\u0131\u011F\u0131 ki\u015Fiyi sessizce fel\xE7 eden bu
+    vir\xFCse \"sessiz fel\xE7\" ad\u0131n\u0131 verdiler."
+  - "\u0130lk bulgulara g\xF6re g\xF6z k\u0131zar\u0131kl\u0131\u011F\u0131 ve el
+    titremesi bu hastal\u0131\u011F\u0131n belirtilerinden."
+  secondsPerCharacter: 0.06
+  minLineDuration: 2
+  loop: 1
+  mumble: {fileID: 8300000, guid: f100a89666f04964da854e818a9e2668, type: 3}

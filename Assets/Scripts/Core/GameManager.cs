@@ -1,6 +1,7 @@
 using Character;
 using Day;
 using Inspect;
+using RadioSystem;
 using UnityEngine;
 
 namespace Core
@@ -16,7 +17,7 @@ namespace Core
         public TestManager testManager;
         public DayManager dayManager;
         public UIManager uiManager;
-
+        public RadioManager radioManager;
         
         //------------- Code -------------\\
         

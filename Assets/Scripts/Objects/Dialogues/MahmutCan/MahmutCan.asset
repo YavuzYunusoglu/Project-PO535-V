@@ -1,0 +1,446 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-9042538368059436473
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34565b5222f96a944a4ce848eec18d8e, type: 3}
+  m_Name: Mahmut Can
+  m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueGraph
+  id: mahmut_can
+  title: Mahmut Can
+  startNodeId: n_s6sfrs4ecp
+  nodes:
+  - rid: 7469472207176990797
+  - rid: 7469472207176990798
+  - rid: 7469472207176990799
+  - rid: 7469472207176990800
+  - rid: 7469472207176990801
+  - rid: 7469472207176990802
+  - rid: 7469472207176990803
+  - rid: 7469472207176990804
+  - rid: 7469472207176990805
+  - rid: 7469472207176990806
+  - rid: 7469472207176990807
+  - rid: 7469472207176990808
+  - rid: 7469472207176990809
+  - rid: 7469472207176990810
+  - rid: 7469472207176990811
+  - rid: 7469472207176990812
+  database: {fileID: 11400000}
+  sourceLanguage: tr
+  languages: []
+  startNodePosition: {x: -216.00002, y: 0}
+  extraJson: '{"character":"mahmut_can"}'
+  references:
+    version: 2
+    RefIds:
+    - rid: 7469472207176990797
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_s6sfrs4ecp
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 0, y: 0}
+        extraJson: 
+        speaker: mahmut_can
+        text: Greetings! Why am I here?
+        next: n_zuky7w8s014
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472207176990798
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_zuky7w8s014
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 360, y: 0}
+        extraJson: 
+        choices:
+        - text: You'll be tested here.
+          condition: 
+          maxPicks: 0
+          next: n_zv4w4he911a
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_zuky7w8s014.o_zuky7hyg015"}'
+        - text: The town has been put under quarantine. The townspeople will be tested,
+            and the sick ones will be taken to quarantine rooms.
+          condition: 
+          maxPicks: 0
+          next: n_zv0u0crwm18
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_zuky7w8s014.o_zv0u0jyi817"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472207176990799
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_zv0u0crwm18
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 720, y: 115}
+        extraJson: 
+        speaker: mahmut_can
+        text: Let me go, I'm working on my thesis.
+        next: n_zzhsobrmf1f
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472207176990800
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_zv4w4he911a
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 720, y: -115}
+        extraJson: 
+        speaker: mahmut_can
+        text: What test? We have our own business to attend to!
+        next: n_zymwo1czp1c
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472207176990801
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_zzhsobrmf1f
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1080, y: 115}
+        extraJson: 
+        choices:
+        - text: What thesis, Mr. Mahmut? We have business with you, there are questions
+            we need to ask and tests we need to run.
+          condition: 
+          maxPicks: 0
+          next: n_02bm7t1k01l
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_zzhsobrmf1f.o_zzhspjeqh1g"}'
+        - text: This is no time to deal with theses. The world is on the brink of
+            extinction.
+          condition: 
+          maxPicks: 0
+          next: n_01hqz261f1j
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_zzhsobrmf1f.o_01hqy3ec31i"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472207176990802
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_zymwo1czp1c
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1080, y: -115}
+        extraJson: 
+        choices:
+        - text: You don't seem to know what's been going on. The town has been quarantined.
+            We're identifying the infected.
+          condition: 
+          maxPicks: 0
+          next: n_07bwb9ny11r
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_zymwo1czp1c.o_zymwo40x01d"}'
+        - text: Our job is to run these tests and detect the virus.
+          condition: 
+          maxPicks: 0
+          next: n_06wsfjurr1p
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_zymwo1czp1c.o_06wsfxnqc1o"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472207176990803
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_01hqz261f1j
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: 345}
+        extraJson: 
+        speaker: mahmut_can
+        text: No! This thesis will be finished. I don't care about the world, don't
+          you understand!
+        next: n_0atco3o3g1t
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472207176990804
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_02bm7t1k01l
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: 115}
+        extraJson: 
+        speaker: mahmut_can
+        text: Fine, do whatever you're doing!
+        next: n_0atco3o3g1t
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472207176990805
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_06wsfjurr1p
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: -115}
+        extraJson: 
+        speaker: mahmut_can
+        text: It'll make things easier for both you and me.
+        next: n_0atco3o3g1t
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472207176990806
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_07bwb9ny11r
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: -345}
+        extraJson: 
+        speaker: mahmut_can
+        text: I haven't left my house, I'm not infected, release me.
+        next: n_0atco3o3g1t
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472207176990807
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_0atco3o3g1t
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1800, y: 0}
+        extraJson: 
+        choices:
+        - text: Who have you talked to recently?
+          condition: 
+          maxPicks: 0
+          next: n_0cy9dr9ls1y
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_0atco3o3g1t.o1"}'
+        - text: How many times did you leave your home in the last three days?
+          condition: 
+          maxPicks: 0
+          next: n_0cy9dr9ls1y
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_0atco3o3g1t.o2"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472207176990808
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_0cy9dr9ls1y
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: 0}
+        extraJson: 
+        speaker: mahmut_can
+        text: I've been writing my thesis for 4 days and haven't gone outside. Before
+          I was brought here I was sipping my ice-cold Malt. By the time I get home
+          it'll be warm because of you.
+        next: n_aqdfwe2lr1
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472207176990809
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_aqdfwe2lr1
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2520, y: 0}
+        extraJson: 
+        choices:
+        - text: This is not the time for your thesis or your Malt, Mr. Mahmut. Let's
+            focus on our work.
+          condition: 
+          maxPicks: 0
+          next: n_ar18yq95m4
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_aqdfwe2lr1.o_aqdfxylzr2"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472207176990810
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_ar18yq95m4
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2880, y: 0}
+        extraJson: 
+        choices:
+        - text: ( Do Blood Test )
+          condition: 
+          maxPicks: 1
+          next: n_ar18zas6m5
+          isExit: 0
+          eventKey: blood_test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_ar18yq95m4.o1"}'
+        - text: ( Urine Test )
+          condition: 
+          maxPicks: 1
+          next: n_ar18zas6m5
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_ar18yq95m4.o2"}'
+        - text: ( Pulse Test )
+          condition: 
+          maxPicks: 1
+          next: n_ar18zas6m5
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_ar18yq95m4.o_wmk1sfuc92j"}'
+        - text: ( Eye Test )
+          condition: 
+          maxPicks: 1
+          next: n_ar18zas6m5
+          isExit: 0
+          eventKey: eye_Test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_ar18yq95m4.o_wmkiwl6v52m"}'
+        - text: ( Skin Test )
+          condition: 
+          maxPicks: 1
+          next: n_ar18zas6m5
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_ar18yq95m4.o_wmpc5mbon2p"}'
+        - text: ( Hand Test )
+          condition: 
+          maxPicks: 1
+          next: n_ar18zas6m5
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_ar18yq95m4.o_wmpttwi5w2s"}'
+        - text: ( Continue Without Testing )
+          condition: 
+          maxPicks: 1
+          next: n_ar18zas6m5
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_ar18yq95m4.o_wnruf4uvp2v"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472207176990811
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_ar18zas6m5
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 3240, y: 0}
+        extraJson: 
+        choices:
+        - text: Quarantine
+          condition: 
+          maxPicks: 0
+          next: n_ar18zpnvt6
+          isExit: 0
+          eventKey: quarantine_character
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_ar18zas6m5.o1"}'
+        - text: Release
+          condition: 
+          maxPicks: 0
+          next: n_ar18zpnvt6
+          isExit: 0
+          eventKey: release_character
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_ar18zas6m5.o2"}'
+        - text: Run Another Test
+          condition: 
+          maxPicks: 2
+          next: n_ar18yq95m4
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_ar18zas6m5.o_xhozqyxb84u"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472207176990812
+      type: {class: EndNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_ar18zpnvt6
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 3600, y: 0}
+        extraJson: 
+        result: 
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c6dd8bf69880604696d7416d01b77e9, type: 3}
+  m_Name: MahmutCan
+  m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueDatabase
+  jsonVersion: 2
+  characters:
+  - id: mahmut_can
+    name: Mahmut Can
+    color: '#3ecf8e'
+    extraJson: 
+  variables: []
+  dialogues:
+  - {fileID: -9042538368059436473}
+  sourceJsonPath: "C:/Users/Tolga/Desktop/game dev 1 d\xF6k\xFCmanlar/dialoglar/PM535-T
+    Dialogue System-Mahmut Can.dialogue.json"
+  autoSync: 1
+  exportUnityData: 0
+  extraJson: '{"format":"umlstudio-dialogue","version":2,"project":"PM535-T Dialogue
+    System"}'

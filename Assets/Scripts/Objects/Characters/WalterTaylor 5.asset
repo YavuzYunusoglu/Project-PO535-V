@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 470fb6c5335bc13458a113281cbef4f7, type: 3}
+  m_Name: WalterTaylor 5
+  m_EditorClassIdentifier: Assembly-CSharp::Character.CharacterData
+  charName: Walter
+  surname: Taylor
+  gender: Erkek
+  prefab: {fileID: 5729867197776701876, guid: 5cdc6abd7d8637047836c19386317190, type: 3}
+  isDiseased: 0
+  observableResults:
+  - def: {fileID: 11400000, guid: 452a3952975ffe4469598025d7a9a186, type: 2}
+    result: {fileID: -5443466064734638744, guid: c529ae3f9c47b444ea1bac16f6be23b8, type: 3}
+  valuableResults:
+  - def: {fileID: 11400000, guid: 1b59c99dc87f7f2439a42d49eb470379, type: 2}
+    result: A blood ethanol concentration of 0 g/L was detected.
+  arrivalDialogue: {fileID: 0}
+  interrogationDialogue: {fileID: -8364830107679246565, guid: f79020f88492ba542861e3fb2c9d6f47, type: 2}
+  quarantineDialogue: {fileID: 0}
+  releaseDialogue: {fileID: 0}

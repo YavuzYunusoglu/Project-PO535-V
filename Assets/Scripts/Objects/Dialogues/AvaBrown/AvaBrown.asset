@@ -1,0 +1,454 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-4024421843328768138
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34565b5222f96a944a4ce848eec18d8e, type: 3}
+  m_Name: Ava Brown
+  m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueGraph
+  id: ava_brown_talk
+  title: Ava Brown
+  startNodeId: n_atmi0klnhm
+  nodes:
+  - rid: 7469472207176990720
+  - rid: 7469472207176990721
+  - rid: 7469472207176990722
+  - rid: 7469472207176990723
+  - rid: 7469472207176990724
+  - rid: 7469472207176990725
+  - rid: 7469472207176990726
+  - rid: 7469472207176990727
+  - rid: 7469472207176990728
+  - rid: 7469472207176990729
+  - rid: 7469472207176990730
+  - rid: 7469472207176990731
+  - rid: 7469472207176990732
+  - rid: 7469472207176990733
+  - rid: 7469472207176990734
+  - rid: 7469472207176990735
+  database: {fileID: 11400000}
+  sourceLanguage: tr
+  languages: []
+  startNodePosition: {x: -216.00002, y: 0}
+  extraJson: '{"character":"ava_brown"}'
+  references:
+    version: 2
+    RefIds:
+    - rid: 7469472207176990720
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_atmi0klnhm
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 0, y: 0}
+        extraJson: 
+        choices:
+        - text: The town has been quarantined because of the virus. You were brought
+            here for a check.
+          condition: 
+          maxPicks: 0
+          next: n_ayxtoqij4o
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_atmi0klnhm.o1"}'
+        - text: You were brought in for screening. Do you have any ailments?
+          condition: 
+          maxPicks: 0
+          next: n_az0cvwij4q
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_atmi0klnhm.o2"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472207176990721
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_ayxtoqij4o
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 360, y: -115}
+        extraJson: 
+        speaker: ava_brown
+        text: What check? What will be done to me here?
+        next: n_b04rz3g16s
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472207176990722
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_az0cvwij4q
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 360, y: 115}
+        extraJson: 
+        speaker: ava_brown
+        text: I don't have any complaints, but I've felt uneasy for a few days and
+          I constantly want to lie down.
+        next: n_b1bxaogi6y
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472207176990723
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_b04rz3g16s
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 720, y: -115}
+        extraJson: 
+        choices:
+        - text: We'll check whether you've been infected with the virus. If you have,
+            you'll be quarantined.
+          condition: 
+          maxPicks: 0
+          next: n_b5gmtgiyy17
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_b04rz3g16s.o_b04rzzr9wt"}'
+        - text: Just do what's asked of you. Don't ask questions.
+          condition: 
+          maxPicks: 0
+          next: n_b0v0som73w
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_b04rz3g16s.o_b0v0s5zzkv"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472207176990724
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_b1bxaogi6y
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 720, y: 115}
+        extraJson: 
+        choices:
+        - text: Have you been in the same environment as anyone who is sick?
+          condition: 
+          maxPicks: 0
+          next: n_b2ljq0qvx14
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_b1bxaogi6y.o_b1bxa2yorz"}'
+        - text: Do you have any of the symptoms listed in the published notices?
+          condition: 
+          maxPicks: 0
+          next: n_b1xn0hgr612
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_b1bxaogi6y.o_b1xmzqvcw11"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472207176990725
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_b0v0som73w
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1080, y: -115}
+        extraJson: 
+        speaker: ava_brown
+        text: Okay.
+        next: n_b1bxaogi6y
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472207176990726
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_b5gmtgiyy17
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1080, y: -345}
+        extraJson: 
+        speaker: ava_brown
+        text: I can't reach my roommate either. Are they here too? Did you put them
+          in quarantine?
+        next: n_b6lquj76m19
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472207176990727
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_b1xn0hgr612
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1080, y: 345}
+        extraJson: 
+        speaker: ava_brown
+        text: No. I'm just weak and dizzy. There's a fatigue on me that feels like
+          it will never go away.
+        next: n_bd1as33wu1q
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472207176990728
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_b2ljq0qvx14
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1080, y: 115}
+        extraJson: 
+        speaker: ava_brown
+        text: My roommate has been sick for the last few days. I can't reach them.
+          Are they here too?
+        next: n_b98f6e7421h
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472207176990729
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_b6lquj76m19
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: -230}
+        extraJson: 
+        choices:
+        - text: Was your roommate sick?
+          condition: 
+          maxPicks: 0
+          next: n_b806xgbmy1f
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_b6lquj76m19.o_b6lqugju01a"}'
+        - text: What was your friend's name?
+          condition: 
+          maxPicks: 0
+          next: n_b6t3r83tk1d
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_b6lquj76m19.o_b6t3rricq1c"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472207176990730
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_bd1as33wu1q
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: 230}
+        extraJson: 
+        choices:
+        - text: ( Do Blood Test )
+          condition: 
+          maxPicks: 1
+          next: n_bd1asdfs41r
+          isExit: 0
+          eventKey: blood_test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_bd1as33wu1q.o1"}'
+        - text: ( Urine Test )
+          condition: 
+          maxPicks: 1
+          next: n_bd1asdfs41r
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_bd1as33wu1q.o2"}'
+        - text: ( Pulse Test )
+          condition: 
+          maxPicks: 1
+          next: n_bd1asdfs41r
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_bd1as33wu1q.o_wmk1sfuc92j"}'
+        - text: ( Eye Test )
+          condition: 
+          maxPicks: 1
+          next: n_bd1asdfs41r
+          isExit: 0
+          eventKey: eye_Test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_bd1as33wu1q.o_wmkiwl6v52m"}'
+        - text: ( Skin Test )
+          condition: 
+          maxPicks: 1
+          next: n_bd1asdfs41r
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_bd1as33wu1q.o_wmpc5mbon2p"}'
+        - text: ( Hand Test )
+          condition: 
+          maxPicks: 1
+          next: n_bd1asdfs41r
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_bd1as33wu1q.o_wmpttwi5w2s"}'
+        - text: ( Continue Without Testing )
+          condition: 
+          maxPicks: 1
+          next: n_bd1asdfs41r
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_bd1as33wu1q.o_wnruf4uvp2v"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472207176990731
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_b98f6e7421h
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: 0}
+        extraJson: 
+        choices:
+        - text: If your friend has the virus, it's highly likely you do too.
+          condition: 
+          maxPicks: 0
+          next: n_b1xn0hgr612
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_b98f6e7421h.o_b1bxa2yorz"}'
+        - text: Let's run a few tests on you.
+          condition: 
+          maxPicks: 0
+          next: n_bd1as33wu1q
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_b98f6e7421h.o_b1xmzqvcw11"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472207176990732
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_b6t3r83tk1d
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1800, y: 0}
+        extraJson: 
+        speaker: ava_brown
+        text: I don't remember.
+        next: n_b98f6e7421h
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472207176990733
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_b806xgbmy1f
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1800, y: -230}
+        extraJson: 
+        speaker: ava_brown
+        text: My roommate has been sick for the last few days. They had a lot of
+          ailments. Especially their hands... Their hands trembled nonstop.
+        next: n_b98f6e7421h
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472207176990734
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_bd1asdfs41r
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1800, y: 230}
+        extraJson: 
+        choices:
+        - text: Quarantine
+          condition: 
+          maxPicks: 0
+          next: n_bd1asx7l31s
+          isExit: 0
+          eventKey: quarantine_character
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_bd1asdfs41r.o1"}'
+        - text: Release
+          condition: 
+          maxPicks: 0
+          next: n_bd1asx7l31s
+          isExit: 0
+          eventKey: release_character
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_bd1asdfs41r.o2"}'
+        - text: Run Another Test
+          condition: 
+          maxPicks: 2
+          next: n_bd1as33wu1q
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_bd1asdfs41r.o_xhozqyxb84u"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472207176990735
+      type: {class: EndNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_bd1asx7l31s
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: 0}
+        extraJson: 
+        result: 
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c6dd8bf69880604696d7416d01b77e9, type: 3}
+  m_Name: AvaBrown
+  m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueDatabase
+  jsonVersion: 2
+  characters:
+  - id: ava_brown
+    name: Ava Brown
+    color: '#b26bff'
+    extraJson: 
+  variables: []
+  dialogues:
+  - {fileID: -4024421843328768138}
+  sourceJsonPath: "C:/Users/Tolga/Desktop/game dev 1 d\xF6k\xFCmanlar/dialoglar/PM535-T
+    Dialogue System-Ava Brown.dialogue.json"
+  autoSync: 1
+  exportUnityData: 0
+  extraJson: '{"format":"umlstudio-dialogue","version":2,"project":"PM535-T Dialogue
+    System"}'

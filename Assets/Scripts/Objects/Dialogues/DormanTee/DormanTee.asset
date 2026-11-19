@@ -1,0 +1,316 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-776639911489451087
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34565b5222f96a944a4ce848eec18d8e, type: 3}
+  m_Name: Dorman Tee
+  m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueGraph
+  id: dorman_tee_dialogue
+  title: Dorman Tee
+  startNodeId: n_u7tjsoasy1i
+  nodes:
+  - rid: 7469472207176990771
+  - rid: 7469472207176990772
+  - rid: 7469472207176990773
+  - rid: 7469472207176990774
+  - rid: 7469472207176990775
+  - rid: 7469472207176990776
+  - rid: 7469472207176990777
+  - rid: 7469472207176990778
+  - rid: 7469472207176990779
+  - rid: 7469472207176990780
+  database: {fileID: 11400000}
+  sourceLanguage: tr
+  languages: []
+  startNodePosition: {x: -216.00002, y: 0}
+  extraJson: '{"character":"dorman_tee"}'
+  references:
+    version: 2
+    RefIds:
+    - rid: 7469472207176990771
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_u7tjsoasy1i
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 0, y: 0}
+        extraJson: '{"tags":["intro"]}'
+        speaker: dorman_tee
+        text: Why did you bring me here? I'm healthy, please don't hurt me.
+        next: n_u8ve54xku1k
+        emotion: afraid
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472207176990772
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_u8ve54xku1k
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 360, y: 0}
+        extraJson: 
+        choices:
+        - text: There's nothing to be afraid of, you've just been brought in for
+            an inspection. If you're sick, you'll stay in quarantine.
+          condition: 
+          maxPicks: 0
+          next: n_ub7bxemcn1q
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_u8ve54xku1k.o_u8ve51att1l"}'
+        - text: Shut up and just do what you're told. Don't ask so many questions
+          condition: 
+          maxPicks: 0
+          next: n_ud58rujx31s
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_u8ve54xku1k.o_u9o7yu2d71n"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472207176990773
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_ub7bxemcn1q
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 720, y: -115}
+        extraJson: 
+        speaker: dorman_tee
+        text: Thank you. My family is out there. If I'm not sick, will you let me
+          go?
+        next: n_w8hci2x1u6
+        emotion: afraid
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472207176990774
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_ud58rujx31s
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 720, y: 115}
+        extraJson: 
+        speaker: dorman_tee
+        text: Okay, sir.
+        next: n_wlnbvxwu12e
+        emotion: afraid
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472207176990775
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_w8hci2x1u6
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1080, y: -115}
+        extraJson: 
+        choices:
+        - text: Where is your family?
+          condition: 
+          maxPicks: 0
+          next: n_wcdzrvg0q1o
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_w8hci2x1u6.o_w8hcinjxh7"}'
+        - text: We'll see.
+          condition: 
+          maxPicks: 0
+          next: n_wlnbvxwu12e
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_w8hci2x1u6.o_w99a60jhf9"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472207176990776
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_wlnbvxwu12e
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1080, y: 115}
+        extraJson: 
+        choices:
+        - text: ( Do a Blood Test )
+          condition: 
+          maxPicks: 1
+          next: n_wzf50d7u43c
+          isExit: 0
+          eventKey: blood_test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_wlnbvxwu12e.o1"}'
+        - text: ( Urine Test )
+          condition: 
+          maxPicks: 1
+          next: n_wzf50d7u43c
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_wlnbvxwu12e.o2"}'
+        - text: ( Pulse Test )
+          condition: 
+          maxPicks: 1
+          next: n_wzf50d7u43c
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_wlnbvxwu12e.o_wmk1sfuc92j"}'
+        - text: ( Eye Test )
+          condition: 
+          maxPicks: 1
+          next: n_wzf50d7u43c
+          isExit: 0
+          eventKey: eye_Test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_wlnbvxwu12e.o_wmkiwl6v52m"}'
+        - text: ( Skin Test )
+          condition: 
+          maxPicks: 1
+          next: n_wzf50d7u43c
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_wlnbvxwu12e.o_wmpc5mbon2p"}'
+        - text: ( Hand Test )
+          condition: 
+          maxPicks: 1
+          next: n_wzf50d7u43c
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_wlnbvxwu12e.o_wmpttwi5w2s"}'
+        - text: ( Continue Without Testing )
+          condition: 
+          maxPicks: 1
+          next: n_wzf50d7u43c
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_wlnbvxwu12e.o_wnruf4uvp2v"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472207176990777
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_wcdzrvg0q1o
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: -115}
+        extraJson: 
+        speaker: dorman_tee
+        text: My family is healthy, don't worry. Luckily, they went on a family vacation
+          right before all this broke out. Of course, I couldn't go with them because
+          of my job. I wish I had dropped everything and gone
+        next: n_wlnbvxwu12e
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472207176990778
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_wzf50d7u43c
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: 115}
+        extraJson: 
+        choices:
+        - text: Quarantine
+          condition: 
+          maxPicks: 0
+          next: n_y25jqesrr51
+          isExit: 0
+          eventKey: quarantine_character
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_wzf50d7u43c.o1"}'
+        - text: Release
+          condition: 
+          maxPicks: 0
+          next: n_y3tisqs4i55
+          isExit: 0
+          eventKey: release_character
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_wzf50d7u43c.o2"}'
+        - text: Do Another Test
+          condition: 
+          maxPicks: 2
+          next: n_wlnbvxwu12e
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_wzf50d7u43c.o_xhozqyxb84u"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472207176990779
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_y25jqesrr51
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1800, y: -115}
+        extraJson: 
+        speaker: dorman_tee
+        text: No! I'm not sick, please let me go!
+        next: n_y3tisqs4i55
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472207176990780
+      type: {class: EndNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_y3tisqs4i55
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1800, y: 115}
+        extraJson: 
+        result: 
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c6dd8bf69880604696d7416d01b77e9, type: 3}
+  m_Name: DormanTee
+  m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueDatabase
+  jsonVersion: 2
+  characters:
+  - id: dorman_tee
+    name: Dorman Tee
+    color: '#47f524'
+    extraJson: 
+  variables: []
+  dialogues:
+  - {fileID: -776639911489451087}
+  sourceJsonPath: "C:/Users/Tolga/Desktop/game dev 1 d\xF6k\xFCmanlar/dialoglar/Dialogue_
+    Dorman Tee.dialogue.json"
+  autoSync: 1
+  exportUnityData: 0
+  extraJson: '{"format":"umlstudio-dialogue","version":2,"project":"PM535-T Dialogue
+    System"}'

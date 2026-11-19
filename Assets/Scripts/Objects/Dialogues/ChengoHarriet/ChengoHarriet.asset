@@ -1,0 +1,502 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-4258238193377337175
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34565b5222f96a944a4ce848eec18d8e, type: 3}
+  m_Name: New dialogue
+  m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueGraph
+  id: new_dialogue_2
+  title: New dialogue
+  startNodeId: n_5k31rbvmq5y
+  nodes:
+  - rid: 7469472207176990736
+  - rid: 7469472207176990737
+  - rid: 7469472207176990738
+  - rid: 7469472207176990739
+  - rid: 7469472207176990740
+  - rid: 7469472207176990741
+  - rid: 7469472207176990742
+  - rid: 7469472207176990743
+  - rid: 7469472207176990744
+  - rid: 7469472207176990745
+  - rid: 7469472207176990746
+  - rid: 7469472207176990747
+  - rid: 7469472207176990748
+  - rid: 7469472207176990749
+  - rid: 7469472207176990750
+  - rid: 7469472207176990751
+  - rid: 7469472207176990752
+  - rid: 7469472207176990753
+  - rid: 7469472207176990754
+  database: {fileID: 11400000}
+  sourceLanguage: tr
+  languages: []
+  startNodePosition: {x: -216.00002, y: 0}
+  extraJson: '{"character":"chengo_harriet"}'
+  references:
+    version: 2
+    RefIds:
+    - rid: 7469472207176990736
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_5k31rbvmq5y
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 0, y: 0}
+        extraJson: 
+        speaker: chengo_harriet
+        text: What the hell is going on, man!
+        next: n_t8rxfnqwu60
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472207176990737
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_t8rxfnqwu60
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 360, y: 0}
+        extraJson: 
+        choices:
+        - text: You were brought in to take tests.
+          condition: 
+          maxPicks: 0
+          next: n_tam5uzu0t66
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_t8rxfnqwu60.o_t8rxfw7kr61"}'
+        - text: This is a quarantine zone, we'll check whether you're sick.
+          condition: 
+          maxPicks: 0
+          next: n_t96myhf5464
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_t8rxfnqwu60.o_t96mydb8n63"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472207176990738
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_t96myhf5464
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 720, y: 115}
+        extraJson: 
+        speaker: chengo_harriet
+        text: What quarantine, man! What's going on.
+        next: n_1ov3xjz7v1h
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472207176990739
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_tam5uzu0t66
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 720, y: -115}
+        extraJson: 
+        speaker: chengo_harriet
+        text: What tests, man.
+        next: n_1ov3xjz7v1h
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472207176990740
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_1ov3xjz7v1h
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1080, y: 0}
+        extraJson: 
+        choices:
+        - text: Don't you know about what's been happening?
+          condition: 
+          maxPicks: 0
+          next: n_1qv2ucqow1p
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_1ov3xjz7v1h.o_1ov3x28cc1i"}'
+        - text: A new virus has appeared and we're checking everyone. The sick will
+            be quarantined.
+          condition: 
+          maxPicks: 0
+          next: n_1qzkar0021r
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_1ov3xjz7v1h.o_1owou5tmd1k"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472207176990741
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_1qv2ucqow1p
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: -115}
+        extraJson: 
+        speaker: chengo_harriet
+        text: Nope, boss.
+        next: n_1rsfsm1ua1t
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472207176990742
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_1qzkar0021r
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: 115}
+        extraJson: 
+        speaker: chengo_harriet
+        text: What virus, boss. I swear, we don't know.
+        next: n_1rsfsm1ua1t
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472207176990743
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_1rsfsm1ua1t
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1800, y: 0}
+        extraJson: 
+        choices:
+        - text: Have you had any complaints lately? Have you had any illness?
+          condition: 
+          maxPicks: 0
+          next: n_1u7hja9y81w
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_1rsfsm1ua1t.o_1ov3x28cc1i"}'
+        - text: Is there anyone around you who is sick or showing symptoms?
+          condition: 
+          maxPicks: 0
+          next: n_1ube11b5p1y
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_1rsfsm1ua1t.o_1owou5tmd1k"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472207176990744
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_1u7hja9y81w
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: -115}
+        extraJson: 
+        speaker: chengo_harriet
+        text: Nope, boss.
+        next: n_1vft4g4rk21
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472207176990745
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_1ube11b5p1y
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: 115}
+        extraJson: 
+        speaker: chengo_harriet
+        text: There are a few. I've got a friend, Burak, he can't even stand up from
+          being sick, bring him in and treat him.
+        next: n_1vxo3bpxp24
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472207176990746
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_1vft4g4rk21
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2520, y: -115}
+        extraJson: 
+        choices:
+        - text: Is there anyone around you who is sick or showing symptoms?
+          condition: 
+          maxPicks: 0
+          next: n_1ube11b5p1y
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_1vft4g4rk21.o_1ov3x28cc1i"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472207176990747
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_1vxo3bpxp24
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2520, y: 115}
+        extraJson: 
+        choices:
+        - text: Have you spent time with this friend recently?
+          condition: 
+          maxPicks: 0
+          next: n_1wikleh8b26
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_1vxo3bpxp24.o_1ov3x28cc1i"}'
+        - text: What are his symptoms?
+          condition: 
+          maxPicks: 0
+          next: n_1wwjwtlgi28
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_1vxo3bpxp24.o_1owou5tmd1k"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472207176990748
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_1wikleh8b26
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2880, y: -115}
+        extraJson: 
+        speaker: chengo_harriet
+        text: Yeah, boss, that's right! We're always together, boss. They said they'd
+          go hard on him if they find him.
+        next: n_1x8yedgze2a
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472207176990749
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_1wwjwtlgi28
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2880, y: 115}
+        extraJson: 
+        speaker: chengo_harriet
+        text: Dunno, boss. Why don't you ask him yourself.
+        next: n_1zvb6ptd42g
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472207176990750
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_1x8yedgze2a
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 3240, y: -115}
+        extraJson: 
+        choices:
+        - text: He's still saying 'yeah, boss, that's right'! Ignorant son of an
+            ignorant!
+          condition: 
+          maxPicks: 0
+          next: n_1z2o7lr6b2c
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_1x8yedgze2a.o_1ov3x28cc1i"}'
+        - text: How are you talking, you ignorant.
+          condition: 
+          maxPicks: 0
+          next: n_1z2o7lr6b2c
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_1x8yedgze2a.o_1owou5tmd1k"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472207176990751
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_1zvb6ptd42g
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 3240, y: 115}
+        extraJson: 
+        choices:
+        - text: ( Do Blood Test )
+          condition: 
+          maxPicks: 1
+          next: n_1zvb6efd62h
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_1zvb6ptd42g.o1"}'
+        - text: ( Urine Test )
+          condition: 
+          maxPicks: 1
+          next: n_1zvb6efd62h
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_1zvb6ptd42g.o2"}'
+        - text: ( Pulse Test )
+          condition: 
+          maxPicks: 1
+          next: n_1zvb6efd62h
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_1zvb6ptd42g.o_wmk1sfuc92j"}'
+        - text: ( Eye Test )
+          condition: 
+          maxPicks: 1
+          next: n_1zvb6efd62h
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_1zvb6ptd42g.o_wmkiwl6v52m"}'
+        - text: ( Skin Test )
+          condition: 
+          maxPicks: 1
+          next: n_1zvb6efd62h
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_1zvb6ptd42g.o_wmpc5mbon2p"}'
+        - text: ( Hand Test )
+          condition: 
+          maxPicks: 1
+          next: n_1zvb6efd62h
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_1zvb6ptd42g.o_wmpttwi5w2s"}'
+        - text: ( Continue Without Testing )
+          condition: 
+          maxPicks: 1
+          next: n_1zvb6efd62h
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_1zvb6ptd42g.o_wnruf4uvp2v"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472207176990752
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_1z2o7lr6b2c
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 3600, y: -115}
+        extraJson: 
+        speaker: chengo_harriet
+        text: Nah, boss. I mean, they said they'd treat him, in that sense.
+        next: n_1zvb6ptd42g
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 7469472207176990753
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_1zvb6efd62h
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 3600, y: 115}
+        extraJson: 
+        choices:
+        - text: Quarantine
+          condition: 
+          maxPicks: 0
+          next: n_1zvb6n4z92i
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_1zvb6efd62h.o1"}'
+        - text: Release
+          condition: 
+          maxPicks: 0
+          next: n_1zvb6n4z92i
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_1zvb6efd62h.o2"}'
+        - text: Run Another Test
+          condition: 
+          maxPicks: 2
+          next: n_1zvb6ptd42g
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_1zvb6efd62h.o_xhozqyxb84u"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 7469472207176990754
+      type: {class: EndNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_1zvb6n4z92i
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 3960, y: 0}
+        extraJson: 
+        result: 
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c6dd8bf69880604696d7416d01b77e9, type: 3}
+  m_Name: ChengoHarriet
+  m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueDatabase
+  jsonVersion: 2
+  characters:
+  - id: chengo_harriet
+    name: Chengo Harriet
+    color: '#000000'
+    extraJson: 
+  variables: []
+  dialogues:
+  - {fileID: -4258238193377337175}
+  sourceJsonPath: "C:/Users/Tolga/Desktop/game dev 1 d\xF6k\xFCmanlar/dialoglar/PM535-T
+    Dialogue System-Chengo Harriet.dialogue.json"
+  autoSync: 1
+  exportUnityData: 0
+  extraJson: '{"format":"umlstudio-dialogue","version":2,"project":"PM535-T Dialogue
+    System"}'

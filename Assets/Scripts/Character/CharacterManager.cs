@@ -52,8 +52,9 @@ namespace Character
            queueCharacters.Remove(currentCharacter);
            var selectedCharacter =  characters.Find(c => c.data == currentCharacter);
            characters.Remove(selectedCharacter);
-           Destroy(selectedCharacter.gameObject);
-           
+           if (selectedCharacter != null)
+               Destroy(selectedCharacter.gameObject);
+
            // Day over if it is last character
            if (GameManager.Instance.characterManager.queueCharacters.Count <= 0)
            {
@@ -80,9 +81,10 @@ namespace Character
            queueCharacters.Remove(currentCharacter);
            var selectedCharacter =  characters.Find(c => c.data == currentCharacter);
            characters.Remove(selectedCharacter);
-           Destroy(selectedCharacter.gameObject);
-           
-           
+           if (selectedCharacter != null)
+               Destroy(selectedCharacter.gameObject);
+
+
            // Day over if it is last character
            if (GameManager.Instance.characterManager.queueCharacters.Count <= 0)
            {
@@ -117,7 +119,10 @@ namespace Character
             instCharacter.GetComponent<RectTransform>().sizeDelta = new Vector2(584.3449f, 584.3449f);
             instCharacter.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, 168.15f);
             
-            characters.Add(instCharacter.GetComponent<CharacterScript>());
+            // Prefabs can be shared between characters, so bind the instance to its queue data
+            var characterScript = instCharacter.GetComponent<CharacterScript>();
+            characterScript.data = data;
+            characters.Add(characterScript);
             instCharacter.gameObject.SetActive(true);
             if(queueCharacters[0] != currentCharacter && queueCharacters[0] != null)
             {

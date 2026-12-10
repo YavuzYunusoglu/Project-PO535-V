@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 470fb6c5335bc13458a113281cbef4f7, type: 3}
-  m_Name: WalterTaylor 6
+  m_Name: CR_SophiaTaylor
   m_EditorClassIdentifier: Assembly-CSharp::Character.CharacterData
-  charName: Walter
+  charName: Sophia
   surname: Taylor
-  gender: Erkek
+  gender: Male
   prefab: {fileID: 5729867197776701876, guid: 5cdc6abd7d8637047836c19386317190, type: 3}
-  isDiseased: 0
+  isDiseased: 1
   observableResults:
   - def: {fileID: 11400000, guid: 452a3952975ffe4469598025d7a9a186, type: 2}
     result: {fileID: -5443466064734638744, guid: c529ae3f9c47b444ea1bac16f6be23b8, type: 3}

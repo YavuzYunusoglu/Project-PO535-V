@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32b80e5766bc2a641804cc037c53962f, type: 3}
   m_Name: HandTest
   m_EditorClassIdentifier: Assembly-CSharp::Inspect.TestData
-  testName: UrineTest
+  testName: HandTest

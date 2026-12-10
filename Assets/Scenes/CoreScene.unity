@@ -5718,6 +5718,70 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+  - key: urine_test
+    onTriggered:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1798915261}
+          m_TargetAssemblyTypeName: Inspect.TestManager, Assembly-CSharp
+          m_MethodName: OnValuableTestRequested
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: UrineTest
+            m_BoolArgument: 0
+          m_CallState: 2
+  - key: pulse_test
+    onTriggered:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1798915261}
+          m_TargetAssemblyTypeName: Inspect.TestManager, Assembly-CSharp
+          m_MethodName: OnValuableTestRequested
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: PulseTest
+            m_BoolArgument: 0
+          m_CallState: 2
+  - key: hand_test
+    onTriggered:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1798915261}
+          m_TargetAssemblyTypeName: Inspect.TestManager, Assembly-CSharp
+          m_MethodName: OnObservableTestRequested
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: HandTest
+            m_BoolArgument: 0
+          m_CallState: 2
+  - key: skin_test
+    onTriggered:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1798915261}
+          m_TargetAssemblyTypeName: Inspect.TestManager, Assembly-CSharp
+          m_MethodName: OnObservableTestRequested
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: SkinTest
+            m_BoolArgument: 0
+          m_CallState: 2
   onDialogueResult:
     m_PersistentCalls:
       m_Calls: []

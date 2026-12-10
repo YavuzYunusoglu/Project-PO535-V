@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Day1
   m_EditorClassIdentifier: Assembly-CSharp::Day.DayData
   characters:
+  - {fileID: 11400000, guid: a3e798cbd68a67f468f67625949d49c8, type: 2}
   - {fileID: 11400000, guid: 1aa7a204349e22a4c881569ea917233b, type: 2}
   - {fileID: 11400000, guid: c550544c415e7f24fb50396da060778d, type: 2}
   - {fileID: 11400000, guid: 891579717a29c0a43a5fbd72c1f134b6, type: 2}

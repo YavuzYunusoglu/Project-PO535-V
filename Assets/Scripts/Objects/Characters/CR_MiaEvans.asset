@@ -23,6 +23,14 @@ MonoBehaviour:
   valuableResults:
   - def: {fileID: 11400000, guid: 1b59c99dc87f7f2439a42d49eb470379, type: 2}
     result: A blood ethanol concentration of 0 g/L was detected.
+  - def: {fileID: 11400000, guid: f082a6174549d48468fcb5f8a14fd4e0, type: 2}
+    result: A blood ethanol concentration of 0 g/L was detected.
+  - def: {fileID: 11400000, guid: 238fb7c4dd4c5904c8403a3593724b24, type: 2}
+    result: A blood ethanol concentration of 0 g/L was detected.
+  - def: {fileID: 11400000, guid: fa8eb7b2afd1c3d499726bcd05228226, type: 2}
+    result: A blood ethanol concentration of 0 g/L was detected.
+  - def: {fileID: 11400000, guid: 1b59c99dc87f7f2439a42d49eb470379, type: 2}
+    result: A blood ethanol concentration of 0 g/L was detected.
   arrivalDialogue: {fileID: 2093586333557370973, guid: 284451b4fa856044e969fecf566bcdcd, type: 2}
   interrogationDialogue: {fileID: 3632586703550551220, guid: 901cd43ac34c30c40b41a67a98de7a0a, type: 2}
   quarantineDialogue: {fileID: 0}

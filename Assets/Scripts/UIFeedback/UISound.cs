@@ -1,0 +1,33 @@
+namespace UIFeedback
+{
+    public enum UISound
+    {
+        None,
+        Hover,
+        Click,
+        ClickSoft,
+        Back,
+        Confirm,
+        Select,
+        Start,
+        PopupOpen,
+        PopupClose,
+        PanelOpen,
+        PanelClose,
+        ListOpen,
+        BookOpen,
+        BookClose,
+        PaperOpen,
+        PaperClose,
+        Pickup,
+        Drop,
+        Notification,
+        Write,
+        SliderTick,
+        SliderLimit,
+        ToggleOn,
+        ToggleOff,
+        Transition,
+        Rustle
+    }
+}

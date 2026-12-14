@@ -27,6 +27,11 @@ namespace DialogueSystem
         private GameObject speakerNamePanel;
         [SerializeField]
         private TMP_Text speakerNameText;
+        [Tooltip("Off: every speaker name uses the fixed name color below.")]
+        [SerializeField]
+        private bool useSpeakerNameColors = true;
+        [SerializeField]
+        private Color fixedNameColor = Color.white;
         [SerializeField]
         private TMP_Text bodyText;
         [SerializeField]
@@ -132,7 +137,7 @@ namespace DialogueSystem
             if (speakerNameText != null)
             {
                 speakerNameText.text = hasName ? line.speakerName : string.Empty;
-                speakerNameText.color = line.nameColor;
+                speakerNameText.color = useSpeakerNameColors ? line.nameColor : fixedNameColor;
             }
 
             // Portrait
@@ -248,7 +253,7 @@ namespace DialogueSystem
             var advance = advanceAction != null && advanceAction.action != null
                 ? advanceAction.action.WasPressedThisFrame()
                 : keyboard != null && (keyboard.spaceKey.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame);
-            if (advance) OnAdvancePressed();
+            if (advance) AdvanceFromInput();
 
             if (keyboard != null && Settings.numberKeysSelectChoices && runner.Processor.State == DialogueState.WaitingForChoice)
             {
@@ -262,7 +267,7 @@ namespace DialogueSystem
                 }
             }
 #else
-            if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return)) OnAdvancePressed();
+            if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return)) AdvanceFromInput();
             if (Settings.numberKeysSelectChoices && runner.Processor.State == DialogueState.WaitingForChoice)
             {
                 for (var i = 0; i < 9 && i < spawnedChoices.Count; i++)
@@ -277,11 +282,21 @@ namespace DialogueSystem
 #endif
         }
 
+        // Share the button's feedback with shortcuts, including non-pointer input.
+        private void AdvanceFromInput()
+        {
+            if (runner.Processor.State != DialogueState.ShowingLine || (history != null && history.IsOpen)) return;
+            if (advanceButton != null && advanceButton.isActiveAndEnabled && advanceButton.IsInteractable())
+                advanceButton.onClick.Invoke();
+            else
+                OnAdvancePressed();
+        }
+
         private void PickVisible(int visibleIndex)
         {
             var choices = runner.CurrentChoices;
-            if (choices == null || visibleIndex >= choices.choices.Count) return;
-            OnChoiceClicked(choices.choices[visibleIndex]);
+            if (choices == null || visibleIndex >= choices.choices.Count || visibleIndex >= spawnedChoices.Count) return;
+            spawnedChoices[visibleIndex].Submit();
         }
 
         //------------- Helpers -------------\\

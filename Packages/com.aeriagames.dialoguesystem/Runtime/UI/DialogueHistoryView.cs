@@ -31,7 +31,9 @@ namespace DialogueSystem
 
         private readonly List<TMP_Text> entries = new();
 
-        public bool IsOpen => panel != null && panel.activeSelf;
+        public bool IsOpen => panel != null && panel.activeSelf && (Transition == null || !Transition.IsHiding);
+
+        private IPanelTransition Transition => panel != null ? panel.GetComponent<IPanelTransition>() : null;
 
         private void Awake()
         {
@@ -88,13 +90,18 @@ namespace DialogueSystem
         public void Show()
         {
             if (panel == null) return;
-            panel.SetActive(true);
+            var transition = Transition;
+            if (transition != null && panel.activeSelf) transition.Show();
+            else panel.SetActive(true);
             ScrollToBottom();
         }
 
         public void Hide()
         {
-            if (panel != null) panel.SetActive(false);
+            if (panel == null) return;
+            var transition = Transition;
+            if (transition != null && panel.activeInHierarchy) transition.Hide();
+            else panel.SetActive(false);
         }
 
         private void ScrollToBottom()

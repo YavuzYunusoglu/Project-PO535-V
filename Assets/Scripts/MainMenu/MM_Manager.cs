@@ -1,3 +1,4 @@
+using UIFeedback;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -11,7 +12,7 @@ public class MM_Manager : MonoBehaviour
 
     public void PlayButtonRequested()
     {
-        SceneManager.LoadScene(1);
+        UIScreenFader.Out(() => SceneManager.LoadScene(1), UISound.Start);
     }
     // Update is called once per frame
     void Update()

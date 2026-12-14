@@ -2,6 +2,7 @@ using Character;
 using Day;
 using Inspect;
 using RadioSystem;
+using UIFeedback;
 using UnityEngine;
 
 namespace Core
@@ -63,9 +64,12 @@ namespace Core
         
         public void StartGameRequested()
         {
-            dayManager.Init();
-            StartGame();
-            homeCanvas.SetActive(false);
+            UIScreenFader.Through(() =>
+            {
+                dayManager.Init();
+                StartGame();
+                homeCanvas.SetActive(false);
+            }, UISound.Transition);
         }
     }
 }

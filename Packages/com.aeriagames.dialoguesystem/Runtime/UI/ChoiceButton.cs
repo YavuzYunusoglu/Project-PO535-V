@@ -18,6 +18,13 @@ namespace DialogueSystem
 
         private Color normalTextColor = Color.white;
         private bool colorCached;
+        private UnityEngine.Events.UnityAction selectChoice;
+
+        public void Submit()
+        {
+            if (button != null && button.isActiveAndEnabled && button.IsInteractable())
+                button.onClick.Invoke();
+        }
 
         public void Setup(DialogueChoice choice, int number, bool showNumber, Action<DialogueChoice> onClick)
         {
@@ -31,8 +38,10 @@ namespace DialogueSystem
 
             label.text = showNumber ? $"{number}. {choice.text}" : choice.text;
             label.color = choice.isExit ? exitTextColor : normalTextColor;
-            button.onClick.RemoveAllListeners();
-            button.onClick.AddListener(() => onClick(choice));
+            // Rebinding a choice must preserve listeners installed by the UI.
+            if (selectChoice != null) button.onClick.RemoveListener(selectChoice);
+            selectChoice = () => onClick(choice);
+            button.onClick.AddListener(selectChoice);
         }
     }
 }

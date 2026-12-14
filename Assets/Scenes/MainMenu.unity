@@ -310,6 +310,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1174680343}
   - component: {fileID: 1174680342}
+  - component: {fileID: 1174680345}
+  - component: {fileID: 1174680344}
   m_Layer: 0
   m_Name: MainMenuManager
   m_TagString: Untagged
@@ -344,6 +346,222 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1174680344
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1174680341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca2573d0b1b37ba42a45615da5bb5e28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIFeedback.UIScreenFader
+  color: {r: 0, g: 0, b: 0, a: 1}
+  fadeOutDuration: 0.4
+  holdDuration: 0.12
+  fadeInDuration: 0.55
+  fadeInOnStart: 1
+  sortingOrder: 1000
+--- !u!114 &1174680345
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1174680341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d029e2d0047aa2489681c8e63fec728, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIFeedback.UIAudio
+  masterVolume: 1
+  voices: 8
+  fadeOutDuration: 0.06
+  entries:
+  - sound: 1
+    clips:
+    - {fileID: 8300000, guid: ecee16a7ddbdad743adea92d472daf79, type: 3}
+    volume: 1
+    pitchVariation: 0
+    cooldown: 0.05
+    maxDuration: 0.12
+  - sound: 2
+    clips:
+    - {fileID: 8300000, guid: 728f240c390bd2144a73df344968c788, type: 3}
+    volume: 0.8975625
+    pitchVariation: 0
+    cooldown: 0.04
+    maxDuration: 0.12
+  - sound: 3
+    clips:
+    - {fileID: 8300000, guid: a164b4925f486a746a6e1b8272961f51, type: 3}
+    volume: 0.95879793
+    pitchVariation: 0
+    cooldown: 0.04
+    maxDuration: 0.12
+  - sound: 4
+    clips:
+    - {fileID: 8300000, guid: 161d1017986acb6438c7b191019dedfa, type: 3}
+    volume: 1
+    pitchVariation: 0
+    cooldown: 0.05
+    maxDuration: 0.12
+  - sound: 6
+    clips:
+    - {fileID: 8300000, guid: bf3aea9fd811c744bb2994bf42dee8a0, type: 3}
+    volume: 1
+    pitchVariation: 0
+    cooldown: 0.05
+    maxDuration: 0.12
+  - sound: 21
+    clips:
+    - {fileID: 8300000, guid: 1afa90ea8266f1947823b6b706105a6a, type: 3}
+    volume: 0.75738496
+    pitchVariation: 0
+    cooldown: 0.025
+    maxDuration: 0.12
+  - sound: 5
+    clips:
+    - {fileID: 8300000, guid: 6bf8e4a8e3c650f4e89aa74ea39cf767, type: 3}
+    volume: 0.75323635
+    pitchVariation: 0
+    cooldown: 0.1
+    maxDuration: 0.3
+  - sound: 23
+    clips:
+    - {fileID: 8300000, guid: c4605bc2abac47e449f3d48c554cf1e6, type: 3}
+    volume: 0.7277773
+    pitchVariation: 0
+    cooldown: 0.1
+    maxDuration: 0.3
+  - sound: 24
+    clips:
+    - {fileID: 8300000, guid: 09f2491aaa75a294c89e3789b2429061, type: 3}
+    volume: 0.841027
+    pitchVariation: 0
+    cooldown: 0.1
+    maxDuration: 0.3
+  - sound: 22
+    clips:
+    - {fileID: 8300000, guid: 1892b237d8219c54dbc60324779973b0, type: 3}
+    volume: 1
+    pitchVariation: 0
+    cooldown: 0.1
+    maxDuration: 0.3
+  - sound: 8
+    clips:
+    - {fileID: 8300000, guid: 3ba506ced17f6d14c801287e84c00f6b, type: 3}
+    volume: 1
+    pitchVariation: 0
+    cooldown: 0.08
+    maxDuration: 0.3
+  - sound: 9
+    clips:
+    - {fileID: 8300000, guid: 1270c9fe814750b4788cca0d856e8cc7, type: 3}
+    volume: 0.24130557
+    pitchVariation: 0
+    cooldown: 0.08
+    maxDuration: 0.3
+  - sound: 10
+    clips:
+    - {fileID: 8300000, guid: 6a0591638bfadff40a439032b1f9fd03, type: 3}
+    volume: 1
+    pitchVariation: 0
+    cooldown: 0.1
+    maxDuration: 0.3
+  - sound: 11
+    clips:
+    - {fileID: 8300000, guid: adeadfaee3689cd42b8c6245ba973675, type: 3}
+    volume: 0.29978508
+    pitchVariation: 0
+    cooldown: 0.1
+    maxDuration: 0.3
+  - sound: 12
+    clips:
+    - {fileID: 8300000, guid: 4c9daeee7d500354dbeed7bae93907eb, type: 3}
+    volume: 1
+    pitchVariation: 0
+    cooldown: 0.1
+    maxDuration: 0.3
+  - sound: 13
+    clips:
+    - {fileID: 8300000, guid: 6a0591638bfadff40a439032b1f9fd03, type: 3}
+    volume: 1
+    pitchVariation: 0
+    cooldown: 0.1
+    maxDuration: 0.3
+  - sound: 14
+    clips:
+    - {fileID: 8300000, guid: adeadfaee3689cd42b8c6245ba973675, type: 3}
+    volume: 0.39971343
+    pitchVariation: 0
+    cooldown: 0.1
+    maxDuration: 0.3
+  - sound: 15
+    clips:
+    - {fileID: 8300000, guid: 3ba506ced17f6d14c801287e84c00f6b, type: 3}
+    volume: 1
+    pitchVariation: 0
+    cooldown: 0.08
+    maxDuration: 0.3
+  - sound: 16
+    clips:
+    - {fileID: 8300000, guid: 1270c9fe814750b4788cca0d856e8cc7, type: 3}
+    volume: 0.24130557
+    pitchVariation: 0
+    cooldown: 0.08
+    maxDuration: 0.3
+  - sound: 17
+    clips:
+    - {fileID: 8300000, guid: ae4c8b6a345e2de44b550fa3cad49a2a, type: 3}
+    volume: 0.64787644
+    pitchVariation: 0
+    cooldown: 0.08
+    maxDuration: 0.3
+  - sound: 18
+    clips:
+    - {fileID: 8300000, guid: 0084ccf40cb9b51438968eeabd635872, type: 3}
+    volume: 0.18128118
+    pitchVariation: 0
+    cooldown: 0.08
+    maxDuration: 0.3
+  - sound: 26
+    clips:
+    - {fileID: 8300000, guid: 4c9daeee7d500354dbeed7bae93907eb, type: 3}
+    volume: 1
+    pitchVariation: 0
+    cooldown: 0.12
+    maxDuration: 0.3
+  - sound: 19
+    clips:
+    - {fileID: 8300000, guid: a466f3ab3c6b8f6459fa02d4fdfe3072, type: 3}
+    volume: 0.2000185
+    pitchVariation: 0
+    cooldown: 0.3
+    maxDuration: 0.3
+  - sound: 20
+    clips:
+    - {fileID: 8300000, guid: 06073bd205d324a4bbb73299dadba3d5, type: 3}
+    volume: 1
+    pitchVariation: 0
+    cooldown: 0.2
+    maxDuration: 0.3
+  - sound: 7
+    clips:
+    - {fileID: 8300000, guid: 50589456ce966084e98001dd06afc4b9, type: 3}
+    volume: 0.37834987
+    pitchVariation: 0
+    cooldown: 0.2
+    maxDuration: 0
+  - sound: 25
+    clips:
+    - {fileID: 8300000, guid: 6e6f52a80392d654d9899aa58d6d48ca, type: 3}
+    volume: 0.49077076
+    pitchVariation: 0
+    cooldown: 0.3
+    maxDuration: 0
 --- !u!1 &1393764348
 GameObject:
   m_ObjectHideFlags: 0
@@ -356,6 +574,8 @@ GameObject:
   - component: {fileID: 1393764352}
   - component: {fileID: 1393764351}
   - component: {fileID: 1393764350}
+  - component: {fileID: 1393764354}
+  - component: {fileID: 1393764353}
   m_Layer: 5
   m_Name: Image
   m_TagString: Untagged
@@ -477,6 +697,55 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1393764348}
   m_CullTransparentMesh: 1
+--- !u!114 &1393764353
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1393764348}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edb46cf368c10a24d8c706ff72b3d4f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIFeedback.UIPanelAnimator
+  showDelay: 0.45
+  showDuration: 0.5
+  hideDuration: 0.2
+  fromScale: 1
+  fromOffset: {x: 0, y: -40}
+  overshoot: 1.4
+  staggerChildren: 0
+  childStartDelay: 0.08
+  childDelay: 0.08
+  childDuration: 0.35
+  childOffset: {x: 0, y: -24}
+  showSound: 12
+  hideSound: 11
+--- !u!114 &1393764354
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1393764348}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ee5626efd316014fb178fa671a7cb1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIFeedback.UIButtonFeedback
+  target: {fileID: 0}
+  hoverScale: 1.06
+  pressScale: 0.95
+  stiffness: 420
+  damping: 22
+  popInOnEnable: 0
+  popInScale: 0.85
+  popInFadeDuration: 0.18
+  popInStagger: 0.045
+  popInSound: 0
+  hoverSound: 1
+  clickSound: 0
 --- !u!1 &1484196669
 GameObject:
   m_ObjectHideFlags: 0
@@ -628,8 +897,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: PLAY
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 6deec36b0c2fb4940b765f4bd830f37c, type: 2}
-  m_sharedMaterial: {fileID: -7838027938270581447, guid: 6deec36b0c2fb4940b765f4bd830f37c, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: fabcf686ed084e941a1bb5c45143481d, type: 2}
+  m_sharedMaterial: {fileID: -1990045310447530128, guid: fabcf686ed084e941a1bb5c45143481d, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

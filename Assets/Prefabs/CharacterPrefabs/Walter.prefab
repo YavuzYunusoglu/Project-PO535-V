@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5803466275094263672}
   - component: {fileID: 1183872780310857120}
   - component: {fileID: 8199510022483207066}
+  - component: {fileID: 8351545511541359100}
   m_Layer: 5
   m_Name: Walter
   m_TagString: Untagged
@@ -89,3 +90,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Character.CharacterScript
   data: {fileID: 11400000, guid: 1aa7a204349e22a4c881569ea917233b, type: 2}
+--- !u!95 &8351545511541359100
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5729867197776701876}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: de00b1a1220c7a04ca297bd343ee8d3b, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

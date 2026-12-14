@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using Core;
 using Day;
@@ -22,6 +23,12 @@ namespace Character
         public int currentCharacterIndex;
         public CharacterData currentCharacter;
         
+        [Tooltip("Seconds to wait between one character leaving and the next arriving.")]
+        public float nextCharacterDelay = 1f;
+        public Vector2 characterPosition = new Vector2(-225f, 168.15f);
+        
+        private const string ExitAnimState = "ExitAnim";
+        
         //------------- Events Setup -------------\\
         private void OnEnable()
         {
@@ -41,6 +48,7 @@ namespace Character
 
        public void QuarantineCharacter()
        {
+           if (currentCharacter == null) return;
            // Collect data for day over
            if (currentCharacter.isDiseased)
                diseasedQuarantined++;
@@ -52,25 +60,12 @@ namespace Character
            queueCharacters.Remove(currentCharacter);
            var selectedCharacter =  characters.Find(c => c.data == currentCharacter);
            characters.Remove(selectedCharacter);
-           if (selectedCharacter != null)
-               Destroy(selectedCharacter.gameObject);
-
-           // Day over if it is last character
-           if (GameManager.Instance.characterManager.queueCharacters.Count <= 0)
-           {
-               var results = new DayResults(diseasedQuarantined, undiseasedQuarantined, diseasedReleased, undiseasedReleased);
-               currentCharacter = null;
-               GameManager.Instance.dayManager.DayOver(results);
-               return;
-           }
-           //Contunie if it is not
-           currentCharacter =  GameManager.Instance.characterManager.queueCharacters[0];
-           InstantiateCharacter();
-           GameManager.Instance.uiManager.ShowCharacterInformations();
+           StartCoroutine(SwitchCharacter(selectedCharacter));
        }
        
        public void ReleaseCharacter()
        {
+           if (currentCharacter == null) return;
            // Collect data for day over
            if (currentCharacter.isDiseased)
                diseasedReleased++;
@@ -81,23 +76,48 @@ namespace Character
            queueCharacters.Remove(currentCharacter);
            var selectedCharacter =  characters.Find(c => c.data == currentCharacter);
            characters.Remove(selectedCharacter);
-           if (selectedCharacter != null)
-               Destroy(selectedCharacter.gameObject);
+           StartCoroutine(SwitchCharacter(selectedCharacter));
+       }
 
+       private IEnumerator SwitchCharacter(CharacterScript leavingCharacter)
+       {
+           currentCharacter = null;
+
+           if (leavingCharacter != null)
+           {
+               var animator = leavingCharacter.GetComponent<Animator>();
+               if (animator != null)
+               {
+                   animator.Play(ExitAnimState);
+                   yield return new WaitForSeconds(GetClipLength(animator, ExitAnimState));
+               }
+               Destroy(leavingCharacter.gameObject);
+           }
 
            // Day over if it is last character
-           if (GameManager.Instance.characterManager.queueCharacters.Count <= 0)
+           if (queueCharacters.Count <= 0)
            {
                var results = new DayResults(diseasedQuarantined, undiseasedQuarantined, diseasedReleased, undiseasedReleased);
-               currentCharacter = null;
                GameManager.Instance.dayManager.DayOver(results);
-               return;
+               yield break;
            }
            
            //Contunie if it is not
-           currentCharacter =  GameManager.Instance.characterManager.queueCharacters[0];
+           yield return new WaitForSeconds(nextCharacterDelay);
+           currentCharacter = queueCharacters[0];
            InstantiateCharacter();
            GameManager.Instance.uiManager.ShowCharacterInformations();
+       }
+
+       private static float GetClipLength(Animator animator, string clipName)
+       {
+           if (animator.runtimeAnimatorController == null) return 0f;
+           foreach (var clip in animator.runtimeAnimatorController.animationClips)
+           {
+               if (clip.name == clipName)
+                   return clip.length;
+           }
+           return 0f;
        }
 
        private void SetupManager() // Setup the class
@@ -117,7 +137,7 @@ namespace Character
             var data = queueCharacters[0];
             var instCharacter = GameObject.Instantiate(data.prefab, GameObject.Find("Characters").transform);
             instCharacter.GetComponent<RectTransform>().sizeDelta = new Vector2(584.3449f, 584.3449f);
-            instCharacter.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, 168.15f);
+            instCharacter.GetComponent<RectTransform>().anchoredPosition = characterPosition;
             
             // Prefabs can be shared between characters, so bind the instance to its queue data
             var characterScript = instCharacter.GetComponent<CharacterScript>();

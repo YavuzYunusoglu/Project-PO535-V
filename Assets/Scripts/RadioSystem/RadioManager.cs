@@ -1,3 +1,4 @@
+using UIFeedback;
 using System.Text;
 using Core;
 using TMPro;
@@ -104,14 +105,14 @@ namespace RadioSystem
             var dayRadio = GetDayRadio();
             if (dayRadio != data) Load(dayRadio);
 
-            radioLayout.SetActive(true);
+            UIPanelAnimator.ShowPanel(radioLayout);
             StartAudio();
             Refresh(true);
         }
 
         public void CloseRadio()
         {
-            radioLayout.SetActive(false);
+            UIPanelAnimator.HidePanel(radioLayout);
             StopAudio();
         }
 
@@ -229,6 +230,7 @@ namespace RadioSystem
         private void Lock()
         {
             locked = true;
+            if (IsOpen) UIAudio.Play(UISound.Confirm);
             if (frequencySlider != null) frequencySlider.interactable = false; // Also cancels the current drag.
         }
 

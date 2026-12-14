@@ -29,10 +29,10 @@ MonoBehaviour:
   showSpeakerName: 1
   showPortraits: 1
   useBlips: 1
-  defaultBlip: {fileID: 0}
-  blipEveryNCharacters: 2
-  blipPitchVariation: {x: -0.05, y: 0.05}
-  blipVolume: 0.5
+  defaultBlip: {fileID: 8300000, guid: 1afa90ea8266f1947823b6b706105a6a, type: 3}
+  blipEveryNCharacters: 4
+  blipPitchVariation: {x: 0, y: 0}
+  blipVolume: 0.75738496
   useVoiceClips: 1
   voiceVolume: 1
   enableHistory: 1

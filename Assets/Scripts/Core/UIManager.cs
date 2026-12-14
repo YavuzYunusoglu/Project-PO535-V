@@ -1,6 +1,8 @@
-﻿using Day;
+﻿using Book;
+using Day;
 using Inspect;
 using TMPro;
+using UIFeedback;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.UIElements;
@@ -29,14 +31,16 @@ namespace Core
         //------------- Rule Refs -------------\\
         [Header("Rules UI Referances")] 
         [SerializeField]
-        private GameObject ruleView; 
-        [SerializeField]
-        private GameObject ruleContentPrefab;
+        private RuleBook ruleBook;
         
         //------------- Character Refs -------------\\
         [Header("CharacterInfo UI Referances")] 
         [SerializeField]
         private TextMeshProUGUI characterInfo;
+        [SerializeField]
+        private PopupDocument caseHistory;
+        [SerializeField]
+        private float caseHistoryNudgeDelay = 0.5f;
         
         //------------- Day Over Refs -------------\\
         [Header("Day Over UI Referances")] 
@@ -75,7 +79,7 @@ namespace Core
 
         public void ShowDayOverPanel(DayResults results)
         {
-            dayOverPanel.SetActive(true);
+            UIPanelAnimator.ShowPanel(dayOverPanel);
             dayOverHeader.text = $"Day {GameManager.Instance.dayManager.currentDay.dayNumber} Over";
             dayOverDescription.text = $"You let {results.diseasedQuarantined} diseased people in\n" +
                                       $"You let {results.undiseasedQuarantined} people who weren't diseased inside" +
@@ -84,9 +88,11 @@ namespace Core
         }
         public void CloseDayOverPanel()
         {
-            dayOverPanel.SetActive(false);
-            dayOverHeader.text = string.Empty;
-            dayOverDescription.text = string.Empty;
+            UIPanelAnimator.HidePanel(dayOverPanel, () =>
+            {
+                dayOverHeader.text = string.Empty;
+                dayOverDescription.text = string.Empty;
+            });
         }
 
         public void ShowCharacterInformations()
@@ -96,35 +102,29 @@ namespace Core
                 $"Name: {cc.charName}" +
                 $"\n\nSurname: {cc.surname}" +
                 $"\n\nGender: {cc.gender}";
+            if (caseHistory != null) caseHistory.Nudge(caseHistoryNudgeDelay);
         }
         
         
         private void ShowRules()
         {    
-            foreach (Transform child in ruleView.GetComponent<ScrollRect>().content)
-                Destroy(child.gameObject);
-            foreach (var rule in GameManager.Instance.dayManager.currentDay.rules) // Loop for get rule datas.
-            {
-                var content = GameObject.Instantiate(ruleContentPrefab, ruleView.GetComponent<ScrollRect>().content); // Create the rule content panel.
-                content.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = rule.ruleName; // Set rule name.
-                content.transform.GetChild(1).GetComponent<TextMeshProUGUI>().text = rule.description; // Set rule description.
-            }
+            ruleBook.ShowRules(GameManager.Instance.dayManager.currentDay.rules);
         }
 
         public void OnNextDayRequested()
         {
-            GameManager.Instance.dayManager.NextDay();
+            UIScreenFader.Through(GameManager.Instance.dayManager.NextDay);
         }
         
         public void OnObservableTestRequested(ObservableResult result)
         {
-            observableImage.gameObject.SetActive(true);
+            UIPanelAnimator.ShowPanel(observableImage.gameObject);
             observableImage.sprite = result.result;
         }
         
         public void OnValuableTestRequested(ValuableResult result)
         {
-            valuablePanel.SetActive(true);
+            UIPanelAnimator.ShowPanel(valuablePanel);
             valuableHeader.text = result.def.testName;
             valuableDescription.text = result.result;
         }
@@ -132,13 +132,13 @@ namespace Core
 
         public void OnCloseValuableTestRequested()
         {
-            valuablePanel.gameObject.SetActive(false);
+            UIPanelAnimator.HidePanel(valuablePanel);
         }
         
         
         public void OnCloseObservableTestRequested()
         {
-            observableImage.gameObject.SetActive(false);
+            UIPanelAnimator.HidePanel(observableImage.gameObject);
         }
     }
 }

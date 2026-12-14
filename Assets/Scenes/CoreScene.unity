@@ -984,6 +984,7 @@ RectTransform:
   m_Children:
   - {fileID: 1940181474}
   - {fileID: 1962304047}
+  - {fileID: 775198005}
   m_Father: {fileID: 482524264}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -1525,8 +1526,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4288721085
+  m_fontColor: {r: 0.7411765, g: 0.6901961, b: 0.627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2273,15 +2274,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.33962262, g: 0.27975866, b: 0.2739409, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -7537706631517130478, guid: ab6c8642ef8a29a4db8283db29f06aeb, type: 3}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 74865d1675117004ab343babfea7ffa7, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -2689,8 +2690,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4288721085
+  m_fontColor: {r: 0.7411765, g: 0.6901961, b: 0.627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2952,6 +2953,43 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 774085910}
   m_CullTransparentMesh: 1
+--- !u!1 &775198004
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 775198005}
+  m_Layer: 0
+  m_Name: OpenDocuments
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &775198005
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 775198004}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 927941982}
+  - {fileID: 1014624456}
+  m_Father: {fileID: 205565130}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 1920, y: 1080}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &789039410
 GameObject:
   m_ObjectHideFlags: 0
@@ -3994,19 +4032,19 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 927941978}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1648680321}
   - {fileID: 2124657741}
-  m_Father: {fileID: 1940181474}
+  m_Father: {fileID: 775198005}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -330, y: 150}
-  m_SizeDelta: {x: 900, y: 600}
+  m_AnchoredPosition: {x: -213.00769, y: 150}
+  m_SizeDelta: {x: 1133.9846, y: 755.9897}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &927941983
 MonoBehaviour:
@@ -4488,14 +4526,14 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1014624455}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 903230545}
   - {fileID: 518775116}
-  m_Father: {fileID: 1962304047}
+  m_Father: {fileID: 775198005}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -5208,7 +5246,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIFeedback.UISliderFeedback
   ticks: 40
-  pitchRange: {x: 0.9, y: 1.2}
+  pitchRange: {x: 1, y: 1}
   tickSound: 21
   limitSound: 22
 --- !u!1 &1380147635
@@ -6151,187 +6189,190 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIFeedback.UIAudio
   masterVolume: 1
   voices: 8
+  fadeOutDuration: 0.06
   entries:
   - sound: 1
     clips:
-    - {fileID: 8300000, guid: 81d13e5051f7fdc448a87a5567492425, type: 3}
     - {fileID: 8300000, guid: ecee16a7ddbdad743adea92d472daf79, type: 3}
-    - {fileID: 8300000, guid: a4fb787086677c446905d590aad92980, type: 3}
-    - {fileID: 8300000, guid: d9124c3c6e9e0004fb626b9c53825033, type: 3}
     volume: 1
-    pitchVariation: 0.05
+    pitchVariation: 0
     cooldown: 0.05
+    maxDuration: 0.12
   - sound: 2
     clips:
-    - {fileID: 8300000, guid: 16ce4f66a5962fc428c477b381cdb9b0, type: 3}
-    - {fileID: 8300000, guid: b6dbacdf78133b145ba5b0e3d402c0f0, type: 3}
-    - {fileID: 8300000, guid: 7afddafaeb8209d42b9973542dec31ef, type: 3}
-    - {fileID: 8300000, guid: 46bdb01431ee6144d9f6ecda9535b10a, type: 3}
-    - {fileID: 8300000, guid: 8ccfa643a2a47414387136fe75063f70, type: 3}
-    volume: 0.26471478
-    pitchVariation: 0.04
+    - {fileID: 8300000, guid: 728f240c390bd2144a73df344968c788, type: 3}
+    volume: 0.8975625
+    pitchVariation: 0
     cooldown: 0.04
+    maxDuration: 0.12
   - sound: 3
     clips:
-    - {fileID: 8300000, guid: 7afddafaeb8209d42b9973542dec31ef, type: 3}
-    volume: 0.16259035
-    pitchVariation: 0.06
+    - {fileID: 8300000, guid: a164b4925f486a746a6e1b8272961f51, type: 3}
+    volume: 0.95879793
+    pitchVariation: 0
     cooldown: 0.04
+    maxDuration: 0.12
   - sound: 4
     clips:
-    - {fileID: 8300000, guid: 32cd66226ec508f4dbd828e3dc20bc47, type: 3}
-    - {fileID: 8300000, guid: 725b980b0291680468e4d075a83ae4ed, type: 3}
-    volume: 0.28703538
-    pitchVariation: 0.03
+    - {fileID: 8300000, guid: 161d1017986acb6438c7b191019dedfa, type: 3}
+    volume: 1
+    pitchVariation: 0
     cooldown: 0.05
-  - sound: 5
-    clips:
-    - {fileID: 8300000, guid: e3fec4e2f34be6c44a399f93112c5532, type: 3}
-    volume: 0.17619966
-    pitchVariation: 0.02
-    cooldown: 0.1
+    maxDuration: 0.12
   - sound: 6
     clips:
-    - {fileID: 8300000, guid: 1eca72e255419a7479e219259f6f509c, type: 3}
-    - {fileID: 8300000, guid: 17837f6c2cc503e4483be5d44afd75ff, type: 3}
-    - {fileID: 8300000, guid: 1247386116627bd4c92c28fd7a506ff0, type: 3}
-    volume: 0.26260054
-    pitchVariation: 0.04
-    cooldown: 0.05
-  - sound: 7
-    clips:
-    - {fileID: 8300000, guid: 94eb9210b5966654e955e50f37c0eb7c, type: 3}
-    volume: 0.19667137
+    - {fileID: 8300000, guid: bf3aea9fd811c744bb2994bf42dee8a0, type: 3}
+    volume: 1
     pitchVariation: 0
-    cooldown: 0.2
+    cooldown: 0.05
+    maxDuration: 0.12
+  - sound: 21
+    clips:
+    - {fileID: 8300000, guid: 1afa90ea8266f1947823b6b706105a6a, type: 3}
+    volume: 0.75738496
+    pitchVariation: 0
+    cooldown: 0.025
+    maxDuration: 0.12
+  - sound: 5
+    clips:
+    - {fileID: 8300000, guid: 6bf8e4a8e3c650f4e89aa74ea39cf767, type: 3}
+    volume: 0.75323635
+    pitchVariation: 0
+    cooldown: 0.1
+    maxDuration: 0.3
+  - sound: 23
+    clips:
+    - {fileID: 8300000, guid: c4605bc2abac47e449f3d48c554cf1e6, type: 3}
+    volume: 0.7277773
+    pitchVariation: 0
+    cooldown: 0.1
+    maxDuration: 0.3
+  - sound: 24
+    clips:
+    - {fileID: 8300000, guid: 09f2491aaa75a294c89e3789b2429061, type: 3}
+    volume: 0.841027
+    pitchVariation: 0
+    cooldown: 0.1
+    maxDuration: 0.3
+  - sound: 22
+    clips:
+    - {fileID: 8300000, guid: 1892b237d8219c54dbc60324779973b0, type: 3}
+    volume: 1
+    pitchVariation: 0
+    cooldown: 0.1
+    maxDuration: 0.3
   - sound: 8
     clips:
-    - {fileID: 8300000, guid: 479f12c7bf90d9745bb600fb9af04dcb, type: 3}
-    volume: 0.294585
-    pitchVariation: 0.03
+    - {fileID: 8300000, guid: 3ba506ced17f6d14c801287e84c00f6b, type: 3}
+    volume: 1
+    pitchVariation: 0
     cooldown: 0.08
+    maxDuration: 0.3
   - sound: 9
     clips:
-    - {fileID: 8300000, guid: a65c473699545b94ab747294ed2300af, type: 3}
-    volume: 0.27407855
-    pitchVariation: 0.03
+    - {fileID: 8300000, guid: 1270c9fe814750b4788cca0d856e8cc7, type: 3}
+    volume: 0.24130557
+    pitchVariation: 0
     cooldown: 0.08
+    maxDuration: 0.3
   - sound: 10
     clips:
-    - {fileID: 8300000, guid: 49d994a47519e4640aae22f823bca8ec, type: 3}
-    volume: 0.20032154
-    pitchVariation: 0.02
+    - {fileID: 8300000, guid: 6a0591638bfadff40a439032b1f9fd03, type: 3}
+    volume: 1
+    pitchVariation: 0
     cooldown: 0.1
+    maxDuration: 0.3
   - sound: 11
     clips:
-    - {fileID: 8300000, guid: 70f42678b1366e040a9aac77c8abb407, type: 3}
-    volume: 0.17223352
-    pitchVariation: 0.02
+    - {fileID: 8300000, guid: adeadfaee3689cd42b8c6245ba973675, type: 3}
+    volume: 0.29978508
+    pitchVariation: 0
     cooldown: 0.1
+    maxDuration: 0.3
   - sound: 12
     clips:
-    - {fileID: 8300000, guid: dc126fd93b3d94343af9a4a3a56927c5, type: 3}
-    volume: 0.15576775
-    pitchVariation: 0.03
+    - {fileID: 8300000, guid: 4c9daeee7d500354dbeed7bae93907eb, type: 3}
+    volume: 1
+    pitchVariation: 0
     cooldown: 0.1
+    maxDuration: 0.3
   - sound: 13
     clips:
     - {fileID: 8300000, guid: 6a0591638bfadff40a439032b1f9fd03, type: 3}
     volume: 1
-    pitchVariation: 0.04
+    pitchVariation: 0
     cooldown: 0.1
+    maxDuration: 0.3
   - sound: 14
     clips:
     - {fileID: 8300000, guid: adeadfaee3689cd42b8c6245ba973675, type: 3}
     volume: 0.39971343
-    pitchVariation: 0.04
+    pitchVariation: 0
     cooldown: 0.1
+    maxDuration: 0.3
   - sound: 15
     clips:
-    - {fileID: 8300000, guid: d60340917f2a76342817b171525a4b1d, type: 3}
-    - {fileID: 8300000, guid: 06073bd205d324a4bbb73299dadba3d5, type: 3}
     - {fileID: 8300000, guid: 3ba506ced17f6d14c801287e84c00f6b, type: 3}
     volume: 1
-    pitchVariation: 0.05
+    pitchVariation: 0
     cooldown: 0.08
+    maxDuration: 0.3
   - sound: 16
     clips:
-    - {fileID: 8300000, guid: 0084ccf40cb9b51438968eeabd635872, type: 3}
-    - {fileID: 8300000, guid: a466f3ab3c6b8f6459fa02d4fdfe3072, type: 3}
     - {fileID: 8300000, guid: 1270c9fe814750b4788cca0d856e8cc7, type: 3}
-    volume: 0.261094
-    pitchVariation: 0.05
+    volume: 0.24130557
+    pitchVariation: 0
     cooldown: 0.08
+    maxDuration: 0.3
   - sound: 17
     clips:
-    - {fileID: 8300000, guid: 929d710b07200a64fa0b9987343db8cf, type: 3}
     - {fileID: 8300000, guid: ae4c8b6a345e2de44b550fa3cad49a2a, type: 3}
-    volume: 0.50714266
-    pitchVariation: 0.06
+    volume: 0.64787644
+    pitchVariation: 0
     cooldown: 0.08
+    maxDuration: 0.3
   - sound: 18
     clips:
     - {fileID: 8300000, guid: 0084ccf40cb9b51438968eeabd635872, type: 3}
-    - {fileID: 8300000, guid: a466f3ab3c6b8f6459fa02d4fdfe3072, type: 3}
-    - {fileID: 8300000, guid: 1270c9fe814750b4788cca0d856e8cc7, type: 3}
-    volume: 0.18075739
-    pitchVariation: 0.06
+    volume: 0.18128118
+    pitchVariation: 0
     cooldown: 0.08
+    maxDuration: 0.3
+  - sound: 26
+    clips:
+    - {fileID: 8300000, guid: 4c9daeee7d500354dbeed7bae93907eb, type: 3}
+    volume: 1
+    pitchVariation: 0
+    cooldown: 0.12
+    maxDuration: 0.3
   - sound: 19
     clips:
-    - {fileID: 8300000, guid: 64ff6ef6447718749b386936561f4706, type: 3}
-    volume: 0.2077515
-    pitchVariation: 0.02
+    - {fileID: 8300000, guid: a466f3ab3c6b8f6459fa02d4fdfe3072, type: 3}
+    volume: 0.2000185
+    pitchVariation: 0
     cooldown: 0.3
+    maxDuration: 0.3
   - sound: 20
     clips:
-    - {fileID: 8300000, guid: e4ba9367c2fddb04a8db3ecad2af0057, type: 3}
-    - {fileID: 8300000, guid: 4ca2d4d660d33e448b6923313e643cd2, type: 3}
-    - {fileID: 8300000, guid: cdc1fce20ec450c418f5eaaddc10481c, type: 3}
-    volume: 0.1633111
-    pitchVariation: 0.06
+    - {fileID: 8300000, guid: 06073bd205d324a4bbb73299dadba3d5, type: 3}
+    volume: 1
+    pitchVariation: 0
     cooldown: 0.2
-  - sound: 21
+    maxDuration: 0.3
+  - sound: 7
     clips:
-    - {fileID: 8300000, guid: ccc2f693108bf614c9e60f29b24bf77e, type: 3}
-    - {fileID: 8300000, guid: 8717ec921a070db46ba06d7f60e0d45a, type: 3}
-    - {fileID: 8300000, guid: 879e39f241fe9b64a8c46939e718e682, type: 3}
-    volume: 0.11755177
-    pitchVariation: 0.02
-    cooldown: 0.025
-  - sound: 22
-    clips:
-    - {fileID: 8300000, guid: 48950c47060343544aadd0c251358069, type: 3}
-    volume: 0.28259394
-    pitchVariation: 0.02
-    cooldown: 0.1
-  - sound: 23
-    clips:
-    - {fileID: 8300000, guid: e76e6c6df67e3434e8bf8787eba50a04, type: 3}
-    volume: 0.18050455
-    pitchVariation: 0.02
-    cooldown: 0.1
-  - sound: 24
-    clips:
-    - {fileID: 8300000, guid: 5d59de6223bb6b54fa7f34130d59e9a2, type: 3}
-    volume: 0.14093442
-    pitchVariation: 0.02
-    cooldown: 0.1
+    - {fileID: 8300000, guid: 50589456ce966084e98001dd06afc4b9, type: 3}
+    volume: 0.37834987
+    pitchVariation: 0
+    cooldown: 0.2
+    maxDuration: 0
   - sound: 25
     clips:
     - {fileID: 8300000, guid: 6e6f52a80392d654d9899aa58d6d48ca, type: 3}
     volume: 0.49077076
     pitchVariation: 0
     cooldown: 0.3
-  - sound: 26
-    clips:
-    - {fileID: 8300000, guid: 929d710b07200a64fa0b9987343db8cf, type: 3}
-    - {fileID: 8300000, guid: ae4c8b6a345e2de44b550fa3cad49a2a, type: 3}
-    - {fileID: 8300000, guid: 8186274ca7e3c894f958194ef2aba501, type: 3}
-    - {fileID: 8300000, guid: 4c9daeee7d500354dbeed7bae93907eb, type: 3}
-    volume: 0.5176325
-    pitchVariation: 0.06
-    cooldown: 0.12
+    maxDuration: 0
 --- !u!1 &1711490908
 GameObject:
   m_ObjectHideFlags: 0
@@ -6652,7 +6693,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1412282994}
-  - {fileID: 927941982}
   m_Father: {fileID: 205565130}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -6811,7 +6851,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2014675645}
-  - {fileID: 1014624456}
   m_Father: {fileID: 205565130}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}

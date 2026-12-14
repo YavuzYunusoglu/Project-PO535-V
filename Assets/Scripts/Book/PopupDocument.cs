@@ -145,7 +145,7 @@ namespace Book
 
         private void BringToFront()
         {
-            transform.SetAsLastSibling();
+            openRect.SetAsLastSibling();
         }
 
         private void StartTransition(float target)

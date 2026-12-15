@@ -1,0 +1,1430 @@
+fileFormatVersion: 2
+guid: 5000af08d7fa5794a88f5eb7419a3425
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2996648472957041561
+    second: Radio_Base_0
+  - first:
+      213: -5095717730773312529
+    second: Radio_Base_1
+  - first:
+      213: -2229874313170335533
+    second: Radio_Base_2
+  - first:
+      213: 462388947189411377
+    second: Radio_Base_3
+  - first:
+      213: 6328638085542621459
+    second: Radio_Base_4
+  - first:
+      213: -1774801102674804169
+    second: Radio_Base_5
+  - first:
+      213: -6507968641192528251
+    second: Radio_Base_6
+  - first:
+      213: -4041312481095429730
+    second: Radio_Base_7
+  - first:
+      213: 8457277516112898479
+    second: Radio_Base_8
+  - first:
+      213: -8271180835973773229
+    second: Radio_Base_9
+  - first:
+      213: 8601721156504543353
+    second: Radio_Base_10
+  - first:
+      213: -4380931222347384511
+    second: Radio_Base_11
+  - first:
+      213: 6293784666910493330
+    second: Radio_Base_12
+  - first:
+      213: -8617938710862835581
+    second: Radio_Base_13
+  - first:
+      213: 173724501211798051
+    second: Radio_Base_14
+  - first:
+      213: 840062698406962036
+    second: Radio_Base_15
+  - first:
+      213: 623025606607377801
+    second: Radio_Base_16
+  - first:
+      213: -6134657149736027749
+    second: Radio_Base_17
+  - first:
+      213: -6524411636274733135
+    second: Radio_Base_18
+  - first:
+      213: -6900411762046922611
+    second: Radio_Base_19
+  - first:
+      213: 7945850792184974764
+    second: Radio_Base_20
+  - first:
+      213: -210695723799996054
+    second: Radio_Base_21
+  - first:
+      213: 5592782129728037686
+    second: Radio_Base_22
+  - first:
+      213: 7712276168275003164
+    second: Radio_Base_23
+  - first:
+      213: -4903463272346862383
+    second: Radio_Base_24
+  - first:
+      213: 7213009790325338080
+    second: Radio_Base_25
+  - first:
+      213: -4167327969289755895
+    second: Radio_Base_26
+  - first:
+      213: -1083218245830303040
+    second: Radio_Base_27
+  - first:
+      213: 4706546377720667099
+    second: Radio_Base_28
+  - first:
+      213: 4757298235165716813
+    second: Radio_Base_29
+  - first:
+      213: -7083220925769008288
+    second: Radio_Base_30
+  - first:
+      213: 6199125732358209600
+    second: Radio_Base_31
+  - first:
+      213: 1140921926974872807
+    second: Radio_Base_32
+  - first:
+      213: -7168075891110649399
+    second: Radio_Base_33
+  - first:
+      213: 9051198036932362826
+    second: Radio_Base_34
+  - first:
+      213: 8943411321132954164
+    second: Radio_Base_35
+  - first:
+      213: 1685301462589858399
+    second: Radio_Base_36
+  - first:
+      213: -6977818212970727704
+    second: Radio_Base_37
+  - first:
+      213: -1753510163904531045
+    second: Radio_Base_38
+  - first:
+      213: 9168908545657768068
+    second: Radio_Base_39
+  - first:
+      213: -6952874503389609854
+    second: Radio_Base_40
+  - first:
+      213: -8725779201381406000
+    second: Radio_Base_41
+  - first:
+      213: 8752076545133483186
+    second: Radio_Base_42
+  - first:
+      213: -3867531221592468161
+    second: Radio_Base_43
+  - first:
+      213: -2963154662986636444
+    second: Radio_Base_44
+  - first:
+      213: -6303594723331922108
+    second: Radio_Base_45
+  - first:
+      213: 1742376245350203412
+    second: Radio_Base_46
+  - first:
+      213: 9152303160091883727
+    second: Radio_Base_47
+  - first:
+      213: -3440391720085325628
+    second: Radio_Base_48
+  - first:
+      213: 5371709212011005673
+    second: Radio_Base_49
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Radio_Base_0
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 895
+        width: 80
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99b3253c8eb369920800000000000000
+      internalID: 2996648472957041561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_1
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 895
+        width: 59
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: febd89dd8bf5849b0800000000000000
+      internalID: -5095717730773312529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_2
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 949
+        width: 13
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d8c6b56025ed01e0800000000000000
+      internalID: -2229874313170335533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_3
+      rect:
+        serializedVersion: 2
+        x: 1247
+        y: 945
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13eaa413c4cba6600800000000000000
+      internalID: 462388947189411377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_4
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 897
+        width: 66
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 311b6c8eec6d3d750800000000000000
+      internalID: 6328638085542621459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_5
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 907
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 732c818ecc3ae57e0800000000000000
+      internalID: -1774801102674804169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_6
+      rect:
+        serializedVersion: 2
+        x: 835
+        y: 907
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5867654600d0fa5a0800000000000000
+      internalID: -6507968641192528251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_7
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 917
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9154f1d5bf5ae7c0800000000000000
+      internalID: -4041312481095429730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_8
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 921
+        width: 21
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa9aec2a7194e5570800000000000000
+      internalID: 8457277516112898479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_9
+      rect:
+        serializedVersion: 2
+        x: 1137
+        y: 866
+        width: 99
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 358c3ce2adcd63d80800000000000000
+      internalID: -8271180835973773229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_10
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 896
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9706a6661d37f5770800000000000000
+      internalID: 8601721156504543353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_11
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 899
+        width: 34
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 149f092b34ec333c0800000000000000
+      internalID: -4380931222347384511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_12
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 900
+        width: 48
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29a00040fc3085750800000000000000
+      internalID: 6293784666910493330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_13
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 881
+        width: 54
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 380deeaf66ee66880800000000000000
+      internalID: -8617938710862835581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_14
+      rect:
+        serializedVersion: 2
+        x: 867
+        y: 907
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32ad28f6381396200800000000000000
+      internalID: 173724501211798051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_15
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 882
+        width: 22
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4736a97c29088ab00800000000000000
+      internalID: 840062698406962036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_16
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 869
+        width: 53
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9851ecffc7e65a800800000000000000
+      internalID: 623025606607377801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_17
+      rect:
+        serializedVersion: 2
+        x: 1037
+        y: 875
+        width: 47
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b997c2b33d15ddaa0800000000000000
+      internalID: -6134657149736027749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_18
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 873
+        width: 52
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bf5b634f22a475a0800000000000000
+      internalID: -6524411636274733135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_19
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 896
+        width: 41
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d801447ff00dc30a0800000000000000
+      internalID: -6900411762046922611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_20
+      rect:
+        serializedVersion: 2
+        x: 1337
+        y: 907
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cad01725235554e60800000000000000
+      internalID: 7945850792184974764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1545
+        height: 886
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6915330b55731df0800000000000000
+      internalID: -210695723799996054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_22
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 856
+        width: 66
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 633a79417bd8d9d40800000000000000
+      internalID: 5592782129728037686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_23
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 880
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c170ebb4052870b60800000000000000
+      internalID: 7712276168275003164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_24
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 875
+        width: 16
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dc379a222663fbb0800000000000000
+      internalID: -4903463272346862383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_25
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 887
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0efa1c92032c91460800000000000000
+      internalID: 7213009790325338080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_26
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 883
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9032fe79a4daa26c0800000000000000
+      internalID: -4167327969289755895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_27
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 874
+        width: 23
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c2201b9eb2a7f0f0800000000000000
+      internalID: -1083218245830303040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_28
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 883
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdb11f28ef2015140800000000000000
+      internalID: 4706546377720667099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_29
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 882
+        width: 16
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4135a52a81550240800000000000000
+      internalID: 4757298235165716813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_30
+      rect:
+        serializedVersion: 2
+        x: 475
+        y: 873
+        width: 28
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06bbce5b81853bd90800000000000000
+      internalID: -7083220925769008288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_31
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 875
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 040c13b5208b70650800000000000000
+      internalID: 6199125732358209600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_32
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 873
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ec9acd927e55df00800000000000000
+      internalID: 1140921926974872807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_33
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 874
+        width: 34
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c1ee4384f0e58c90800000000000000
+      internalID: -7168075891110649399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_34
+      rect:
+        serializedVersion: 2
+        x: 1014
+        y: 875
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a420117c8a05c9d70800000000000000
+      internalID: 9051198036932362826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_35
+      rect:
+        serializedVersion: 2
+        x: 1033
+        y: 875
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 432365c56316d1c70800000000000000
+      internalID: 8943411321132954164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_36
+      rect:
+        serializedVersion: 2
+        x: 1225
+        y: 873
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f526d1940c4636710800000000000000
+      internalID: 1685301462589858399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_37
+      rect:
+        serializedVersion: 2
+        x: 1271
+        y: 891
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e6f0ac2e4fc92f90800000000000000
+      internalID: -6977818212970727704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_38
+      rect:
+        serializedVersion: 2
+        x: 1273
+        y: 875
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b95fe62ebc74aa7e0800000000000000
+      internalID: -1753510163904531045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_39
+      rect:
+        serializedVersion: 2
+        x: 1323
+        y: 875
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48889f94eb18e3f70800000000000000
+      internalID: 9168908545657768068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_40
+      rect:
+        serializedVersion: 2
+        x: 1339
+        y: 885
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28087912a7d628f90800000000000000
+      internalID: -6952874503389609854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_41
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 875
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0da6b292c0ec7e680800000000000000
+      internalID: -8725779201381406000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_42
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 869
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b495bf4f3f957970800000000000000
+      internalID: 8752076545133483186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_43
+      rect:
+        serializedVersion: 2
+        x: 915
+        y: 66
+        width: 20
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f359f3358d4c35ac0800000000000000
+      internalID: -3867531221592468161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_44
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 73
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 463a3229882c0e6d0800000000000000
+      internalID: -2963154662986636444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_45
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 47
+        width: 19
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44726cb3ff12588a0800000000000000
+      internalID: -6303594723331922108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_46
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 49
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4108d21b6f92e2810800000000000000
+      internalID: 1742376245350203412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_47
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 55
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc836fdab33830f70800000000000000
+      internalID: 9152303160091883727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_48
+      rect:
+        serializedVersion: 2
+        x: 618
+        y: 47
+        width: 29
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c87e1465f54140d0800000000000000
+      internalID: -3440391720085325628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Radio_Base_49
+      rect:
+        serializedVersion: 2
+        x: 1051
+        y: 53
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e60c9a51152c8a40800000000000000
+      internalID: 5371709212011005673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Radio_Base_0: 2996648472957041561
+      Radio_Base_1: -5095717730773312529
+      Radio_Base_10: 8601721156504543353
+      Radio_Base_11: -4380931222347384511
+      Radio_Base_12: 6293784666910493330
+      Radio_Base_13: -8617938710862835581
+      Radio_Base_14: 173724501211798051
+      Radio_Base_15: 840062698406962036
+      Radio_Base_16: 623025606607377801
+      Radio_Base_17: -6134657149736027749
+      Radio_Base_18: -6524411636274733135
+      Radio_Base_19: -6900411762046922611
+      Radio_Base_2: -2229874313170335533
+      Radio_Base_20: 7945850792184974764
+      Radio_Base_21: -210695723799996054
+      Radio_Base_22: 5592782129728037686
+      Radio_Base_23: 7712276168275003164
+      Radio_Base_24: -4903463272346862383
+      Radio_Base_25: 7213009790325338080
+      Radio_Base_26: -4167327969289755895
+      Radio_Base_27: -1083218245830303040
+      Radio_Base_28: 4706546377720667099
+      Radio_Base_29: 4757298235165716813
+      Radio_Base_3: 462388947189411377
+      Radio_Base_30: -7083220925769008288
+      Radio_Base_31: 6199125732358209600
+      Radio_Base_32: 1140921926974872807
+      Radio_Base_33: -7168075891110649399
+      Radio_Base_34: 9051198036932362826
+      Radio_Base_35: 8943411321132954164
+      Radio_Base_36: 1685301462589858399
+      Radio_Base_37: -6977818212970727704
+      Radio_Base_38: -1753510163904531045
+      Radio_Base_39: 9168908545657768068
+      Radio_Base_4: 6328638085542621459
+      Radio_Base_40: -6952874503389609854
+      Radio_Base_41: -8725779201381406000
+      Radio_Base_42: 8752076545133483186
+      Radio_Base_43: -3867531221592468161
+      Radio_Base_44: -2963154662986636444
+      Radio_Base_45: -6303594723331922108
+      Radio_Base_46: 1742376245350203412
+      Radio_Base_47: 9152303160091883727
+      Radio_Base_48: -3440391720085325628
+      Radio_Base_49: 5371709212011005673
+      Radio_Base_5: -1774801102674804169
+      Radio_Base_6: -6507968641192528251
+      Radio_Base_7: -4041312481095429730
+      Radio_Base_8: 8457277516112898479
+      Radio_Base_9: -8271180835973773229
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -3,7 +3,6 @@ using System.Text;
 using Core;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace RadioSystem
 {
@@ -12,7 +11,12 @@ namespace RadioSystem
         //------------- Refs -------------\\
         [Header("UI")]
         [SerializeField] private GameObject radioLayout;
-        [SerializeField] private Slider frequencySlider;
+        [SerializeField] private RadioKnob frequencyKnob;
+        [Tooltip("Needle on the dial, moves left/right with the frequency.")]
+        [SerializeField] private RectTransform frequencyStick;
+        [Tooltip("Stick anchoredPosition.x at min / max frequency.")]
+        [SerializeField] private float stickMinX = -164f;
+        [SerializeField] private float stickMaxX = 164f;
         [SerializeField] private TextMeshProUGUI frequencyText;
         [SerializeField] private TextMeshProUGUI transcriptText;
 
@@ -30,8 +34,12 @@ namespace RadioSystem
         [SerializeField] private float maxFrequency = 108f;
         [Tooltip("Distance (MHz) at which the signal starts to be heard.")]
         [SerializeField] private float signalRange = 3f;
-        [Tooltip("Distance (MHz) at which the radio locks onto the frequency. Transcript starts after the lock finishes.")]
+        [Tooltip("Distance (MHz) counted as 'on the frequency'. Player must hold it here for lockHoldTime to lock.")]
         [SerializeField] private float lockTolerance = 0.15f;
+        [Tooltip("Seconds the frequency must stay within tolerance before it locks.")]
+        [SerializeField] private float lockHoldTime = 1.2f;
+        [Tooltip("Max signal before locking, so text/voice is never fully clear until locked.")]
+        [SerializeField, Range(0f, 1f)] private float preLockMaxSignal = 0.9f;
         [Tooltip("How fast the signal follows the bar. Higher = snappier.")]
         [SerializeField] private float signalSmoothing = 6f;
         [Tooltip("How fast the slider snaps to the exact frequency once locked.")]
@@ -52,6 +60,7 @@ namespace RadioSystem
         private bool finished;
         private bool locked;           // Correct frequency found, slider can't move anymore.
         private float lockBlend;       // 0..1, fades static out after lock
+        private float holdTimer;       // Time spent within tolerance before locking
 
         private float garbleTimer;
         private readonly StringBuilder builder = new();
@@ -66,7 +75,7 @@ namespace RadioSystem
         //------------- Events Setup -------------\\
         private void OnEnable()
         {
-            if (frequencySlider != null) frequencySlider.onValueChanged.AddListener(OnFrequencyChanged);
+            if (frequencyKnob != null) frequencyKnob.onValueChanged += OnKnobChanged;
             if (CoreEventManager.Instance == null) return;
             CoreEventManager.Instance.onGameStarted += LoadCurrentDay;
             CoreEventManager.Instance.onSkippedDay += LoadCurrentDay;
@@ -74,7 +83,7 @@ namespace RadioSystem
 
         private void OnDisable()
         {
-            if (frequencySlider != null) frequencySlider.onValueChanged.RemoveListener(OnFrequencyChanged);
+            if (frequencyKnob != null) frequencyKnob.onValueChanged -= OnKnobChanged;
             if (CoreEventManager.Instance == null) return;
             CoreEventManager.Instance.onGameStarted -= LoadCurrentDay;
             CoreEventManager.Instance.onSkippedDay -= LoadCurrentDay;
@@ -83,12 +92,6 @@ namespace RadioSystem
         private void Awake()
         {
             if (staticClip == null) staticClip = CreateNoiseClip();
-            if (frequencySlider != null)
-            {
-                frequencySlider.wholeNumbers = false;
-                frequencySlider.minValue = minFrequency;
-                frequencySlider.maxValue = maxFrequency;
-            }
             if (voiceSource != null)
             {
                 voiceLowPass = voiceSource.GetComponent<AudioLowPassFilter>();
@@ -150,19 +153,24 @@ namespace RadioSystem
             signal = 0f;
             locked = false;
             lockBlend = 0f;
-            if (frequencySlider != null) frequencySlider.interactable = true;
+            holdTimer = 0f;
+            if (frequencyKnob != null) frequencyKnob.Interactable = true;
 
-            // Start the bar somewhere away from the answer.
-            if (frequencySlider != null)
+            if (data != null && (data.frequency < minFrequency || data.frequency > maxFrequency))
+                Debug.LogWarning($"[Radio] {data.name} frequency {data.frequency} is outside {minFrequency}-{maxFrequency} MHz, it can't be found.", data);
+
+            // Start the knob somewhere away from the answer.
+            var value = Random.value;
+            if (data != null)
             {
-                var range = maxFrequency - minFrequency;
-                var value = Random.Range(minFrequency, maxFrequency);
-                if (data != null && Mathf.Abs(value - data.frequency) < range * 0.25f)
-                    value = minFrequency + Mathf.Repeat(data.frequency - minFrequency + range * 0.5f, range);
-                frequencySlider.SetValueWithoutNotify(value);
-                OnFrequencyChanged(value);
+                var target = FrequencyToValue(data.frequency);
+                if (Mathf.Abs(value - target) < 0.25f) value = Mathf.Repeat(target + 0.5f, 1f);
             }
+            SetFrequency(ValueToFrequency(value));
         }
+
+        private float ValueToFrequency(float value) => Mathf.Lerp(minFrequency, maxFrequency, value);
+        private float FrequencyToValue(float frequency) => Mathf.InverseLerp(minFrequency, maxFrequency, frequency);
 
         private void Update()
         {
@@ -176,6 +184,12 @@ namespace RadioSystem
                 SnapToFrequency();
                 lockBlend = Mathf.MoveTowards(lockBlend, 1f, staticFadeSpeed * Time.deltaTime);
             }
+            else if (IsTuned)
+            {
+                holdTimer += Time.deltaTime;
+                if (holdTimer >= lockHoldTime) Lock();
+            }
+            else holdTimer = 0f;
 
             AdvanceTranscript();
             UpdateAudio();
@@ -185,9 +199,9 @@ namespace RadioSystem
         private float TargetSignal()
         {
             if (data == null) return 0f;
+            if (locked) return 1f;
             var distance = Mathf.Abs(currentFrequency - data.frequency);
-            if (distance <= lockTolerance) return 1f;
-            return 1f - Mathf.Clamp01((distance - lockTolerance) / (signalRange - lockTolerance));
+            return Mathf.Min(1f - Mathf.Clamp01(distance / signalRange), preLockMaxSignal);
         }
 
         private void AdvanceTranscript()
@@ -215,15 +229,31 @@ namespace RadioSystem
             return Mathf.Max(data.minLineDuration, line.Length * data.secondsPerCharacter);
         }
 
-        private void OnFrequencyChanged(float value)
+        private void OnKnobChanged(float value)
         {
-            SetFrequency(value);
-            if (!locked && IsTuned) Lock();
+            if (locked) return;
+            currentFrequency = ValueToFrequency(value);
+            UpdateFrequencyVisuals(false);
         }
 
-        private void SetFrequency(float value)
+        private void SetFrequency(float frequency)
         {
-            currentFrequency = value;
+            currentFrequency = frequency;
+            UpdateFrequencyVisuals(true);
+        }
+
+        private void UpdateFrequencyVisuals(bool updateKnob)
+        {
+            var value = FrequencyToValue(currentFrequency);
+            if (updateKnob && frequencyKnob != null) frequencyKnob.SetValueWithoutNotify(value);
+
+            if (frequencyStick != null)
+            {
+                var position = frequencyStick.anchoredPosition;
+                position.x = Mathf.Lerp(stickMinX, stickMaxX, value);
+                frequencyStick.anchoredPosition = position;
+            }
+
             if (frequencyText != null) frequencyText.text = $"{currentFrequency:0.0} MHz";
         }
 
@@ -231,14 +261,13 @@ namespace RadioSystem
         {
             locked = true;
             if (IsOpen) UIAudio.Play(UISound.Confirm);
-            if (frequencySlider != null) frequencySlider.interactable = false; // Also cancels the current drag.
+            if (frequencyKnob != null) frequencyKnob.Interactable = false; // Also cancels the current drag.
         }
 
         private void SnapToFrequency()
         {
             var value = Mathf.Lerp(currentFrequency, data.frequency, 1f - Mathf.Exp(-lockSnapSpeed * Time.deltaTime));
             if (Mathf.Abs(value - data.frequency) < 0.001f) value = data.frequency;
-            if (frequencySlider != null) frequencySlider.SetValueWithoutNotify(value);
             SetFrequency(value);
         }
 

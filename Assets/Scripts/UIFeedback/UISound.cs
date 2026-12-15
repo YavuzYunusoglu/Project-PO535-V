@@ -28,6 +28,8 @@ namespace UIFeedback
         ToggleOn,
         ToggleOff,
         Transition,
-        Rustle
+        Rustle,
+        BookMove,
+        PaperMove
     }
 }

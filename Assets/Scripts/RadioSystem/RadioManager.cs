@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UIFeedback;
 using System.Text;
 using Core;
@@ -20,6 +21,12 @@ namespace RadioSystem
         [SerializeField] private TextMeshProUGUI frequencyText;
         [SerializeField] private TextMeshProUGUI transcriptText;
 
+        [Header("Hint")]
+        [Tooltip("Shown after a channel is found while other channels are still undiscovered.")]
+        [SerializeField] private TextMeshProUGUI hintText;
+        [SerializeField, TextArea(1, 3)] private string hintMessage = "Keep turning the dial... there might be other stations out there.";
+        [SerializeField] private float hintFadeSpeed = 2f;
+
         [Header("Audio")]
         [SerializeField] private AudioSource staticSource;
         [SerializeField] private AudioSource voiceSource;
@@ -33,43 +40,69 @@ namespace RadioSystem
         [SerializeField] private float minFrequency = 88f;
         [SerializeField] private float maxFrequency = 108f;
         [Tooltip("Distance (MHz) at which the signal starts to be heard.")]
-        [SerializeField] private float signalRange = 3f;
+        [SerializeField] private float signalRange = 4f;
         [Tooltip("Distance (MHz) counted as 'on the frequency'. Player must hold it here for lockHoldTime to lock.")]
-        [SerializeField] private float lockTolerance = 0.15f;
+        [SerializeField] private float lockTolerance = 0.3f;
         [Tooltip("Seconds the frequency must stay within tolerance before it locks.")]
-        [SerializeField] private float lockHoldTime = 1.2f;
+        [SerializeField] private float lockHoldTime = 0.8f;
         [Tooltip("Max signal before locking, so text/voice is never fully clear until locked.")]
         [SerializeField, Range(0f, 1f)] private float preLockMaxSignal = 0.9f;
         [Tooltip("How fast the signal follows the bar. Higher = snappier.")]
         [SerializeField] private float signalSmoothing = 6f;
         [Tooltip("How fast the slider snaps to the exact frequency once locked.")]
         [SerializeField] private float lockSnapSpeed = 5f;
-        [Tooltip("How fast the static fades out once locked.")]
+        [Tooltip("How fast the static fades out once locked (and back in once unlocked).")]
         [SerializeField] private float staticFadeSpeed = 1.5f;
 
-        [Header("Garble")]
-        [SerializeField] private string garbleChars = "#@%&$*!?/\\|~^=+";
-        [SerializeField] private float garbleRefreshInterval = 0.07f;
+        [Header("Lock Break")]
+        [Tooltip("How far (MHz) the knob must be pulled away from a locked channel to break the lock.")]
+        [SerializeField] private float breakThreshold = 0.6f;
+        [Tooltip("How much of the pull is shown on the needle while still locked (rubber band feel).")]
+        [SerializeField, Range(0f, 1f)] private float pullResistance = 0.35f;
+        [Tooltip("Seconds without input before a pulled (but not broken) knob springs back.")]
+        [SerializeField] private float springBackDelay = 0.3f;
+        [SerializeField] private float springBackSpeed = 8f;
+
+        [Header("Cipher")]
+        [Tooltip("Unclear letters are shown as cipher text. Seconds between cipher key changes.")]
+        [SerializeField] private float cipherRefreshInterval = 0.3f;
+
+        //------------- Types -------------\\
+        private class Channel
+        {
+            public RadioData data;
+            public int lineIndex;
+            public float lineTimer;
+            public bool finished;
+            public bool found;     // Locked at least once
+        }
 
         //------------- State -------------\\
-        private RadioData data;
+        private readonly List<Channel> channels = new();
+        private readonly List<RadioData> loadedRadios = new();
+        private Channel nearest;       // Channel closest to the current frequency
+        private Channel lockedChannel; // null when not locked
+
         private float currentFrequency;
         private float signal;          // Smoothed 0..1
-        private int lineIndex;
-        private float lineTimer;
-        private bool finished;
-        private bool locked;           // Correct frequency found, slider can't move anymore.
-        private float lockBlend;       // 0..1, fades static out after lock
+        private float lockBlend;       // 0..1, fades static out while locked
         private float holdTimer;       // Time spent within tolerance before locking
+        private float snapFrequency;   // Locked: animates to the channel frequency
+        private float pull;            // Locked: how far (MHz) the player turned the knob away
+        private float lastKnobInputTime;
+        private float hintAlpha;
+        private bool hintVisible;
 
-        private float garbleTimer;
+        private float cipherTimer;
+        private int cipherTick;
         private readonly StringBuilder builder = new();
         private AudioLowPassFilter voiceLowPass;
 
         public bool IsOpen => radioLayout != null && radioLayout.activeSelf;
-        public bool IsTuned => data != null && Mathf.Abs(currentFrequency - data.frequency) <= lockTolerance;
+        public bool IsLocked => lockedChannel != null;
+        public bool IsTuned => nearest != null && Distance(nearest) <= lockTolerance;
         // Snapped to the exact frequency and static is gone -> broadcast can play.
-        private bool LockComplete => locked && Mathf.Approximately(currentFrequency, data.frequency) && lockBlend >= 1f;
+        private bool LockComplete => lockedChannel != null && Mathf.Approximately(snapFrequency, lockedChannel.data.frequency) && lockBlend >= 1f;
 
 
         //------------- Events Setup -------------\\
@@ -97,7 +130,12 @@ namespace RadioSystem
                 voiceLowPass = voiceSource.GetComponent<AudioLowPassFilter>();
                 if (voiceLowPass == null) voiceLowPass = voiceSource.gameObject.AddComponent<AudioLowPassFilter>();
             }
-            if (transcriptText != null) transcriptText.richText = false; // Garble chars must not be parsed as tags.
+            if (transcriptText != null) transcriptText.richText = false; // Cipher chars must not be parsed as tags.
+            if (hintText != null)
+            {
+                hintText.text = hintMessage;
+                SetHintAlpha(0f);
+            }
             if (radioLayout != null) radioLayout.SetActive(false);
         }
 
@@ -105,8 +143,8 @@ namespace RadioSystem
         //------------- Core -------------\\
         public void OpenRadio()
         {
-            var dayRadio = GetDayRadio();
-            if (dayRadio != data) Load(dayRadio);
+            var dayRadios = GetDayRadios();
+            if (!SameRadios(dayRadios)) Load(dayRadios);
 
             UIPanelAnimator.ShowPanel(radioLayout);
             StartAudio();
@@ -127,123 +165,221 @@ namespace RadioSystem
 
         private void LoadCurrentDay()
         {
-            // Same broadcast (e.g. listened before the door was clicked) -> keep progress.
-            var dayRadio = GetDayRadio();
-            if (dayRadio == data) return;
+            // Same channels (e.g. listened before the door was clicked) -> keep progress.
+            var dayRadios = GetDayRadios();
+            if (SameRadios(dayRadios)) return;
 
-            Load(dayRadio);
+            Load(dayRadios);
             if (IsOpen) StartAudio();
         }
 
         // Radio can be used before the day starts (currentDay is set on door click), so fall back to the first day.
-        private RadioData GetDayRadio()
+        private List<RadioData> GetDayRadios()
         {
             var dayManager = GameManager.Instance.dayManager;
             var day = dayManager.currentDay;
             if (day == null && dayManager.days.Count > 0) day = dayManager.days[0];
-            return day != null ? day.radioData : null;
+
+            var radios = new List<RadioData>();
+            if (day == null || day.radioChannels == null) return radios;
+            foreach (var radio in day.radioChannels)
+                if (radio != null) radios.Add(radio);
+            return radios;
         }
 
-        private void Load(RadioData radioData)
+        private bool SameRadios(List<RadioData> radios)
         {
-            data = radioData;
-            lineIndex = 0;
-            lineTimer = 0f;
-            finished = data == null || data.lines.Count == 0;
+            if (radios.Count != loadedRadios.Count) return false;
+            for (var i = 0; i < radios.Count; i++)
+                if (radios[i] != loadedRadios[i]) return false;
+            return true;
+        }
+
+        private void Load(List<RadioData> radios)
+        {
+            loadedRadios.Clear();
+            loadedRadios.AddRange(radios);
+            channels.Clear();
+            foreach (var radio in radios)
+            {
+                if (radio.frequency < minFrequency || radio.frequency > maxFrequency)
+                    Debug.LogWarning($"[Radio] {radio.name} frequency {radio.frequency} is outside {minFrequency}-{maxFrequency} MHz, it can't be found.", radio);
+                channels.Add(new Channel { data = radio, finished = radio.lines.Count == 0 });
+            }
+
+            lockedChannel = null;
             signal = 0f;
-            locked = false;
             lockBlend = 0f;
             holdTimer = 0f;
-            if (frequencyKnob != null) frequencyKnob.Interactable = true;
+            pull = 0f;
+            hintVisible = false;
+            hintAlpha = 0f;
+            SetHintAlpha(0f);
 
-            if (data != null && (data.frequency < minFrequency || data.frequency > maxFrequency))
-                Debug.LogWarning($"[Radio] {data.name} frequency {data.frequency} is outside {minFrequency}-{maxFrequency} MHz, it can't be found.", data);
+            SetFrequency(ValueToFrequency(RandomStartValue()));
+            nearest = FindNearest();
+        }
 
-            // Start the knob somewhere away from the answer.
+        // Start the knob somewhere away from every channel.
+        private float RandomStartValue()
+        {
             var value = Random.value;
-            if (data != null)
+            for (var attempt = 0; attempt < 30; attempt++)
             {
-                var target = FrequencyToValue(data.frequency);
-                if (Mathf.Abs(value - target) < 0.25f) value = Mathf.Repeat(target + 0.5f, 1f);
+                var farEnough = true;
+                foreach (var channel in channels)
+                    if (Mathf.Abs(value - FrequencyToValue(channel.data.frequency)) < 0.2f) farEnough = false;
+                if (farEnough) break;
+                value = Random.value;
             }
-            SetFrequency(ValueToFrequency(value));
+            return value;
         }
 
         private float ValueToFrequency(float value) => Mathf.Lerp(minFrequency, maxFrequency, value);
         private float FrequencyToValue(float frequency) => Mathf.InverseLerp(minFrequency, maxFrequency, frequency);
+        private float Distance(Channel channel) => Mathf.Abs(currentFrequency - channel.data.frequency);
+
+        private Channel FindNearest()
+        {
+            Channel best = null;
+            foreach (var channel in channels)
+                if (best == null || Distance(channel) < Distance(best)) best = channel;
+            return best;
+        }
 
         private void Update()
         {
             if (!IsOpen) return;
 
-            var target = TargetSignal();
-            signal = Mathf.Lerp(signal, target, 1f - Mathf.Exp(-signalSmoothing * Time.deltaTime));
+            var wasComplete = LockComplete;
 
-            if (locked)
+            if (lockedChannel != null) UpdateLocked();
+            else
             {
-                SnapToFrequency();
-                lockBlend = Mathf.MoveTowards(lockBlend, 1f, staticFadeSpeed * Time.deltaTime);
+                nearest = FindNearest();
+                if (IsTuned)
+                {
+                    holdTimer += Time.deltaTime;
+                    if (holdTimer >= lockHoldTime) Lock(nearest);
+                }
+                else holdTimer = 0f;
             }
-            else if (IsTuned)
-            {
-                holdTimer += Time.deltaTime;
-                if (holdTimer >= lockHoldTime) Lock();
-            }
-            else holdTimer = 0f;
+
+            lockBlend = Mathf.MoveTowards(lockBlend, lockedChannel != null ? 1f : 0f, staticFadeSpeed * Time.deltaTime);
+            signal = Mathf.Lerp(signal, TargetSignal(), 1f - Mathf.Exp(-signalSmoothing * Time.deltaTime));
+
+            if (!wasComplete && LockComplete) OnChannelFound(lockedChannel);
 
             AdvanceTranscript();
             UpdateAudio();
+            UpdateHint();
             Refresh(false);
         }
 
         private float TargetSignal()
         {
-            if (data == null) return 0f;
-            if (locked) return 1f;
-            var distance = Mathf.Abs(currentFrequency - data.frequency);
-            return Mathf.Min(1f - Mathf.Clamp01(distance / signalRange), preLockMaxSignal);
+            if (nearest == null) return 0f;
+            if (lockedChannel != null) return 1f;
+            return Mathf.Min(1f - Mathf.Clamp01(Distance(nearest) / signalRange), preLockMaxSignal);
         }
 
         private void AdvanceTranscript()
         {
-            if (finished || !LockComplete) return;
+            var channel = lockedChannel;
+            if (channel == null || channel.finished || !LockComplete) return;
 
-            lineTimer += Time.deltaTime;
-            if (lineTimer < LineDuration(data.lines[lineIndex])) return;
+            var lines = channel.data.lines;
+            channel.lineTimer += Time.deltaTime;
+            if (channel.lineTimer < LineDuration(channel.data, lines[channel.lineIndex])) return;
 
-            lineTimer = 0f;
-            lineIndex++;
-            if (lineIndex < data.lines.Count) return;
+            channel.lineTimer = 0f;
+            channel.lineIndex++;
+            if (channel.lineIndex < lines.Count) return;
 
-            if (data.loop) lineIndex = 0;
+            if (channel.data.loop) channel.lineIndex = 0;
             else
             {
-                lineIndex = data.lines.Count - 1;
-                finished = true;
-                if (voiceSource != null) voiceSource.Stop();
+                channel.lineIndex = lines.Count - 1;
+                channel.finished = true;
             }
         }
 
-        private float LineDuration(string line)
+        private static float LineDuration(RadioData radio, string line)
         {
-            return Mathf.Max(data.minLineDuration, line.Length * data.secondsPerCharacter);
+            return Mathf.Max(radio.minLineDuration, line.Length * radio.secondsPerCharacter);
         }
 
+
+        //------------- Knob & Lock -------------\\
         private void OnKnobChanged(float value)
         {
-            if (locked) return;
-            currentFrequency = ValueToFrequency(value);
-            UpdateFrequencyVisuals(false);
+            lastKnobInputTime = Time.time;
+            var knobFrequency = ValueToFrequency(value);
+
+            if (lockedChannel == null)
+            {
+                SetFrequency(knobFrequency, false);
+                return;
+            }
+
+            // Locked: knob follows the hand, needle only follows a bit. Pull far enough -> lock breaks.
+            pull = knobFrequency - snapFrequency;
+            if (Mathf.Abs(pull) >= breakThreshold) Unlock(knobFrequency);
+            else SetFrequency(snapFrequency + pull * pullResistance, false);
         }
 
-        private void SetFrequency(float frequency)
+        private void UpdateLocked()
+        {
+            var target = lockedChannel.data.frequency;
+            snapFrequency = Mathf.Lerp(snapFrequency, target, 1f - Mathf.Exp(-lockSnapSpeed * Time.deltaTime));
+            if (Mathf.Abs(snapFrequency - target) < 0.001f) snapFrequency = target;
+
+            // Released without breaking the lock -> spring back onto the channel.
+            var idle = frequencyKnob == null || (!frequencyKnob.IsDragging && Time.time - lastKnobInputTime > springBackDelay);
+            if (idle)
+            {
+                pull = Mathf.Lerp(pull, 0f, 1f - Mathf.Exp(-springBackSpeed * Time.deltaTime));
+                if (Mathf.Abs(pull) < 0.001f) pull = 0f;
+            }
+
+            if (frequencyKnob != null) frequencyKnob.SetValueWithoutNotify(FrequencyToValue(snapFrequency + pull));
+            SetFrequency(snapFrequency + pull * pullResistance, false);
+        }
+
+        private void Lock(Channel channel)
+        {
+            lockedChannel = channel;
+            nearest = channel;
+            snapFrequency = currentFrequency;
+            pull = 0f;
+            holdTimer = 0f;
+            if (IsOpen) UIAudio.Play(UISound.Confirm);
+            PlayChannelVoice(channel);
+        }
+
+        private void Unlock(float knobFrequency)
+        {
+            lockedChannel = null;
+            pull = 0f;
+            holdTimer = 0f;
+            SetFrequency(knobFrequency, false);
+            nearest = FindNearest();
+            if (IsOpen) UIAudio.Play(UISound.ClickSoft);
+        }
+
+        private void OnChannelFound(Channel channel)
+        {
+            if (channel.found) return;
+            channel.found = true;
+
+            // Let the player know there is more to find.
+            var undiscovered = channels.Exists(c => !c.found);
+            hintVisible = undiscovered;
+        }
+
+        private void SetFrequency(float frequency, bool updateKnob = true)
         {
             currentFrequency = frequency;
-            UpdateFrequencyVisuals(true);
-        }
-
-        private void UpdateFrequencyVisuals(bool updateKnob)
-        {
             var value = FrequencyToValue(currentFrequency);
             if (updateKnob && frequencyKnob != null) frequencyKnob.SetValueWithoutNotify(value);
 
@@ -257,18 +393,24 @@ namespace RadioSystem
             if (frequencyText != null) frequencyText.text = $"{currentFrequency:0.0} MHz";
         }
 
-        private void Lock()
+
+        //------------- Hint -------------\\
+        private void UpdateHint()
         {
-            locked = true;
-            if (IsOpen) UIAudio.Play(UISound.Confirm);
-            if (frequencyKnob != null) frequencyKnob.Interactable = false; // Also cancels the current drag.
+            if (hintText == null) return;
+            // Hide once every channel is found.
+            if (hintVisible && !channels.Exists(c => !c.found)) hintVisible = false;
+
+            hintAlpha = Mathf.MoveTowards(hintAlpha, hintVisible ? 1f : 0f, hintFadeSpeed * Time.deltaTime);
+            SetHintAlpha(hintAlpha);
         }
 
-        private void SnapToFrequency()
+        private void SetHintAlpha(float alpha)
         {
-            var value = Mathf.Lerp(currentFrequency, data.frequency, 1f - Mathf.Exp(-lockSnapSpeed * Time.deltaTime));
-            if (Mathf.Abs(value - data.frequency) < 0.001f) value = data.frequency;
-            SetFrequency(value);
+            if (hintText == null) return;
+            var color = hintText.color;
+            color.a = alpha;
+            hintText.color = color;
         }
 
 
@@ -277,21 +419,29 @@ namespace RadioSystem
         {
             if (transcriptText == null) return;
 
-            garbleTimer -= Time.deltaTime;
-            if (!force && garbleTimer > 0f) return;
-            garbleTimer = garbleRefreshInterval;
+            cipherTimer -= Time.deltaTime;
+            if (cipherTimer <= 0f)
+            {
+                cipherTimer = cipherRefreshInterval;
+                cipherTick++;
+            }
 
-            if (data == null || data.lines.Count == 0)
+            if (nearest == null || nearest.data.lines.Count == 0)
             {
                 transcriptText.text = string.Empty;
                 return;
             }
 
-            transcriptText.text = Garble(data.lines[lineIndex], signal, lineIndex);
+            var channel = lockedChannel ?? nearest;
+            transcriptText.text = Encrypt(channel.data.lines[channel.lineIndex], signal, channel.lineIndex, cipherTick);
         }
 
+        private const string LowerAlphabet = "abcçdefgğhıijklmnoöpqrsştuüvwxyz";
+        private const string UpperAlphabet = "ABCÇDEFGĞHIİJKLMNOÖPQRSŞTUÜVWXYZ";
+
         // Each char gets a fixed reveal threshold, so letters appear one by one as the signal gets clearer.
-        private string Garble(string line, float clarity, int seed)
+        // Unclear letters are shifted with a short rolling key (Vigenere style), so they read like cipher text.
+        private string Encrypt(string line, float clarity, int seed, int tick)
         {
             if (clarity >= 0.999f) return line;
 
@@ -299,21 +449,42 @@ namespace RadioSystem
             for (var i = 0; i < line.Length; i++)
             {
                 var c = line[i];
-                if (char.IsWhiteSpace(c) || Threshold(i, seed) < clarity) builder.Append(c);
-                else builder.Append(garbleChars[Random.Range(0, garbleChars.Length)]);
+                if (Threshold(i, seed) < clarity) builder.Append(c);
+                else builder.Append(Shift(c, KeyShift(i % 4, seed, tick)));
             }
             return builder.ToString();
         }
 
+        private static int KeyShift(int keyIndex, int seed, int tick)
+        {
+            var h = Hash((uint)(keyIndex * 2654435761u) ^ (uint)(seed * 40503 + tick * 9973));
+            return 1 + (int)(h % (LowerAlphabet.Length - 1)); // Never 0, a letter never maps to itself.
+        }
+
+        private static char Shift(char c, int shift)
+        {
+            var index = LowerAlphabet.IndexOf(c);
+            if (index >= 0) return LowerAlphabet[(index + shift) % LowerAlphabet.Length];
+            index = UpperAlphabet.IndexOf(c);
+            if (index >= 0) return UpperAlphabet[(index + shift) % UpperAlphabet.Length];
+            if (char.IsDigit(c)) return (char)('0' + (c - '0' + shift) % 10);
+            return c; // Spaces and punctuation stay, keeps the sentence shape.
+        }
+
         private static float Threshold(int index, int seed)
+        {
+            var h = Hash((uint)(index * 73856093) ^ (uint)(seed * 19349663 + 83492791));
+            return (h & 0xFFFF) / 65535f * 0.98f; // Keep below 1 so full signal always reveals everything.
+        }
+
+        private static uint Hash(uint h)
         {
             unchecked
             {
-                var h = (uint)(index * 73856093) ^ (uint)(seed * 19349663 + 83492791);
                 h ^= h >> 13;
                 h *= 0x5bd1e995;
                 h ^= h >> 15;
-                return (h & 0xFFFF) / 65535f * 0.98f; // Keep below 1 so full signal always reveals everything.
+                return h;
             }
         }
 
@@ -330,10 +501,20 @@ namespace RadioSystem
 
             if (voiceSource == null) return;
             voiceSource.Stop();
-            voiceSource.clip = data != null ? data.mumble : null;
-            voiceSource.loop = true;
-            if (voiceSource.clip != null && !finished) voiceSource.Play();
+            voiceSource.clip = null;
+            PlayChannelVoice(nearest);
             UpdateAudio();
+        }
+
+        private void PlayChannelVoice(Channel channel)
+        {
+            if (voiceSource == null || channel == null) return;
+            var clip = channel.data.mumble;
+            if (voiceSource.clip == clip && voiceSource.isPlaying) return;
+
+            voiceSource.clip = clip;
+            voiceSource.loop = true;
+            if (clip != null && IsOpen) voiceSource.Play();
         }
 
         private void StopAudio()
@@ -344,16 +525,25 @@ namespace RadioSystem
 
         private void UpdateAudio()
         {
+            if (lockedChannel == null) PlayChannelVoice(nearest);
+
             // Smoothstep for a soft "catch" when getting close.
             var s = signal * signal * (3f - 2f * signal);
+            // Pulling a locked knob brings some static back, so the player feels it can be broken.
+            var pullAmount = lockedChannel != null ? Mathf.Clamp01(Mathf.Abs(pull) / breakThreshold) : 0f;
 
             if (staticSource != null)
-                staticSource.volume = Mathf.Lerp(Mathf.Lerp(staticMaxVolume, staticMinVolume, s), 0f, lockBlend);
+            {
+                var baseVolume = Mathf.Lerp(Mathf.Lerp(staticMaxVolume, staticMinVolume, s), 0f, lockBlend);
+                staticSource.volume = Mathf.Max(baseVolume, pullAmount * staticMaxVolume * 0.5f);
+            }
 
             if (voiceSource != null)
             {
-                voiceSource.volume = voiceMaxVolume * s;
-                if (voiceLowPass != null) voiceLowPass.cutoffFrequency = Mathf.Lerp(600f, 22000f, s * s);
+                var channel = lockedChannel ?? nearest;
+                var silent = channel == null || channel.finished;
+                voiceSource.volume = silent ? 0f : voiceMaxVolume * s * (1f - pullAmount * 0.5f);
+                if (voiceLowPass != null) voiceLowPass.cutoffFrequency = Mathf.Lerp(600f, 22000f, s * s * (1f - pullAmount * 0.6f));
             }
         }
 

@@ -12,6 +12,7 @@ namespace Day
         public int dayNumber;
         public List<Rule> rules;
         public DayResults results;
-        public RadioData radioData;
+        [Tooltip("Radio channels of the day (e.g. government + pirate). Each must have a different frequency.")]
+        public List<RadioData> radioChannels = new();
     }
 }

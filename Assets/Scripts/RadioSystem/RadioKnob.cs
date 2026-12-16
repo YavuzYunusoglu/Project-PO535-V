@@ -6,7 +6,7 @@ using UnityEngine.EventSystems;
 namespace RadioSystem
 {
     // Rotary knob: drag around it (or scroll) to turn. Exactly one full turn (0..maxAngle) maps to Value 0..1.
-    public class RadioKnob : MonoBehaviour, IInitializePotentialDragHandler, IPointerDownHandler, IDragHandler, IEndDragHandler, IScrollHandler
+    public class RadioKnob : MonoBehaviour, IInitializePotentialDragHandler, IPointerDownHandler, IPointerUpHandler, IDragHandler, IEndDragHandler, IScrollHandler
     {
         //------------- Settings -------------\\
         [Tooltip("Total rotation range in degrees. 360 = exactly one full turn.")]
@@ -38,6 +38,7 @@ namespace RadioSystem
 
         public float Value => maxAngle > 0f ? angle / maxAngle : 0f;
         public float Angle => angle;
+        public bool IsDragging => dragging;
 
         public bool Interactable
         {
@@ -131,6 +132,11 @@ namespace RadioSystem
             var delta = Mathf.DeltaAngle(lastPointerAngle, pointerAngle);
             lastPointerAngle = pointerAngle;
             Turn(clockwise ? -delta : delta);
+        }
+
+        public void OnPointerUp(PointerEventData eventData)
+        {
+            dragging = false;
         }
 
         public void OnEndDrag(PointerEventData eventData)

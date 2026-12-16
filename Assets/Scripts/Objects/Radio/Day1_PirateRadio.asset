@@ -15,11 +15,10 @@ MonoBehaviour:
   channelType: 1
   frequency: 91.7
   lines:
-  - "Bu yay\u0131n\u0131 dinliyorsan\u0131z h\xE2l\xE2 \xF6zg\xFCrs\xFCn\xFCz demektir."
-  - "H\xFCk\xFCmet size her \u015Feyi anlatm\u0131yor. Karantina listeleri \xE7oktan
-    haz\u0131rland\u0131."
-  - "G\xF6z k\u0131zar\u0131kl\u0131\u011F\u0131 tek ba\u015F\u0131na hi\xE7bir \u015Fey
-    kan\u0131tlamaz. Kimseyi s\u0131rf g\xF6z\xFC y\xFCz\xFCnden ele vermeyin."
+  - If you can hear this broadcast, you are still free.
+  - The government isn't telling you everything. The quarantine lists have already
+    been drawn up.
+  - Red eyes alone prove nothing. Don't turn anyone in just because of their eyes.
   secondsPerCharacter: 0.06
   minLineDuration: 2
   loop: 1

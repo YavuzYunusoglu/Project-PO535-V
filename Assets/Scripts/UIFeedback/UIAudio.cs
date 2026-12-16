@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using GameOptions;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -122,7 +123,7 @@ namespace UIFeedback
             nextVoice = (nextVoice + 1) % voicePool.Length;
 
             var finalPitch = pitch * (1f + Random.Range(-entry.pitchVariation, entry.pitchVariation));
-            voice.volume = entry.volume * volumeScale * masterVolume;
+            voice.volume = entry.volume * volumeScale * masterVolume * GameSettings.UIVolume;
             voice.source.Stop();
             voice.source.clip = clip;
             voice.source.pitch = finalPitch;

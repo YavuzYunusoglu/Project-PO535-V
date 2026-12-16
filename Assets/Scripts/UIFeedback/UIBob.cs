@@ -1,3 +1,4 @@
+using GameOptions;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -40,6 +41,13 @@ namespace UIFeedback
 
         private void Update()
         {
+            if (GameSettings.ReduceMotion)
+            {
+                rectTransform.anchoredPosition = basePosition;
+                if (graphic != null) graphic.canvasRenderer.SetAlpha(1f);
+                return;
+            }
+
             time += UITween.DeltaTime;
             var wave = Mathf.Sin(time * speed);
             rectTransform.anchoredPosition = basePosition + amplitude * wave;

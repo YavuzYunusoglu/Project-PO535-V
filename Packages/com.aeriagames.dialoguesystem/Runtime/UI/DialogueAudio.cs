@@ -5,6 +5,9 @@ namespace DialogueSystem
     // Plays typing blips and voice over clips.
     public class DialogueAudio : MonoBehaviour
     {
+        // Game side volume (e.g. an effects slider), multiplies blip and voice volumes.
+        public static float VolumeScale = 1f;
+
         [SerializeField]
         private AudioSource blipSource;
         [SerializeField]
@@ -36,7 +39,7 @@ namespace DialogueSystem
 
             var basePitch = line.speaker != null ? line.speaker.blipPitch : 1f;
             blipSource.pitch = basePitch + Random.Range(settings.blipPitchVariation.x, settings.blipPitchVariation.y);
-            blipSource.PlayOneShot(clip, settings.blipVolume);
+            blipSource.PlayOneShot(clip, settings.blipVolume * VolumeScale);
         }
 
         public void PlayVoice(DialogueLine line, DialogueSettings settings)
@@ -44,7 +47,7 @@ namespace DialogueSystem
             voiceSource.Stop();
             if (!settings.useVoiceClips || line.voiceClip == null) return;
             voiceSource.clip = line.voiceClip;
-            voiceSource.volume = settings.voiceVolume;
+            voiceSource.volume = settings.voiceVolume * VolumeScale;
             voiceSource.Play();
         }
 

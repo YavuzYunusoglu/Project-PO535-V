@@ -71,8 +71,15 @@ namespace DialogueSystem
         private InputActionReference advanceAction;
 #endif
 
+        // Game side options (e.g. a settings menu). Auto advance moves on after a finished line, input lock ignores keys.
+        public static bool AutoAdvance;
+        public static float AutoAdvanceDelay = 1.2f;
+        public static float AutoAdvancePerCharacter = 0.03f;
+        public static bool InputLocked;
+
         private DialogueRunner runner;
         private DialogueLine currentLine;
+        private float autoAdvanceTimer;
         private readonly List<ChoiceButton> spawnedChoices = new();
 
         private DialogueSettings Settings => runner != null ? runner.Settings : DialogueSettings.Default;
@@ -126,6 +133,7 @@ namespace DialogueSystem
         {
             var settings = Settings;
             currentLine = line;
+            autoAdvanceTimer = 0f;
             ClearChoices();
             if (answersLeftText != null) answersLeftText.gameObject.SetActive(false);
             if (continueIndicator != null) continueIndicator.SetActive(false);
@@ -248,6 +256,8 @@ namespace DialogueSystem
         private void Update()
         {
             if (runner == null || !runner.IsRunning) return;
+            UpdateAutoAdvance();
+            if (InputLocked) return;
 #if DIALOGUE_INPUT_SYSTEM
             var keyboard = Keyboard.current;
             var advance = advanceAction != null && advanceAction.action != null
@@ -300,6 +310,19 @@ namespace DialogueSystem
         }
 
         //------------- Helpers -------------\\
+        // Scaled time, so a paused game (timeScale 0) doesn't skip lines.
+        private void UpdateAutoAdvance()
+        {
+            if (!AutoAdvance || currentLine == null || runner.Processor.State != DialogueState.ShowingLine) return;
+            if ((typewriter != null && typewriter.IsTyping) || (history != null && history.IsOpen)) return;
+
+            autoAdvanceTimer += Time.deltaTime;
+            var text = currentLine.text ?? string.Empty;
+            if (autoAdvanceTimer < AutoAdvanceDelay + text.Length * AutoAdvancePerCharacter) return;
+            autoAdvanceTimer = 0f;
+            runner.Advance();
+        }
+
         private void HandleCharacterRevealed(char character, int revealedCount)
         {
             if (dialogueAudio != null && currentLine != null)

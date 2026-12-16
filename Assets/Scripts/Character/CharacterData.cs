@@ -15,7 +15,46 @@ namespace Character
         public GameObject prefab;
         public bool isDiseased;
 
+        [Header("Case History - Profile")]
+        [Tooltip("Photo in the case history. Empty uses the prefab's image.")]
+        public Sprite portrait;
+        public int age;
+        [Tooltip("Kilograms.")]
+        public int weight;
+        [Tooltip("Centimeters.")]
+        public int height;
+        public string occupation;
 
+        [Header("Case History - Medical Record")]
+        public string chronicIllness = "None";
+        public string allergies = "None";
+        public string sleepPattern = "Normal";
+        public string regularMedication = "None";
+        public string recentMedication = "None";
+        public string pastSurgeries = "None";
+        public string heartCondition = "None";
+        [Tooltip("Medication / substance use. Leave empty to hide.")]
+        public string substanceUse;
+
+        [Header("Case History - Background")]
+        public string family;
+        public string financialStatus;
+
+        [Header("Designer Notes (not shown in Case History)")]
+        public string speechStyle;
+        public string symptoms;
+
+        public string FullName => string.IsNullOrEmpty(surname) ? charName : $"{charName} {surname}";
+
+        public Sprite Portrait
+        {
+            get
+            {
+                if (portrait != null || prefab == null) return portrait;
+                var image = prefab.GetComponentInChildren<UnityEngine.UI.Image>(true);
+                return image != null ? image.sprite : null;
+            }
+        }
 
         public List<ObservableResult> observableResults = new();
         public List<ValuableResult> valuableResults = new();

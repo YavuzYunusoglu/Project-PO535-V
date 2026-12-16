@@ -16,6 +16,8 @@ namespace Core
         //------------- Observable Refs -------------\\
         [Header("Observable UI Referances")]
         [SerializeField]
+        private GameObject observablePanel;
+        [SerializeField]
         private Image observableImage;
         
         //------------- Valuable Refs -------------\\
@@ -36,7 +38,7 @@ namespace Core
         //------------- Character Refs -------------\\
         [Header("CharacterInfo UI Referances")] 
         [SerializeField]
-        private TextMeshProUGUI characterInfo;
+        private CaseHistoryView caseHistoryView;
         [SerializeField]
         private PopupDocument caseHistory;
         [SerializeField]
@@ -98,10 +100,7 @@ namespace Core
         public void ShowCharacterInformations()
         {
             var cc = GameManager.Instance.characterManager.currentCharacter;
-            characterInfo.text =
-                $"Name: {cc.charName}" +
-                $"\n\nSurname: {cc.surname}" +
-                $"\n\nGender: {cc.gender}";
+            if (caseHistoryView != null) caseHistoryView.Show(cc);
             if (caseHistory != null) caseHistory.Nudge(caseHistoryNudgeDelay);
         }
         
@@ -118,8 +117,11 @@ namespace Core
         
         public void OnObservableTestRequested(ObservableResult result)
         {
-            UIPanelAnimator.ShowPanel(observableImage.gameObject);
             observableImage.sprite = result.result;
+            // The frame, mask and image animate as one group; the image itself stays active.
+            observableImage.gameObject.SetActive(true);
+            UIPanelAnimator.ShowPanel(observablePanel != null ? observablePanel : observableImage.gameObject);
+            if (caseHistoryView != null) caseHistoryView.AddFinding(result.def.testName, "Inspected");
         }
         
         public void OnValuableTestRequested(ValuableResult result)
@@ -127,6 +129,7 @@ namespace Core
             UIPanelAnimator.ShowPanel(valuablePanel);
             valuableHeader.text = result.def.testName;
             valuableDescription.text = result.result;
+            if (caseHistoryView != null) caseHistoryView.AddFinding(result.def.testName, result.result);
         }
         
 
@@ -138,7 +141,7 @@ namespace Core
         
         public void OnCloseObservableTestRequested()
         {
-            UIPanelAnimator.HidePanel(observableImage.gameObject);
+            UIPanelAnimator.HidePanel(observablePanel != null ? observablePanel : observableImage.gameObject);
         }
     }
 }

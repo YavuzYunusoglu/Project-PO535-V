@@ -1,5 +1,6 @@
 using System;
 using UIFeedback;
+using GameOptions;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -72,10 +73,11 @@ namespace Book
 
             rectTransform.anchoredPosition = Vector2.SmoothDamp(rectTransform.anchoredPosition, targetPosition, ref velocity, followSmoothTime, Mathf.Infinity, deltaTime);
 
-            var scale = isHeld ? holdScale : isHovered ? hoverScale : 1f;
+            var reduceMotion = GameSettings.ReduceMotion;
+            var scale = reduceMotion ? 1f : isHeld ? holdScale : isHovered ? hoverScale : 1f;
             rectTransform.localScale = Vector3.Lerp(rectTransform.localScale, Vector3.one * scale, Damp(scaleSpeed, deltaTime));
 
-            var tilt = Mathf.Clamp(-velocity.x * tiltPerSpeed, -maxTilt, maxTilt);
+            var tilt = reduceMotion ? 0f : Mathf.Clamp(-velocity.x * tiltPerSpeed, -maxTilt, maxTilt);
             var angle = Mathf.LerpAngle(rectTransform.localEulerAngles.z, tilt, Damp(tiltSpeed, deltaTime));
             rectTransform.localEulerAngles = new Vector3(0f, 0f, angle);
         }

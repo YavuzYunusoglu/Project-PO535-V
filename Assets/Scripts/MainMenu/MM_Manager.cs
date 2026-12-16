@@ -4,19 +4,20 @@ using UnityEngine.SceneManagement;
 
 public class MM_Manager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
     public void PlayButtonRequested()
     {
         UIScreenFader.Out(() => SceneManager.LoadScene(1), UISound.Start);
     }
-    // Update is called once per frame
-    void Update()
+
+    public void ExitButtonRequested()
     {
-        
+        UIScreenFader.Out(() =>
+        {
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
+        });
     }
 }

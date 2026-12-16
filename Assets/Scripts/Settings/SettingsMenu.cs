@@ -1,0 +1,222 @@
+using System.Collections.Generic;
+using Book;
+using DialogueSystem;
+using TMPro;
+using UIFeedback;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+
+namespace GameOptions
+{
+    // Settings window. Controls call the public Set... methods from their inspector events (OnValueChanged),
+    // so the wiring can be changed by hand. This script only fills the controls and handles open / close.
+    public class SettingsMenu : MonoBehaviour
+    {
+        //------------- Refs -------------\\
+        [Tooltip("Shown / hidden object. Keep it inactive in the scene.")]
+        [SerializeField]
+        private GameObject window;
+
+        [Header("Sounds")]
+        [SerializeField]
+        private Slider uiVolumeSlider;
+        [SerializeField]
+        private Slider effectVolumeSlider;
+        [SerializeField]
+        private Slider musicVolumeSlider;
+
+        [Header("Graphics")]
+        [SerializeField]
+        private TMP_Dropdown resolutionDropdown;
+        [SerializeField]
+        private TMP_Dropdown fpsDropdown;
+        [Tooltip("FPS limit options. 0 = unlimited.")]
+        [SerializeField]
+        private List<int> fpsOptions = new List<int> { 30, 60, 120, 144, 165, 240, 300, 0 };
+        [SerializeField]
+        private Toggle vSyncToggle;
+
+        [Header("Gameplay & Accessibility")]
+        [SerializeField]
+        private Toggle autoSkipDialoguesToggle;
+        [SerializeField]
+        private Toggle reduceMotionToggle;
+
+        [Header("Behaviour")]
+        [SerializeField]
+        private bool toggleWithEscape = true;
+        [Tooltip("Stops game time while open.")]
+        [SerializeField]
+        private bool pauseGame = true;
+        [SerializeField]
+        private UISound openSound = UISound.None;
+
+        public static bool IsOpen { get; private set; }
+        // Also true on the frame it closed, so the same Esc press doesn't reach other UI.
+        public static bool BlocksInput => IsOpen || closedFrame == Time.frameCount;
+
+        private static int closedFrame = -1;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            IsOpen = false;
+            closedFrame = -1;
+        }
+
+        private readonly List<Vector2Int> resolutions = new List<Vector2Int>();
+        private float previousTimeScale = 1f;
+        private bool paused;
+
+        //------------- Setup -------------\\
+        private void Awake()
+        {
+            if (window != null) window.SetActive(false);
+            BuildResolutionOptions();
+            BuildFpsOptions();
+        }
+
+        private void OnDisable()
+        {
+            if (IsOpen) SetOpenState(false);
+        }
+
+        private void Update()
+        {
+            if (!toggleWithEscape || Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame) return;
+            if (IsOpen) Close();
+            // Esc closes an open document or window (credits) first.
+            else if (!PopupDocument.AnyOpen && !PopupDocument.ClosedThisFrame && !UIModalWindow.BlocksEscape) Open();
+        }
+
+        //------------- Open / Close -------------\\
+        public void Open()
+        {
+            if (window == null || IsOpen) return;
+            RefreshControls();
+            SetOpenState(true);
+            UIAudio.Play(openSound);
+            UIPanelAnimator.ShowPanel(window);
+        }
+
+        public void Close()
+        {
+            if (window == null || !IsOpen) return;
+            GameSettings.Save();
+            SetOpenState(false);
+            UIPanelAnimator.HidePanel(window);
+        }
+
+        public void Toggle()
+        {
+            if (IsOpen) Close();
+            else Open();
+        }
+
+        private void SetOpenState(bool open)
+        {
+            IsOpen = open;
+            if (!open) closedFrame = Time.frameCount;
+            DialogueView.InputLocked = open;
+
+            if (!pauseGame) return;
+            if (open && !paused)
+            {
+                previousTimeScale = Time.timeScale;
+                Time.timeScale = 0f;
+                paused = true;
+            }
+            else if (!open && paused)
+            {
+                Time.timeScale = previousTimeScale;
+                paused = false;
+            }
+        }
+
+        //------------- Event Targets -------------\\
+        public void SetUIVolume(float value) => GameSettings.SetUIVolume(value);
+        public void SetEffectVolume(float value) => GameSettings.SetEffectVolume(value);
+        public void SetMusicVolume(float value) => GameSettings.SetMusicVolume(value);
+
+        public void SetResolution(int index)
+        {
+            if (index < 0 || index >= resolutions.Count) return;
+            GameSettings.SetResolution(resolutions[index].x, resolutions[index].y);
+        }
+
+        public void SetFpsLimit(int index)
+        {
+            if (index < 0 || index >= fpsOptions.Count) return;
+            GameSettings.SetFpsLimit(fpsOptions[index]);
+        }
+
+        public void SetVSync(bool on)
+        {
+            GameSettings.SetVSync(on);
+            RefreshFpsDropdown();
+        }
+
+        public void SetAutoSkipDialogues(bool on) => GameSettings.SetAutoSkipDialogues(on);
+        public void SetReduceMotion(bool on) => GameSettings.SetReduceMotion(on);
+
+        //------------- Controls -------------\\
+        // Shows saved values without firing the events.
+        private void RefreshControls()
+        {
+            if (uiVolumeSlider != null) uiVolumeSlider.SetValueWithoutNotify(GameSettings.UIVolume);
+            if (effectVolumeSlider != null) effectVolumeSlider.SetValueWithoutNotify(GameSettings.EffectVolume);
+            if (musicVolumeSlider != null) musicVolumeSlider.SetValueWithoutNotify(GameSettings.MusicVolume);
+
+            if (resolutionDropdown != null)
+            {
+                var index = resolutions.IndexOf(new Vector2Int(GameSettings.ResolutionWidth, GameSettings.ResolutionHeight));
+                resolutionDropdown.SetValueWithoutNotify(index >= 0 ? index : resolutions.Count - 1);
+            }
+
+            RefreshFpsDropdown();
+
+            if (vSyncToggle != null) vSyncToggle.SetIsOnWithoutNotify(GameSettings.VSync);
+            if (autoSkipDialoguesToggle != null) autoSkipDialoguesToggle.SetIsOnWithoutNotify(GameSettings.AutoSkipDialogues);
+            if (reduceMotionToggle != null) reduceMotionToggle.SetIsOnWithoutNotify(GameSettings.ReduceMotion);
+        }
+
+        // VSync locks the frame rate to the screen, so the box shows the refresh rate instead of the saved limit.
+        private void RefreshFpsDropdown()
+        {
+            if (fpsDropdown == null) return;
+            var index = fpsOptions.IndexOf(GameSettings.FpsLimit);
+            fpsDropdown.SetValueWithoutNotify(index >= 0 ? index : fpsOptions.Count - 1);
+            fpsDropdown.RefreshShownValue(); // Same value skips the refresh, this brings the option text back after VSync.
+            fpsDropdown.interactable = !GameSettings.VSync;
+            if (GameSettings.VSync && fpsDropdown.captionText != null)
+                fpsDropdown.captionText.text = Mathf.RoundToInt((float)Screen.currentResolution.refreshRateRatio.value).ToString();
+        }
+
+        private void BuildResolutionOptions()
+        {
+            resolutions.Clear();
+            foreach (var resolution in Screen.resolutions)
+            {
+                var size = new Vector2Int(resolution.width, resolution.height);
+                if (!resolutions.Contains(size)) resolutions.Add(size); // Same size with other refresh rates.
+            }
+            if (resolutions.Count == 0) resolutions.Add(new Vector2Int(Screen.width, Screen.height));
+
+            if (resolutionDropdown == null) return;
+            var options = new List<string>();
+            foreach (var size in resolutions) options.Add($"{size.x}x{size.y}");
+            resolutionDropdown.ClearOptions();
+            resolutionDropdown.AddOptions(options);
+        }
+
+        private void BuildFpsOptions()
+        {
+            if (fpsDropdown == null) return;
+            var options = new List<string>();
+            foreach (var fps in fpsOptions) options.Add(fps > 0 ? fps.ToString() : "UNLIMITED");
+            fpsDropdown.ClearOptions();
+            fpsDropdown.AddOptions(options);
+        }
+    }
+}

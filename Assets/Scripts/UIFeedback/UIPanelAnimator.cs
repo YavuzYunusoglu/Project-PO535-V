@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using DialogueSystem;
+using GameOptions;
 using UnityEngine;
 
 namespace UIFeedback
@@ -234,6 +235,7 @@ namespace UIFeedback
 
         private void Apply(float alpha, float motion)
         {
+            if (GameSettings.ReduceMotion) motion = 1f; // Fade only.
             canvasGroup.alpha = alpha;
             rectTransform.localScale = baseScale * Mathf.LerpUnclamped(fromScale, 1f, motion);
             rectTransform.anchoredPosition = basePosition + fromOffset * (1f - motion);
@@ -247,7 +249,7 @@ namespace UIFeedback
                 if (child.rect == null) continue;
                 var progress = Mathf.Clamp01((time - childStartDelay - i * childDelay) / childDuration);
                 child.group.alpha = UITween.OutCubic(progress);
-                child.rect.anchoredPosition = child.basePosition + childOffset * (1f - UITween.OutBack(progress));
+                child.rect.anchoredPosition = GameSettings.ReduceMotion ? child.basePosition : child.basePosition + childOffset * (1f - UITween.OutBack(progress));
             }
         }
     }

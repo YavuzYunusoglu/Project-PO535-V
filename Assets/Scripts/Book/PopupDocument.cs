@@ -1,4 +1,5 @@
 using System.Collections;
+using GameOptions;
 using TMPro;
 using UIFeedback;
 using UnityEngine;
@@ -63,6 +64,20 @@ namespace Book
         private float progress;
         private bool isOpen;
 
+        private static int openCount;
+        private static int closedFrame = -1;
+
+        // Lets other Esc users (settings menu) wait until documents are closed.
+        public static bool AnyOpen => openCount > 0;
+        public static bool ClosedThisFrame => closedFrame == Time.frameCount;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            openCount = 0;
+            closedFrame = -1;
+        }
+
         //------------- Setup -------------\\
         private void Awake()
         {
@@ -86,12 +101,13 @@ namespace Book
             icon.onClick.RemoveListener(Toggle);
             openView.onClicked -= Close;
             openView.onPressed -= BringToFront;
+            if (isOpen) openCount--;
         }
 
         private void Update()
         {
             var keyboard = Keyboard.current;
-            if (keyboard == null) return;
+            if (keyboard == null || SettingsMenu.BlocksInput) return;
 
             if (isOpen && keyboard.escapeKey.wasPressedThisFrame)
                 Close();
@@ -112,6 +128,7 @@ namespace Book
         {
             if (isOpen) return;
             isOpen = true;
+            openCount++;
             closeAngle = 0f;
             BringToFront();
             UIAudio.Play(openSound);
@@ -122,6 +139,8 @@ namespace Book
         {
             if (!isOpen) return;
             isOpen = false;
+            openCount--;
+            closedFrame = Time.frameCount;
             if (progress >= 1f)
             {
                 openPosition = openRect.localPosition;
@@ -145,7 +164,7 @@ namespace Book
                 yield return new WaitForSecondsRealtime(delay);
 
             UIAudio.Play(nudgeSound);
-            if (isOpen)
+            if (isOpen || GameSettings.ReduceMotion) // Reduce motion: sound only, no shake.
             {
                 nudge = null;
                 yield break;
@@ -196,7 +215,7 @@ namespace Book
         {
             progress = value;
             var moveEase = UITween.OutCubic(progress);
-            var scaleEase = UITween.OutBack(progress, overshoot);
+            var scaleEase = GameSettings.ReduceMotion ? moveEase : UITween.OutBack(progress, overshoot);
 
             var iconRect = (RectTransform)icon.transform;
             var iconPosition = openRect.parent.InverseTransformPoint(iconRect.TransformPoint(iconRect.rect.center));

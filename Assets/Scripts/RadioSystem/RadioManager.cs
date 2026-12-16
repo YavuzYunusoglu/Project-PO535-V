@@ -3,6 +3,7 @@ using UIFeedback;
 using System.Text;
 using Core;
 using TMPro;
+using GameOptions;
 using UnityEngine;
 
 namespace RadioSystem
@@ -22,9 +23,9 @@ namespace RadioSystem
         [SerializeField] private TextMeshProUGUI transcriptText;
 
         [Header("Hint")]
-        [Tooltip("Shown after a channel is found while other channels are still undiscovered.")]
-        [SerializeField] private TextMeshProUGUI hintText;
-        [SerializeField, TextArea(1, 3)] private string hintMessage = "Keep turning the dial... there might be other stations out there.";
+        [Tooltip("Shown after a channel is found while other channels are still undiscovered. " +
+                 "Only its alpha is driven by code, text/font/color/size are edited on the object itself.")]
+        [SerializeField] private CanvasGroup hint;
         [SerializeField] private float hintFadeSpeed = 2f;
 
         [Header("Audio")]
@@ -66,6 +67,8 @@ namespace RadioSystem
         [Header("Cipher")]
         [Tooltip("Unclear letters are shown as cipher text. Seconds between cipher key changes.")]
         [SerializeField] private float cipherRefreshInterval = 0.3f;
+        [Tooltip("Used instead while Reduce Motion is on.")]
+        [SerializeField] private float reducedMotionCipherInterval = 1f;
 
         //------------- Types -------------\\
         private class Channel
@@ -131,11 +134,7 @@ namespace RadioSystem
                 if (voiceLowPass == null) voiceLowPass = voiceSource.gameObject.AddComponent<AudioLowPassFilter>();
             }
             if (transcriptText != null) transcriptText.richText = false; // Cipher chars must not be parsed as tags.
-            if (hintText != null)
-            {
-                hintText.text = hintMessage;
-                SetHintAlpha(0f);
-            }
+            SetHintAlpha(0f);
             if (radioLayout != null) radioLayout.SetActive(false);
         }
 
@@ -397,7 +396,7 @@ namespace RadioSystem
         //------------- Hint -------------\\
         private void UpdateHint()
         {
-            if (hintText == null) return;
+            if (hint == null) return;
             // Hide once every channel is found.
             if (hintVisible && !channels.Exists(c => !c.found)) hintVisible = false;
 
@@ -407,10 +406,10 @@ namespace RadioSystem
 
         private void SetHintAlpha(float alpha)
         {
-            if (hintText == null) return;
-            var color = hintText.color;
-            color.a = alpha;
-            hintText.color = color;
+            if (hint == null) return;
+            hint.alpha = alpha;
+            hint.interactable = false;
+            hint.blocksRaycasts = false;
         }
 
 
@@ -422,7 +421,7 @@ namespace RadioSystem
             cipherTimer -= Time.deltaTime;
             if (cipherTimer <= 0f)
             {
-                cipherTimer = cipherRefreshInterval;
+                cipherTimer = GameSettings.ReduceMotion ? reducedMotionCipherInterval : cipherRefreshInterval;
                 cipherTick++;
             }
 
@@ -436,8 +435,11 @@ namespace RadioSystem
             transcriptText.text = Encrypt(channel.data.lines[channel.lineIndex], signal, channel.lineIndex, cipherTick);
         }
 
-        private const string LowerAlphabet = "abcçdefgğhıijklmnoöpqrsştuüvwxyz";
-        private const string UpperAlphabet = "ABCÇDEFGĞHIİJKLMNOÖPQRSŞTUÜVWXYZ";
+        // Cipher output uses only English letters. Turkish letters are folded to their base letter first.
+        private const string LowerAlphabet = "abcdefghijklmnopqrstuvwxyz";
+        private const string UpperAlphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        private const string TurkishLetters = "çğıöşüâîûÇĞİÖŞÜÂÎÛ";
+        private const string FoldedLetters = "cgiosuaiuCGIOSUAIU";
 
         // Each char gets a fixed reveal threshold, so letters appear one by one as the signal gets clearer.
         // Unclear letters are shifted with a short rolling key (Vigenere style), so they read like cipher text.
@@ -463,6 +465,9 @@ namespace RadioSystem
 
         private static char Shift(char c, int shift)
         {
+            var turkish = TurkishLetters.IndexOf(c);
+            if (turkish >= 0) c = FoldedLetters[turkish];
+
             var index = LowerAlphabet.IndexOf(c);
             if (index >= 0) return LowerAlphabet[(index + shift) % LowerAlphabet.Length];
             index = UpperAlphabet.IndexOf(c);
@@ -535,14 +540,14 @@ namespace RadioSystem
             if (staticSource != null)
             {
                 var baseVolume = Mathf.Lerp(Mathf.Lerp(staticMaxVolume, staticMinVolume, s), 0f, lockBlend);
-                staticSource.volume = Mathf.Max(baseVolume, pullAmount * staticMaxVolume * 0.5f);
+                staticSource.volume = Mathf.Max(baseVolume, pullAmount * staticMaxVolume * 0.5f) * GameSettings.EffectVolume;
             }
 
             if (voiceSource != null)
             {
                 var channel = lockedChannel ?? nearest;
                 var silent = channel == null || channel.finished;
-                voiceSource.volume = silent ? 0f : voiceMaxVolume * s * (1f - pullAmount * 0.5f);
+                voiceSource.volume = silent ? 0f : voiceMaxVolume * s * (1f - pullAmount * 0.5f) * GameSettings.EffectVolume;
                 if (voiceLowPass != null) voiceLowPass.cutoffFrequency = Mathf.Lerp(600f, 22000f, s * s * (1f - pullAmount * 0.6f));
             }
         }

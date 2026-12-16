@@ -15,11 +15,11 @@ MonoBehaviour:
   channelType: 0
   frequency: 105.4
   lines:
-  - "H\xFCk\xFCmet yeni bir v\xFCr\xFCs\xFCn t\xFCredi\u011Fini a\xE7\u0131klad\u0131."
-  - "Uzmanlar, bula\u015Ft\u0131\u011F\u0131 ki\u015Fiyi sessizce fel\xE7 eden bu
-    vir\xFCse \"sessiz fel\xE7\" ad\u0131n\u0131 verdiler."
-  - "\u0130lk bulgulara g\xF6re g\xF6z k\u0131zar\u0131kl\u0131\u011F\u0131 ve el
-    titremesi bu hastal\u0131\u011F\u0131n belirtilerinden."
+  - The government has announced the emergence of a new virus.
+  - Experts have named the virus, which silently paralyzes those it infects, "the
+    silent paralysis".
+  - According to initial findings, red eyes and trembling hands are among the symptoms
+    of the disease.
   secondsPerCharacter: 0.06
   minLineDuration: 2
   loop: 1

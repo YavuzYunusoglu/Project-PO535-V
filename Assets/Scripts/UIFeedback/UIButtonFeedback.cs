@@ -1,3 +1,4 @@
+using GameOptions;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -82,7 +83,7 @@ namespace UIFeedback
 
                 var index = transform.GetSiblingIndex();
                 popInDelay = index * popInStagger;
-                scale.value = popInScale;
+                scale.value = GameSettings.ReduceMotion ? 1f : popInScale;
                 canvasGroup.alpha = 0f;
                 if (index == 0) UIAudio.Play(popInSound);
             }
@@ -119,12 +120,13 @@ namespace UIFeedback
         //------------- Core Code -------------\\
         public void Punch(float strength = 3f)
         {
+            if (GameSettings.ReduceMotion) return;
             scale.velocity += strength;
         }
 
         private float TargetScale()
         {
-            if (!Interactable) return 1f;
+            if (!Interactable || GameSettings.ReduceMotion) return 1f;
             if (isPressed) return pressScale;
             return isHovered ? hoverScale : 1f;
         }

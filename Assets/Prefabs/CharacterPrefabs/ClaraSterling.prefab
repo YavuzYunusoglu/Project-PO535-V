@@ -67,7 +67,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1931779154662170870, guid: 35ab89ba3525d4d498c1b984e64e0477, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 3b9cfedcfb3f8904f93f82e13c6bb4f8, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -89,7 +89,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0949610d9807e148a22ed92bd95b0b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Character.CharacterScript
-  data: {fileID: 11400000, guid: 1aa7a204349e22a4c881569ea917233b, type: 2}
+  data: {fileID: 11400000, guid: 645f535345456ba488e65d1bc9aad6b4, type: 2}
 --- !u!95 &8351545511541359100
 Animator:
   serializedVersion: 7

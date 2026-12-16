@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 8199510022483207066}
   - component: {fileID: 8351545511541359100}
   m_Layer: 5
-  m_Name: Walter 13
+  m_Name: AvaBrown
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -67,7 +67,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1931779154662170870, guid: 35ab89ba3525d4d498c1b984e64e0477, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 161565bb9563e3643956e1fb5b285a3b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -89,7 +89,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0949610d9807e148a22ed92bd95b0b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Character.CharacterScript
-  data: {fileID: 11400000, guid: 1aa7a204349e22a4c881569ea917233b, type: 2}
+  data: {fileID: 11400000, guid: c8bab72b1339ba849b5dcd076732cd20, type: 2}
 --- !u!95 &8351545511541359100
 Animator:
   serializedVersion: 7

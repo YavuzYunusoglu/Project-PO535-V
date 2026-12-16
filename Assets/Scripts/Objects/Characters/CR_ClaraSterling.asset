@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 470fb6c5335bc13458a113281cbef4f7, type: 3}
   m_Name: CR_ClaraSterling
   m_EditorClassIdentifier: Assembly-CSharp::Character.CharacterData
-  charName: Walter
-  surname: Taylor
-  gender: Male
-  prefab: {fileID: 5729867197776701876, guid: 5cdc6abd7d8637047836c19386317190, type: 3}
+  charName: Clara
+  surname: Sterling
+  gender: Female
+  prefab: {fileID: 5729867197776701876, guid: 79135a0b2d98f7947ad0855ab98ead02, type: 3}
   isDiseased: 0
   observableResults:
   - def: {fileID: 11400000, guid: 452a3952975ffe4469598025d7a9a186, type: 2}
@@ -27,12 +27,8 @@ MonoBehaviour:
   valuableResults:
   - def: {fileID: 11400000, guid: 1b59c99dc87f7f2439a42d49eb470379, type: 2}
     result: A blood ethanol concentration of 0 g/L was detected.
-  - def: {fileID: 11400000, guid: f082a6174549d48468fcb5f8a14fd4e0, type: 2}
-    result: He has a trembling hand
   - def: {fileID: 11400000, guid: 238fb7c4dd4c5904c8403a3593724b24, type: 2}
     result: 90 BPM
-  - def: {fileID: 11400000, guid: fa8eb7b2afd1c3d499726bcd05228226, type: 2}
-    result: Clean
   - def: {fileID: 11400000, guid: 6a6e8a4e00afd594980b2cf68c07013e, type: 2}
     result: No symptoms have been observed
   arrivalDialogue: {fileID: 0}

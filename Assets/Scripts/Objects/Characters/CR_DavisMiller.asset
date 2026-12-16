@@ -15,7 +15,7 @@ MonoBehaviour:
   charName: Davis
   surname: Miller
   gender: Male
-  prefab: {fileID: 5729867197776701876, guid: 5cdc6abd7d8637047836c19386317190, type: 3}
+  prefab: {fileID: 5729867197776701876, guid: 6de33aaf3f29204429e438192ab16f10, type: 3}
   isDiseased: 1
   observableResults:
   - def: {fileID: 11400000, guid: 452a3952975ffe4469598025d7a9a186, type: 2}
@@ -27,15 +27,11 @@ MonoBehaviour:
   valuableResults:
   - def: {fileID: 11400000, guid: 1b59c99dc87f7f2439a42d49eb470379, type: 2}
     result: A blood ethanol concentration of 0 g/L was detected.
-  - def: {fileID: 11400000, guid: f082a6174549d48468fcb5f8a14fd4e0, type: 2}
-    result: A blood ethanol concentration of 0 g/L was detected.
   - def: {fileID: 11400000, guid: 238fb7c4dd4c5904c8403a3593724b24, type: 2}
-    result: A blood ethanol concentration of 0 g/L was detected.
-  - def: {fileID: 11400000, guid: fa8eb7b2afd1c3d499726bcd05228226, type: 2}
-    result: A blood ethanol concentration of 0 g/L was detected.
+    result: 80 BPM
   - def: {fileID: 11400000, guid: 6a6e8a4e00afd594980b2cf68c07013e, type: 2}
-    result: A blood ethanol concentration of 0 g/L was detected.
+    result: No symptoms have been observed
   arrivalDialogue: {fileID: 0}
-  interrogationDialogue: {fileID: -8364830107679246565, guid: f79020f88492ba542861e3fb2c9d6f47, type: 2}
+  interrogationDialogue: {fileID: 9210273202799996096, guid: 49ad86fb500b8994eb601cec5b112269, type: 2}
   quarantineDialogue: {fileID: 0}
   releaseDialogue: {fileID: 0}

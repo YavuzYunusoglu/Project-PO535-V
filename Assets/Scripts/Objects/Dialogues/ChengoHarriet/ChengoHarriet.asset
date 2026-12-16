@@ -344,7 +344,7 @@ MonoBehaviour:
         id: n_1zvb6ptd42g
         onEnterEventKey: 
         waitForEnterEvent: 0
-        editorPosition: {x: 3241.3333, y: 114.66667}
+        editorPosition: {x: 3241.3333, y: 112.66667}
         extraJson: 
         choices:
         - text: ( Do Blood Test )

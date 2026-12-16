@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 470fb6c5335bc13458a113281cbef4f7, type: 3}
+  m_Name: CR_MayaBennett
+  m_EditorClassIdentifier: Assembly-CSharp::Character.CharacterData
+  charName: Maya
+  surname: Bennet
+  gender: Female
+  prefab: {fileID: 5729867197776701876, guid: f27ba5f7a0ff77442888be8af4868922, type: 3}
+  isDiseased: 0
+  observableResults:
+  - def: {fileID: 11400000, guid: 452a3952975ffe4469598025d7a9a186, type: 2}
+    result: {fileID: -5443466064734638744, guid: c529ae3f9c47b444ea1bac16f6be23b8, type: 3}
+  - def: {fileID: 11400000, guid: f082a6174549d48468fcb5f8a14fd4e0, type: 2}
+    result: {fileID: 21300000, guid: 1889ceba3fc0d0647920c69d231b4c36, type: 3}
+  - def: {fileID: 11400000, guid: fa8eb7b2afd1c3d499726bcd05228226, type: 2}
+    result: {fileID: 21300000, guid: 31f087e802b5cd746bda81ae5872c31c, type: 3}
+  valuableResults:
+  - def: {fileID: 11400000, guid: 1b59c99dc87f7f2439a42d49eb470379, type: 2}
+    result: A blood ethanol concentration of 0 g/L was detected.
+  - def: {fileID: 11400000, guid: 238fb7c4dd4c5904c8403a3593724b24, type: 2}
+    result: 84 BPM
+  - def: {fileID: 11400000, guid: 6a6e8a4e00afd594980b2cf68c07013e, type: 2}
+    result: No symptoms have been observed
+  arrivalDialogue: {fileID: 0}
+  interrogationDialogue: {fileID: 4418552368209988877, guid: 1d1807d8c08b5f545b1b5f9fb473de3e, type: 2}
+  quarantineDialogue: {fileID: 0}
+  releaseDialogue: {fileID: 0}

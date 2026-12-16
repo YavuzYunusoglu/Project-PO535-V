@@ -89,7 +89,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0949610d9807e148a22ed92bd95b0b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Character.CharacterScript
-  data: {fileID: 11400000, guid: 1aa7a204349e22a4c881569ea917233b, type: 2}
+  data: {fileID: 11400000, guid: a3e798cbd68a67f468f67625949d49c8, type: 2}
 --- !u!95 &8351545511541359100
 Animator:
   serializedVersion: 7

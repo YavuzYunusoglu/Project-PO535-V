@@ -51,6 +51,10 @@ namespace Book
         private bool isHovered;
         private bool isHeld;
         private float dragDistance;
+        private float tiltAngle;
+        private float wobbleAngle;
+        private float wobbleDuration;
+        private float wobbleTime = -1f;
 
         //------------- Setup -------------\\
         private void Awake()
@@ -64,6 +68,8 @@ namespace Book
             isHovered = false;
             isHeld = false;
             velocity = Vector2.zero;
+            tiltAngle = Mathf.DeltaAngle(0f, rectTransform.localEulerAngles.z);
+            wobbleTime = -1f;
             targetPosition = rectTransform.anchoredPosition;
         }
 
@@ -78,8 +84,30 @@ namespace Book
             rectTransform.localScale = Vector3.Lerp(rectTransform.localScale, Vector3.one * scale, Damp(scaleSpeed, deltaTime));
 
             var tilt = reduceMotion ? 0f : Mathf.Clamp(-velocity.x * tiltPerSpeed, -maxTilt, maxTilt);
-            var angle = Mathf.LerpAngle(rectTransform.localEulerAngles.z, tilt, Damp(tiltSpeed, deltaTime));
-            rectTransform.localEulerAngles = new Vector3(0f, 0f, angle);
+            tiltAngle = Mathf.LerpAngle(tiltAngle, tilt, Damp(tiltSpeed, deltaTime));
+            rectTransform.localEulerAngles = new Vector3(0f, 0f, tiltAngle + WobbleOffset(deltaTime));
+        }
+
+        // Shakes the open document to draw attention, on top of the drag tilt.
+        public void Wobble(float angle, float duration)
+        {
+            if (GameSettings.ReduceMotion || duration <= 0f) return;
+            wobbleAngle = angle;
+            wobbleDuration = duration;
+            wobbleTime = 0f;
+        }
+
+        private float WobbleOffset(float deltaTime)
+        {
+            if (wobbleTime < 0f) return 0f;
+            wobbleTime += deltaTime;
+            var t = wobbleTime / wobbleDuration;
+            if (t >= 1f)
+            {
+                wobbleTime = -1f;
+                return 0f;
+            }
+            return Mathf.Sin(t * Mathf.PI * 5f) * wobbleAngle * (1f - t) * (1f - t);
         }
 
         //------------- Pointer Events -------------\\

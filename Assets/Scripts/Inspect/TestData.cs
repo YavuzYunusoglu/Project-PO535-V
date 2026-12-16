@@ -8,6 +8,8 @@ namespace Inspect
     public class TestData : ScriptableObject
     {
         public string testName;
+        [Tooltip("Hand test: the result image moves with the character's hand tremor.")]
+        public bool animatesHandTremor;
     }
 
     [Serializable]

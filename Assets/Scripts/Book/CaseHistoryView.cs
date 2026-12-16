@@ -1,6 +1,9 @@
+using System.Collections;
 using System.Collections.Generic;
 using Character;
+using GameOptions;
 using TMPro;
+using UIFeedback;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -29,8 +32,23 @@ namespace Book
         [SerializeField]
         private GameObject noFindingsLabel;
 
+        [Header("New Finding Reveal")]
+        [Tooltip("The document this view lives in. When it opens, unseen findings are scrolled to and highlighted.")]
+        [SerializeField]
+        private PopupDocument document;
+        [SerializeField]
+        private Color highlightColor = new Color32(0x9A, 0x4A, 0x2E, 0xFF);
+        [SerializeField]
+        private float highlightDuration = 1.6f;
+        [SerializeField]
+        private float revealDelay = 0.1f;
+        [SerializeField]
+        private float scrollDuration = 0.6f;
+
         private readonly List<KeyValuePair<string, string>> findings = new();
         private readonly List<CaseHistoryField> findingRows = new();
+        private readonly HashSet<int> unseenFindings = new();
+        private Coroutine reveal;
         private CaseHistoryField[] fields;
         private CharacterData character;
 
@@ -39,13 +57,23 @@ namespace Book
         {
             CacheFields();
             if (findingTemplate != null) findingTemplate.gameObject.SetActive(false);
+            if (document != null) document.onOpened += OnDocumentOpened;
+        }
+
+        private void OnDestroy()
+        {
+            if (document != null) document.onOpened -= OnDocumentOpened;
         }
 
         //------------- Core Code -------------\\
         public void Show(CharacterData data)
         {
             if (data != character)
+            {
                 findings.Clear();
+                unseenFindings.Clear();
+                StopReveal();
+            }
             character = data;
             ShowPortrait();
             Refresh();
@@ -58,11 +86,73 @@ namespace Book
             var index = findings.FindIndex(f => f.Key == testName);
             var entry = new KeyValuePair<string, string>(testName, result);
             if (index >= 0)
+            {
                 findings[index] = entry;
+            }
             else
+            {
+                index = findings.Count;
                 findings.Add(entry);
+            }
+            unseenFindings.Add(index);
             RefreshFindings();
             RebuildLayout();
+        }
+
+        // Call once the player is free to look (e.g. the test result closed).
+        // If the card is closed, the reveal waits until it is opened instead.
+        public void RevealIfOpen()
+        {
+            if (unseenFindings.Count > 0 && (document == null || document.IsOpen))
+                StartReveal();
+        }
+
+        private void OnDocumentOpened()
+        {
+            if (unseenFindings.Count > 0)
+                StartReveal();
+        }
+
+        private void StartReveal()
+        {
+            StopReveal();
+            if (isActiveAndEnabled)
+                reveal = StartCoroutine(RevealRoutine());
+        }
+
+        private void StopReveal()
+        {
+            if (reveal != null) StopCoroutine(reveal);
+            reveal = null;
+        }
+
+        // Scrolls down to the newest findings and highlights them.
+        private IEnumerator RevealRoutine()
+        {
+            if (revealDelay > 0f)
+                yield return new WaitForSecondsRealtime(revealDelay);
+
+            RebuildLayout();
+            foreach (var index in unseenFindings)
+            {
+                if (index < findingRows.Count)
+                    findingRows[index].Highlight(highlightColor, highlightDuration);
+            }
+            unseenFindings.Clear();
+
+            if (scrollRect != null)
+            {
+                scrollRect.StopMovement();
+                var start = scrollRect.verticalNormalizedPosition;
+                var duration = GameSettings.ReduceMotion ? 0f : scrollDuration;
+                for (var time = 0f; time < duration; time += UITween.DeltaTime)
+                {
+                    scrollRect.verticalNormalizedPosition = Mathf.Lerp(start, 0f, UITween.InOutCubic(time / duration));
+                    yield return null;
+                }
+                scrollRect.verticalNormalizedPosition = 0f;
+            }
+            reveal = null;
         }
 
         private void Refresh()
@@ -110,10 +200,7 @@ namespace Book
             CaseField.SleepPattern => c.sleepPattern,
             CaseField.RegularMedication => c.regularMedication,
             CaseField.RecentMedication => c.recentMedication,
-            CaseField.PastSurgeries => c.pastSurgeries,
             CaseField.HeartCondition => c.heartCondition,
-            CaseField.Family => c.family,
-            CaseField.FinancialStatus => c.financialStatus,
             CaseField.Age => c.age > 0 ? c.age.ToString() : null,
             CaseField.Weight => c.weight > 0 ? $"{c.weight} kg" : null,
             CaseField.Height => c.height > 0 ? $"{c.height} cm" : null,

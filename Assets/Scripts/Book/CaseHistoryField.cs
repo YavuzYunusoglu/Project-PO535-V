@@ -1,26 +1,26 @@
+using System.Collections;
 using TMPro;
+using UIFeedback;
 using UnityEngine;
 
 namespace Book
 {
     public enum CaseField
     {
-        None,
-        ChronicIllness,
-        Allergies,
-        SleepPattern,
-        RegularMedication,
-        RecentMedication,
-        PastSurgeries,
-        HeartCondition,
-        Family,
-        FinancialStatus,
-        Age,
-        Weight,
-        Height,
-        Gender,
-        Occupation,
-        SubstanceUse
+        // Explicit values: rows in the scene store these numbers. 6 was PastSurgeries, 8-9 were Family / FinancialStatus.
+        None = 0,
+        ChronicIllness = 1,
+        Allergies = 2,
+        SleepPattern = 3,
+        RegularMedication = 4,
+        RecentMedication = 5,
+        HeartCondition = 7,
+        Age = 10,
+        Weight = 11,
+        Height = 12,
+        Gender = 13,
+        Occupation = 14,
+        SubstanceUse = 15
     }
 
     // One editable row of the case history. CaseHistoryView fills the value from CharacterData.
@@ -42,6 +42,11 @@ namespace Book
         [SerializeField]
         private string emptyText = "-";
 
+        private Color labelColor;
+        private Color valueColor;
+        private bool colorsCached;
+        private Coroutine highlight;
+
         public CaseField Field => field;
 
         //------------- Core Code -------------\\
@@ -56,6 +61,52 @@ namespace Book
         {
             if (label != null) label.text = labelText;
             Set(text);
+        }
+
+        // Fades in and tints the row, then settles back to its own colors.
+        public void Highlight(Color color, float duration)
+        {
+            if (!isActiveAndEnabled) return;
+            if (!colorsCached)
+            {
+                colorsCached = true;
+                if (label != null) labelColor = label.color;
+                if (value != null) valueColor = value.color;
+            }
+            if (highlight != null) StopCoroutine(highlight);
+            highlight = StartCoroutine(HighlightRoutine(color, duration));
+        }
+
+        private IEnumerator HighlightRoutine(Color color, float duration)
+        {
+            for (var time = 0f; time < duration; time += UITween.DeltaTime)
+            {
+                var t = time / duration;
+                var fadeIn = UITween.OutCubic(Mathf.Clamp01(t * 4f));
+                var tint = UITween.InCubic(t);
+                ApplyColor(label, Color.Lerp(color, labelColor, tint), fadeIn);
+                ApplyColor(value, Color.Lerp(color, valueColor, tint), fadeIn);
+                yield return null;
+            }
+            ApplyColor(label, labelColor, 1f);
+            ApplyColor(value, valueColor, 1f);
+            highlight = null;
+        }
+
+        private void OnDisable()
+        {
+            if (highlight == null) return;
+            highlight = null;
+            ApplyColor(label, labelColor, 1f);
+            ApplyColor(value, valueColor, 1f);
+        }
+
+        //------------- Helpers -------------\\
+        private static void ApplyColor(TMP_Text text, Color color, float alpha)
+        {
+            if (text == null) return;
+            color.a *= alpha;
+            text.color = color;
         }
     }
 }

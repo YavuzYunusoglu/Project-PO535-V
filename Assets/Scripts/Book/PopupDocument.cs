@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using GameOptions;
 using TMPro;
@@ -38,6 +39,9 @@ namespace Book
         private float nudgeAngle = 9f;
         [SerializeField]
         private float nudgeDuration = 0.7f;
+        [Tooltip("Shake angle of the document itself when it is nudged while open.")]
+        [SerializeField]
+        private float openNudgeAngle = 3f;
 
         [Header("Shortcut")]
         [Tooltip("Key that toggles this document. None disables the shortcut and its label.")]
@@ -63,6 +67,10 @@ namespace Book
         private UIButtonFeedback iconFeedback;
         private float progress;
         private bool isOpen;
+
+        // Fires once the open transition has finished.
+        public event Action onOpened;
+        public bool IsOpen => isOpen;
 
         private static int openCount;
         private static int closedFrame = -1;
@@ -166,6 +174,7 @@ namespace Book
             UIAudio.Play(nudgeSound);
             if (isOpen || GameSettings.ReduceMotion) // Reduce motion: sound only, no shake.
             {
+                if (isOpen && openView.enabled) openView.Wobble(openNudgeAngle, nudgeDuration);
                 nudge = null;
                 yield break;
             }
@@ -206,9 +215,12 @@ namespace Book
                 yield return null;
             }
 
-            if (target >= 1f)
-                openView.enabled = true;
             transition = null;
+            if (target >= 1f)
+            {
+                openView.enabled = true;
+                onOpened?.Invoke();
+            }
         }
 
         private void SetProgress(float value)

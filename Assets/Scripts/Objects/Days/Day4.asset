@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 455c1e72db720494e9b07b02f9ba4c66, type: 3}
+  m_Name: Day4
+  m_EditorClassIdentifier: Assembly-CSharp::Day.DayData
+  characters:
+  - {fileID: 11400000, guid: caaba5417377c694fb48c2566d96ada4, type: 2}
+  - {fileID: 11400000, guid: 57183a19839f966459972ec1312a13fa, type: 2}
+  - {fileID: 11400000, guid: 6addb57da3dc3824fb921aadc4733d36, type: 2}
+  - {fileID: 11400000, guid: 2af4c6389b926824da509c4744bf18d4, type: 2}
+  - {fileID: 11400000, guid: f93862c874dbb1e439bae8f9adf6d5a4, type: 2}
+  - {fileID: 11400000, guid: d13e772c73982aa43a42b972e7458f7f, type: 2}
+  dayNumber: 4
+  rules: []
+  radioChannels: []

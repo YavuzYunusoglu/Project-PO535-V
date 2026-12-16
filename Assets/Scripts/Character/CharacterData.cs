@@ -26,23 +26,22 @@ namespace Character
         public string occupation;
 
         [Header("Case History - Medical Record")]
-        public string chronicIllness = "None";
-        public string allergies = "None";
+        public string chronicIllness = "No chronic illness";
+        public string allergies = "No known allergies";
         public string sleepPattern = "Normal";
-        public string regularMedication = "None";
-        public string recentMedication = "None";
-        public string pastSurgeries = "None";
-        public string heartCondition = "None";
+        public string regularMedication = "No regular medication";
+        public string recentMedication = "No recent medication";
+        public string heartCondition = "No heart problems";
         [Tooltip("Medication / substance use. Leave empty to hide.")]
         public string substanceUse;
-
-        [Header("Case History - Background")]
-        public string family;
-        public string financialStatus;
 
         [Header("Designer Notes (not shown in Case History)")]
         public string speechStyle;
         public string symptoms;
+
+        [Header("Hand Test")]
+        [Tooltip("How the hand moves in the hand test. None still has a natural sway.")]
+        public HandTremor handTremor = HandTremor.None;
 
         public string FullName => string.IsNullOrEmpty(surname) ? charName : $"{charName} {surname}";
 

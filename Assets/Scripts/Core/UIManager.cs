@@ -19,6 +19,9 @@ namespace Core
         private GameObject observablePanel;
         [SerializeField]
         private Image observableImage;
+        [Tooltip("Optional. Moves the hand test image. Added to the observable image automatically if empty.")]
+        [SerializeField]
+        private HandTremorAnimator handTremorAnimator;
         
         //------------- Valuable Refs -------------\\
         [Header("Valuable UI Referances")]
@@ -43,6 +46,10 @@ namespace Core
         private PopupDocument caseHistory;
         [SerializeField]
         private float caseHistoryNudgeDelay = 0.5f;
+        [Tooltip("Wait after a test result closes before the case history shakes for the new finding.")]
+        [SerializeField]
+        private float findingNudgeDelay = 0.15f;
+        private bool findingPending;
         
         //------------- Day Over Refs -------------\\
         [Header("Day Over UI Referances")] 
@@ -102,9 +109,29 @@ namespace Core
             var cc = GameManager.Instance.characterManager.currentCharacter;
             if (caseHistoryView != null) caseHistoryView.Show(cc);
             if (caseHistory != null) caseHistory.Nudge(caseHistoryNudgeDelay);
+            findingPending = false;
         }
         
         
+        // Writes a test result into the case history and shakes its icon so the player notices.
+        private void RecordFinding(string testName, string result)
+        {
+            if (caseHistoryView != null) caseHistoryView.AddFinding(testName, result);
+            findingPending = true; // Shown once the result panel closes, see OnTestResultClosed.
+        }
+
+        // The player was looking at the result, so the case history reacts only after it closes.
+        private void OnTestResultClosed()
+        {
+            if (!findingPending) return;
+            var observableRoot = observablePanel != null ? observablePanel : observableImage.gameObject;
+            if (valuablePanel.activeSelf || observableRoot.activeSelf) return; // Another result is still on screen.
+
+            findingPending = false;
+            if (caseHistory != null) caseHistory.Nudge(findingNudgeDelay);
+            if (caseHistoryView != null) caseHistoryView.RevealIfOpen();
+        }
+
         private void ShowRules()
         {    
             ruleBook.ShowRules(GameManager.Instance.dayManager.currentDay.rules);
@@ -121,27 +148,48 @@ namespace Core
             // The frame, mask and image animate as one group; the image itself stays active.
             observableImage.gameObject.SetActive(true);
             UIPanelAnimator.ShowPanel(observablePanel != null ? observablePanel : observableImage.gameObject);
-            if (caseHistoryView != null) caseHistoryView.AddFinding(result.def.testName, "Inspected");
+            UpdateHandTremor(result.def);
+            RecordFinding(result.def.testName, "Inspected");
         }
         
+        private void UpdateHandTremor(TestData test)
+        {
+            if (test == null || !test.animatesHandTremor)
+            {
+                if (handTremorAnimator != null) handTremorAnimator.Stop();
+                return;
+            }
+
+            if (handTremorAnimator == null)
+            {
+                handTremorAnimator = observableImage.GetComponent<HandTremorAnimator>();
+                if (handTremorAnimator == null)
+                    handTremorAnimator = observableImage.gameObject.AddComponent<HandTremorAnimator>();
+            }
+
+            var character = GameManager.Instance.characterManager.currentCharacter;
+            handTremorAnimator.Play(character != null ? character.handTremor : HandTremor.None);
+        }
+
         public void OnValuableTestRequested(ValuableResult result)
         {
             UIPanelAnimator.ShowPanel(valuablePanel);
             valuableHeader.text = result.def.testName;
             valuableDescription.text = result.result;
-            if (caseHistoryView != null) caseHistoryView.AddFinding(result.def.testName, result.result);
+            RecordFinding(result.def.testName, result.result);
         }
         
 
         public void OnCloseValuableTestRequested()
         {
-            UIPanelAnimator.HidePanel(valuablePanel);
+            UIPanelAnimator.HidePanel(valuablePanel, OnTestResultClosed);
         }
         
         
         public void OnCloseObservableTestRequested()
         {
-            UIPanelAnimator.HidePanel(observablePanel != null ? observablePanel : observableImage.gameObject);
+            if (handTremorAnimator != null) handTremorAnimator.Stop();
+            UIPanelAnimator.HidePanel(observablePanel != null ? observablePanel : observableImage.gameObject, OnTestResultClosed);
         }
     }
 }

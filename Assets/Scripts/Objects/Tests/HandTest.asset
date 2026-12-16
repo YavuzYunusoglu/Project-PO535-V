@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: HandTest
   m_EditorClassIdentifier: Assembly-CSharp::Inspect.TestData
   testName: HandTest
+  animatesHandTremor: 1

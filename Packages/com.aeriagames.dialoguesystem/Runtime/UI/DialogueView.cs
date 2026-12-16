@@ -73,8 +73,11 @@ namespace DialogueSystem
 
         // Game side options (e.g. a settings menu). Auto advance moves on after a finished line, input lock ignores keys.
         public static bool AutoAdvance;
-        public static float AutoAdvanceDelay = 1.2f;
-        public static float AutoAdvancePerCharacter = 0.03f;
+        // Wait after the line is fully shown: base + per word, clamped. The text was already read while typing.
+        public static float AutoAdvanceDelay = 0.4f;
+        public static float AutoAdvancePerWord = 0.12f;
+        public static float AutoAdvanceMin = 0.8f;
+        public static float AutoAdvanceMax = 2.5f;
         public static bool InputLocked;
 
         private DialogueRunner runner;
@@ -317,10 +320,22 @@ namespace DialogueSystem
             if ((typewriter != null && typewriter.IsTyping) || (history != null && history.IsOpen)) return;
 
             autoAdvanceTimer += Time.deltaTime;
-            var text = currentLine.text ?? string.Empty;
-            if (autoAdvanceTimer < AutoAdvanceDelay + text.Length * AutoAdvancePerCharacter) return;
+            if (autoAdvanceTimer < AutoAdvanceWait(currentLine.text)) return;
             autoAdvanceTimer = 0f;
             runner.Advance();
+        }
+
+        private static float AutoAdvanceWait(string text)
+        {
+            var words = 0;
+            var inWord = false;
+            foreach (var c in text ?? string.Empty)
+            {
+                var letter = !char.IsWhiteSpace(c);
+                if (letter && !inWord) words++;
+                inWord = letter;
+            }
+            return Mathf.Clamp(AutoAdvanceDelay + words * AutoAdvancePerWord, AutoAdvanceMin, AutoAdvanceMax);
         }
 
         private void HandleCharacterRevealed(char character, int revealedCount)

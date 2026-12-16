@@ -3,9 +3,18 @@ using UnityEngine;
 
 namespace RadioSystem
 {
+    public enum RadioChannelType
+    {
+        Government,
+        Pirate
+    }
+
     [CreateAssetMenu(fileName = "RadioData", menuName = "Scriptable Objects/RadioData")]
     public class RadioData : ScriptableObject
     {
+        [Header("Channel")]
+        public RadioChannelType channelType;
+
         [Header("Frequency")]
         [Tooltip("Correct frequency of the broadcast (MHz). Must be within RadioManager's min/max range.")]
         public float frequency = 98.6f;

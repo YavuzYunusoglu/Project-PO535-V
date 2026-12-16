@@ -34,6 +34,10 @@ namespace Book
         private UISound pickupSound = UISound.Pickup;
         [SerializeField]
         private UISound dropSound = UISound.Drop;
+        [SerializeField]
+        private UISound moveSound = UISound.Rustle;
+        [SerializeField]
+        private float moveSoundDistance = 90f;
 
         public event Action onClicked;
         public event Action onPressed;
@@ -112,10 +116,10 @@ namespace Book
             var next = ClampToArea(PointerPosition(eventData) + grabOffset);
             dragDistance += Vector2.Distance(targetPosition, next);
             targetPosition = next;
-            if (dragDistance >= 90f)
+            if (dragDistance >= moveSoundDistance)
             {
                 dragDistance = 0f;
-                UIAudio.Play(UISound.Rustle);
+                UIAudio.Play(moveSound);
             }
         }
 

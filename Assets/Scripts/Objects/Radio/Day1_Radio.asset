@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fdcb8708ec6a0634daef2f4721bd2943, type: 3}
   m_Name: Day1_Radio
   m_EditorClassIdentifier: Assembly-CSharp::RadioSystem.RadioData
+  channelType: 0
   frequency: 105.4
   lines:
   - "H\xFCk\xFCmet yeni bir v\xFCr\xFCs\xFCn t\xFCredi\u011Fini a\xE7\u0131klad\u0131."

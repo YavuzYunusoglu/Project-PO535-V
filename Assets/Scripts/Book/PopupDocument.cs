@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using UIFeedback;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -37,6 +38,20 @@ namespace Book
         [SerializeField]
         private float nudgeDuration = 0.7f;
 
+        [Header("Shortcut")]
+        [Tooltip("Key that toggles this document. None disables the shortcut and its label.")]
+        [SerializeField]
+        private Key shortcutKey = Key.None;
+        [Tooltip("Optional. If empty, a label is created under the icon at runtime.")]
+        [SerializeField]
+        private TMP_Text shortcutLabel;
+        [SerializeField]
+        private Color shortcutLabelColor = new Color32(0xBD, 0xB0, 0x9F, 0xFF);
+        [SerializeField]
+        private float shortcutLabelSize = 34f;
+        [SerializeField]
+        private float shortcutLabelOffset = 8f;
+
         private RectTransform openRect;
         private CanvasGroup openGroup;
         private CanvasGroup iconGroup;
@@ -62,6 +77,7 @@ namespace Book
             openView.onPressed += BringToFront;
 
             openView.enabled = false;
+            SetupShortcutLabel();
             SetProgress(0f);
         }
 
@@ -74,8 +90,13 @@ namespace Book
 
         private void Update()
         {
-            if (isOpen && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            var keyboard = Keyboard.current;
+            if (keyboard == null) return;
+
+            if (isOpen && keyboard.escapeKey.wasPressedThisFrame)
                 Close();
+            else if (shortcutKey != Key.None && keyboard[shortcutKey].wasPressedThisFrame && icon.IsInteractable() && icon.isActiveAndEnabled)
+                Toggle();
         }
 
         //------------- Core Code -------------\\
@@ -192,6 +213,42 @@ namespace Book
         }
 
         //------------- Helpers -------------\\
+        // Shows the shortcut key under the icon, using the same font as the document's own text.
+        private void SetupShortcutLabel()
+        {
+            if (shortcutKey == Key.None)
+            {
+                if (shortcutLabel != null) shortcutLabel.gameObject.SetActive(false);
+                return;
+            }
+
+            if (shortcutLabel == null)
+            {
+                var labelObject = new GameObject("ShortcutLabel", typeof(RectTransform));
+                var rect = (RectTransform)labelObject.transform;
+                rect.SetParent(icon.transform, false);
+                rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0f);
+                rect.pivot = new Vector2(0.5f, 1f);
+                rect.anchoredPosition = new Vector2(0f, -shortcutLabelOffset);
+                rect.sizeDelta = new Vector2(160f, shortcutLabelSize * 1.4f);
+
+                shortcutLabel = labelObject.AddComponent<TextMeshProUGUI>();
+                var styleSource = openView.GetComponentInChildren<TMP_Text>(true);
+                if (styleSource != null) shortcutLabel.font = styleSource.font;
+                shortcutLabel.color = shortcutLabelColor;
+                shortcutLabel.fontSize = shortcutLabelSize;
+                shortcutLabel.fontStyle = FontStyles.Bold;
+                shortcutLabel.alignment = TextAlignmentOptions.Center;
+                shortcutLabel.raycastTarget = false;
+            }
+
+            // Display name follows the player's keyboard layout, the enum name is the fallback.
+            var keyName = Keyboard.current != null ? Keyboard.current[shortcutKey].displayName : null;
+            if (string.IsNullOrEmpty(keyName)) keyName = shortcutKey.ToString();
+            shortcutLabel.text = $"[{keyName.ToUpperInvariant()}]";
+            shortcutLabel.gameObject.SetActive(true);
+        }
+
         private static CanvasGroup GetOrAddGroup(GameObject target)
         {
             var group = target.GetComponent<CanvasGroup>();

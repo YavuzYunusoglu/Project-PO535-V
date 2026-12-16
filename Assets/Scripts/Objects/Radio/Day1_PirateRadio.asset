@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdcb8708ec6a0634daef2f4721bd2943, type: 3}
+  m_Name: Day1_PirateRadio
+  m_EditorClassIdentifier: Assembly-CSharp::RadioSystem.RadioData
+  channelType: 1
+  frequency: 91.7
+  lines:
+  - "Bu yay\u0131n\u0131 dinliyorsan\u0131z h\xE2l\xE2 \xF6zg\xFCrs\xFCn\xFCz demektir."
+  - "H\xFCk\xFCmet size her \u015Feyi anlatm\u0131yor. Karantina listeleri \xE7oktan
+    haz\u0131rland\u0131."
+  - "G\xF6z k\u0131zar\u0131kl\u0131\u011F\u0131 tek ba\u015F\u0131na hi\xE7bir \u015Fey
+    kan\u0131tlamaz. Kimseyi s\u0131rf g\xF6z\xFC y\xFCz\xFCnden ele vermeyin."
+  secondsPerCharacter: 0.06
+  minLineDuration: 2
+  loop: 1
+  mumble: {fileID: 8300000, guid: f100a89666f04964da854e818a9e2668, type: 3}

@@ -1,0 +1,381 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c6dd8bf69880604696d7416d01b77e9, type: 3}
+  m_Name: VictorKane
+  m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueDatabase
+  jsonVersion: 2
+  characters:
+  - id: victor_kane
+    name: Victor Kane
+    color: '#8d6e63'
+    extraJson: 
+  variables: []
+  dialogues:
+  - {fileID: 3884664407769455059}
+  sourceJsonPath: "C:/Users/Tolga/Desktop/game dev 1 d\xF6k\xFCmanlar/dialoglar/yap\u0131lacaklar
+    ingilizce/Victor Kane.en.dialogue.json"
+  autoSync: 1
+  exportUnityData: 0
+  extraJson: '{"format":"umlstudio-dialogue","version":2,"project":"PM535-T Dialogue
+    System"}'
+--- !u!114 &3884664407769455059
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34565b5222f96a944a4ce848eec18d8e, type: 3}
+  m_Name: Victor Kane
+  m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueGraph
+  id: victor_kane_dialogue
+  title: Victor Kane
+  startNodeId: n_victline05
+  nodes:
+  - rid: 4365749833046688039
+  - rid: 4365749833046688040
+  - rid: 4365749833046688041
+  - rid: 4365749833046688042
+  - rid: 4365749833046688043
+  - rid: 4365749833046688044
+  - rid: 4365749833046688045
+  - rid: 4365749833046688046
+  - rid: 4365749833046688047
+  - rid: 4365749833046688048
+  - rid: 4365749833046688049
+  - rid: 4365749833046688050
+  - rid: 4365749833046688051
+  - rid: 4365749833046688052
+  database: {fileID: 11400000}
+  sourceLanguage: tr
+  languages: []
+  startNodePosition: {x: -216.00002, y: 0}
+  extraJson: '{"character":"victor_kane"}'
+  references:
+    version: 2
+    RefIds:
+    - rid: 4365749833046688039
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_victline05
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 0, y: 0}
+        extraJson: '{"tags":["intro"]}'
+        speaker: victor_kane
+        text: I'm just a trucker, pal. I unloaded the cargo and was just leaving
+          town when you stopped me at the roadblock.
+        next: n_victchc106
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688040
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_victchc106
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 360, y: 0}
+        extraJson: 
+        choices:
+        - text: What did you bring into town and who did you deliver it to?
+          condition: 
+          maxPicks: 0
+          next: n_victln1107
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_victchc106.o1"}'
+        - text: Your face is drenched in sweat and your voice is hoarse. Are you
+            sick?
+          condition: 
+          maxPicks: 0
+          next: n_victln1208
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_victchc106.o2"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 4365749833046688041
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_victln1107
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 720, y: -115}
+        extraJson: 
+        speaker: victor_kane
+        text: The waybill said pesticide, I left it at the old mine depot. The men
+          paid cash up front, I didn't ask questions.
+        next: n_victchc209
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688042
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_victln1208
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 720, y: 115}
+        extraJson: 
+        speaker: victor_kane
+        text: The truck's AC is broken, it was like a sauna inside! My voice is hoarse
+          from cigarettes too, I'm not sick or anything.
+        next: n_victchc209
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688043
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_victchc209
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1080, y: 0}
+        extraJson: 
+        choices:
+        - text: Did you have direct contact with the barrels or the cargo you carried?
+          condition: 
+          maxPicks: 0
+          next: n_victln2110
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_victchc209.o1"}'
+        - text: Where else did you stop in the last 24 hours?
+          condition: 
+          maxPicks: 0
+          next: n_victln2211
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_victchc209.o2"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 4365749833046688044
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_victln2110
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: -115}
+        extraJson: 
+        speaker: victor_kane
+        text: On the road one of the barrels tipped over and its lid came loose...
+          While fixing it, a greenish liquid got on my hand, my nose started to burn,
+          but I washed it off with water.
+        next: n_victtest12
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688045
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_victln2211
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: 115}
+        extraJson: 
+        speaker: victor_kane
+        text: "This morning I sat in the caf\xE9 on the town square and had tea.
+          Everyone was perfectly fine then."
+        next: n_victtest12
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688046
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_victtest12
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1800, y: 0}
+        extraJson: 
+        choices:
+        - text: ( Do Blood Test )
+          condition: 
+          maxPicks: 1
+          next: n_victdecs13
+          isExit: 0
+          eventKey: blood_test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_victtest12.o1"}'
+        - text: ( Urine Test )
+          condition: 
+          maxPicks: 1
+          next: n_victdecs13
+          isExit: 0
+          eventKey: urine_test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_victtest12.o2"}'
+        - text: ( Pulse Test )
+          condition: 
+          maxPicks: 1
+          next: n_victtbpulse
+          isExit: 0
+          eventKey: pulse_test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_victtest12.o_wmk1sfuc92j"}'
+        - text: ( Eye Test )
+          condition: 
+          maxPicks: 1
+          next: n_victtbeye
+          isExit: 0
+          eventKey: eye_Test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_victtest12.o_wmkiwl6v52m"}'
+        - text: ( Skin Test )
+          condition: 
+          maxPicks: 1
+          next: n_victdecs13
+          isExit: 0
+          eventKey: skin_test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_victtest12.o_wmpc5mbon2p"}'
+        - text: ( Hand Test )
+          condition: 
+          maxPicks: 1
+          next: n_victdecs13
+          isExit: 0
+          eventKey: hand_test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_victtest12.o_wmpttwi5w2s"}'
+        - text: ( Continue Without Testing )
+          condition: 
+          maxPicks: 1
+          next: n_victdecs13
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_victtest12.o_wnruf4uvp2v"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 4365749833046688047
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_victdecs13
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: -230}
+        extraJson: 
+        choices:
+        - text: Quarantine
+          condition: 
+          maxPicks: 0
+          next: n_victqln14
+          isExit: 0
+          eventKey: quarantine_character
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_victdecs13.o1"}'
+        - text: Release
+          condition: 
+          maxPicks: 0
+          next: n_victrln15
+          isExit: 0
+          eventKey: release_character
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_victdecs13.o2"}'
+        - text: Run Another Test
+          condition: 
+          maxPicks: 2
+          next: n_victtest12
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_victdecs13.o_xhozqyxb84u"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 4365749833046688048
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_victtbpulse
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: 0}
+        extraJson: 
+        speaker: victor_kane
+        text: My pulse is fast because of road fatigue and energy drinks, nothing
+          to make a fuss over.
+        next: n_victdecs13
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688049
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_victtbeye
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: 230}
+        extraJson: 
+        speaker: victor_kane
+        text: My eyes are bloodshot because I've been behind the wheel for fourteen
+          hours, it's nothing but lack of sleep!
+        next: n_victdecs13
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688050
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_victqln14
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2520, y: -115}
+        extraJson: 
+        speaker: victor_kane
+        text: Damn it! I should never have opened those sealed barrels!
+        next: n_victend16
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688051
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_victrln15
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2520, y: 115}
+        extraJson: 
+        speaker: victor_kane
+        text: Thanks, officer, I'm leaving town right away.
+        next: n_victend16
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688052
+      type: {class: EndNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_victend16
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2880, y: 0}
+        extraJson: 
+        result: 

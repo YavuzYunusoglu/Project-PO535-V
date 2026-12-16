@@ -1,0 +1,426 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c6dd8bf69880604696d7416d01b77e9, type: 3}
+  m_Name: EobinLee
+  m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueDatabase
+  jsonVersion: 2
+  characters:
+  - id: robin_lee
+    name: Robin Lee
+    color: '#ff6b6b'
+    extraJson: 
+  variables: []
+  dialogues:
+  - {fileID: 7410826823714040234}
+  sourceJsonPath: "C:/Users/Tolga/Desktop/game dev 1 d\xF6k\xFCmanlar/dialoglar/yap\u0131lacaklar
+    ingilizce/Robin Lee.en.dialogue.json"
+  autoSync: 1
+  exportUnityData: 0
+  extraJson: '{"format":"umlstudio-dialogue","version":2,"project":"PM535-T Dialogue
+    System"}'
+--- !u!114 &7410826823714040234
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34565b5222f96a944a4ce848eec18d8e, type: 3}
+  m_Name: Robin Lee
+  m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueGraph
+  id: robin_lee_dialogue
+  title: Robin Lee
+  startNodeId: n_robiline05
+  nodes:
+  - rid: 4365749833046687989
+  - rid: 4365749833046687990
+  - rid: 4365749833046687991
+  - rid: 4365749833046687992
+  - rid: 4365749833046687993
+  - rid: 4365749833046687994
+  - rid: 4365749833046687995
+  - rid: 4365749833046687996
+  - rid: 4365749833046687997
+  - rid: 4365749833046687998
+  - rid: 4365749833046687999
+  - rid: 4365749833046688000
+  - rid: 4365749833046688001
+  - rid: 4365749833046688002
+  - rid: 4365749833046688003
+  - rid: 4365749833046688004
+  database: {fileID: 11400000}
+  sourceLanguage: tr
+  languages: []
+  startNodePosition: {x: -216.00002, y: 0}
+  extraJson: '{"character":"robin_lee"}'
+  references:
+    version: 2
+    RefIds:
+    - rid: 4365749833046687989
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_robiline05
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 0, y: 0}
+        extraJson: '{"tags":["intro"]}'
+        speaker: robin_lee
+        text: Ooo, if the uniforms are knocking at my door now, things must have
+          gotten pretty serious, darling. What's this about, an ID check or a health
+          screening?
+        next: n_robichc106
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046687990
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_robichc106
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 360, y: 0}
+        extraJson: 
+        choices:
+        - text: There's an outbreak in town. You'll go through a health check like
+            everyone else.
+          condition: 
+          maxPicks: 0
+          next: n_robiln1107
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_robichc106.o1"}'
+        - text: The records list you as male but your appearance is different. Give
+            accurate information and follow procedure.
+          condition: 
+          maxPicks: 0
+          next: n_robiln1208
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_robichc106.o2"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 4365749833046687991
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_robiln1107
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 720, y: -115}
+        extraJson: 
+        speaker: robin_lee
+        text: Oh, what outbreak, honey, nothing gets to me. I danced all night at
+          the club and had fun with the customers, I'm fit as a fiddle, honestly.
+        next: n_robichc209
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046687992
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_robiln1208
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 720, y: 115}
+        extraJson: 
+        speaker: robin_lee
+        text: Ayy, are you still stuck on the old ID? I'm a trans woman, sweetie,
+          I've been this way for as long as I can remember. Anyway, check whatever
+          you need to check and don't drag it out.
+        next: n_robichc209
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046687993
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_robichc209
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1080, y: 0}
+        extraJson: 
+        choices:
+        - text: Your job puts you in close contact with many people. Did any of your
+            recent customers look sick?
+          condition: 
+          maxPicks: 0
+          next: n_robiln2110
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_robichc209.o1"}'
+        - text: Have you noticed any symptoms in yourself like weakness, shaking
+            or palpitations?
+          condition: 
+          maxPicks: 0
+          next: n_robiln2211
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_robichc209.o2"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 4365749833046687994
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_robiln2110
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: -115}
+        extraJson: 
+        speaker: robin_lee
+        text: A man who came last night was drenched in sweat, his hands were trembling
+          like crazy. At first I thought he was just nervous, but when he started
+          coughing I sent him off right away... Of course, we'd gotten pretty close
+          before that.
+        next: n_7upebbtukb
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046687995
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_robiln2211
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: 115}
+        extraJson: 
+        speaker: robin_lee
+        text: I was up all night, I've got a bit of palpitations but that's from
+          lack of sleep. Other than that there's nothing wrong with me, sweetie.
+        next: n_7upebbtukb
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046687996
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_7upebbtukb
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1800, y: 0}
+        extraJson: 
+        choices:
+        - text: ...
+          condition: 
+          maxPicks: 0
+          next: n_robitest12
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_7upebbtukb.o_7upebnvwhc"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 4365749833046687997
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_robitest12
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2168, y: -6.666664}
+        extraJson: 
+        choices:
+        - text: ( Do Blood Test )
+          condition: 
+          maxPicks: 1
+          next: n_robidecs13
+          isExit: 0
+          eventKey: blood_test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_robitest12.o1"}'
+        - text: ( Urine Test )
+          condition: 
+          maxPicks: 1
+          next: n_robidecs13
+          isExit: 0
+          eventKey: urine_test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_robitest12.o2"}'
+        - text: ( Pulse Test )
+          condition: 
+          maxPicks: 1
+          next: n_robitbpulse
+          isExit: 0
+          eventKey: pulse_test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_robitest12.o_wmk1sfuc92j"}'
+        - text: ( Eye Test )
+          condition: 
+          maxPicks: 1
+          next: n_robitbeye
+          isExit: 0
+          eventKey: eye_Test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_robitest12.o_wmkiwl6v52m"}'
+        - text: ( Skin Test )
+          condition: 
+          maxPicks: 1
+          next: n_robidecs13
+          isExit: 0
+          eventKey: skin_test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_robitest12.o_wmpc5mbon2p"}'
+        - text: ( Hand Test )
+          condition: 
+          maxPicks: 1
+          next: n_robitbhand
+          isExit: 0
+          eventKey: hand_test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_robitest12.o_wmpttwi5w2s"}'
+        - text: ( Continue Without Testing )
+          condition: 
+          maxPicks: 1
+          next: n_robidecs13
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_robitest12.o_wnruf4uvp2v"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 4365749833046687998
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_robidecs13
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2520, y: -345}
+        extraJson: 
+        choices:
+        - text: Quarantine
+          condition: 
+          maxPicks: 0
+          next: n_robiqln14
+          isExit: 0
+          eventKey: quarantine_character
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_robidecs13.o1"}'
+        - text: Release
+          condition: 
+          maxPicks: 0
+          next: n_robirln15
+          isExit: 0
+          eventKey: release_character
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_robidecs13.o2"}'
+        - text: Run Another Test
+          condition: 
+          maxPicks: 2
+          next: n_robitest12
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_robidecs13.o_xhozqyxb84u"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 4365749833046687999
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_robitbpulse
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2520, y: -115}
+        extraJson: 
+        speaker: robin_lee
+        text: Maybe I got excited with you staring at me so sternly, my pulse is
+          probably racing because of that!
+        next: n_robidecs13
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688000
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_robitbeye
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2520, y: 115}
+        extraJson: 
+        speaker: robin_lee
+        text: Did you get hung up on the redness in my eyes? I worked all night in
+          a smoky place, and when my makeup ran my eyes burned, of course.
+        next: n_robidecs13
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688001
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_robitbhand
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2520, y: 345}
+        extraJson: 
+        speaker: robin_lee
+        text: My hands are shaking from the cold and exhaustion, sweetie, do you
+          think it's easy standing in heels all night?
+        next: n_robidecs13
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688002
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_robiqln14
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2880, y: -115}
+        extraJson: 
+        speaker: robin_lee
+        text: Ay, don't you dare try to lock me up in that dingy room! I swear I'll
+          make a scene, I'm not sick or anything!
+        next: n_robiend16
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688003
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_robirln15
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2880, y: 115}
+        extraJson: 
+        speaker: robin_lee
+        text: Good job, sweetie, the right decision. See you at the club tonight
+          then!
+        next: n_robiend16
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688004
+      type: {class: EndNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_robiend16
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 3240, y: 0}
+        extraJson: 
+        result: 

@@ -1,0 +1,523 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c6dd8bf69880604696d7416d01b77e9, type: 3}
+  m_Name: ThomasOKelly
+  m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueDatabase
+  jsonVersion: 2
+  characters:
+  - id: thomas_o_kelly
+    name: Thomas O'Kelly
+    color: '#e6c34a'
+    extraJson: 
+  variables: []
+  dialogues:
+  - {fileID: 3088780974772708989}
+  sourceJsonPath: "C:/Users/Tolga/Desktop/game dev 1 d\xF6k\xFCmanlar/dialoglar/yap\u0131lacaklar
+    ingilizce/Thomas OKelly.en.dialogue.json"
+  autoSync: 1
+  exportUnityData: 0
+  extraJson: '{"format":"umlstudio-dialogue","version":2,"project":"PM535-T Dialogue
+    System"}'
+--- !u!114 &3088780974772708989
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34565b5222f96a944a4ce848eec18d8e, type: 3}
+  m_Name: Thomas O'Kelly
+  m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueGraph
+  id: thomas_o_kelly_talk
+  title: Thomas O'Kelly
+  startNodeId: n_7cwcxru9l2s
+  nodes:
+  - rid: 4365749833046688019
+  - rid: 4365749833046688020
+  - rid: 4365749833046688021
+  - rid: 4365749833046688022
+  - rid: 4365749833046688023
+  - rid: 4365749833046688024
+  - rid: 4365749833046688025
+  - rid: 4365749833046688026
+  - rid: 4365749833046688027
+  - rid: 4365749833046688028
+  - rid: 4365749833046688029
+  - rid: 4365749833046688030
+  - rid: 4365749833046688031
+  - rid: 4365749833046688032
+  - rid: 4365749833046688033
+  - rid: 4365749833046688034
+  - rid: 4365749833046688035
+  - rid: 4365749833046688036
+  - rid: 4365749833046688037
+  - rid: 4365749833046688038
+  database: {fileID: 11400000}
+  sourceLanguage: tr
+  languages: []
+  startNodePosition: {x: -216.00002, y: 0}
+  extraJson: '{"character":"thomas_o_kelly"}'
+  references:
+    version: 2
+    RefIds:
+    - rid: 4365749833046688019
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_7cwcxru9l2s
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 0, y: 0}
+        extraJson: 
+        speaker: thomas_o_kelly
+        text: There's no need to rush or be rough, son. Science always demands a
+          cool head. Why am I here?
+        next: n_7dvitohey2w
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688020
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_7dvitohey2w
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 360, y: 0}
+        extraJson: 
+        choices:
+        - text: There's an outbreak in town. We're putting everyone through a health
+            screening.
+          condition: 
+          maxPicks: 0
+          next: n_7fdbfiyi030
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_7dvitohey2w.o1"}'
+        - text: Stop asking questions and just follow procedure.
+          condition: 
+          maxPicks: 0
+          next: n_7fcqe1m5n2z
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_7dvitohey2w.o2"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 4365749833046688021
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_7fdbfiyi030
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 720, y: -115}
+        extraJson: 
+        speaker: thomas_o_kelly
+        text: I know. As someone who has spent years on microbiology and chemistry,
+          I noticed how fast this pathogen spreads from day one.
+        next: n_7hggp91pm33
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688022
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_7fcqe1m5n2z
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 720, y: 115}
+        extraJson: 
+        speaker: thomas_o_kelly
+        text: Authority shouldn't make a person blind, young man. You're facing an
+          old man who has devoted forty years to science. I'm in no shape to run
+          away.
+        next: n_7hh5gb3pm34
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688023
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_7hggp91pm33
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1080, y: -115}
+        extraJson: 
+        choices:
+        - text: What do you know about the virus?
+          condition: 
+          maxPicks: 0
+          next: n_7jvgvh5mp37
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_7hggp91pm33.o1"}'
+        - text: Have you noticed any symptoms in yourself in recent days?
+          condition: 
+          maxPicks: 0
+          next: n_7jvlik6o638
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_7hggp91pm33.o2"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 4365749833046688024
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_7hh5gb3pm34
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1080, y: 115}
+        extraJson: 
+        choices:
+        - text: You're right, I apologize. Do you have any complaints?
+          condition: 
+          maxPicks: 0
+          next: n_7jvlik6o638
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_7hh5gb3pm34.o1"}'
+        - text: Being a scientist doesn't mean you're immune to the disease.
+          condition: 
+          maxPicks: 0
+          next: n_7ksso9y963c
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_7hh5gb3pm34.o2"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 4365749833046688025
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_7jvgvh5mp37
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: -230}
+        extraJson: 
+        speaker: thomas_o_kelly
+        text: It attacks the autonomic nervous system rapidly and spreads without
+          being noticed. But I haven't left my laboratory in days, I pose no risk
+          of transmission.
+        next: n_7n3qotc5e3e
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688026
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_7jvlik6o638
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: 0}
+        extraJson: 
+        speaker: thomas_o_kelly
+        text: I have an old heart, palpitations are a constant companion. I take
+          my medication regularly, other than that my health is perfectly fine.
+        next: n_7n3vkgrqn3f
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688027
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_7ksso9y963c
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: 230}
+        extraJson: 
+        speaker: thomas_o_kelly
+        text: This virus doesn't care about titles, but I know enough to isolate
+          myself. Run your tests and see for yourself.
+        next: n_7sabs1uue3q
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688028
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_7n3qotc5e3e
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1800, y: -230}
+        extraJson: 
+        choices:
+        - text: What exactly were you working on in the laboratory?
+          condition: 
+          maxPicks: 0
+          next: n_7o55wefym3h
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_7n3qotc5e3e.o1"}'
+        - text: Did you examine any sample of the virus?
+          condition: 
+          maxPicks: 0
+          next: n_7orogikcn3j
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_7n3qotc5e3e.o2"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 4365749833046688029
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_7n3vkgrqn3f
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1800, y: 0}
+        extraJson: 
+        choices:
+        - text: When did you last take your heart medication?
+          condition: 
+          maxPicks: 0
+          next: n_7qorfignh3m
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_7n3vkgrqn3f.o1"}'
+        - text: Have you met with anyone recently?
+          condition: 
+          maxPicks: 0
+          next: n_7raluosup3o
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_7n3vkgrqn3f.o2"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 4365749833046688030
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_7sabs1uue3q
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1800, y: 230}
+        extraJson: 
+        choices:
+        - text: ( Do Blood Test )
+          condition: 
+          maxPicks: 1
+          next: n_7sabssjvi3r
+          isExit: 0
+          eventKey: blood_test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_7sabs1uue3q.o1"}'
+        - text: ( Urine Test )
+          condition: 
+          maxPicks: 1
+          next: n_7sabssjvi3r
+          isExit: 0
+          eventKey: urine_test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_7sabs1uue3q.o2"}'
+        - text: ( Pulse Test )
+          condition: 
+          maxPicks: 1
+          next: n_7vd57p9nz48
+          isExit: 0
+          eventKey: pulse_test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_7sabs1uue3q.o_wmk1sfuc92j"}'
+        - text: ( Eye Test )
+          condition: 
+          maxPicks: 1
+          next: n_7sabssjvi3r
+          isExit: 0
+          eventKey: eye_Test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_7sabs1uue3q.o_wmkiwl6v52m"}'
+        - text: ( Skin Test )
+          condition: 
+          maxPicks: 1
+          next: n_7sabssjvi3r
+          isExit: 0
+          eventKey: skin_test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_7sabs1uue3q.o_wmpc5mbon2p"}'
+        - text: ( Hand Test )
+          condition: 
+          maxPicks: 1
+          next: n_7sabssjvi3r
+          isExit: 0
+          eventKey: hand_test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_7sabs1uue3q.o_wmpttwi5w2s"}'
+        - text: ( Continue Without Testing )
+          condition: 
+          maxPicks: 1
+          next: n_7sabssjvi3r
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_7sabs1uue3q.o_wnruf4uvp2v"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 4365749833046688031
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_7o55wefym3h
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: -575}
+        extraJson: 
+        speaker: thomas_o_kelly
+        text: It had nothing to do with this outbreak. So it wouldn't be right for
+          me to describe my research.
+        next: n_7sabs1uue3q
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688032
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_7orogikcn3j
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: -345}
+        extraJson: 
+        speaker: thomas_o_kelly
+        text: Just a drop of blood under the microscope... It was a sample I took
+          from a person I thought was sick.
+        next: n_7sabs1uue3q
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688033
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_7qorfignh3m
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: -115}
+        extraJson: 
+        speaker: thomas_o_kelly
+        text: Right before my door was broken down and I was brought here. They brought
+          me here before the medicine had even taken effect.
+        next: n_7sabs1uue3q
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688034
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_7raluosup3o
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: 115}
+        extraJson: 
+        speaker: thomas_o_kelly
+        text: I live alone. Though two days ago I sent supplies to my neighbor, but
+          I didn't even go inside.
+        next: n_7sabs1uue3q
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688035
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_7sabssjvi3r
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: 345}
+        extraJson: 
+        choices:
+        - text: Quarantine
+          condition: 
+          maxPicks: 0
+          next: n_7x67k7gbc4a
+          isExit: 0
+          eventKey: quarantine_character
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_7sabssjvi3r.o1"}'
+        - text: Release
+          condition: 
+          maxPicks: 0
+          next: n_7sabsvobw3s
+          isExit: 0
+          eventKey: release_character
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_7sabssjvi3r.o2"}'
+        - text: Run Another Test
+          condition: 
+          maxPicks: 2
+          next: n_7sabs1uue3q
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_7sabssjvi3r.o_xhozqyxb84u"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 4365749833046688036
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_7vd57p9nz48
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: 575}
+        extraJson: 
+        speaker: thomas_o_kelly
+        text: It's perfectly normal for my pulse to come out high. I'm a chronic
+          heart patient, and on top of that I got excited being brought here in such
+          a hurry.
+        next: n_7sabssjvi3r
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688037
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_7x67k7gbc4a
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2520, y: -115}
+        extraJson: 
+        speaker: thomas_o_kelly
+        text: You're making a huge mistake! By locking up a mind like mine in a place
+          like this, you've betrayed the town.
+        next: n_7sabsvobw3s
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688038
+      type: {class: EndNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_7sabsvobw3s
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2520, y: 115}
+        extraJson: 
+        result: 

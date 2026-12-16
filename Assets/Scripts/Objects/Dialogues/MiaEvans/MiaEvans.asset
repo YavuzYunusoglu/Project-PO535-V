@@ -324,7 +324,7 @@ MonoBehaviour:
           maxPicks: 1
           next: n_16dxcffsy12
           isExit: 0
-          eventKey: 
+          eventKey: urine_test
           waitForEvent: 0
           translations: []
           extraJson: '{"id":"n_16dxc7c7f11.o2"}'
@@ -333,7 +333,7 @@ MonoBehaviour:
           maxPicks: 1
           next: n_16dxcffsy12
           isExit: 0
-          eventKey: 
+          eventKey: pulse_test
           waitForEvent: 0
           translations: []
           extraJson: '{"id":"n_16dxc7c7f11.o_wmk1sfuc92j"}'
@@ -351,7 +351,7 @@ MonoBehaviour:
           maxPicks: 1
           next: n_16dxcffsy12
           isExit: 0
-          eventKey: 
+          eventKey: skin_test
           waitForEvent: 0
           translations: []
           extraJson: '{"id":"n_16dxc7c7f11.o_wmpc5mbon2p"}'
@@ -360,7 +360,7 @@ MonoBehaviour:
           maxPicks: 1
           next: n_16dxcffsy12
           isExit: 0
-          eventKey: 
+          eventKey: hand_test
           waitForEvent: 0
           translations: []
           extraJson: '{"id":"n_16dxc7c7f11.o_wmpttwi5w2s"}'

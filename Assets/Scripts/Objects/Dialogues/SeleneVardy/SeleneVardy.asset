@@ -1,0 +1,382 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c6dd8bf69880604696d7416d01b77e9, type: 3}
+  m_Name: SeleneVardy
+  m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueDatabase
+  jsonVersion: 2
+  characters:
+  - id: selene_vardy
+    name: Selene Vardy
+    color: '#ab47bc'
+    extraJson: 
+  variables: []
+  dialogues:
+  - {fileID: 3819692159979701051}
+  sourceJsonPath: "C:/Users/Tolga/Desktop/game dev 1 d\xF6k\xFCmanlar/dialoglar/yap\u0131lacaklar
+    ingilizce/Selene Vardy.en.dialogue.json"
+  autoSync: 1
+  exportUnityData: 0
+  extraJson: '{"format":"umlstudio-dialogue","version":2,"project":"PM535-T Dialogue
+    System"}'
+--- !u!114 &3819692159979701051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34565b5222f96a944a4ce848eec18d8e, type: 3}
+  m_Name: Selene Vardy
+  m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueGraph
+  id: selene_vardy_dialogue
+  title: Selene Vardy
+  startNodeId: n_seleline05
+  nodes:
+  - rid: 4365749833046688005
+  - rid: 4365749833046688006
+  - rid: 4365749833046688007
+  - rid: 4365749833046688008
+  - rid: 4365749833046688009
+  - rid: 4365749833046688010
+  - rid: 4365749833046688011
+  - rid: 4365749833046688012
+  - rid: 4365749833046688013
+  - rid: 4365749833046688014
+  - rid: 4365749833046688015
+  - rid: 4365749833046688016
+  - rid: 4365749833046688017
+  - rid: 4365749833046688018
+  database: {fileID: 11400000}
+  sourceLanguage: tr
+  languages: []
+  startNodePosition: {x: -216.00002, y: 0}
+  extraJson: '{"character":"selene_vardy"}'
+  references:
+    version: 2
+    RefIds:
+    - rid: 4365749833046688005
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_seleline05
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 0, y: 0}
+        extraJson: '{"tags":["intro"]}'
+        speaker: selene_vardy
+        text: Three trays of bread are burning in the oven right now! Are the soldiers
+          who brought me here out of their minds?!
+        next: n_selechc106
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688006
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_selechc106
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 360, y: 0}
+        extraJson: 
+        choices:
+        - text: Everyone who produces food is being checked first, Ms. Selene.
+          condition: 
+          maxPicks: 0
+          next: n_seleln1107
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_selechc106.o1"}'
+        - text: Your face looks pure white and you're out of breath. Do you have
+            any complaints?
+          condition: 
+          maxPicks: 0
+          next: n_seleln1208
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_selechc106.o2"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 4365749833046688007
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_seleln1107
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 720, y: -115}
+        extraJson: 
+        speaker: selene_vardy
+        text: You're right, but I've been kneading dough all by myself since three
+          in the morning. I hadn't even opened the shop yet.
+        next: n_selechc209
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688008
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_seleln1208
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 720, y: 115}
+        extraJson: 
+        speaker: selene_vardy
+        text: The flour on my face! I ran out when the soldiers knocked, I couldn't
+          even shake off my clothes.
+        next: n_selechc209
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688009
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_selechc209
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1080, y: 0}
+        extraJson: 
+        choices:
+        - text: Was any of yesterday's customers at the bakery sick?
+          condition: 
+          maxPicks: 0
+          next: n_seleln2110
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_selechc209.o1"}'
+        - text: Do you have any trembling in your hands or aches in your body?
+          condition: 
+          maxPicks: 0
+          next: n_seleln2211
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_selechc209.o2"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 4365749833046688010
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_seleln2110
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: -115}
+        extraJson: 
+        speaker: selene_vardy
+        text: There's a glass partition in front of the counter, for two days I've
+          even been taking money with tongs. I haven't had contact with anyone.
+        next: n_seletest12
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688011
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_seleln2211
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: 115}
+        extraJson: 
+        speaker: selene_vardy
+        text: There's nothing wrong with me, I'm perfectly fit and healthy. Do whatever
+          test you want.
+        next: n_seletest12
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688012
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_seletest12
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1800, y: 0}
+        extraJson: 
+        choices:
+        - text: ( Do Blood Test )
+          condition: 
+          maxPicks: 1
+          next: n_seledecs13
+          isExit: 0
+          eventKey: blood_test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_seletest12.o1"}'
+        - text: ( Urine Test )
+          condition: 
+          maxPicks: 1
+          next: n_seledecs13
+          isExit: 0
+          eventKey: urine_test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_seletest12.o2"}'
+        - text: ( Pulse Test )
+          condition: 
+          maxPicks: 1
+          next: n_seletbpulse
+          isExit: 0
+          eventKey: pulse_test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_seletest12.o_wmk1sfuc92j"}'
+        - text: ( Eye Test )
+          condition: 
+          maxPicks: 1
+          next: n_seledecs13
+          isExit: 0
+          eventKey: eye_Test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_seletest12.o_wmkiwl6v52m"}'
+        - text: ( Skin Test )
+          condition: 
+          maxPicks: 1
+          next: n_seletbskin
+          isExit: 0
+          eventKey: skin_test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_seletest12.o_wmpc5mbon2p"}'
+        - text: ( Hand Test )
+          condition: 
+          maxPicks: 1
+          next: n_seledecs13
+          isExit: 0
+          eventKey: hand_test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_seletest12.o_wmpttwi5w2s"}'
+        - text: ( Continue Without Testing )
+          condition: 
+          maxPicks: 1
+          next: n_seledecs13
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_seletest12.o_wnruf4uvp2v"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 4365749833046688013
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_seledecs13
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: -230}
+        extraJson: 
+        choices:
+        - text: Quarantine
+          condition: 
+          maxPicks: 0
+          next: n_seleqln14
+          isExit: 0
+          eventKey: quarantine_character
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_seledecs13.o1"}'
+        - text: Release
+          condition: 
+          maxPicks: 0
+          next: n_selerln15
+          isExit: 0
+          eventKey: release_character
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_seledecs13.o2"}'
+        - text: Run Another Test
+          condition: 
+          maxPicks: 2
+          next: n_seletest12
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_seledecs13.o_xhozqyxb84u"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 4365749833046688014
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_seletbpulse
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: 0}
+        extraJson: 
+        speaker: selene_vardy
+        text: I just got up from beside a two-hundred-degree stone oven, of course
+          my body heat and pulse will be high!
+        next: n_seledecs13
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688015
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_seletbskin
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: 230}
+        extraJson: 
+        speaker: selene_vardy
+        text: The whiteness on my face and arms isn't pallor, it's wheat flour, you
+          know! You brought me here straight from the bakery.
+        next: n_seledecs13
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688016
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_seleqln14
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2520, y: -115}
+        extraJson: 
+        speaker: selene_vardy
+        text: If you shut me in here, the whole town will be left without bread,
+          have you lost your minds?!
+        next: n_seleend16
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688017
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_selerln15
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2520, y: 115}
+        extraJson: 
+        speaker: selene_vardy
+        text: Thank goodness! The dough in the bakery must have proofed by now, I
+          have to hurry.
+        next: n_seleend16
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046688018
+      type: {class: EndNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_seleend16
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2880, y: 0}
+        extraJson: 
+        result: 

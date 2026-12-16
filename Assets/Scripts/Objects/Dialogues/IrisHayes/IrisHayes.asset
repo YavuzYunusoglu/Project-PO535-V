@@ -1,0 +1,383 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c6dd8bf69880604696d7416d01b77e9, type: 3}
+  m_Name: IrisHayes
+  m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueDatabase
+  jsonVersion: 2
+  characters:
+  - id: iris_hayes
+    name: Iris Hayes
+    color: '#26c6da'
+    extraJson: 
+  variables: []
+  dialogues:
+  - {fileID: 7392180446713871341}
+  sourceJsonPath: "C:/Users/Tolga/Desktop/game dev 1 d\xF6k\xFCmanlar/dialoglar/yap\u0131lacaklar
+    ingilizce/Iris Hayes.en.dialogue.json"
+  autoSync: 1
+  exportUnityData: 0
+  extraJson: '{"format":"umlstudio-dialogue","version":2,"project":"PM535-T Dialogue
+    System"}'
+--- !u!114 &7392180446713871341
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34565b5222f96a944a4ce848eec18d8e, type: 3}
+  m_Name: Iris Hayes
+  m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueGraph
+  id: iris_hayes_dialogue
+  title: Iris Hayes
+  startNodeId: n_irisline05
+  nodes:
+  - rid: 4365749833046687906
+  - rid: 4365749833046687907
+  - rid: 4365749833046687908
+  - rid: 4365749833046687909
+  - rid: 4365749833046687910
+  - rid: 4365749833046687911
+  - rid: 4365749833046687912
+  - rid: 4365749833046687913
+  - rid: 4365749833046687914
+  - rid: 4365749833046687915
+  - rid: 4365749833046687916
+  - rid: 4365749833046687917
+  - rid: 4365749833046687918
+  - rid: 4365749833046687919
+  database: {fileID: 11400000}
+  sourceLanguage: tr
+  languages: []
+  startNodePosition: {x: -216.00002, y: 0}
+  extraJson: '{"character":"iris_hayes"}'
+  references:
+    version: 2
+    RefIds:
+    - rid: 4365749833046687906
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_irisline05
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 0, y: 0}
+        extraJson: '{"tags":["intro"]}'
+        speaker: iris_hayes
+        text: Good day, officer. I was closing the library and walking home when
+          your soldiers said I needed to come here for a check. How can I help?
+        next: n_irischc106
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046687907
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_irischc106
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 360, y: 0}
+        extraJson: 
+        choices:
+        - text: There's an outbreak in town, Ms. Iris. We're putting everyone through
+            testing as a precaution.
+          condition: 
+          maxPicks: 0
+          next: n_irisln1107
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_irischc106.o1"}'
+        - text: Your eyes look a bit red. Do you have any ailment?
+          condition: 
+          maxPicks: 0
+          next: n_irisln1208
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_irischc106.o2"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 4365749833046687908
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_irisln1107
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 720, y: -115}
+        extraJson: 
+        speaker: iris_hayes
+        text: Of course, I understand. I'm ready to do my part for public health.
+        next: n_irischc209
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046687909
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_irisln1208
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 720, y: 115}
+        extraJson: 
+        speaker: iris_hayes
+        text: Oh, you noticed? I have a severe allergy to spring pollen. I took my
+          allergy medicine this morning, but working among the dusty shelves made
+          my eyes turn red again.
+        next: n_irischc209
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046687910
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_irischc209
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1080, y: 0}
+        extraJson: 
+        choices:
+        - text: Has anyone who looked sick visited the library in recent days?
+          condition: 
+          maxPicks: 0
+          next: n_irisln2110
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_irischc209.o1"}'
+        - text: Do you have any other complaints like hand tremors, fever or palpitations?
+          condition: 
+          maxPicks: 0
+          next: n_irisln2211
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_irischc209.o2"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 4365749833046687911
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_irisln2110
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: -115}
+        extraJson: 
+        speaker: iris_hayes
+        text: Since the outbreak rumors started, almost no one comes to the library.
+          For three days I've been alone in the archive room sorting old newspaper
+          volumes.
+        next: n_iristest12
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046687912
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_irisln2211
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: 115}
+        extraJson: 
+        speaker: iris_hayes
+        text: No, I have no complaints at all. My pulse and temperature are perfectly
+          normal too, I feel very well.
+        next: n_iristest12
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046687913
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_iristest12
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 1800.6666, y: 0}
+        extraJson: 
+        choices:
+        - text: ( Do Blood Test )
+          condition: 
+          maxPicks: 1
+          next: n_iristbblood
+          isExit: 0
+          eventKey: blood_test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_iristest12.o1"}'
+        - text: ( Urine Test )
+          condition: 
+          maxPicks: 1
+          next: n_irisdecs13
+          isExit: 0
+          eventKey: urine_test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_iristest12.o2"}'
+        - text: ( Pulse Test )
+          condition: 
+          maxPicks: 1
+          next: n_irisdecs13
+          isExit: 0
+          eventKey: pulse_test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_iristest12.o_wmk1sfuc92j"}'
+        - text: ( Eye Test )
+          condition: 
+          maxPicks: 1
+          next: n_iristbeye
+          isExit: 0
+          eventKey: eye_Test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_iristest12.o_wmkiwl6v52m"}'
+        - text: ( Skin Test )
+          condition: 
+          maxPicks: 1
+          next: n_irisdecs13
+          isExit: 0
+          eventKey: eye_Test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_iristest12.o_wmpc5mbon2p"}'
+        - text: ( Hand Test )
+          condition: 
+          maxPicks: 1
+          next: n_irisdecs13
+          isExit: 0
+          eventKey: hand_test
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_iristest12.o_wmpttwi5w2s"}'
+        - text: ( Continue Without Testing )
+          condition: 
+          maxPicks: 1
+          next: n_irisdecs13
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_iristest12.o_wnruf4uvp2v"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 4365749833046687914
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_iristbblood
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: -230}
+        extraJson: 
+        speaker: iris_hayes
+        text: The blood test will probably show the antihistamine allergy medicine
+          I took this morning, I don't use any other medication.
+        next: n_irisdecs13
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046687915
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_irisdecs13
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: 0}
+        extraJson: 
+        choices:
+        - text: Quarantine
+          condition: 
+          maxPicks: 0
+          next: n_irisqln14
+          isExit: 0
+          eventKey: quarantine_character
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_irisdecs13.o1"}'
+        - text: Release
+          condition: 
+          maxPicks: 0
+          next: n_irisrln15
+          isExit: 0
+          eventKey: release_character
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_irisdecs13.o2"}'
+        - text: Run Another Test
+          condition: 
+          maxPicks: 2
+          next: n_iristest12
+          isExit: 0
+          eventKey: 
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_irisdecs13.o_xhozqyxb84u"}'
+        maxTotalPicks: 0
+        limitReachedNext: 
+    - rid: 4365749833046687916
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_iristbeye
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: 230}
+        extraJson: 
+        speaker: iris_hayes
+        text: As I said, my eyes water and turn red from the dust of old books and
+          spring pollen.
+        next: n_irisdecs13
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046687917
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_irisqln14
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2520, y: -115}
+        extraJson: 
+        speaker: iris_hayes
+        text: I understand... But I really only had a pollen allergy. I hope you're
+          not making a mistake.
+        next: n_irisend16
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046687918
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_irisrln15
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2520, y: 115}
+        extraJson: 
+        speaker: iris_hayes
+        text: Thank you, officer. Good luck with your work, and please take care
+          of yourselves.
+        next: n_irisend16
+        emotion: 
+        voiceClip: {fileID: 0}
+        translations: []
+    - rid: 4365749833046687919
+      type: {class: EndNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: n_irisend16
+        onEnterEventKey: 
+        waitForEnterEvent: 0
+        editorPosition: {x: 2880, y: 0}
+        extraJson: 
+        result: 

@@ -2,9 +2,11 @@ using System.Collections.Generic;
 using UIFeedback;
 using System.Text;
 using Core;
+using Day;
 using TMPro;
 using GameOptions;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace RadioSystem
 {
@@ -64,6 +66,16 @@ namespace RadioSystem
         [SerializeField] private float springBackDelay = 0.3f;
         [SerializeField] private float springBackSpeed = 8f;
 
+        [Header("Pirate Frequency")]
+        [Tooltip("Pirate channels get a new random frequency every day instead of the one in their RadioData.")]
+        [SerializeField] private bool randomizePirateFrequency = true;
+        [Tooltip("Min distance (MHz) between a pirate channel and any other channel, so their signals never overlap.")]
+        [SerializeField] private float pirateMinSeparation = 6f;
+        [Tooltip("Min distance (MHz) from the previous day's pirate frequency, so it really moves every day.")]
+        [SerializeField] private float pirateMinDailyShift = 2f;
+        [Tooltip("Keep the pirate frequency this far (MHz) from both ends of the dial.")]
+        [SerializeField] private float pirateEdgeMargin = 1f;
+
         [Header("Cipher")]
         [Tooltip("Unclear letters are shown as cipher text. Seconds between cipher key changes.")]
         [SerializeField] private float cipherRefreshInterval = 0.3f;
@@ -74,6 +86,7 @@ namespace RadioSystem
         private class Channel
         {
             public RadioData data;
+            public float frequency; // Runtime frequency, pirate channels are randomized per day
             public int lineIndex;
             public float lineTimer;
             public bool finished;
@@ -83,6 +96,8 @@ namespace RadioSystem
         //------------- State -------------\\
         private readonly List<Channel> channels = new();
         private readonly List<RadioData> loadedRadios = new();
+        private DayData loadedDay;
+        private float lastPirateFrequency = -1f;
         private Channel nearest;       // Channel closest to the current frequency
         private Channel lockedChannel; // null when not locked
 
@@ -105,7 +120,7 @@ namespace RadioSystem
         public bool IsLocked => lockedChannel != null;
         public bool IsTuned => nearest != null && Distance(nearest) <= lockTolerance;
         // Snapped to the exact frequency and static is gone -> broadcast can play.
-        private bool LockComplete => lockedChannel != null && Mathf.Approximately(snapFrequency, lockedChannel.data.frequency) && lockBlend >= 1f;
+        private bool LockComplete => lockedChannel != null && Mathf.Approximately(snapFrequency, lockedChannel.frequency) && lockBlend >= 1f;
 
 
         //------------- Events Setup -------------\\
@@ -142,8 +157,9 @@ namespace RadioSystem
         //------------- Core -------------\\
         public void OpenRadio()
         {
-            var dayRadios = GetDayRadios();
-            if (!SameRadios(dayRadios)) Load(dayRadios);
+            var day = GetRadioDay();
+            var dayRadios = GetDayRadios(day);
+            if (!SameRadios(day, dayRadios)) Load(day, dayRadios);
 
             UIPanelAnimator.ShowPanel(radioLayout);
             StartAudio();
@@ -165,37 +181,54 @@ namespace RadioSystem
         private void LoadCurrentDay()
         {
             // Same channels (e.g. listened before the door was clicked) -> keep progress.
-            var dayRadios = GetDayRadios();
-            if (SameRadios(dayRadios)) return;
+            var day = GetRadioDay();
+            var dayRadios = GetDayRadios(day);
+            if (SameRadios(day, dayRadios)) return;
 
-            Load(dayRadios);
+            Load(day, dayRadios);
             if (IsOpen) StartAudio();
         }
 
         // Radio can be used before the day starts (currentDay is set on door click), so fall back to the first day.
-        private List<RadioData> GetDayRadios()
+        private static DayData GetRadioDay()
         {
             var dayManager = GameManager.Instance.dayManager;
             var day = dayManager.currentDay;
             if (day == null && dayManager.days.Count > 0) day = dayManager.days[0];
+            return day;
+        }
 
+        private static List<RadioData> GetDayRadios(DayData day)
+        {
             var radios = new List<RadioData>();
-            if (day == null || day.radioChannels == null) return radios;
+            if (day == null) return radios;
+
+            // Final day: only the broadcast of the ending the player earned.
+            if (day.isFinalDay)
+            {
+                var ending = GameManager.Instance.dayManager.IsGoodEnding() ? day.goodEndingRadio : day.badEndingRadio;
+                if (ending != null) radios.Add(ending);
+                return radios;
+            }
+
+            if (day.radioChannels == null) return radios;
             foreach (var radio in day.radioChannels)
                 if (radio != null) radios.Add(radio);
             return radios;
         }
 
-        private bool SameRadios(List<RadioData> radios)
+        private bool SameRadios(DayData day, List<RadioData> radios)
         {
+            if (day != loadedDay) return false; // New day -> new pirate frequency even with the same assets.
             if (radios.Count != loadedRadios.Count) return false;
             for (var i = 0; i < radios.Count; i++)
                 if (radios[i] != loadedRadios[i]) return false;
             return true;
         }
 
-        private void Load(List<RadioData> radios)
+        private void Load(DayData day, List<RadioData> radios)
         {
+            loadedDay = day;
             loadedRadios.Clear();
             loadedRadios.AddRange(radios);
             channels.Clear();
@@ -203,8 +236,9 @@ namespace RadioSystem
             {
                 if (radio.frequency < minFrequency || radio.frequency > maxFrequency)
                     Debug.LogWarning($"[Radio] {radio.name} frequency {radio.frequency} is outside {minFrequency}-{maxFrequency} MHz, it can't be found.", radio);
-                channels.Add(new Channel { data = radio, finished = radio.lines.Count == 0 });
+                channels.Add(new Channel { data = radio, frequency = radio.frequency, finished = radio.lines.Count == 0 });
             }
+            RandomizePirateFrequencies();
 
             lockedChannel = null;
             signal = 0f;
@@ -219,6 +253,52 @@ namespace RadioSystem
             nearest = FindNearest();
         }
 
+        // Pirate stations move around every day. A new frequency is never close to another channel.
+        private void RandomizePirateFrequencies()
+        {
+            if (!randomizePirateFrequency) return;
+
+            foreach (var pirate in channels)
+            {
+                if (pirate.data.channelType != RadioChannelType.Pirate) continue;
+
+                var min = minFrequency + pirateEdgeMargin;
+                var max = maxFrequency - pirateEdgeMargin;
+                var best = pirate.frequency;
+                var bestGap = float.MinValue;
+                for (var attempt = 0; attempt < 60; attempt++)
+                {
+                    var candidate = Mathf.Round(Random.Range(min, max) * 10f) / 10f; // Dial shows one decimal.
+                    var gap = SmallestGap(pirate, candidate);
+                    var moved = lastPirateFrequency < 0f || Mathf.Abs(candidate - lastPirateFrequency) >= pirateMinDailyShift;
+                    if (gap >= pirateMinSeparation && moved)
+                    {
+                        best = candidate;
+                        break;
+                    }
+
+                    // No valid spot yet: keep the one farthest from other channels as a fallback.
+                    if (gap > bestGap)
+                    {
+                        bestGap = gap;
+                        best = candidate;
+                    }
+                }
+
+                pirate.frequency = best;
+                lastPirateFrequency = best;
+            }
+        }
+
+        // Distance to the closest other channel.
+        private float SmallestGap(Channel self, float frequency)
+        {
+            var gap = float.MaxValue;
+            foreach (var other in channels)
+                if (other != self) gap = Mathf.Min(gap, Mathf.Abs(frequency - other.frequency));
+            return gap;
+        }
+
         // Start the knob somewhere away from every channel.
         private float RandomStartValue()
         {
@@ -227,7 +307,7 @@ namespace RadioSystem
             {
                 var farEnough = true;
                 foreach (var channel in channels)
-                    if (Mathf.Abs(value - FrequencyToValue(channel.data.frequency)) < 0.2f) farEnough = false;
+                    if (Mathf.Abs(value - FrequencyToValue(channel.frequency)) < 0.2f) farEnough = false;
                 if (farEnough) break;
                 value = Random.value;
             }
@@ -236,7 +316,7 @@ namespace RadioSystem
 
         private float ValueToFrequency(float value) => Mathf.Lerp(minFrequency, maxFrequency, value);
         private float FrequencyToValue(float frequency) => Mathf.InverseLerp(minFrequency, maxFrequency, frequency);
-        private float Distance(Channel channel) => Mathf.Abs(currentFrequency - channel.data.frequency);
+        private float Distance(Channel channel) => Mathf.Abs(currentFrequency - channel.frequency);
 
         private Channel FindNearest()
         {
@@ -329,7 +409,7 @@ namespace RadioSystem
 
         private void UpdateLocked()
         {
-            var target = lockedChannel.data.frequency;
+            var target = lockedChannel.frequency;
             snapFrequency = Mathf.Lerp(snapFrequency, target, 1f - Mathf.Exp(-lockSnapSpeed * Time.deltaTime));
             if (Mathf.Abs(snapFrequency - target) < 0.001f) snapFrequency = target;
 

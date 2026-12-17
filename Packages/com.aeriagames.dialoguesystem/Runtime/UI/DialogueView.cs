@@ -79,6 +79,8 @@ namespace DialogueSystem
         public static float AutoAdvanceMin = 0.8f;
         public static float AutoAdvanceMax = 2.5f;
         public static bool InputLocked;
+        // Only the number key shortcuts for choices, e.g. while a tutorial wants a specific choice clicked.
+        public static bool ChoiceKeysLocked;
 
         private DialogueRunner runner;
         private DialogueLine currentLine;
@@ -268,7 +270,7 @@ namespace DialogueSystem
                 : keyboard != null && (keyboard.spaceKey.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame);
             if (advance) AdvanceFromInput();
 
-            if (keyboard != null && Settings.numberKeysSelectChoices && runner.Processor.State == DialogueState.WaitingForChoice)
+            if (keyboard != null && Settings.numberKeysSelectChoices && !ChoiceKeysLocked && runner.Processor.State == DialogueState.WaitingForChoice)
             {
                 for (var i = 0; i < 9 && i < spawnedChoices.Count; i++)
                 {
@@ -281,7 +283,7 @@ namespace DialogueSystem
             }
 #else
             if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return)) AdvanceFromInput();
-            if (Settings.numberKeysSelectChoices && runner.Processor.State == DialogueState.WaitingForChoice)
+            if (Settings.numberKeysSelectChoices && !ChoiceKeysLocked && runner.Processor.State == DialogueState.WaitingForChoice)
             {
                 for (var i = 0; i < 9 && i < spawnedChoices.Count; i++)
                 {

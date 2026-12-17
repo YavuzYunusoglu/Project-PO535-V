@@ -115,7 +115,7 @@ namespace Book
         private void Update()
         {
             var keyboard = Keyboard.current;
-            if (keyboard == null || SettingsMenu.BlocksInput) return;
+            if (keyboard == null || SettingsMenu.BlocksInput || !Tutorial.TutorialGate.Allows(this)) return;
 
             if (isOpen && keyboard.escapeKey.wasPressedThisFrame)
                 Close();

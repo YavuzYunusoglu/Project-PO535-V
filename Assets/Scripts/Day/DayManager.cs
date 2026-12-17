@@ -10,11 +10,13 @@ namespace Day
     {
         public List<DayData> days;
         public DayData currentDay;
+        // Dev console only. Forces the ending, null = earned by the player.
+        public bool? endingOverride;
 
 
         public void Init()
         {
-            currentDay = days[0]; 
+            if (currentDay == null) currentDay = days[0]; // Dev console can pick another day before the door.
             FillTheQueue();
         }
 
@@ -55,6 +57,12 @@ namespace Day
             try
             {
                 currentDay = days[index + 1];
+                if (currentDay.isFinalDay)
+                {
+                    // No characters on the last day, only the radio. Day events are not fired.
+                    GameManager.Instance.StartFinalDay();
+                    return;
+                }
                 FillTheQueue();
                 GameManager.Instance.NextDay();
             }
@@ -71,6 +79,26 @@ namespace Day
         public int GetDayIndex(DayData day)
         {
             return days.FindIndex(x=> x.dayNumber == currentDay.dayNumber);
+        }
+
+        //------------- Ending -------------\\
+        // Diseased people of every day in the game.
+        public int TotalDiseasedCount()
+        {
+            return days.Sum(day => day.characters.Count(c => c != null && c.isDiseased));
+        }
+
+        // Diseased people the player let in (quarantined).
+        public int DiseasedLetInCount()
+        {
+            return GameManager.Instance.characterManager.quarantinedCharacters.Count(c => c != null && c.isDiseased);
+        }
+
+        // Good end: at least half of all diseased people were let in.
+        public bool IsGoodEnding()
+        {
+            if (endingOverride.HasValue) return endingOverride.Value;
+            return DiseasedLetInCount() * 2 >= TotalDiseasedCount();
         }
     }
     

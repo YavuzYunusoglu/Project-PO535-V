@@ -13,3 +13,9 @@ MonoBehaviour:
   m_Name: PulseTest
   m_EditorClassIdentifier: Assembly-CSharp::Inspect.TestData
   testName: PulseTest
+  animatesHandTremor: 0
+  displayName: Pulse Rate
+  dialogueEventKey: pulse_test
+  revealedData: heart rate
+  triggeredSymptoms: fast pulse
+  confusionNote: scared? hearts race at the gate

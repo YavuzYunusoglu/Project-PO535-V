@@ -13,3 +13,9 @@ MonoBehaviour:
   m_Name: SkinTest
   m_EditorClassIdentifier: Assembly-CSharp::Inspect.TestData
   testName: SkinTest
+  animatesHandTremor: 0
+  displayName: Skin Check
+  dialogueEventKey: skin_test
+  revealedData: rashes, spots
+  triggeredSymptoms: red skin
+  confusionNote: allergy?

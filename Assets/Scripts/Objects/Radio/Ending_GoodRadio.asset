@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdcb8708ec6a0634daef2f4721bd2943, type: 3}
+  m_Name: Ending_GoodRadio
+  m_EditorClassIdentifier: Assembly-CSharp::RadioSystem.RadioData
+  channelType: 0
+  frequency: 105.4
+  lines:
+  - 'The Central Ministry of Health and Quarantine announces:'
+  - Due to unauthorized admission breaches at our border facility, the emergency
+    protocol has been activated—
+  - (The signal breaks up. Alarms and the sound of a door being smashed in are heard
+    in the background.)
+  - —stop, you can't enter the broadcast room!
+  - All the leaked fake decrees and blacklists have been seized!
+  - Thanks to the real patients the doctor at the gate let in, the ministry's quarantine
+    lie has collapsed.
+  - The administration building has been surrounded by the resistance and the rescued
+    civilians. The outbreak is being brought under control!
+  secondsPerCharacter: 0.06
+  minLineDuration: 2.5
+  loop: 0
+  mumble: {fileID: 8300000, guid: f100a89666f04964da854e818a9e2668, type: 3}

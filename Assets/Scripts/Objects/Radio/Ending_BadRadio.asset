@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdcb8708ec6a0634daef2f4721bd2943, type: 3}
+  m_Name: Ending_BadRadio
+  m_EditorClassIdentifier: Assembly-CSharp::RadioSystem.RadioData
+  channelType: 1
+  frequency: 91.7
+  lines:
+  - '...This is the underground network...'
+  - 'If anyone is still listening: the border gates have been sealed.'
+  - The doctor at the gate followed the regime's fake rules, and dozens of real patients
+    left outside were abandoned to die.
+  - The healthy elite who were let in locked the gates from the inside. The streets
+    are full of corpses.
+  - And the border officer received a medal for distinguished service from the ministry...
+  - This is the last broadcast from the town...
+  secondsPerCharacter: 0.06
+  minLineDuration: 2.5
+  loop: 0
+  mumble: {fileID: 8300000, guid: f100a89666f04964da854e818a9e2668, type: 3}

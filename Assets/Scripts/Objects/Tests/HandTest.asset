@@ -14,3 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Inspect.TestData
   testName: HandTest
   animatesHandTremor: 1
+  displayName: Hand Check
+  dialogueEventKey: hand_test
+  revealedData: reflexes, shaking
+  triggeredSymptoms: shaky hands
+  confusionNote: inhalers & some meds shake hands too

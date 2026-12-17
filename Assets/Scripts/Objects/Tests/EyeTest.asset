@@ -13,3 +13,9 @@ MonoBehaviour:
   m_Name: EyeTest
   m_EditorClassIdentifier: Assembly-CSharp::Inspect.TestData
   testName: EyeTest
+  animatesHandTremor: 0
+  displayName: Eye Check
+  dialogueEventKey: eye_Test
+  revealedData: whites of the eyes
+  triggeredSymptoms: red eyes
+  confusionNote: drugs, no sleep, dust - all redden eyes

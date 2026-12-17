@@ -42,6 +42,8 @@ namespace GameOptions
         private Toggle autoSkipDialoguesToggle;
         [SerializeField]
         private Toggle reduceMotionToggle;
+        [SerializeField]
+        private Toggle showTutorialToggle;
 
         [Header("Behaviour")]
         [SerializeField]
@@ -159,6 +161,7 @@ namespace GameOptions
 
         public void SetAutoSkipDialogues(bool on) => GameSettings.SetAutoSkipDialogues(on);
         public void SetReduceMotion(bool on) => GameSettings.SetReduceMotion(on);
+        public void SetShowTutorial(bool on) => GameSettings.SetShowTutorial(on);
 
         //------------- Controls -------------\\
         // Shows saved values without firing the events.
@@ -179,6 +182,7 @@ namespace GameOptions
             if (vSyncToggle != null) vSyncToggle.SetIsOnWithoutNotify(GameSettings.VSync);
             if (autoSkipDialoguesToggle != null) autoSkipDialoguesToggle.SetIsOnWithoutNotify(GameSettings.AutoSkipDialogues);
             if (reduceMotionToggle != null) reduceMotionToggle.SetIsOnWithoutNotify(GameSettings.ReduceMotion);
+            if (showTutorialToggle != null) showTutorialToggle.SetIsOnWithoutNotify(GameSettings.ShowTutorial);
         }
 
         // VSync locks the frame rate to the screen, so the box shows the refresh rate instead of the saved limit.

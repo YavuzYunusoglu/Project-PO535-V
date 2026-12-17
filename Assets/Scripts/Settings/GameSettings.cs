@@ -17,6 +17,7 @@ namespace GameOptions
         private const string VSyncKey = "settings.vsync";
         private const string AutoSkipDialoguesKey = "settings.autoSkipDialogues";
         private const string ReduceMotionKey = "settings.reduceMotion";
+        private const string ShowTutorialKey = "settings.showTutorial";
 
         //------------- Values -------------\\
         public static float UIVolume { get; private set; } = 1f;
@@ -28,6 +29,8 @@ namespace GameOptions
         public static bool VSync { get; private set; } = true;
         public static bool AutoSkipDialogues { get; private set; }
         public static bool ReduceMotion { get; private set; }
+        // On for a new player, switched off once the tutorial is finished.
+        public static bool ShowTutorial { get; private set; } = true;
 
         public static event Action onChanged;
 
@@ -51,6 +54,7 @@ namespace GameOptions
             VSync = PlayerPrefs.GetInt(VSyncKey, 1) == 1;
             AutoSkipDialogues = PlayerPrefs.GetInt(AutoSkipDialoguesKey, 0) == 1;
             ReduceMotion = PlayerPrefs.GetInt(ReduceMotionKey, 0) == 1;
+            ShowTutorial = PlayerPrefs.GetInt(ShowTutorialKey, 1) == 1;
         }
 
         public static void Save() => PlayerPrefs.Save();
@@ -116,6 +120,13 @@ namespace GameOptions
         {
             ReduceMotion = on;
             PlayerPrefs.SetInt(ReduceMotionKey, on ? 1 : 0);
+            onChanged?.Invoke();
+        }
+
+        public static void SetShowTutorial(bool on)
+        {
+            ShowTutorial = on;
+            PlayerPrefs.SetInt(ShowTutorialKey, on ? 1 : 0);
             onChanged?.Invoke();
         }
 

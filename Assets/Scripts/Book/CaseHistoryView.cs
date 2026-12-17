@@ -99,6 +99,43 @@ namespace Book
             RebuildLayout();
         }
 
+        // Visible row that shows this field, null when hidden. Used by the tutorial spotlight.
+        public RectTransform FindRow(CaseField field)
+        {
+            CacheFields();
+            foreach (var row in fields)
+                if (row != findingTemplate && row.Field == field && row.gameObject.activeInHierarchy)
+                    return (RectTransform)row.transform;
+            return null;
+        }
+
+        // Scrolls right away so the given rows are as centered as the content allows.
+        public void ScrollTo(List<RectTransform> rows)
+        {
+            if (scrollRect == null || rows == null || rows.Count == 0) return;
+            StopReveal();
+            RebuildLayout();
+            var content = scrollRect.content;
+            var viewport = scrollRect.viewport != null ? scrollRect.viewport : (RectTransform)scrollRect.transform;
+            var scrollable = content.rect.height - viewport.rect.height;
+            if (scrollable <= 0f) return;
+
+            var top = float.MinValue;
+            var bottom = float.MaxValue;
+            foreach (var row in rows)
+            {
+                var corners = new Vector3[4];
+                row.GetWorldCorners(corners);
+                top = Mathf.Max(top, content.InverseTransformPoint(corners[1]).y);
+                bottom = Mathf.Min(bottom, content.InverseTransformPoint(corners[0]).y);
+            }
+            // Distance of the rows' middle from the content top, then the scroll that puts it mid viewport.
+            var middleFromTop = content.rect.yMax - (top + bottom) * 0.5f;
+            var offset = Mathf.Clamp(middleFromTop - viewport.rect.height * 0.5f, 0f, scrollable);
+            scrollRect.StopMovement();
+            scrollRect.verticalNormalizedPosition = 1f - offset / scrollable;
+        }
+
         // Call once the player is free to look (e.g. the test result closed).
         // If the card is closed, the reveal waits until it is opened instead.
         public void RevealIfOpen()

@@ -109,6 +109,17 @@ namespace Character
            GameManager.Instance.uiManager.ShowCharacterInformations();
        }
 
+       // Dev console: removes the current day's people so another day can start cleanly.
+       public void ClearForDayJump()
+       {
+           StopAllCoroutines();
+           foreach (var character in characters)
+               if (character != null) Destroy(character.gameObject);
+           characters.Clear();
+           queueCharacters.Clear();
+           currentCharacter = null;
+       }
+
        private static float GetClipLength(Animator animator, string clipName)
        {
            if (animator.runtimeAnimatorController == null) return 0f;

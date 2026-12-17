@@ -1,0 +1,124 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a10797f87b005b344ad5bc01932d2af2, type: 3}
+  m_Name: WalterTutorial
+  m_EditorClassIdentifier: Assembly-CSharp::Tutorial.TutorialSequence
+  steps:
+  - text: My first patient. Those aren't frightened eyes. He's lost someone. Let
+      him talk.
+    hint: 
+    target: 1
+    targetKey: 
+    noteTest: {fileID: 0}
+    completeWhen: 1
+    completeKey: 
+    padding: 12
+  - text: Before any test, I read his file.
+    hint: 
+    target: 2
+    targetKey: 
+    noteTest: {fileID: 0}
+    completeWhen: 2
+    completeKey: 
+    padding: 12
+  - text: Asthma. He took his medication an hour ago. Worth remembering.
+    hint: Click the file to close it
+    target: 3
+    targetKey: ChronicIllness,RecentMedication
+    noteTest: {fileID: 0}
+    completeWhen: 3
+    completeKey: 
+    padding: 12
+  - text: I'll start with what I can see. His hands.
+    hint: 
+    target: 7
+    targetKey: hand_test
+    noteTest: {fileID: 0}
+    completeWhen: 7
+    completeKey: hand_test
+    padding: 12
+  - text: They're shaking. That's how the virus starts... but is that all it could
+      be?
+    hint: Click to close
+    target: 9
+    targetKey: 
+    noteTest: {fileID: 0}
+    completeWhen: 8
+    completeKey: 
+    padding: 0
+  - text: I wrote something about this. My notes.
+    hint: 
+    target: 4
+    targetKey: 
+    noteTest: {fileID: 0}
+    completeWhen: 4
+    completeKey: 
+    padding: 12
+  - text: My own notes are at the back.
+    hint: 
+    target: 5
+    targetKey: 
+    noteTest: {fileID: 0}
+    completeWhen: 6
+    completeKey: 
+    padding: 12
+  - text: Inhalers and some medicines shake hands too. If that's it, it'll show in
+      his urine.
+    hint: Click the book to close it
+    target: 6
+    targetKey: 
+    noteTest: {fileID: 11400000, guid: f082a6174549d48468fcb5f8a14fd4e0, type: 2}
+    completeWhen: 5
+    completeKey: 
+    padding: 12
+  - text: Let's find out.
+    hint: 
+    target: 8
+    targetKey: Another
+    noteTest: {fileID: 0}
+    completeWhen: 1
+    completeKey: 
+    padding: 12
+  - text: His urine will tell me what he's taken.
+    hint: 
+    target: 7
+    targetKey: urine_test
+    noteTest: {fileID: 0}
+    completeWhen: 7
+    completeKey: urine_test
+    padding: 12
+  - text: Asthma medication. That's why his hands shake.
+    hint: Click to close
+    target: 10
+    targetKey: 
+    noteTest: {fileID: 0}
+    completeWhen: 8
+    completeKey: 
+    padding: 0
+  - text: Every result goes into his file. I can check it any time.
+    hint: 
+    target: 2
+    targetKey: 
+    noteTest: {fileID: 0}
+    completeWhen: 0
+    completeKey: 
+    padding: 12
+  - text: Every sign has an explanation. The decision is mine.
+    hint: 
+    target: 7
+    targetKey: quarantine_character,release_character
+    noteTest: {fileID: 0}
+    completeWhen: 7
+    completeKey: quarantine_character,release_character
+    padding: 12
+  closingText: One down. From now on, no one tells me what to look at.
+  continueHint: Click to continue

@@ -13,3 +13,9 @@ MonoBehaviour:
   m_Name: BloodTest
   m_EditorClassIdentifier: Assembly-CSharp::Inspect.TestData
   testName: BloodTest
+  animatesHandTremor: 0
+  displayName: Blood Test
+  dialogueEventKey: blood_test
+  revealedData: meds, alcohol
+  triggeredSymptoms: fast pulse, red skin
+  confusionNote: booze? antibiotics? same look

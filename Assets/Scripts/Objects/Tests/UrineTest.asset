@@ -13,3 +13,9 @@ MonoBehaviour:
   m_Name: UrineTest
   m_EditorClassIdentifier: Assembly-CSharp::Inspect.TestData
   testName: UrineTest
+  animatesHandTremor: 0
+  displayName: Urine Test
+  dialogueEventKey: urine_test
+  revealedData: drugs, meds
+  triggeredSymptoms: fast pulse, shaky hands
+  confusionNote: users shake too

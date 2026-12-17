@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.UIElements;
 using Image = UnityEngine.UI.Image;
+using Button = UnityEngine.UI.Button;
 
 namespace Core
 {
@@ -60,6 +61,17 @@ namespace Core
         [SerializeField]
         private TextMeshProUGUI dayOverDescription;
         
+        //------------- Ending Refs -------------\\
+        [Header("Ending Screen")]
+        [SerializeField]
+        private Color endingBackground = new Color(0.04f, 0.04f, 0.05f, 1f);
+        [SerializeField]
+        private Color goodEndingColor = new Color(0.85f, 0.9f, 0.75f, 1f);
+        [SerializeField]
+        private Color badEndingColor = new Color(0.85f, 0.35f, 0.3f, 1f);
+        private GameObject endingPanel;
+        private GameObject finalDoorConfirm;
+        
         
         
         //------------- Events Setup -------------\\
@@ -102,6 +114,116 @@ namespace Core
                 dayOverHeader.text = string.Empty;
                 dayOverDescription.text = string.Empty;
             });
+        }
+
+        //------------- Ending -------------\\
+        // Built at runtime with the day over font, so the scene needs no extra panel.
+        public void ShowEndingScreen(bool good, int diseasedLetIn, int totalDiseased, bool forced = false)
+        {
+            if (endingPanel != null) Destroy(endingPanel);
+            if (finalDoorConfirm != null) Destroy(finalDoorConfirm);
+            CloseDayOverPanel();
+
+            var canvas = dayOverPanel.GetComponentInParent<Canvas>().rootCanvas;
+            endingPanel = CreateRect("EndingScreen", canvas.transform);
+            Stretch(endingPanel, Vector2.zero, Vector2.one);
+            endingPanel.AddComponent<Image>().color = endingBackground;
+
+            var accent = good ? goodEndingColor : badEndingColor;
+            CreateText("Title", endingPanel.transform, "THE END", 96, Color.white, new Vector2(0.1f, 0.62f), new Vector2(0.9f, 0.8f));
+            CreateText("Ending", endingPanel.transform, good ? "Good Ending" : "Bad Ending", 48, accent, new Vector2(0.1f, 0.52f), new Vector2(0.9f, 0.62f));
+            CreateText("Summary", endingPanel.transform,
+                (forced ? "(Ending forced from dev console)\n" : $"You let {diseasedLetIn} of the {totalDiseased} diseased people in.\n") +
+                (good ? "The truth got out. The quarantine lie fell apart." : "The gates were sealed. The town went silent."),
+                30, new Color(1f, 1f, 1f, 0.75f), new Vector2(0.1f, 0.36f), new Vector2(0.9f, 0.52f));
+
+            CreateButton("MainMenuButton", endingPanel.transform, "Main Menu", new Vector2(0.5f, 0.22f), new Vector2(-170f, 0f),
+                GameManager.Instance.ReturnToMainMenu);
+            CreateButton("QuitButton", endingPanel.transform, "Quit", new Vector2(0.5f, 0.22f), new Vector2(170f, 0f),
+                GameManager.Instance.QuitGame);
+
+            endingPanel.transform.SetAsLastSibling();
+        }
+
+        // "Are you sure?" with only one answer: the story ends whatever the player wants.
+        public void ShowFinalDoorConfirm(Transform parent, System.Action onConfirm)
+        {
+            if (finalDoorConfirm != null) return;
+
+            var canvas = parent.GetComponentInParent<Canvas>().rootCanvas;
+            finalDoorConfirm = CreateRect("FinalDoorConfirm", canvas.transform);
+            Stretch(finalDoorConfirm, Vector2.zero, Vector2.one);
+            finalDoorConfirm.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.7f); // Blocks clicks behind it.
+
+            var window = CreateRect("Window", finalDoorConfirm.transform);
+            var rect = (RectTransform)window.transform;
+            rect.sizeDelta = new Vector2(640f, 320f);
+            window.AddComponent<Image>().color = endingBackground;
+
+            CreateText("Question", window.transform, "Are you sure?", 52, Color.white, new Vector2(0.05f, 0.6f), new Vector2(0.95f, 0.9f));
+            CreateText("Info", window.transform, "There is no turning back.", 28, new Color(1f, 1f, 1f, 0.6f), new Vector2(0.05f, 0.42f), new Vector2(0.95f, 0.6f));
+            CreateButton("YesButton", window.transform, "Yes", new Vector2(0.5f, 0.2f), Vector2.zero, () =>
+            {
+                onConfirm?.Invoke();
+            });
+
+            finalDoorConfirm.transform.SetAsLastSibling();
+            UIAudio.Play(UISound.PopupOpen);
+            UIPanelAnimator.ShowPanel(finalDoorConfirm);
+        }
+
+        public void ClearEndingScreens()
+        {
+            if (endingPanel != null) Destroy(endingPanel);
+            if (finalDoorConfirm != null) Destroy(finalDoorConfirm);
+        }
+
+        private static GameObject CreateRect(string objectName, Transform parent)
+        {
+            var go = new GameObject(objectName, typeof(RectTransform));
+            go.layer = parent.gameObject.layer;
+            go.transform.SetParent(parent, false);
+            return go;
+        }
+
+        private static void Stretch(GameObject go, Vector2 min, Vector2 max)
+        {
+            var rect = (RectTransform)go.transform;
+            rect.anchorMin = min;
+            rect.anchorMax = max;
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
+        }
+
+        private TextMeshProUGUI CreateText(string objectName, Transform parent, string text, float size, Color color, Vector2 min, Vector2 max)
+        {
+            var go = CreateRect(objectName, parent);
+            Stretch(go, min, max);
+            var tmp = go.AddComponent<TextMeshProUGUI>();
+            if (dayOverHeader != null) tmp.font = dayOverHeader.font;
+            tmp.text = text;
+            tmp.fontSize = size;
+            tmp.color = color;
+            tmp.alignment = TextAlignmentOptions.Center;
+            tmp.raycastTarget = false;
+            return tmp;
+        }
+
+        private void CreateButton(string objectName, Transform parent, string label, Vector2 anchor, Vector2 offset, UnityEngine.Events.UnityAction onClick)
+        {
+            var go = CreateRect(objectName, parent);
+            var rect = (RectTransform)go.transform;
+            rect.anchorMin = anchor;
+            rect.anchorMax = anchor;
+            rect.sizeDelta = new Vector2(280f, 72f);
+            rect.anchoredPosition = offset;
+
+            go.AddComponent<Image>().color = new Color(1f, 1f, 1f, 0.08f);
+            var button = go.AddComponent<Button>();
+            button.onClick.AddListener(onClick);
+            go.AddComponent<UIButtonFeedback>();
+
+            CreateText("Label", go.transform, label, 32, Color.white, Vector2.zero, Vector2.one);
         }
 
         public void ShowCharacterInformations()

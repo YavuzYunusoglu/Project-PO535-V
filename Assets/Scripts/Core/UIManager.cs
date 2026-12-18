@@ -98,15 +98,10 @@ namespace Core
         }
         
 
-        public void ShowDayOverPanel(DayResults results)
-        {
-            UIPanelAnimator.ShowPanel(dayOverPanel);
-            dayOverHeader.text = $"Day {GameManager.Instance.dayManager.currentDay.dayNumber} Over";
-            dayOverDescription.text = $"You let {results.diseasedQuarantined} diseased people in\n" +
-                                      $"You let {results.undiseasedQuarantined} people who weren't diseased inside" +
-                                      $"\nYou didn't let the {results.diseasedReleased} diseased people in" +
-                                      $"\nYou didn't let the {results.undiseasedReleased} people who weren't diseased in";
-        }
+        // Font of the runtime screens (ending, shift end caption).
+        public TMP_FontAsset ScreenFont => dayOverHeader != null ? dayOverHeader.font : null;
+
+        // The old day over panel is no longer shown (the shift ends with a dark screen), kept hidden in case it is left on.
         public void CloseDayOverPanel()
         {
             UIPanelAnimator.HidePanel(dayOverPanel, () =>
@@ -145,7 +140,7 @@ namespace Core
             endingPanel.transform.SetAsLastSibling();
         }
 
-        // "Are you sure?" with only one answer: the story ends whatever the player wants.
+        // "Are you sure?" before the story ends. No closes it, so the player can stay home (e.g. listen to the radio again).
         public void ShowFinalDoorConfirm(Transform parent, System.Action onConfirm)
         {
             if (finalDoorConfirm != null) return;
@@ -162,14 +157,24 @@ namespace Core
 
             CreateText("Question", window.transform, "Are you sure?", 52, Color.white, new Vector2(0.05f, 0.6f), new Vector2(0.95f, 0.9f));
             CreateText("Info", window.transform, "There is no turning back.", 28, new Color(1f, 1f, 1f, 0.6f), new Vector2(0.05f, 0.42f), new Vector2(0.95f, 0.6f));
-            CreateButton("YesButton", window.transform, "Yes", new Vector2(0.5f, 0.2f), Vector2.zero, () =>
+            CreateButton("YesButton", window.transform, "Yes", new Vector2(0.5f, 0.2f), new Vector2(-150f, 0f), () =>
             {
                 onConfirm?.Invoke();
             });
+            CreateButton("NoButton", window.transform, "No", new Vector2(0.5f, 0.2f), new Vector2(150f, 0f), CloseFinalDoorConfirm);
 
             finalDoorConfirm.transform.SetAsLastSibling();
             UIAudio.Play(UISound.PopupOpen);
             UIPanelAnimator.ShowPanel(finalDoorConfirm);
+        }
+
+        public void CloseFinalDoorConfirm()
+        {
+            if (finalDoorConfirm == null) return;
+            var confirm = finalDoorConfirm;
+            finalDoorConfirm = null; // The door can ask again.
+            UIAudio.Play(UISound.Back);
+            UIPanelAnimator.HidePanel(confirm, () => Destroy(confirm));
         }
 
         public void ClearEndingScreens()
@@ -259,9 +264,19 @@ namespace Core
             ruleBook.ShowRules(GameManager.Instance.dayManager.currentDay.rules);
         }
 
-        public void OnNextDayRequested()
+        // End of a shift: documents and test results are put away before the home screen opens.
+        public void CloseWorkScreens()
         {
-            UIScreenFader.Through(GameManager.Instance.dayManager.NextDay);
+            findingPending = false;
+            if (caseHistory != null) caseHistory.Close();
+            if (ruleBook != null && ruleBook.Document != null) ruleBook.Document.Close();
+            if (valuablePanel.activeSelf) UIPanelAnimator.HidePanel(valuablePanel);
+            var observableRoot = observablePanel != null ? observablePanel : observableImage.gameObject;
+            if (observableRoot.activeSelf)
+            {
+                if (handTremorAnimator != null) handTremorAnimator.Stop();
+                UIPanelAnimator.HidePanel(observableRoot);
+            }
         }
         
         public void OnObservableTestRequested(ObservableResult result)
@@ -271,7 +286,7 @@ namespace Core
             observableImage.gameObject.SetActive(true);
             UIPanelAnimator.ShowPanel(observablePanel != null ? observablePanel : observableImage.gameObject);
             UpdateHandTremor(result.def);
-            RecordFinding(result.def.testName, "Inspected");
+            RecordFinding(result.def.DisplayName, string.IsNullOrEmpty(result.description) ? "Inspected" : result.description);
         }
         
         private void UpdateHandTremor(TestData test)
@@ -296,9 +311,9 @@ namespace Core
         public void OnValuableTestRequested(ValuableResult result)
         {
             UIPanelAnimator.ShowPanel(valuablePanel);
-            valuableHeader.text = result.def.testName;
+            valuableHeader.text = result.def.DisplayName;
             valuableDescription.text = result.result;
-            RecordFinding(result.def.testName, result.result);
+            RecordFinding(result.def.DisplayName, result.result);
         }
         
 

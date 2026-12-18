@@ -20,5 +20,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f0d3baec2d408214ab7d8e97ee39522b, type: 2}
   - {fileID: 11400000, guid: 46f8de61f35dd3b43a20c830dfe8a9d2, type: 2}
   dayNumber: 3
-  rules: []
-  radioChannels: []
+  rules:
+  - {fileID: 11400000, guid: 39c628d19da25d24e91b9095695accff, type: 2}
+  - {fileID: 11400000, guid: 25b9092d4034a8d4e94500146497117d, type: 2}
+  - {fileID: 11400000, guid: 472c5f6d68394da8a0f44d2513a3a0d3, type: 2}
+  - {fileID: 11400000, guid: 60ea1393fddd426c83c5f07e872b78cf, type: 2}
+  radioChannels:
+  - {fileID: 11400000, guid: 663d9cdb76da467dae89f24918586aee, type: 2}
+  - {fileID: 11400000, guid: 72c5ffc080664b938cc3479f2a811bae, type: 2}
+  conditionalChannels: []

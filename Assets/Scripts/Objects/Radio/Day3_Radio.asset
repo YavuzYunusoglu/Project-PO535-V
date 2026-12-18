@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdcb8708ec6a0634daef2f4721bd2943, type: 3}
+  m_Name: Day3_Radio
+  m_EditorClassIdentifier: Assembly-CSharp::RadioSystem.RadioData
+  channelType: 0
+  frequency: 105.4
+  lines:
+  - "Attention! Order and quarantine discipline on the border line have been raised to the highest level."
+  - "Because of temporary problems in the supply of test kits, the daily test quotas of border doctors have been reduced."
+  - "The previous update on hand tremors is cancelled. Hand tremors will be screened again."
+  - "Staff who ignore the State's priority citizen lists and fill the wards with \"unregistered\" cases will face a treason investigation."
+  - "Loyalty is the most effective treatment."
+  conditionalLines: []
+  secondsPerCharacter: 0.06
+  minLineDuration: 2
+  loop: 1
+  mumble: {fileID: 8300000, guid: f100a89666f04964da854e818a9e2668, type: 3}

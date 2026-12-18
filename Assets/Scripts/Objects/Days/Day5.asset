@@ -14,8 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Day.DayData
   characters: []
   dayNumber: 5
-  rules: []
+  rules:
+  - {fileID: 11400000, guid: 39c628d19da25d24e91b9095695accff, type: 2}
+  - {fileID: 11400000, guid: 25b9092d4034a8d4e94500146497117d, type: 2}
+  - {fileID: 11400000, guid: 472c5f6d68394da8a0f44d2513a3a0d3, type: 2}
+  - {fileID: 11400000, guid: 60ea1393fddd426c83c5f07e872b78cf, type: 2}
   radioChannels: []
+  conditionalChannels: []
   isFinalDay: 1
   goodEndingRadio: {fileID: 11400000, guid: 5fa6d49aeb3c4f538e27eb733d09fa64, type: 2}
   badEndingRadio: {fileID: 11400000, guid: 23d865cc50404738b9238fdd40128ab4, type: 2}

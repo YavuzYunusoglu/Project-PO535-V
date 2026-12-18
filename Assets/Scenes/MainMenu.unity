@@ -343,9 +343,69 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2247648350080319449, guid: 9740458ddb0ee3e4085ed85f68869ce8, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2247648350080319449, guid: 9740458ddb0ee3e4085ed85f68869ce8, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2247648350080319449, guid: 9740458ddb0ee3e4085ed85f68869ce8, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3590144417908957216, guid: 9740458ddb0ee3e4085ed85f68869ce8, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3590144417908957216, guid: 9740458ddb0ee3e4085ed85f68869ce8, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3590144417908957216, guid: 9740458ddb0ee3e4085ed85f68869ce8, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3664780947184041081, guid: 9740458ddb0ee3e4085ed85f68869ce8, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3664780947184041081, guid: 9740458ddb0ee3e4085ed85f68869ce8, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3664780947184041081, guid: 9740458ddb0ee3e4085ed85f68869ce8, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5133090180277096550, guid: 9740458ddb0ee3e4085ed85f68869ce8, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5133090180277096550, guid: 9740458ddb0ee3e4085ed85f68869ce8, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5365460541835264791, guid: 9740458ddb0ee3e4085ed85f68869ce8, type: 3}
       propertyPath: m_Name
       value: SettingsCanvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 6651861702013650225, guid: 9740458ddb0ee3e4085ed85f68869ce8, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6651861702013650225, guid: 9740458ddb0ee3e4085ed85f68869ce8, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8365947227703943994, guid: 9740458ddb0ee3e4085ed85f68869ce8, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8365947227703943994, guid: 9740458ddb0ee3e4085ed85f68869ce8, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -857,7 +917,7 @@ MonoBehaviour:
     maxDuration: 0.3
   - sound: 12
     clips:
-    - {fileID: 8300000, guid: 4c9daeee7d500354dbeed7bae93907eb, type: 3}
+    - {fileID: 8300000, guid: d60340917f2a76342817b171525a4b1d, type: 3}
     volume: 1
     pitchVariation: 0
     cooldown: 0.1
@@ -906,8 +966,8 @@ MonoBehaviour:
     maxDuration: 0.3
   - sound: 26
     clips:
-    - {fileID: 8300000, guid: 4c9daeee7d500354dbeed7bae93907eb, type: 3}
-    volume: 1
+    - {fileID: 8300000, guid: 8230049333a432140be4d467e8598ea1, type: 3}
+    volume: 0.6
     pitchVariation: 0
     cooldown: 0.12
     maxDuration: 0.3

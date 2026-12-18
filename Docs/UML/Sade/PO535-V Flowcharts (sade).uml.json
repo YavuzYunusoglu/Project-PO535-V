@@ -1,0 +1,4136 @@
+{
+  "app": "umlstudio",
+  "version": 1,
+  "name": "PO535-V Flowcharts",
+  "tabs": [
+    {
+      "id": "tab_d2tkkfi7du",
+      "name": "0 - Genel Oyun Akışı",
+      "nodes": [
+        {
+          "id": "n_9pd5dqnv36",
+          "type": "terminator",
+          "x": 18,
+          "y": -3,
+          "w": 160,
+          "h": 50,
+          "text": "Oyun açılır"
+        },
+        {
+          "id": "n_mtfnkb3au4",
+          "type": "process",
+          "x": 8,
+          "y": 109,
+          "w": 180,
+          "h": 60,
+          "text": "Ana Menü"
+        },
+        {
+          "id": "n_3hmg0oqia2",
+          "type": "decision",
+          "x": -17,
+          "y": 238,
+          "w": 230,
+          "h": 90,
+          "text": "Oyuncu ne seçti?"
+        },
+        {
+          "id": "n_9gh3eruv7r",
+          "type": "process",
+          "x": 376,
+          "y": 256,
+          "w": 180,
+          "h": 60,
+          "text": "Oyundan çıkılır"
+        },
+        {
+          "id": "n_ebnzlley3v",
+          "type": "process",
+          "x": -72,
+          "y": 367,
+          "w": 340,
+          "h": 61,
+          "text": "Oyun sahnesi yüklenir, ev ekranı açılır (radyo dinlenebilir)"
+        },
+        {
+          "id": "n_ufrivs5tip",
+          "type": "io",
+          "x": 8,
+          "y": 496,
+          "w": 180,
+          "h": 61,
+          "text": "Oyuncu kapıya tıklar"
+        },
+        {
+          "id": "n_rp6oue22jg",
+          "type": "subprocess",
+          "x": 8,
+          "y": 627,
+          "w": 180,
+          "h": 60,
+          "text": "Gün başlar"
+        },
+        {
+          "id": "n_8qvcokywok",
+          "type": "subprocess",
+          "x": -52,
+          "y": 744,
+          "w": 300,
+          "h": 60,
+          "text": "Sıradaki karakter muayene edilir ve karar verilir"
+        },
+        {
+          "id": "n_nflce00jf2",
+          "type": "decision",
+          "x": -42,
+          "y": 870,
+          "w": 280,
+          "h": 98,
+          "text": "Kuyrukta karakter kaldı mı?"
+        },
+        {
+          "id": "n_ice2773vup",
+          "type": "subprocess",
+          "x": -2,
+          "y": 1034,
+          "w": 200,
+          "h": 60,
+          "text": "Gün sonu paneli gösterilir"
+        },
+        {
+          "id": "n_njou1g4erz",
+          "type": "io",
+          "x": -22,
+          "y": 1143,
+          "w": 240,
+          "h": 61,
+          "text": "Oyuncu 'Sonraki Gün' butonuna basar"
+        },
+        {
+          "id": "n_3rprxl25se",
+          "type": "decision",
+          "x": -42,
+          "y": 1261,
+          "w": 280,
+          "h": 101,
+          "text": "Sıradaki gün final günü mü?"
+        },
+        {
+          "id": "n_c4sok1ouhr",
+          "type": "subprocess",
+          "x": 371,
+          "y": 1282,
+          "w": 190,
+          "h": 60,
+          "text": "Final günü ve oyun sonu"
+        },
+        {
+          "id": "n_jt4elewnkh",
+          "type": "terminator",
+          "x": 386,
+          "y": 1414,
+          "w": 160,
+          "h": 50,
+          "text": "Bitiş"
+        },
+        {
+          "id": "n_osufo3waqe",
+          "type": "terminator",
+          "x": 386,
+          "y": 377,
+          "w": 160,
+          "h": 50,
+          "text": "Bitiş"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e_lzfbo24hnc",
+          "from": "n_9pd5dqnv36",
+          "to": "n_mtfnkb3au4",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_en2xozx2kg",
+          "from": "n_mtfnkb3au4",
+          "to": "n_3hmg0oqia2",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_hu357m3dxc",
+          "from": "n_3hmg0oqia2",
+          "to": "n_ebnzlley3v",
+          "type": "flow",
+          "label": "Oyna",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_0wlqj0klax",
+          "from": "n_3hmg0oqia2",
+          "to": "n_9gh3eruv7r",
+          "type": "flow",
+          "label": "Çık",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_b98dy9hnj3",
+          "from": "n_9gh3eruv7r",
+          "to": "n_osufo3waqe",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_p9qa4gfbli",
+          "from": "n_ebnzlley3v",
+          "to": "n_ufrivs5tip",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_csth6gr8j8",
+          "from": "n_ufrivs5tip",
+          "to": "n_rp6oue22jg",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_y68fjv4p23",
+          "from": "n_rp6oue22jg",
+          "to": "n_8qvcokywok",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_091xy71p1l",
+          "from": "n_8qvcokywok",
+          "to": "n_nflce00jf2",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_3v4ohjgsa6",
+          "from": "n_nflce00jf2",
+          "to": "n_8qvcokywok",
+          "type": "flow",
+          "label": "Evet",
+          "fromSide": "right",
+          "toSide": "right"
+        },
+        {
+          "id": "e_w3kqudejvt",
+          "from": "n_nflce00jf2",
+          "to": "n_ice2773vup",
+          "type": "flow",
+          "label": "Hayır",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_e70pwzl4zi",
+          "from": "n_ice2773vup",
+          "to": "n_njou1g4erz",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_6iz1vii8cf",
+          "from": "n_njou1g4erz",
+          "to": "n_3rprxl25se",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_0napyq0337",
+          "from": "n_3rprxl25se",
+          "to": "n_rp6oue22jg",
+          "type": "flow",
+          "label": "Hayır",
+          "fromSide": "left",
+          "toSide": "left"
+        },
+        {
+          "id": "e_320dfcudp9",
+          "from": "n_3rprxl25se",
+          "to": "n_c4sok1ouhr",
+          "type": "flow",
+          "label": "Evet",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_xrn0euzvdj",
+          "from": "n_c4sok1ouhr",
+          "to": "n_jt4elewnkh",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        }
+      ],
+      "routing": "orthogonal",
+      "view": {
+        "x": 80,
+        "y": 60,
+        "zoom": 0.715,
+        "fit": true
+      }
+    },
+    {
+      "id": "tab_5t3s3g8rdm",
+      "name": "Core - Singleton Kurulumu",
+      "nodes": [
+        {
+          "id": "n_0tz04t7jf0",
+          "type": "terminator",
+          "x": 32,
+          "y": 11,
+          "w": 190,
+          "h": 50,
+          "text": "GameManager.Awake()"
+        },
+        {
+          "id": "n_ce9al4jc3s",
+          "type": "decision",
+          "x": 12,
+          "y": 100,
+          "w": 230,
+          "h": 90,
+          "text": "Instance boş mu?"
+        },
+        {
+          "id": "n_92xly722ux",
+          "type": "process",
+          "x": -43,
+          "y": 257,
+          "w": 340,
+          "h": 71,
+          "text": "Instance = this\nNesne sahneler arası korunur (DontDestroyOnLoad)"
+        },
+        {
+          "id": "n_fk8mlymcjh",
+          "type": "process",
+          "x": 412,
+          "y": 260,
+          "w": 190,
+          "h": 60,
+          "text": "Fazla kopya yok edilir"
+        },
+        {
+          "id": "n_6zghmy7aew",
+          "type": "terminator",
+          "x": 47,
+          "y": 370,
+          "w": 160,
+          "h": 50,
+          "text": "Bitiş"
+        },
+        {
+          "id": "n_5x553hveam",
+          "type": "terminator",
+          "x": 863,
+          "y": 7,
+          "w": 230,
+          "h": 50,
+          "text": "CoreEventManager.Awake()"
+        },
+        {
+          "id": "n_doo47tf20a",
+          "type": "decision",
+          "x": 863,
+          "y": 104,
+          "w": 230,
+          "h": 90,
+          "text": "Instance boş mu?"
+        },
+        {
+          "id": "n_5msz2e003v",
+          "type": "process",
+          "x": 888,
+          "y": 257,
+          "w": 180,
+          "h": 60,
+          "text": "Instance = this"
+        },
+        {
+          "id": "n_fsswakzltu",
+          "type": "process",
+          "x": 1228,
+          "y": 257,
+          "w": 190,
+          "h": 60,
+          "text": "Fazla kopya yok edilir"
+        },
+        {
+          "id": "n_g4lmus0mei",
+          "type": "terminator",
+          "x": 898,
+          "y": 374,
+          "w": 160,
+          "h": 50,
+          "text": "Bitiş"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e_7x2vzuysdt",
+          "from": "n_0tz04t7jf0",
+          "to": "n_ce9al4jc3s",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_j9qjbe4bb1",
+          "from": "n_ce9al4jc3s",
+          "to": "n_92xly722ux",
+          "type": "flow",
+          "label": "Evet",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_slvligp4v2",
+          "from": "n_ce9al4jc3s",
+          "to": "n_fk8mlymcjh",
+          "type": "flow",
+          "label": "Hayır",
+          "fromSide": "right",
+          "toSide": "top"
+        },
+        {
+          "id": "e_fo2icoroqs",
+          "from": "n_92xly722ux",
+          "to": "n_6zghmy7aew",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_2x2rx1icfc",
+          "from": "n_fk8mlymcjh",
+          "to": "n_6zghmy7aew",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "right"
+        },
+        {
+          "id": "e_19rkgd15rw",
+          "from": "n_5x553hveam",
+          "to": "n_doo47tf20a",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_bbukm1g27q",
+          "from": "n_doo47tf20a",
+          "to": "n_5msz2e003v",
+          "type": "flow",
+          "label": "Evet",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_r7ynyz95el",
+          "from": "n_doo47tf20a",
+          "to": "n_fsswakzltu",
+          "type": "flow",
+          "label": "Hayır",
+          "fromSide": "right",
+          "toSide": "top"
+        },
+        {
+          "id": "e_p8ax0dt6sw",
+          "from": "n_5msz2e003v",
+          "to": "n_g4lmus0mei",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_62b6givfb6",
+          "from": "n_fsswakzltu",
+          "to": "n_g4lmus0mei",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "right"
+        }
+      ],
+      "routing": "orthogonal",
+      "view": {
+        "x": 80,
+        "y": 60,
+        "zoom": 0.72,
+        "fit": true
+      }
+    },
+    {
+      "id": "tab_6w5kk2xxea",
+      "name": "Core - Günü Başlatma (Kapı)",
+      "nodes": [
+        {
+          "id": "n_wqmffxl710",
+          "type": "terminator",
+          "x": 358,
+          "y": 21,
+          "w": 280,
+          "h": 50,
+          "text": "GameManager.StartGameRequested()"
+        },
+        {
+          "id": "n_co9hljmekv",
+          "type": "decision",
+          "x": 378,
+          "y": 138,
+          "w": 240,
+          "h": 90,
+          "text": "Bugün final günü mü?"
+        },
+        {
+          "id": "n_99b7c2ukyv",
+          "type": "subprocess",
+          "x": 748,
+          "y": 153,
+          "w": 270,
+          "h": 60,
+          "text": "Final kapısı onayı (bkz. Final Günü ve Son)"
+        },
+        {
+          "id": "n_9yofey1kvc",
+          "type": "terminator",
+          "x": 803,
+          "y": 282,
+          "w": 160,
+          "h": 50,
+          "text": "Bitiş"
+        },
+        {
+          "id": "n_ztvy6ubxbb",
+          "type": "process",
+          "x": 388,
+          "y": 274,
+          "w": 220,
+          "h": 60,
+          "text": "Ekran kararır (UIScreenFader)"
+        },
+        {
+          "id": "n_wlmgkrvcly",
+          "type": "subprocess",
+          "x": 348,
+          "y": 392,
+          "w": 300,
+          "h": 61,
+          "text": "DayManager.Init()\nGünün karakter kuyruğu doldurulur"
+        },
+        {
+          "id": "n_audoxlzxg6",
+          "type": "process",
+          "x": 328,
+          "y": 509,
+          "w": 340,
+          "h": 60,
+          "text": "CoreEventManager.StartGame()\nonGameStarted olayı yayınlanır"
+        },
+        {
+          "id": "n_9ygzztk824",
+          "type": "subprocess",
+          "x": 59,
+          "y": 609,
+          "w": 180,
+          "h": 60,
+          "text": "UIManager.StartDay()"
+        },
+        {
+          "id": "n_joat2acmji",
+          "type": "subprocess",
+          "x": 388,
+          "y": 616,
+          "w": 220,
+          "h": 60,
+          "text": "CharacterManager.SetupManager()"
+        },
+        {
+          "id": "n_4t4c7uokwj",
+          "type": "subprocess",
+          "x": 773,
+          "y": 616,
+          "w": 220,
+          "h": 60,
+          "text": "RadioManager.LoadCurrentDay()"
+        },
+        {
+          "id": "n_knz8ml756k",
+          "type": "process",
+          "x": 408,
+          "y": 719,
+          "w": 180,
+          "h": 60,
+          "text": "Ev ekranı gizlenir"
+        },
+        {
+          "id": "n_rgsnfxov2b",
+          "type": "terminator",
+          "x": 418,
+          "y": 829,
+          "w": 160,
+          "h": 50,
+          "text": "Bitiş"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e_2dhqe1cjds",
+          "from": "n_wqmffxl710",
+          "to": "n_co9hljmekv",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_qu7xjd3gwy",
+          "from": "n_co9hljmekv",
+          "to": "n_99b7c2ukyv",
+          "type": "flow",
+          "label": "Evet",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_apen7mb2mt",
+          "from": "n_co9hljmekv",
+          "to": "n_ztvy6ubxbb",
+          "type": "flow",
+          "label": "Hayır",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_2y7eyeih2n",
+          "from": "n_99b7c2ukyv",
+          "to": "n_9yofey1kvc",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_50e0ffke3x",
+          "from": "n_ztvy6ubxbb",
+          "to": "n_wlmgkrvcly",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_z5f5o9ua7l",
+          "from": "n_wlmgkrvcly",
+          "to": "n_audoxlzxg6",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_rvzf3o7yiu",
+          "from": "n_audoxlzxg6",
+          "to": "n_9ygzztk824",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_kor6ekpgcd",
+          "from": "n_9ygzztk824",
+          "to": "n_knz8ml756k",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_ykvu2885nd",
+          "from": "n_audoxlzxg6",
+          "to": "n_joat2acmji",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_7e2ops9l4b",
+          "from": "n_joat2acmji",
+          "to": "n_knz8ml756k",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_octb46u3wj",
+          "from": "n_audoxlzxg6",
+          "to": "n_4t4c7uokwj",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_7h22vuv6iy",
+          "from": "n_4t4c7uokwj",
+          "to": "n_knz8ml756k",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_7xdlwd6x0t",
+          "from": "n_knz8ml756k",
+          "to": "n_rgsnfxov2b",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        }
+      ],
+      "routing": "orthogonal",
+      "view": {
+        "x": 80,
+        "y": 60,
+        "zoom": 0.977,
+        "fit": true
+      }
+    },
+    {
+      "id": "tab_dugkm2ir8o",
+      "name": "Core - Olay Abonelikleri",
+      "nodes": [
+        {
+          "id": "n_g30w8o3nrs",
+          "type": "terminator",
+          "x": -82,
+          "y": 25,
+          "w": 200,
+          "h": 50,
+          "text": "UIManager.OnEnable()"
+        },
+        {
+          "id": "n_2fsb651ne6",
+          "type": "process",
+          "x": -82,
+          "y": 127,
+          "w": 200,
+          "h": 60,
+          "text": "onGameStarted += StartDay"
+        },
+        {
+          "id": "n_0skcjpd0az",
+          "type": "process",
+          "x": -82,
+          "y": 252,
+          "w": 200,
+          "h": 60,
+          "text": "onSkippedDay += StartDay"
+        },
+        {
+          "id": "n_ahp925n1ic",
+          "type": "terminator",
+          "x": -62,
+          "y": 378,
+          "w": 160,
+          "h": 50,
+          "text": "Bitiş"
+        },
+        {
+          "id": "n_y9jum9tvgl",
+          "type": "terminator",
+          "x": 263,
+          "y": 22,
+          "w": 250,
+          "h": 50,
+          "text": "CharacterManager.OnEnable()"
+        },
+        {
+          "id": "n_777e65t25j",
+          "type": "process",
+          "x": 278,
+          "y": 130,
+          "w": 220,
+          "h": 60,
+          "text": "onGameStarted += SetupManager"
+        },
+        {
+          "id": "n_uetfi0g292",
+          "type": "process",
+          "x": 283,
+          "y": 259,
+          "w": 210,
+          "h": 60,
+          "text": "onSkippedDay += SetupManager"
+        },
+        {
+          "id": "n_lbhayvh2kh",
+          "type": "terminator",
+          "x": 308,
+          "y": 378,
+          "w": 160,
+          "h": 50,
+          "text": "Bitiş"
+        },
+        {
+          "id": "n_czvzqkqqzq",
+          "type": "terminator",
+          "x": 648,
+          "y": 18,
+          "w": 220,
+          "h": 50,
+          "text": "RadioManager.OnEnable()"
+        },
+        {
+          "id": "n_aycan8v0x7",
+          "type": "process",
+          "x": 648,
+          "y": 127,
+          "w": 220,
+          "h": 60,
+          "text": "onGameStarted += LoadCurrentDay"
+        },
+        {
+          "id": "n_kw85dybnuk",
+          "type": "process",
+          "x": 648,
+          "y": 256,
+          "w": 220,
+          "h": 60,
+          "text": "onSkippedDay += LoadCurrentDay"
+        },
+        {
+          "id": "n_0bgs82zglw",
+          "type": "terminator",
+          "x": 678,
+          "y": 382,
+          "w": 160,
+          "h": 50,
+          "text": "Bitiş"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e_v0nkbqh9o7",
+          "from": "n_g30w8o3nrs",
+          "to": "n_2fsb651ne6",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_xj9uf31bwy",
+          "from": "n_2fsb651ne6",
+          "to": "n_0skcjpd0az",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_gjfc0gq8ji",
+          "from": "n_0skcjpd0az",
+          "to": "n_ahp925n1ic",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_805ibmzlho",
+          "from": "n_y9jum9tvgl",
+          "to": "n_777e65t25j",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_8pqvp776vd",
+          "from": "n_777e65t25j",
+          "to": "n_uetfi0g292",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_ug431t27z4",
+          "from": "n_uetfi0g292",
+          "to": "n_lbhayvh2kh",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_zhh9rplt1w",
+          "from": "n_czvzqkqqzq",
+          "to": "n_aycan8v0x7",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_9xktno8kvt",
+          "from": "n_aycan8v0x7",
+          "to": "n_kw85dybnuk",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_j3usyafp8r",
+          "from": "n_kw85dybnuk",
+          "to": "n_0bgs82zglw",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        }
+      ],
+      "routing": "orthogonal",
+      "view": {
+        "x": 80,
+        "y": 60,
+        "zoom": 0.969,
+        "fit": true
+      }
+    },
+    {
+      "id": "tab_axki3fzt12",
+      "name": "Core - Gün Başlangıcı (UI)",
+      "nodes": [
+        {
+          "id": "n_0khx3sd7w0",
+          "type": "terminator",
+          "x": -65,
+          "y": 9,
+          "w": 200,
+          "h": 50,
+          "text": "UIManager.StartDay()"
+        },
+        {
+          "id": "n_lapwjast66",
+          "type": "subprocess",
+          "x": -135,
+          "y": 127,
+          "w": 340,
+          "h": 78,
+          "text": "ShowRules()\nKural kitabı günün kurallarıyla doldurulur (RuleBook.ShowRules)"
+        },
+        {
+          "id": "n_cizr66s3re",
+          "type": "subprocess",
+          "x": -135,
+          "y": 258,
+          "w": 340,
+          "h": 75,
+          "text": "CloseDayOverPanel()\nGün sonu paneli animasyonla kapanır, yazıları temizlenir"
+        },
+        {
+          "id": "n_ftibmi11zk",
+          "type": "terminator",
+          "x": -45,
+          "y": 379,
+          "w": 160,
+          "h": 50,
+          "text": "Bitiş"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e_386njk0f5z",
+          "from": "n_0khx3sd7w0",
+          "to": "n_lapwjast66",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_o0hxvo0ho5",
+          "from": "n_lapwjast66",
+          "to": "n_cizr66s3re",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_zb7b0j30ko",
+          "from": "n_cizr66s3re",
+          "to": "n_ftibmi11zk",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        }
+      ],
+      "routing": "orthogonal",
+      "view": {
+        "x": 80,
+        "y": 60,
+        "zoom": 1.065,
+        "fit": true
+      }
+    },
+    {
+      "id": "tab_3e2pvxsbrl",
+      "name": "Day - Gün Verisi ve Kuyruk",
+      "nodes": [
+        {
+          "id": "n_y2rc1zujw7",
+          "type": "terminator",
+          "x": 68,
+          "y": 0,
+          "w": 180,
+          "h": 50,
+          "text": "DayManager.Init()"
+        },
+        {
+          "id": "n_xskbh43vaf",
+          "type": "decision",
+          "x": 43,
+          "y": 104,
+          "w": 230,
+          "h": 90,
+          "text": "currentDay boş mu?"
+        },
+        {
+          "id": "n_ogfij9egug",
+          "type": "process",
+          "x": 68,
+          "y": 238,
+          "w": 180,
+          "h": 60,
+          "text": "currentDay = days[0]"
+        },
+        {
+          "id": "n_p98wok1ndb",
+          "type": "subprocess",
+          "x": 68,
+          "y": 350,
+          "w": 180,
+          "h": 60,
+          "text": "FillTheQueue()"
+        },
+        {
+          "id": "n_xxb9v5lfem",
+          "type": "terminator",
+          "x": 78,
+          "y": 486,
+          "w": 160,
+          "h": 50,
+          "text": "Bitiş"
+        },
+        {
+          "id": "n_7pu0km1m3v",
+          "type": "terminator",
+          "x": 711,
+          "y": -4,
+          "w": 160,
+          "h": 50,
+          "text": "FillTheQueue()"
+        },
+        {
+          "id": "n_su341t1qpl",
+          "type": "preparation",
+          "x": 691,
+          "y": 119,
+          "w": 200,
+          "h": 60,
+          "text": "Günün her karakteri için"
+        },
+        {
+          "id": "n_n7x9cgzlrz",
+          "type": "process",
+          "x": 661,
+          "y": 234,
+          "w": 260,
+          "h": 60,
+          "text": "Karakteri queueCharacters listesine ekle"
+        },
+        {
+          "id": "n_ktmik27mpg",
+          "type": "terminator",
+          "x": 1049,
+          "y": 124,
+          "w": 160,
+          "h": 50,
+          "text": "Bitiş"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e_492sagga7g",
+          "from": "n_y2rc1zujw7",
+          "to": "n_xskbh43vaf",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_rbib6hy2ne",
+          "from": "n_xskbh43vaf",
+          "to": "n_ogfij9egug",
+          "type": "flow",
+          "label": "Evet",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_mi8w175kya",
+          "from": "n_xskbh43vaf",
+          "to": "n_p98wok1ndb",
+          "type": "flow",
+          "label": "Hayır",
+          "fromSide": "left",
+          "toSide": "left"
+        },
+        {
+          "id": "e_lg9jz9ktyh",
+          "from": "n_ogfij9egug",
+          "to": "n_p98wok1ndb",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_rl2b3tz7q5",
+          "from": "n_p98wok1ndb",
+          "to": "n_xxb9v5lfem",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_jsanapc4en",
+          "from": "n_7pu0km1m3v",
+          "to": "n_su341t1qpl",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_nnapvrgz56",
+          "from": "n_su341t1qpl",
+          "to": "n_n7x9cgzlrz",
+          "type": "flow",
+          "label": "Sıradaki",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_i15upemzrd",
+          "from": "n_n7x9cgzlrz",
+          "to": "n_su341t1qpl",
+          "type": "flow",
+          "label": "",
+          "fromSide": "left",
+          "toSide": "left"
+        },
+        {
+          "id": "e_8umbh3wupc",
+          "from": "n_su341t1qpl",
+          "to": "n_ktmik27mpg",
+          "type": "flow",
+          "label": "Bitti",
+          "fromSide": "right",
+          "toSide": "left"
+        }
+      ],
+      "routing": "orthogonal",
+      "view": {
+        "x": 80,
+        "y": 60,
+        "zoom": 1.052,
+        "fit": true
+      }
+    },
+    {
+      "id": "tab_xiip5o7fb3",
+      "name": "Character - Kurulum ve Karakter Oluşturma",
+      "nodes": [
+        {
+          "id": "n_zshms7yqq9",
+          "type": "terminator",
+          "x": 9,
+          "y": 9,
+          "w": 280,
+          "h": 50,
+          "text": "CharacterManager.SetupManager()"
+        },
+        {
+          "id": "n_la3tbzvafl",
+          "type": "subprocess",
+          "x": 54,
+          "y": 111,
+          "w": 190,
+          "h": 60,
+          "text": "InstantiateCharacter()"
+        },
+        {
+          "id": "n_5o7aodtsor",
+          "type": "subprocess",
+          "x": -21,
+          "y": 255,
+          "w": 340,
+          "h": 61,
+          "text": "UIManager.ShowCharacterInformations()\nVaka dosyası doldurulur"
+        },
+        {
+          "id": "n_rc5bnajkh0",
+          "type": "process",
+          "x": 34,
+          "y": 378,
+          "w": 230,
+          "h": 60,
+          "text": "Günlük sonuç sayaçları sıfırlanır"
+        },
+        {
+          "id": "n_zicyaufxal",
+          "type": "terminator",
+          "x": 69,
+          "y": 514,
+          "w": 160,
+          "h": 50,
+          "text": "Bitiş"
+        },
+        {
+          "id": "n_3xg1dpfysc",
+          "type": "terminator",
+          "x": 626,
+          "y": 2,
+          "w": 210,
+          "h": 50,
+          "text": "InstantiateCharacter()"
+        },
+        {
+          "id": "n_ow2vcecvpg",
+          "type": "decision",
+          "x": 616,
+          "y": 103,
+          "w": 230,
+          "h": 90,
+          "text": "Kuyruk boş mu?"
+        },
+        {
+          "id": "n_70a7krc7up",
+          "type": "process",
+          "x": 581,
+          "y": 252,
+          "w": 300,
+          "h": 61,
+          "text": "Kuyruktaki ilk karakterin prefab'ı sahneye eklenir"
+        },
+        {
+          "id": "n_m61c3opc5y",
+          "type": "process",
+          "x": 571,
+          "y": 373,
+          "w": 320,
+          "h": 61,
+          "text": "Karakter verisi bağlanır, characters listesine eklenir"
+        },
+        {
+          "id": "n_14rsz7b5y7",
+          "type": "process",
+          "x": 596,
+          "y": 505,
+          "w": 270,
+          "h": 61,
+          "text": "currentCharacter = kuyruktaki ilk karakter"
+        },
+        {
+          "id": "n_xq9v7kcy2o",
+          "type": "process",
+          "x": 561,
+          "y": 627,
+          "w": 340,
+          "h": 60,
+          "text": "CoreEventManager.CharacterArrived()\n(geliş diyaloğu, eğitim)"
+        },
+        {
+          "id": "n_3162ulxanr",
+          "type": "subprocess",
+          "x": 611,
+          "y": 728,
+          "w": 240,
+          "h": 60,
+          "text": "TestManager.OnInterrogateRequested()"
+        },
+        {
+          "id": "n_2zh4i2fzai",
+          "type": "terminator",
+          "x": 651,
+          "y": 828,
+          "w": 160,
+          "h": 50,
+          "text": "Bitiş"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e_671al5rskv",
+          "from": "n_zshms7yqq9",
+          "to": "n_la3tbzvafl",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_zebttd7673",
+          "from": "n_la3tbzvafl",
+          "to": "n_5o7aodtsor",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_zcusc5yje9",
+          "from": "n_5o7aodtsor",
+          "to": "n_rc5bnajkh0",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_7mgy9i43gk",
+          "from": "n_rc5bnajkh0",
+          "to": "n_zicyaufxal",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_tf5zl7vk47",
+          "from": "n_3xg1dpfysc",
+          "to": "n_ow2vcecvpg",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_caw2xkwh9a",
+          "from": "n_ow2vcecvpg",
+          "to": "n_70a7krc7up",
+          "type": "flow",
+          "label": "Hayır",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_ubsau6neqz",
+          "from": "n_ow2vcecvpg",
+          "to": "n_2zh4i2fzai",
+          "type": "flow",
+          "label": "Evet",
+          "fromSide": "right",
+          "toSide": "right"
+        },
+        {
+          "id": "e_paqfsvbres",
+          "from": "n_70a7krc7up",
+          "to": "n_m61c3opc5y",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_hplcdj5pt6",
+          "from": "n_m61c3opc5y",
+          "to": "n_14rsz7b5y7",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_udbpo6d450",
+          "from": "n_14rsz7b5y7",
+          "to": "n_xq9v7kcy2o",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_rniieg7gqd",
+          "from": "n_xq9v7kcy2o",
+          "to": "n_3162ulxanr",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_ysli2hsp3r",
+          "from": "n_3162ulxanr",
+          "to": "n_2zh4i2fzai",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        }
+      ],
+      "routing": "orthogonal",
+      "view": {
+        "x": 80,
+        "y": 60,
+        "zoom": 0.704,
+        "fit": true
+      }
+    },
+    {
+      "id": "tab_0lerk2rjys",
+      "name": "Character - Karantina / Serbest Bırakma",
+      "nodes": [
+        {
+          "id": "n_z2ceydip49",
+          "type": "io",
+          "x": -138,
+          "y": 9,
+          "w": 320,
+          "h": 61,
+          "text": "Oyuncu 'Karantina' veya 'Serbest Bırak' butonuna basar"
+        },
+        {
+          "id": "n_o6tw07xmx2",
+          "type": "process",
+          "x": -148,
+          "y": 115,
+          "w": 340,
+          "h": 60,
+          "text": "TestManager.OnQuarantineRequested()\nveya OnReleaseRequested()"
+        },
+        {
+          "id": "n_ta88l6ubry",
+          "type": "decision",
+          "x": -108,
+          "y": 217,
+          "w": 260,
+          "h": 90,
+          "text": "Diyalog köprüsü var mı?"
+        },
+        {
+          "id": "n_9vcq7zbaqc",
+          "type": "subprocess",
+          "x": 199,
+          "y": 228,
+          "w": 340,
+          "h": 60,
+          "text": "Karakterin tepki diyaloğu oynatılır (CharacterDialogueBridge)"
+        },
+        {
+          "id": "n_dmkgaju0yv",
+          "type": "process",
+          "x": -148,
+          "y": 351,
+          "w": 340,
+          "h": 61,
+          "text": "CharacterManager.QuarantineCharacter()\nveya ReleaseCharacter()"
+        },
+        {
+          "id": "n_ph1ua2yfg3",
+          "type": "decision",
+          "x": -93,
+          "y": 465,
+          "w": 230,
+          "h": 90,
+          "text": "Karakter hasta mı?"
+        },
+        {
+          "id": "n_lw7j6tw8un",
+          "type": "process",
+          "x": -68,
+          "y": 615,
+          "w": 180,
+          "h": 60,
+          "text": "'Hasta' sayacı +1"
+        },
+        {
+          "id": "n_njgd4fjnqe",
+          "type": "process",
+          "x": 279,
+          "y": 612,
+          "w": 180,
+          "h": 60,
+          "text": "'Sağlıklı' sayacı +1"
+        },
+        {
+          "id": "n_mqlce8rp6f",
+          "type": "decision",
+          "x": -98,
+          "y": 736,
+          "w": 240,
+          "h": 90,
+          "text": "Karar karantina mı?"
+        },
+        {
+          "id": "n_ozu060lzop",
+          "type": "process",
+          "x": -452,
+          "y": 754,
+          "w": 290,
+          "h": 60,
+          "text": "Karakter quarantinedCharacters listesine eklenir"
+        },
+        {
+          "id": "n_gbfg3uxegs",
+          "type": "process",
+          "x": -128,
+          "y": 877,
+          "w": 300,
+          "h": 60,
+          "text": "Karakter kuyruktan ve sahne listesinden çıkarılır"
+        },
+        {
+          "id": "n_64100fpiu3",
+          "type": "subprocess",
+          "x": -68,
+          "y": 977,
+          "w": 180,
+          "h": 60,
+          "text": "SwitchCharacter()"
+        },
+        {
+          "id": "n_q1w6tm0ro8",
+          "type": "terminator",
+          "x": -58,
+          "y": 1102,
+          "w": 160,
+          "h": 50,
+          "text": "Bitiş"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e_4vxpcj23hp",
+          "from": "n_z2ceydip49",
+          "to": "n_o6tw07xmx2",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_fkq5mqj1hq",
+          "from": "n_o6tw07xmx2",
+          "to": "n_ta88l6ubry",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_bk3qkn4ubx",
+          "from": "n_ta88l6ubry",
+          "to": "n_9vcq7zbaqc",
+          "type": "flow",
+          "label": "Evet",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_3b7jezojku",
+          "from": "n_ta88l6ubry",
+          "to": "n_dmkgaju0yv",
+          "type": "flow",
+          "label": "Hayır",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_s7xh730lqt",
+          "from": "n_9vcq7zbaqc",
+          "to": "n_dmkgaju0yv",
+          "type": "flow",
+          "label": "Diyalog bitince",
+          "fromSide": "bottom",
+          "toSide": "right"
+        },
+        {
+          "id": "e_dyw15foeqf",
+          "from": "n_dmkgaju0yv",
+          "to": "n_ph1ua2yfg3",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_uj7gaojuz3",
+          "from": "n_ph1ua2yfg3",
+          "to": "n_lw7j6tw8un",
+          "type": "flow",
+          "label": "Evet",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_qvj8d1lf44",
+          "from": "n_ph1ua2yfg3",
+          "to": "n_njgd4fjnqe",
+          "type": "flow",
+          "label": "Hayır",
+          "fromSide": "right",
+          "toSide": "top"
+        },
+        {
+          "id": "e_jrrztfbelf",
+          "from": "n_lw7j6tw8un",
+          "to": "n_mqlce8rp6f",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_bqg2diel0p",
+          "from": "n_njgd4fjnqe",
+          "to": "n_mqlce8rp6f",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "right"
+        },
+        {
+          "id": "e_8gpzpfolqs",
+          "from": "n_mqlce8rp6f",
+          "to": "n_ozu060lzop",
+          "type": "flow",
+          "label": "Evet",
+          "fromSide": "left",
+          "toSide": "right"
+        },
+        {
+          "id": "e_pkt5d819fd",
+          "from": "n_mqlce8rp6f",
+          "to": "n_gbfg3uxegs",
+          "type": "flow",
+          "label": "Hayır",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_9cc94okr00",
+          "from": "n_ozu060lzop",
+          "to": "n_gbfg3uxegs",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "left"
+        },
+        {
+          "id": "e_98qk3ctqju",
+          "from": "n_gbfg3uxegs",
+          "to": "n_64100fpiu3",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_d6v5fw1ql0",
+          "from": "n_64100fpiu3",
+          "to": "n_q1w6tm0ro8",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        }
+      ],
+      "routing": "orthogonal",
+      "view": {
+        "x": 80,
+        "y": 60,
+        "zoom": 0.613,
+        "fit": true
+      }
+    },
+    {
+      "id": "tab_afgoo78xx6",
+      "name": "Character - Karakter Değişimi",
+      "nodes": [
+        {
+          "id": "n_uym0xg2kxy",
+          "type": "terminator",
+          "x": -85,
+          "y": 20,
+          "w": 260,
+          "h": 50,
+          "text": "SwitchCharacter() (Coroutine)"
+        },
+        {
+          "id": "n_3u9zcayb3c",
+          "type": "process",
+          "x": -50,
+          "y": 129,
+          "w": 190,
+          "h": 60,
+          "text": "currentCharacter = null"
+        },
+        {
+          "id": "n_6avac01m2t",
+          "type": "decision",
+          "x": -95,
+          "y": 235,
+          "w": 280,
+          "h": 92,
+          "text": "Karakterde Animator var mı?"
+        },
+        {
+          "id": "n_jfuxvuiq0s",
+          "type": "process",
+          "x": 320,
+          "y": 246,
+          "w": 280,
+          "h": 61,
+          "text": "Çıkış animasyonu oynatılır ve bitmesi beklenir"
+        },
+        {
+          "id": "n_gva67dapml",
+          "type": "process",
+          "x": -60,
+          "y": 398,
+          "w": 210,
+          "h": 60,
+          "text": "Karakter nesnesi yok edilir"
+        },
+        {
+          "id": "n_3m7cto141p",
+          "type": "decision",
+          "x": -70,
+          "y": 512,
+          "w": 230,
+          "h": 90,
+          "text": "Kuyruk boş mu?"
+        },
+        {
+          "id": "n_wiqrg3mc7g",
+          "type": "process",
+          "x": 345,
+          "y": 524,
+          "w": 230,
+          "h": 60,
+          "text": "4 sayaçla DayResults oluşturulur"
+        },
+        {
+          "id": "n_iuotzj0yvr",
+          "type": "subprocess",
+          "x": 355,
+          "y": 660,
+          "w": 210,
+          "h": 60,
+          "text": "DayManager.DayOver(results)"
+        },
+        {
+          "id": "n_9rsyrdkoj7",
+          "type": "process",
+          "x": -70,
+          "y": 660,
+          "w": 230,
+          "h": 60,
+          "text": "nextCharacterDelay kadar beklenir"
+        },
+        {
+          "id": "n_4etcwhzslt",
+          "type": "process",
+          "x": -90,
+          "y": 793,
+          "w": 270,
+          "h": 60,
+          "text": "currentCharacter = kuyruktaki ilk karakter"
+        },
+        {
+          "id": "n_gsv6wa4n29",
+          "type": "subprocess",
+          "x": -50,
+          "y": 915,
+          "w": 190,
+          "h": 60,
+          "text": "InstantiateCharacter()"
+        },
+        {
+          "id": "n_nvfzkmzoxc",
+          "type": "subprocess",
+          "x": -80,
+          "y": 1022,
+          "w": 250,
+          "h": 60,
+          "text": "UIManager.ShowCharacterInformations()"
+        },
+        {
+          "id": "n_11kg4hztxm",
+          "type": "terminator",
+          "x": -35,
+          "y": 1140,
+          "w": 160,
+          "h": 50,
+          "text": "Bitiş"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e_3tablxbna1",
+          "from": "n_uym0xg2kxy",
+          "to": "n_3u9zcayb3c",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_t1v1m7u0kq",
+          "from": "n_3u9zcayb3c",
+          "to": "n_6avac01m2t",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_mqjyhahmx3",
+          "from": "n_6avac01m2t",
+          "to": "n_jfuxvuiq0s",
+          "type": "flow",
+          "label": "Evet",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_okv2arcu9m",
+          "from": "n_6avac01m2t",
+          "to": "n_gva67dapml",
+          "type": "flow",
+          "label": "Hayır",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_jcfz33i4zy",
+          "from": "n_jfuxvuiq0s",
+          "to": "n_gva67dapml",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "right"
+        },
+        {
+          "id": "e_9bw9sru578",
+          "from": "n_gva67dapml",
+          "to": "n_3m7cto141p",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_5nqh9l9jmy",
+          "from": "n_3m7cto141p",
+          "to": "n_wiqrg3mc7g",
+          "type": "flow",
+          "label": "Evet",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_x6rfl5nmxx",
+          "from": "n_wiqrg3mc7g",
+          "to": "n_iuotzj0yvr",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_z03ld5p99d",
+          "from": "n_iuotzj0yvr",
+          "to": "n_11kg4hztxm",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "right"
+        },
+        {
+          "id": "e_mbpicgn7mn",
+          "from": "n_3m7cto141p",
+          "to": "n_9rsyrdkoj7",
+          "type": "flow",
+          "label": "Hayır",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_bbxtq7qpxm",
+          "from": "n_9rsyrdkoj7",
+          "to": "n_4etcwhzslt",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_b1gicl3ici",
+          "from": "n_4etcwhzslt",
+          "to": "n_gsv6wa4n29",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_vyh0jlz6z3",
+          "from": "n_gsv6wa4n29",
+          "to": "n_nvfzkmzoxc",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_rf4dct54ly",
+          "from": "n_nvfzkmzoxc",
+          "to": "n_11kg4hztxm",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        }
+      ],
+      "routing": "orthogonal",
+      "view": {
+        "x": 80,
+        "y": 60,
+        "zoom": 0.704,
+        "fit": true
+      }
+    },
+    {
+      "id": "tab_t05dtl88xn",
+      "name": "Day - Gün Sonu",
+      "nodes": [
+        {
+          "id": "n_vkt9ca47b4",
+          "type": "terminator",
+          "x": -152,
+          "y": 9,
+          "w": 250,
+          "h": 50,
+          "text": "DayManager.DayOver(results)"
+        },
+        {
+          "id": "n_eculfj9r9b",
+          "type": "process",
+          "x": -132,
+          "y": 101,
+          "w": 210,
+          "h": 60,
+          "text": "currentDay.results = results"
+        },
+        {
+          "id": "n_hi043u78c0",
+          "type": "subprocess",
+          "x": -147,
+          "y": 221,
+          "w": 240,
+          "h": 60,
+          "text": "UIManager.ShowDayOverPanel(results)"
+        },
+        {
+          "id": "n_go94hhde55",
+          "type": "process",
+          "x": -147,
+          "y": 351,
+          "w": 240,
+          "h": 60,
+          "text": "Gün sonu paneli animasyonla açılır"
+        },
+        {
+          "id": "n_i036xyy611",
+          "type": "io",
+          "x": -117,
+          "y": 474,
+          "w": 180,
+          "h": 61,
+          "text": "Başlık: \"Day N Over\""
+        },
+        {
+          "id": "n_anyza6cyqr",
+          "type": "io",
+          "x": -197,
+          "y": 590,
+          "w": 340,
+          "h": 60,
+          "text": "Açıklama: içeri alınan / alınmayan hasta ve sağlıklı sayıları"
+        },
+        {
+          "id": "n_mf8me85bf1",
+          "type": "terminator",
+          "x": -107,
+          "y": 692,
+          "w": 160,
+          "h": 50,
+          "text": "Bitiş"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e_uu24qct92q",
+          "from": "n_vkt9ca47b4",
+          "to": "n_eculfj9r9b",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_3ncllrr7ry",
+          "from": "n_eculfj9r9b",
+          "to": "n_hi043u78c0",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_0kpp87u0zc",
+          "from": "n_hi043u78c0",
+          "to": "n_go94hhde55",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_amk12n7gz5",
+          "from": "n_go94hhde55",
+          "to": "n_i036xyy611",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_7s78vkavyr",
+          "from": "n_i036xyy611",
+          "to": "n_anyza6cyqr",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_2nifyh17yr",
+          "from": "n_anyza6cyqr",
+          "to": "n_mf8me85bf1",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        }
+      ],
+      "routing": "orthogonal",
+      "view": {
+        "x": 80,
+        "y": 60,
+        "zoom": 0.811,
+        "fit": true
+      }
+    },
+    {
+      "id": "tab_t3u4hzdvd6",
+      "name": "Day - Sonraki Gün",
+      "nodes": [
+        {
+          "id": "n_0cchcih54m",
+          "type": "io",
+          "x": -50,
+          "y": 5,
+          "w": 340,
+          "h": 61,
+          "text": "Oyuncu 'Sonraki Gün' butonuna basar (UIManager.OnNextDayRequested)"
+        },
+        {
+          "id": "n_dcqex262mn",
+          "type": "process",
+          "x": -20,
+          "y": 116,
+          "w": 280,
+          "h": 61,
+          "text": "Ekran kararır, DayManager.NextDay() çağrılır"
+        },
+        {
+          "id": "n_rcwsszn0kr",
+          "type": "decision",
+          "x": -35,
+          "y": 219,
+          "w": 310,
+          "h": 98,
+          "text": "Muayene edilmemiş karakter var mı?"
+        },
+        {
+          "id": "n_zk0wl6hseu",
+          "type": "io",
+          "x": 408,
+          "y": 238,
+          "w": 180,
+          "h": 60,
+          "text": "Konsola uyarı yazılır"
+        },
+        {
+          "id": "n_wj5k9ak1fx",
+          "type": "decision",
+          "x": 0,
+          "y": 390,
+          "w": 240,
+          "h": 90,
+          "text": "Gün listesi bitti mi?"
+        },
+        {
+          "id": "n_wmksx9e33l",
+          "type": "io",
+          "x": 408,
+          "y": 401,
+          "w": 180,
+          "h": 61,
+          "text": "Konsola uyarı yazılır"
+        },
+        {
+          "id": "n_i81ulbv2a9",
+          "type": "process",
+          "x": 20,
+          "y": 550,
+          "w": 200,
+          "h": 60,
+          "text": "currentDay = sıradaki gün"
+        },
+        {
+          "id": "n_vec3ybtn46",
+          "type": "decision",
+          "x": 5,
+          "y": 666,
+          "w": 230,
+          "h": 90,
+          "text": "Final günü mü?"
+        },
+        {
+          "id": "n_94rlqjig65",
+          "type": "subprocess",
+          "x": 393,
+          "y": 681,
+          "w": 210,
+          "h": 60,
+          "text": "GameManager.StartFinalDay()"
+        },
+        {
+          "id": "n_c5p9t47s36",
+          "type": "subprocess",
+          "x": 30,
+          "y": 821,
+          "w": 180,
+          "h": 60,
+          "text": "FillTheQueue()"
+        },
+        {
+          "id": "n_an3ifup6xs",
+          "type": "subprocess",
+          "x": -50,
+          "y": 943,
+          "w": 340,
+          "h": 75,
+          "text": "GameManager.NextDay()\nonSkippedDay olayı yayınlanır, yeni gün başlar"
+        },
+        {
+          "id": "n_ymdtui9izk",
+          "type": "terminator",
+          "x": 40,
+          "y": 1077,
+          "w": 160,
+          "h": 50,
+          "text": "Bitiş"
+        },
+        {
+          "id": "n_466uku8k1c",
+          "type": "terminator",
+          "x": 778,
+          "y": 243,
+          "w": 160,
+          "h": 50,
+          "text": "Bitiş"
+        },
+        {
+          "id": "n_8zsi1ejqha",
+          "type": "terminator",
+          "x": 778,
+          "y": 410,
+          "w": 160,
+          "h": 50,
+          "text": "Bitiş"
+        },
+        {
+          "id": "n_b3tt9fr95c",
+          "type": "terminator",
+          "x": 778,
+          "y": 686,
+          "w": 160,
+          "h": 50,
+          "text": "Bitiş"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e_56ndeivj69",
+          "from": "n_0cchcih54m",
+          "to": "n_dcqex262mn",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_4paij5xwfm",
+          "from": "n_dcqex262mn",
+          "to": "n_rcwsszn0kr",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_jaap78h57d",
+          "from": "n_rcwsszn0kr",
+          "to": "n_zk0wl6hseu",
+          "type": "flow",
+          "label": "Evet",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_c5mne08ywo",
+          "from": "n_rcwsszn0kr",
+          "to": "n_wj5k9ak1fx",
+          "type": "flow",
+          "label": "Hayır",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_btfpaqsxs9",
+          "from": "n_wj5k9ak1fx",
+          "to": "n_wmksx9e33l",
+          "type": "flow",
+          "label": "Evet",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_ewet2dc8hb",
+          "from": "n_wj5k9ak1fx",
+          "to": "n_i81ulbv2a9",
+          "type": "flow",
+          "label": "Hayır",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_6j5caj8fkp",
+          "from": "n_i81ulbv2a9",
+          "to": "n_vec3ybtn46",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_d7ybrltlxz",
+          "from": "n_vec3ybtn46",
+          "to": "n_94rlqjig65",
+          "type": "flow",
+          "label": "Evet",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_ww5iqhv4jz",
+          "from": "n_vec3ybtn46",
+          "to": "n_c5p9t47s36",
+          "type": "flow",
+          "label": "Hayır",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_xh5bsmcw6m",
+          "from": "n_c5p9t47s36",
+          "to": "n_an3ifup6xs",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_bxn7to5faa",
+          "from": "n_an3ifup6xs",
+          "to": "n_ymdtui9izk",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_4y797p6l0y",
+          "from": "n_zk0wl6hseu",
+          "to": "n_466uku8k1c",
+          "type": "flow",
+          "label": "",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_wfzdw8skdo",
+          "from": "n_wmksx9e33l",
+          "to": "n_8zsi1ejqha",
+          "type": "flow",
+          "label": "",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_5piv2i76t9",
+          "from": "n_94rlqjig65",
+          "to": "n_b3tt9fr95c",
+          "type": "flow",
+          "label": "",
+          "fromSide": "right",
+          "toSide": "left"
+        }
+      ],
+      "routing": "orthogonal",
+      "view": {
+        "x": 80,
+        "y": 60,
+        "zoom": 0.911,
+        "fit": true
+      }
+    },
+    {
+      "id": "tab_70pdjli1i5",
+      "name": "Inspect - Test Yapma",
+      "nodes": [
+        {
+          "id": "n_3bhewe8aas",
+          "type": "io",
+          "x": 23,
+          "y": 8,
+          "w": 220,
+          "h": 60,
+          "text": "Oyuncu diyalogda bir test seçer"
+        },
+        {
+          "id": "n_0co8dffx05",
+          "type": "process",
+          "x": -27,
+          "y": 129,
+          "w": 320,
+          "h": 60,
+          "text": "TestManager: karakterin sonuç listesinde test adı aranır"
+        },
+        {
+          "id": "n_no8tt7et24",
+          "type": "decision",
+          "x": 13,
+          "y": 239,
+          "w": 240,
+          "h": 90,
+          "text": "Eşleşen sonuç var mı?"
+        },
+        {
+          "id": "n_g3hvlzpfh1",
+          "type": "decision",
+          "x": 18,
+          "y": 378,
+          "w": 230,
+          "h": 90,
+          "text": "Test türü?"
+        },
+        {
+          "id": "n_y8ldngvm3x",
+          "type": "process",
+          "x": -7,
+          "y": 538,
+          "w": 280,
+          "h": 60,
+          "text": "Gözlem paneli açılır, sonuç görseli gösterilir"
+        },
+        {
+          "id": "n_f5fagcxdb5",
+          "type": "decision",
+          "x": 8,
+          "y": 657,
+          "w": 250,
+          "h": 90,
+          "text": "El titremesi testi mi?"
+        },
+        {
+          "id": "n_8dl3w0pz0o",
+          "type": "process",
+          "x": 329,
+          "y": 669,
+          "w": 290,
+          "h": 60,
+          "text": "Görsel, karakterin titreme şiddetiyle oynatılır"
+        },
+        {
+          "id": "n_m7iij0c68i",
+          "type": "process",
+          "x": 437,
+          "y": 397,
+          "w": 280,
+          "h": 60,
+          "text": "Değer paneli açılır: test adı ve sonuç yazısı"
+        },
+        {
+          "id": "n_zh66421jfq",
+          "type": "subprocess",
+          "x": -7,
+          "y": 794,
+          "w": 280,
+          "h": 61,
+          "text": "RecordFinding()\nBulgu vaka dosyasına eklenir"
+        },
+        {
+          "id": "n_t94897tsml",
+          "type": "terminator",
+          "x": 53,
+          "y": 903,
+          "w": 160,
+          "h": 50,
+          "text": "Bitiş"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e_879m7okrbp",
+          "from": "n_3bhewe8aas",
+          "to": "n_0co8dffx05",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_2xds880hed",
+          "from": "n_0co8dffx05",
+          "to": "n_no8tt7et24",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_w35pryqn61",
+          "from": "n_no8tt7et24",
+          "to": "n_g3hvlzpfh1",
+          "type": "flow",
+          "label": "Evet",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_t1npngpfnd",
+          "from": "n_no8tt7et24",
+          "to": "n_t94897tsml",
+          "type": "flow",
+          "label": "Hayır",
+          "fromSide": "left",
+          "toSide": "left"
+        },
+        {
+          "id": "e_e98cg2uxcu",
+          "from": "n_g3hvlzpfh1",
+          "to": "n_y8ldngvm3x",
+          "type": "flow",
+          "label": "Gözlem",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_4qaplm2utz",
+          "from": "n_g3hvlzpfh1",
+          "to": "n_m7iij0c68i",
+          "type": "flow",
+          "label": "Değer",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_74nts8qmxy",
+          "from": "n_y8ldngvm3x",
+          "to": "n_f5fagcxdb5",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_crnynvdv95",
+          "from": "n_f5fagcxdb5",
+          "to": "n_8dl3w0pz0o",
+          "type": "flow",
+          "label": "Evet",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_gh12k5n9li",
+          "from": "n_f5fagcxdb5",
+          "to": "n_zh66421jfq",
+          "type": "flow",
+          "label": "Hayır",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_uf1x0uhqf6",
+          "from": "n_8dl3w0pz0o",
+          "to": "n_zh66421jfq",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "right"
+        },
+        {
+          "id": "e_jth3c99wrb",
+          "from": "n_m7iij0c68i",
+          "to": "n_zh66421jfq",
+          "type": "flow",
+          "label": "",
+          "fromSide": "right",
+          "toSide": "right"
+        },
+        {
+          "id": "e_py12c95xlo",
+          "from": "n_zh66421jfq",
+          "to": "n_t94897tsml",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        }
+      ],
+      "routing": "orthogonal",
+      "view": {
+        "x": 80,
+        "y": 60,
+        "zoom": 0.826,
+        "fit": true
+      }
+    },
+    {
+      "id": "tab_a5kcdutsve",
+      "name": "Inspect - Sonuç Panelini Kapatma",
+      "nodes": [
+        {
+          "id": "n_8kg70k9fj7",
+          "type": "io",
+          "x": 40,
+          "y": 15,
+          "w": 220,
+          "h": 60,
+          "text": "Oyuncu sonuç panelini kapatır"
+        },
+        {
+          "id": "n_t593bpwh81",
+          "type": "process",
+          "x": 25,
+          "y": 141,
+          "w": 250,
+          "h": 60,
+          "text": "TestManager.OnCloseResultsRequested()"
+        },
+        {
+          "id": "n_wkknpzimfq",
+          "type": "process",
+          "x": 10,
+          "y": 266,
+          "w": 280,
+          "h": 61,
+          "text": "Gözlem ve değer panelleri animasyonla kapanır"
+        },
+        {
+          "id": "n_g9u1ety9p8",
+          "type": "decision",
+          "x": 20,
+          "y": 396,
+          "w": 260,
+          "h": 90,
+          "text": "Yeni bulgu bekliyor mu?"
+        },
+        {
+          "id": "n_wyty0eckaz",
+          "type": "decision",
+          "x": -10,
+          "y": 534,
+          "w": 320,
+          "h": 94,
+          "text": "Başka bir sonuç paneli hâlâ açık mı?"
+        },
+        {
+          "id": "n_4q0hn1an3h",
+          "type": "process",
+          "x": 25,
+          "y": 681,
+          "w": 250,
+          "h": 60,
+          "text": "Vaka dosyası simgesi sallanır (Nudge)"
+        },
+        {
+          "id": "n_zq32d1qzko",
+          "type": "process",
+          "x": 30,
+          "y": 797,
+          "w": 240,
+          "h": 60,
+          "text": "Dosya açıksa yeni bulgu vurgulanır"
+        },
+        {
+          "id": "n_9cnomqcd52",
+          "type": "terminator",
+          "x": 485,
+          "y": 900,
+          "w": 160,
+          "h": 50,
+          "text": "Bitiş"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e_gk3juh2hku",
+          "from": "n_8kg70k9fj7",
+          "to": "n_t593bpwh81",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_m1p84s333p",
+          "from": "n_t593bpwh81",
+          "to": "n_wkknpzimfq",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_c35wb7yvsc",
+          "from": "n_wkknpzimfq",
+          "to": "n_g9u1ety9p8",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_js30wrchvk",
+          "from": "n_g9u1ety9p8",
+          "to": "n_wyty0eckaz",
+          "type": "flow",
+          "label": "Evet",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_avlc8swjdb",
+          "from": "n_g9u1ety9p8",
+          "to": "n_9cnomqcd52",
+          "type": "flow",
+          "label": "Hayır",
+          "fromSide": "right",
+          "toSide": "right"
+        },
+        {
+          "id": "e_3p31d0xvq2",
+          "from": "n_wyty0eckaz",
+          "to": "n_4q0hn1an3h",
+          "type": "flow",
+          "label": "Hayır",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_0qbae55lww",
+          "from": "n_wyty0eckaz",
+          "to": "n_9cnomqcd52",
+          "type": "flow",
+          "label": "Evet",
+          "fromSide": "right",
+          "toSide": "top"
+        },
+        {
+          "id": "e_hj5rflw3hh",
+          "from": "n_4q0hn1an3h",
+          "to": "n_zq32d1qzko",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_gvlnbgwiab",
+          "from": "n_zq32d1qzko",
+          "to": "n_9cnomqcd52",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "left"
+        }
+      ],
+      "routing": "orthogonal",
+      "view": {
+        "x": 80,
+        "y": 60,
+        "zoom": 0.611,
+        "fit": true
+      }
+    },
+    {
+      "id": "tab_fyporsk7p4",
+      "name": "Dialogue - Diyalog Köprüsü",
+      "nodes": [
+        {
+          "id": "n_3vbbt2rvk6",
+          "type": "terminator",
+          "x": -111,
+          "y": 4,
+          "w": 220,
+          "h": 50,
+          "text": "Decide(karakter, karar)"
+        },
+        {
+          "id": "n_be4lwpqste",
+          "type": "decision",
+          "x": -131,
+          "y": 100,
+          "w": 260,
+          "h": 94,
+          "text": "Şu an diyalog oynuyor mu?"
+        },
+        {
+          "id": "n_syhk8g5d3x",
+          "type": "process",
+          "x": 267,
+          "y": 121,
+          "w": 180,
+          "h": 60,
+          "text": "Karar hemen uygulanır"
+        },
+        {
+          "id": "n_vw5amwc09e",
+          "type": "decision",
+          "x": -151,
+          "y": 242,
+          "w": 300,
+          "h": 98,
+          "text": "Zaten bekleyen bir karar var mı?"
+        },
+        {
+          "id": "n_w2o8tft39a",
+          "type": "io",
+          "x": 247,
+          "y": 257,
+          "w": 220,
+          "h": 60,
+          "text": "Uyarı: yeni karar yok sayılır"
+        },
+        {
+          "id": "n_1oz877we2t",
+          "type": "process",
+          "x": -116,
+          "y": 389,
+          "w": 230,
+          "h": 60,
+          "text": "Karar, diyalog bitimine ertelenir"
+        },
+        {
+          "id": "n_16gegxeuuv",
+          "type": "process",
+          "x": -116,
+          "y": 503,
+          "w": 230,
+          "h": 61,
+          "text": "Diyalog bitince bir kare beklenir"
+        },
+        {
+          "id": "n_zl2btleog9",
+          "type": "decision",
+          "x": -141,
+          "y": 610,
+          "w": 280,
+          "h": 94,
+          "text": "Aynı karakter hâlâ önde mi?"
+        },
+        {
+          "id": "n_8epif4wnts",
+          "type": "process",
+          "x": -91,
+          "y": 742,
+          "w": 180,
+          "h": 60,
+          "text": "Karar uygulanır"
+        },
+        {
+          "id": "n_8xg4w8a97k",
+          "type": "terminator",
+          "x": 277,
+          "y": 851,
+          "w": 160,
+          "h": 50,
+          "text": "Bitiş"
+        },
+        {
+          "id": "n_c1omz11v1l",
+          "type": "terminator",
+          "x": 688,
+          "y": 129,
+          "w": 160,
+          "h": 50,
+          "text": "Bitiş"
+        },
+        {
+          "id": "n_h9mldv0dfu",
+          "type": "terminator",
+          "x": 688,
+          "y": 269,
+          "w": 160,
+          "h": 50,
+          "text": "Bitiş"
+        },
+        {
+          "id": "n_13l4st3p5k",
+          "type": "terminator",
+          "x": 1015,
+          "y": 7,
+          "w": 220,
+          "h": 50,
+          "text": "Play(karakter, diyalog)"
+        },
+        {
+          "id": "n_z9m0669be3",
+          "type": "decision",
+          "x": 1005,
+          "y": 102,
+          "w": 240,
+          "h": 90,
+          "text": "Diyalog atanmış mı?"
+        },
+        {
+          "id": "n_6i9ewxaidg",
+          "type": "process",
+          "x": 1357,
+          "y": 121,
+          "w": 300,
+          "h": 60,
+          "text": "Diyalogsuz devam edilir (onComplete hemen çağrılır)"
+        },
+        {
+          "id": "n_ip0fedruvr",
+          "type": "process",
+          "x": 955,
+          "y": 260,
+          "w": 340,
+          "h": 61,
+          "text": "Karakter bilgileri diyalog değişkenlerine aktarılır (isim, cinsiyet, hasta mı, gün)"
+        },
+        {
+          "id": "n_yuzlrx5avg",
+          "type": "process",
+          "x": 1015,
+          "y": 389,
+          "w": 220,
+          "h": 60,
+          "text": "DialogueRunner.StartDialogue()"
+        },
+        {
+          "id": "n_bzhsdd8nj7",
+          "type": "terminator",
+          "x": 1045,
+          "y": 509,
+          "w": 160,
+          "h": 50,
+          "text": "Bitiş"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e_gkc81i2p7u",
+          "from": "n_3vbbt2rvk6",
+          "to": "n_be4lwpqste",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_c6qlw224p4",
+          "from": "n_be4lwpqste",
+          "to": "n_syhk8g5d3x",
+          "type": "flow",
+          "label": "Hayır",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_xk2ku9gua8",
+          "from": "n_be4lwpqste",
+          "to": "n_vw5amwc09e",
+          "type": "flow",
+          "label": "Evet",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_nqb9k18r04",
+          "from": "n_vw5amwc09e",
+          "to": "n_w2o8tft39a",
+          "type": "flow",
+          "label": "Evet",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_4kf82qrblw",
+          "from": "n_vw5amwc09e",
+          "to": "n_1oz877we2t",
+          "type": "flow",
+          "label": "Hayır",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_z6l2a3s85r",
+          "from": "n_1oz877we2t",
+          "to": "n_16gegxeuuv",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_5vhmtvegye",
+          "from": "n_16gegxeuuv",
+          "to": "n_zl2btleog9",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_kuonffa1ds",
+          "from": "n_zl2btleog9",
+          "to": "n_8epif4wnts",
+          "type": "flow",
+          "label": "Evet",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_awpizygpe7",
+          "from": "n_zl2btleog9",
+          "to": "n_8xg4w8a97k",
+          "type": "flow",
+          "label": "Hayır",
+          "fromSide": "right",
+          "toSide": "top"
+        },
+        {
+          "id": "e_su66lt9s5x",
+          "from": "n_8epif4wnts",
+          "to": "n_8xg4w8a97k",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "left"
+        },
+        {
+          "id": "e_6a73byjat9",
+          "from": "n_syhk8g5d3x",
+          "to": "n_c1omz11v1l",
+          "type": "flow",
+          "label": "",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_rfimzjswgh",
+          "from": "n_w2o8tft39a",
+          "to": "n_h9mldv0dfu",
+          "type": "flow",
+          "label": "",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_60mkikxh23",
+          "from": "n_13l4st3p5k",
+          "to": "n_z9m0669be3",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_2dys4dp3tf",
+          "from": "n_z9m0669be3",
+          "to": "n_ip0fedruvr",
+          "type": "flow",
+          "label": "Evet",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_yqo7u2h1vk",
+          "from": "n_z9m0669be3",
+          "to": "n_6i9ewxaidg",
+          "type": "flow",
+          "label": "Hayır",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_9y7lsqo1vs",
+          "from": "n_ip0fedruvr",
+          "to": "n_yuzlrx5avg",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_mb6cd46m84",
+          "from": "n_yuzlrx5avg",
+          "to": "n_bzhsdd8nj7",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_9oxro0cakn",
+          "from": "n_6i9ewxaidg",
+          "to": "n_bzhsdd8nj7",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "right"
+        }
+      ],
+      "routing": "orthogonal",
+      "view": {
+        "x": 80,
+        "y": 60,
+        "zoom": 1.077,
+        "fit": true
+      }
+    },
+    {
+      "id": "tab_fvh5bknyij",
+      "name": "Radio - Radyoyu Açma ve Kanal Yükleme",
+      "nodes": [
+        {
+          "id": "n_nhm6gznwna",
+          "type": "terminator",
+          "x": 16,
+          "y": -5,
+          "w": 230,
+          "h": 50,
+          "text": "RadioManager.OpenRadio()"
+        },
+        {
+          "id": "n_i6jl7b4y1g",
+          "type": "process",
+          "x": -9,
+          "y": 114,
+          "w": 280,
+          "h": 60,
+          "text": "Günün verisi alınır (gün başlamadıysa ilk gün)"
+        },
+        {
+          "id": "n_z0hygpz0js",
+          "type": "decision",
+          "x": 16,
+          "y": 234,
+          "w": 230,
+          "h": 90,
+          "text": "Final günü mü?"
+        },
+        {
+          "id": "n_q3v3hnxwky",
+          "type": "decision",
+          "x": 417,
+          "y": 231,
+          "w": 240,
+          "h": 90,
+          "text": "İyi son mu kazanıldı?"
+        },
+        {
+          "id": "n_529901bhsd",
+          "type": "process",
+          "x": 437,
+          "y": 362,
+          "w": 200,
+          "h": 60,
+          "text": "Tek kanal: iyi son yayını"
+        },
+        {
+          "id": "n_8dwc9cb2xk",
+          "type": "process",
+          "x": 780,
+          "y": 365,
+          "w": 200,
+          "h": 60,
+          "text": "Tek kanal: kötü son yayını"
+        },
+        {
+          "id": "n_fza3uy7hvi",
+          "type": "process",
+          "x": 1,
+          "y": 362,
+          "w": 260,
+          "h": 60,
+          "text": "Günün kanalları alınır (hükümet + korsan)"
+        },
+        {
+          "id": "n_eybscswj13",
+          "type": "decision",
+          "x": -9,
+          "y": 473,
+          "w": 280,
+          "h": 94,
+          "text": "Bu kanallar zaten yüklü mü?"
+        },
+        {
+          "id": "n_dhm67dak03",
+          "type": "subprocess",
+          "x": 367,
+          "y": 646,
+          "w": 340,
+          "h": 60,
+          "text": "Load(): kanallar kurulur, korsan frekansı rastgele seçilir, ibre rastgele başlar"
+        },
+        {
+          "id": "n_ook0a5rb1m",
+          "type": "process",
+          "x": 1,
+          "y": 780,
+          "w": 260,
+          "h": 60,
+          "text": "Radyo paneli açılır, cızırtı sesi başlar"
+        },
+        {
+          "id": "n_z47k9gf1vy",
+          "type": "terminator",
+          "x": 51,
+          "y": 899,
+          "w": 160,
+          "h": 50,
+          "text": "Bitiş"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e_fzs4ricxxp",
+          "from": "n_nhm6gznwna",
+          "to": "n_i6jl7b4y1g",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_ecmt7c44id",
+          "from": "n_i6jl7b4y1g",
+          "to": "n_z0hygpz0js",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_4whj9b67ln",
+          "from": "n_z0hygpz0js",
+          "to": "n_q3v3hnxwky",
+          "type": "flow",
+          "label": "Evet",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_q4mvxyb2wp",
+          "from": "n_z0hygpz0js",
+          "to": "n_fza3uy7hvi",
+          "type": "flow",
+          "label": "Hayır",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_mvnuss7y9w",
+          "from": "n_q3v3hnxwky",
+          "to": "n_529901bhsd",
+          "type": "flow",
+          "label": "Evet",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_svbt41t52a",
+          "from": "n_q3v3hnxwky",
+          "to": "n_8dwc9cb2xk",
+          "type": "flow",
+          "label": "Hayır",
+          "fromSide": "right",
+          "toSide": "top"
+        },
+        {
+          "id": "e_qyq8ie5iw3",
+          "from": "n_529901bhsd",
+          "to": "n_eybscswj13",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "right"
+        },
+        {
+          "id": "e_uierf1yegw",
+          "from": "n_8dwc9cb2xk",
+          "to": "n_eybscswj13",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "right"
+        },
+        {
+          "id": "e_1mcpvx6y0g",
+          "from": "n_fza3uy7hvi",
+          "to": "n_eybscswj13",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_5l69cvmdt6",
+          "from": "n_eybscswj13",
+          "to": "n_dhm67dak03",
+          "type": "flow",
+          "label": "Hayır",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_325tcs3fnq",
+          "from": "n_eybscswj13",
+          "to": "n_ook0a5rb1m",
+          "type": "flow",
+          "label": "Evet",
+          "fromSide": "left",
+          "toSide": "left"
+        },
+        {
+          "id": "e_li60odct63",
+          "from": "n_dhm67dak03",
+          "to": "n_ook0a5rb1m",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "right"
+        },
+        {
+          "id": "e_714qqkxp8t",
+          "from": "n_ook0a5rb1m",
+          "to": "n_z47k9gf1vy",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        }
+      ],
+      "routing": "orthogonal",
+      "view": {
+        "x": 80,
+        "y": 60,
+        "zoom": 0.907,
+        "fit": true
+      }
+    },
+    {
+      "id": "tab_wkm2tqkw2k",
+      "name": "Radio - Frekans Ayarlama (Her Kare)",
+      "nodes": [
+        {
+          "id": "n_ney9chrxzt",
+          "type": "terminator",
+          "x": -36,
+          "y": -3,
+          "w": 210,
+          "h": 50,
+          "text": "RadioManager.Update()"
+        },
+        {
+          "id": "n_ce4exrhovl",
+          "type": "decision",
+          "x": -46,
+          "y": 111,
+          "w": 230,
+          "h": 90,
+          "text": "Radyo açık mı?"
+        },
+        {
+          "id": "n_v0qruoh0x5",
+          "type": "terminator",
+          "x": 367,
+          "y": 128,
+          "w": 160,
+          "h": 50,
+          "text": "Bitiş"
+        },
+        {
+          "id": "n_mem30gfeq8",
+          "type": "decision",
+          "x": -56,
+          "y": 242,
+          "w": 250,
+          "h": 90,
+          "text": "Bir kanala kilitli mi?"
+        },
+        {
+          "id": "n_g8wubq0bis",
+          "type": "process",
+          "x": -496,
+          "y": 370,
+          "w": 330,
+          "h": 61,
+          "text": "İbre kanala oturur; düğme çok uzağa çekilirse kilit kopar"
+        },
+        {
+          "id": "n_2ffs3c1cce",
+          "type": "process",
+          "x": -26,
+          "y": 371,
+          "w": 190,
+          "h": 60,
+          "text": "En yakın kanal bulunur"
+        },
+        {
+          "id": "n_wchr6qgrmh",
+          "type": "decision",
+          "x": -121,
+          "y": 493,
+          "w": 380,
+          "h": 101,
+          "text": "Frekans, kilit süresi boyunca kanala yeterince yakın kaldı mı?"
+        },
+        {
+          "id": "n_dx0abhkuk0",
+          "type": "process",
+          "x": 357,
+          "y": 514,
+          "w": 180,
+          "h": 60,
+          "text": "Kanala kilitlenilir"
+        },
+        {
+          "id": "n_whfdpn3nws",
+          "type": "process",
+          "x": -96,
+          "y": 670,
+          "w": 330,
+          "h": 61,
+          "text": "Sinyal gücü hesaplanır: cızırtı ve ses karışımı ayarlanır"
+        },
+        {
+          "id": "n_7cvf9rbh1q",
+          "type": "process",
+          "x": -66,
+          "y": 787,
+          "w": 270,
+          "h": 60,
+          "text": "Kilitliyse yayın metni satır satır ilerler"
+        },
+        {
+          "id": "n_s1qoevfzu1",
+          "type": "process",
+          "x": -41,
+          "y": 921,
+          "w": 220,
+          "h": 60,
+          "text": "Ses, ipucu ve ekran güncellenir"
+        },
+        {
+          "id": "n_f3wa8hdcxg",
+          "type": "terminator",
+          "x": -11,
+          "y": 1036,
+          "w": 160,
+          "h": 50,
+          "text": "Bitiş"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e_wbzo6yfs31",
+          "from": "n_ney9chrxzt",
+          "to": "n_ce4exrhovl",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_q58g7qu84d",
+          "from": "n_ce4exrhovl",
+          "to": "n_mem30gfeq8",
+          "type": "flow",
+          "label": "Evet",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_0rchspiaiy",
+          "from": "n_ce4exrhovl",
+          "to": "n_v0qruoh0x5",
+          "type": "flow",
+          "label": "Hayır",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_b871060m2q",
+          "from": "n_mem30gfeq8",
+          "to": "n_g8wubq0bis",
+          "type": "flow",
+          "label": "Evet",
+          "fromSide": "left",
+          "toSide": "top"
+        },
+        {
+          "id": "e_k42tnrgikl",
+          "from": "n_mem30gfeq8",
+          "to": "n_2ffs3c1cce",
+          "type": "flow",
+          "label": "Hayır",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_7whouvbd2q",
+          "from": "n_2ffs3c1cce",
+          "to": "n_wchr6qgrmh",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_o5ghsu20t5",
+          "from": "n_wchr6qgrmh",
+          "to": "n_dx0abhkuk0",
+          "type": "flow",
+          "label": "Evet",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_9ofc8hd4ed",
+          "from": "n_wchr6qgrmh",
+          "to": "n_whfdpn3nws",
+          "type": "flow",
+          "label": "Hayır",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_7s4fjrgqqw",
+          "from": "n_g8wubq0bis",
+          "to": "n_whfdpn3nws",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "left"
+        },
+        {
+          "id": "e_cy8ab16hdb",
+          "from": "n_dx0abhkuk0",
+          "to": "n_whfdpn3nws",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "right"
+        },
+        {
+          "id": "e_n1f28sq2l5",
+          "from": "n_whfdpn3nws",
+          "to": "n_7cvf9rbh1q",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_kqp2fkila3",
+          "from": "n_7cvf9rbh1q",
+          "to": "n_s1qoevfzu1",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_amwzkfoi6y",
+          "from": "n_s1qoevfzu1",
+          "to": "n_f3wa8hdcxg",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        }
+      ],
+      "routing": "orthogonal",
+      "view": {
+        "x": 80,
+        "y": 60,
+        "zoom": 1.002,
+        "fit": true
+      }
+    },
+    {
+      "id": "tab_d1xhfw57ne",
+      "name": "Core - Final Günü ve Oyun Sonu",
+      "nodes": [
+        {
+          "id": "n_odwtuasgyr",
+          "type": "terminator",
+          "x": -14,
+          "y": 11,
+          "w": 250,
+          "h": 50,
+          "text": "GameManager.StartFinalDay()"
+        },
+        {
+          "id": "n_l1kog3cahs",
+          "type": "process",
+          "x": -39,
+          "y": 127,
+          "w": 300,
+          "h": 61,
+          "text": "Gün sonu paneli kapanır, ev ekranı ve kapı açılır"
+        },
+        {
+          "id": "n_plq42j8rtd",
+          "type": "io",
+          "x": -24,
+          "y": 229,
+          "w": 270,
+          "h": 61,
+          "text": "Radyoda kazanılan sona göre son yayın çalar"
+        },
+        {
+          "id": "n_v2synrp1ef",
+          "type": "io",
+          "x": 21,
+          "y": 361,
+          "w": 180,
+          "h": 60,
+          "text": "Oyuncu kapıya tıklar"
+        },
+        {
+          "id": "n_2df5fr49yj",
+          "type": "process",
+          "x": -24,
+          "y": 461,
+          "w": 270,
+          "h": 60,
+          "text": "'Emin misin?' penceresi (tek seçenek: Evet)"
+        },
+        {
+          "id": "n_4l79xo5nik",
+          "type": "decision",
+          "x": -79,
+          "y": 592,
+          "w": 380,
+          "h": 94,
+          "text": "İçeri alınan hasta sayısı, tüm hastaların en az yarısı mı?"
+        },
+        {
+          "id": "n_38czxr5v7q",
+          "type": "process",
+          "x": 6,
+          "y": 759,
+          "w": 210,
+          "h": 60,
+          "text": "İyi Son: gerçek ortaya çıkar"
+        },
+        {
+          "id": "n_e51fv496up",
+          "type": "process",
+          "x": 346,
+          "y": 762,
+          "w": 210,
+          "h": 60,
+          "text": "Kötü Son: kapılar mühürlenir"
+        },
+        {
+          "id": "n_jsdiiitif6",
+          "type": "process",
+          "x": -9,
+          "y": 879,
+          "w": 240,
+          "h": 60,
+          "text": "Radyo kapanır, son ekranı gösterilir"
+        },
+        {
+          "id": "n_157ehk9657",
+          "type": "io",
+          "x": 21,
+          "y": 1009,
+          "w": 180,
+          "h": 60,
+          "text": "Ana Menü veya Çıkış"
+        },
+        {
+          "id": "n_qmmbl92pkv",
+          "type": "terminator",
+          "x": 31,
+          "y": 1110,
+          "w": 160,
+          "h": 50,
+          "text": "Bitiş"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e_pe64237g8y",
+          "from": "n_odwtuasgyr",
+          "to": "n_l1kog3cahs",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_hye10ovzah",
+          "from": "n_l1kog3cahs",
+          "to": "n_plq42j8rtd",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_erb9nof8q4",
+          "from": "n_plq42j8rtd",
+          "to": "n_v2synrp1ef",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_ue3qhz4s02",
+          "from": "n_v2synrp1ef",
+          "to": "n_2df5fr49yj",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_bnxuty94lq",
+          "from": "n_2df5fr49yj",
+          "to": "n_4l79xo5nik",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_5vzetxs9ti",
+          "from": "n_4l79xo5nik",
+          "to": "n_38czxr5v7q",
+          "type": "flow",
+          "label": "Evet",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_0n0hwx8za0",
+          "from": "n_4l79xo5nik",
+          "to": "n_e51fv496up",
+          "type": "flow",
+          "label": "Hayır",
+          "fromSide": "right",
+          "toSide": "top"
+        },
+        {
+          "id": "e_t6d903v7c1",
+          "from": "n_38czxr5v7q",
+          "to": "n_jsdiiitif6",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_ltn6upwd4p",
+          "from": "n_e51fv496up",
+          "to": "n_jsdiiitif6",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "right"
+        },
+        {
+          "id": "e_q3cz0algi2",
+          "from": "n_jsdiiitif6",
+          "to": "n_157ehk9657",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_668jlsywm4",
+          "from": "n_157ehk9657",
+          "to": "n_qmmbl92pkv",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        }
+      ],
+      "routing": "orthogonal",
+      "view": {
+        "x": 80,
+        "y": 60,
+        "zoom": 0.98,
+        "fit": true
+      }
+    },
+    {
+      "id": "tab_5ibm26g8a4",
+      "name": "Tutorial - Rehberli Eğitim",
+      "nodes": [
+        {
+          "id": "n_9eny0l1khn",
+          "type": "terminator",
+          "x": -121,
+          "y": 14,
+          "w": 300,
+          "h": 50,
+          "text": "Karakter geldi (onCharacterArrived)"
+        },
+        {
+          "id": "n_r5grdclm42",
+          "type": "decision",
+          "x": -161,
+          "y": 130,
+          "w": 380,
+          "h": 98,
+          "text": "Eğitim gösterilmeli mi? (ayar açık, 1. gün, eğitim karakteri)"
+        },
+        {
+          "id": "n_uvckynhx4q",
+          "type": "process",
+          "x": -131,
+          "y": 297,
+          "w": 320,
+          "h": 60,
+          "text": "Girdi kilidi açılır (TutorialGate), spotlight gösterilir"
+        },
+        {
+          "id": "n_h79n706nhr",
+          "type": "preparation",
+          "x": -61,
+          "y": 411,
+          "w": 180,
+          "h": 61,
+          "text": "Her eğitim adımı için"
+        },
+        {
+          "id": "n_2ge5ufw3ea",
+          "type": "process",
+          "x": -106,
+          "y": 518,
+          "w": 270,
+          "h": 60,
+          "text": "Adım metni yazılır, hedef alan aydınlatılır"
+        },
+        {
+          "id": "n_wd8paxyt4l",
+          "type": "decision",
+          "x": -161,
+          "y": 660,
+          "w": 380,
+          "h": 94,
+          "text": "Adım tamamlandı mı? (tıklama, test menüsü, dosya açma ...)"
+        },
+        {
+          "id": "n_5l2xudftc8",
+          "type": "process",
+          "x": 337,
+          "y": 412,
+          "w": 260,
+          "h": 60,
+          "text": "Spotlight gizlenir, oyuncu kararını verir"
+        },
+        {
+          "id": "n_zbhghvwv8j",
+          "type": "process",
+          "x": 317,
+          "y": 514,
+          "w": 300,
+          "h": 60,
+          "text": "Sıradaki karakter gelince kapanış metni gösterilir"
+        },
+        {
+          "id": "n_o1w11iohj8",
+          "type": "process",
+          "x": 307,
+          "y": 676,
+          "w": 320,
+          "h": 61,
+          "text": "Finish(): eğitim kapanır, ayarlara 'gösterme' kaydedilir"
+        },
+        {
+          "id": "n_a6s9n2g6a7",
+          "type": "terminator",
+          "x": 387,
+          "y": 840,
+          "w": 160,
+          "h": 50,
+          "text": "Bitiş"
+        },
+        {
+          "id": "n_k0pee5xtmx",
+          "type": "process",
+          "x": -71,
+          "y": 838,
+          "w": 200,
+          "h": 60,
+          "text": "Oyuncunun eylemi beklenir"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e_bst4a6sawc",
+          "from": "n_9eny0l1khn",
+          "to": "n_r5grdclm42",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_dfayxjn8j1",
+          "from": "n_r5grdclm42",
+          "to": "n_uvckynhx4q",
+          "type": "flow",
+          "label": "Evet",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_36bnfssxeg",
+          "from": "n_r5grdclm42",
+          "to": "n_a6s9n2g6a7",
+          "type": "flow",
+          "label": "Hayır",
+          "fromSide": "right",
+          "toSide": "right"
+        },
+        {
+          "id": "e_qijdyezi3i",
+          "from": "n_uvckynhx4q",
+          "to": "n_h79n706nhr",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_iirclbr8uj",
+          "from": "n_h79n706nhr",
+          "to": "n_2ge5ufw3ea",
+          "type": "flow",
+          "label": "Sıradaki",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_541ktss0yj",
+          "from": "n_2ge5ufw3ea",
+          "to": "n_wd8paxyt4l",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_e5x6z0b1wx",
+          "from": "n_wd8paxyt4l",
+          "to": "n_h79n706nhr",
+          "type": "flow",
+          "label": "Evet",
+          "fromSide": "left",
+          "toSide": "left"
+        },
+        {
+          "id": "e_a4n2ic6icd",
+          "from": "n_wd8paxyt4l",
+          "to": "n_k0pee5xtmx",
+          "type": "flow",
+          "label": "Hayır",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_yzvn1oo2dq",
+          "from": "n_k0pee5xtmx",
+          "to": "n_wd8paxyt4l",
+          "type": "flow",
+          "label": "",
+          "fromSide": "right",
+          "toSide": "right"
+        },
+        {
+          "id": "e_6l0gn37sqk",
+          "from": "n_h79n706nhr",
+          "to": "n_5l2xudftc8",
+          "type": "flow",
+          "label": "Bitti",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_slaqrcbddn",
+          "from": "n_5l2xudftc8",
+          "to": "n_zbhghvwv8j",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_lq14k62yft",
+          "from": "n_zbhghvwv8j",
+          "to": "n_o1w11iohj8",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_zygqzmn9sp",
+          "from": "n_o1w11iohj8",
+          "to": "n_a6s9n2g6a7",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        }
+      ],
+      "routing": "orthogonal",
+      "view": {
+        "x": 80,
+        "y": 60,
+        "zoom": 0.748,
+        "fit": true
+      }
+    },
+    {
+      "id": "tab_u0qzvem45d",
+      "name": "Settings - Ayar Değiştirme",
+      "nodes": [
+        {
+          "id": "n_g9y6mtj3ox",
+          "type": "io",
+          "x": 9,
+          "y": -3,
+          "w": 280,
+          "h": 60,
+          "text": "Oyuncu ayarlar menüsünde bir değeri değiştirir"
+        },
+        {
+          "id": "n_6f52sfpw49",
+          "type": "process",
+          "x": 49,
+          "y": 108,
+          "w": 200,
+          "h": 60,
+          "text": "SettingsMenu.SetX(değer)"
+        },
+        {
+          "id": "n_blscacd9rp",
+          "type": "process",
+          "x": -21,
+          "y": 234,
+          "w": 340,
+          "h": 60,
+          "text": "GameSettings.SetX(): değer sınırlanır ve PlayerPrefs'e yazılır"
+        },
+        {
+          "id": "n_rhjw9orl6q",
+          "type": "process",
+          "x": 49,
+          "y": 358,
+          "w": 200,
+          "h": 60,
+          "text": "onChanged olayı yayınlanır"
+        },
+        {
+          "id": "n_5ugkqm4kyf",
+          "type": "process",
+          "x": -21,
+          "y": 475,
+          "w": 340,
+          "h": 61,
+          "text": "Dinleyiciler uygular (ör. AudioVolumeChannel ses düzeyini günceller)"
+        },
+        {
+          "id": "n_68y0c3v1s8",
+          "type": "io",
+          "x": 4,
+          "y": 604,
+          "w": 290,
+          "h": 60,
+          "text": "Menü kapatılınca ayarlar diske kaydedilir (Save)"
+        },
+        {
+          "id": "n_50pjcn2i5i",
+          "type": "terminator",
+          "x": 69,
+          "y": 724,
+          "w": 160,
+          "h": 50,
+          "text": "Bitiş"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e_k9dyik2vvk",
+          "from": "n_g9y6mtj3ox",
+          "to": "n_6f52sfpw49",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_49ecchn39x",
+          "from": "n_6f52sfpw49",
+          "to": "n_blscacd9rp",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_3medvsvjxj",
+          "from": "n_blscacd9rp",
+          "to": "n_rhjw9orl6q",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_0u5qk1jht4",
+          "from": "n_rhjw9orl6q",
+          "to": "n_5ugkqm4kyf",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_bufeha8s1v",
+          "from": "n_5ugkqm4kyf",
+          "to": "n_68y0c3v1s8",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_6vp9lqm47c",
+          "from": "n_68y0c3v1s8",
+          "to": "n_50pjcn2i5i",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        }
+      ],
+      "routing": "orthogonal",
+      "view": {
+        "x": 80,
+        "y": 60,
+        "zoom": 1.009,
+        "fit": true
+      }
+    }
+  ],
+  "activeTab": "tab_d2tkkfi7du"
+}

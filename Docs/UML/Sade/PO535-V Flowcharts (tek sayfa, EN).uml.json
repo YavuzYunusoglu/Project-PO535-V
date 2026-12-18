@@ -1,0 +1,4092 @@
+{
+  "app": "umlstudio",
+  "version": 1,
+  "name": "PO535-V Flowcharts (EN)",
+  "tabs": [
+    {
+      "id": "tab_z6tzo2yi6o",
+      "name": "Flowcharts",
+      "nodes": [
+        {
+          "id": "n_xrilav63fv",
+          "type": "text",
+          "x": 0,
+          "y": 29,
+          "w": 260,
+          "h": 40,
+          "text": "Overall Game Flow",
+          "fs": 18
+        },
+        {
+          "id": "n_9cyk21kkpd",
+          "type": "terminator",
+          "x": 90,
+          "y": 99,
+          "w": 160,
+          "h": 50,
+          "text": "Game launches"
+        },
+        {
+          "id": "n_hi6eygsno0",
+          "type": "process",
+          "x": 80,
+          "y": 211,
+          "w": 180,
+          "h": 60,
+          "text": "Main Menu"
+        },
+        {
+          "id": "n_frnzrvcma0",
+          "type": "decision",
+          "x": 30,
+          "y": 343,
+          "w": 280,
+          "h": 98,
+          "text": "What did the player choose?"
+        },
+        {
+          "id": "n_dy5ibp1hah",
+          "type": "process",
+          "x": 475,
+          "y": 362,
+          "w": 180,
+          "h": 60,
+          "text": "Game quits"
+        },
+        {
+          "id": "n_mmvafi8b6f",
+          "type": "terminator",
+          "x": 485,
+          "y": 486,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        },
+        {
+          "id": "n_58m0ezmfjl",
+          "type": "process",
+          "x": 10,
+          "y": 477,
+          "w": 320,
+          "h": 61,
+          "text": "Game scene loads, home screen opens (radio can be used)"
+        },
+        {
+          "id": "n_cdr9jrchzp",
+          "type": "io",
+          "x": 75,
+          "y": 605,
+          "w": 190,
+          "h": 61,
+          "text": "Player clicks the door"
+        },
+        {
+          "id": "n_k6cx7fwhx2",
+          "type": "subprocess",
+          "x": 80,
+          "y": 730,
+          "w": 180,
+          "h": 60,
+          "text": "Day starts"
+        },
+        {
+          "id": "n_nzmbyva1hn",
+          "type": "subprocess",
+          "x": 15,
+          "y": 850,
+          "w": 310,
+          "h": 60,
+          "text": "Next character is examined, the decision is recorded"
+        },
+        {
+          "id": "n_o2ruftsg7d",
+          "type": "decision",
+          "x": 20,
+          "y": 975,
+          "w": 300,
+          "h": 92,
+          "text": "Any characters left in the queue?"
+        },
+        {
+          "id": "n_by915wpe1o",
+          "type": "subprocess",
+          "x": 0,
+          "y": 1143,
+          "w": 340,
+          "h": 61,
+          "text": "Shift ends: screen fades out, 'My shift is over for today.' text"
+        },
+        {
+          "id": "n_gz6x9xiskq",
+          "type": "decision",
+          "x": 25,
+          "y": 1248,
+          "w": 290,
+          "h": 101,
+          "text": "Is the next day the final day?"
+        },
+        {
+          "id": "n_bdlqkhjadd",
+          "type": "subprocess",
+          "x": 475,
+          "y": 1269,
+          "w": 180,
+          "h": 60,
+          "text": "Final day and ending"
+        },
+        {
+          "id": "n_2nysawsj49",
+          "type": "terminator",
+          "x": 485,
+          "y": 1407,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        },
+        {
+          "id": "n_u5wz1nfrt3",
+          "type": "text",
+          "x": 888,
+          "y": 23,
+          "w": 260,
+          "h": 40,
+          "text": "Core - Singleton Setup",
+          "fs": 18
+        },
+        {
+          "id": "n_332ylvzduf",
+          "type": "terminator",
+          "x": 963,
+          "y": 96,
+          "w": 190,
+          "h": 50,
+          "text": "GameManager.Awake()"
+        },
+        {
+          "id": "n_ku8bmnxifv",
+          "type": "decision",
+          "x": 943,
+          "y": 205,
+          "w": 230,
+          "h": 90,
+          "text": "Is Instance null?"
+        },
+        {
+          "id": "n_2yn8veb904",
+          "type": "process",
+          "x": 888,
+          "y": 354,
+          "w": 340,
+          "h": 75,
+          "text": "Instance = this\nObject is kept between scenes (DontDestroyOnLoad)"
+        },
+        {
+          "id": "n_ou66g3as8n",
+          "type": "process",
+          "x": 1340,
+          "y": 386,
+          "w": 210,
+          "h": 60,
+          "text": "The extra copy is destroyed"
+        },
+        {
+          "id": "n_eoaucfjvkg",
+          "type": "terminator",
+          "x": 978,
+          "y": 513,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        },
+        {
+          "id": "n_6zzy6i6wwr",
+          "type": "terminator",
+          "x": 1794,
+          "y": 93,
+          "w": 230,
+          "h": 50,
+          "text": "CoreEventManager.Awake()"
+        },
+        {
+          "id": "n_muyllkatbr",
+          "type": "decision",
+          "x": 1794,
+          "y": 205,
+          "w": 230,
+          "h": 90,
+          "text": "Is Instance null?"
+        },
+        {
+          "id": "n_471frsj724",
+          "type": "process",
+          "x": 1819,
+          "y": 386,
+          "w": 180,
+          "h": 60,
+          "text": "Instance = this"
+        },
+        {
+          "id": "n_olvjwd8rwb",
+          "type": "process",
+          "x": 2178,
+          "y": 386,
+          "w": 210,
+          "h": 60,
+          "text": "The extra copy is destroyed"
+        },
+        {
+          "id": "n_l8g3ivn8i1",
+          "type": "terminator",
+          "x": 1829,
+          "y": 510,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        },
+        {
+          "id": "n_fdnbq2ww9e",
+          "type": "text",
+          "x": 2592,
+          "y": -4,
+          "w": 300,
+          "h": 40,
+          "text": "Core - Starting the Day (Door)",
+          "fs": 18
+        },
+        {
+          "id": "n_g01ldpj60x",
+          "type": "terminator",
+          "x": 2939,
+          "y": 66,
+          "w": 280,
+          "h": 50,
+          "text": "GameManager.StartGameRequested()"
+        },
+        {
+          "id": "n_mw670ck8ur",
+          "type": "decision",
+          "x": 2949,
+          "y": 176,
+          "w": 260,
+          "h": 90,
+          "text": "Is today the final day?"
+        },
+        {
+          "id": "n_3ss181gdwo",
+          "type": "subprocess",
+          "x": 3314,
+          "y": 191,
+          "w": 300,
+          "h": 60,
+          "text": "Final door confirmation (see Final Day and Ending)"
+        },
+        {
+          "id": "n_0qx2xe06le",
+          "type": "terminator",
+          "x": 3384,
+          "y": 334,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        },
+        {
+          "id": "n_hu15bt1fyq",
+          "type": "process",
+          "x": 2914,
+          "y": 329,
+          "w": 330,
+          "h": 60,
+          "text": "Screen fades out (UIScreenFader), the radio closes if open"
+        },
+        {
+          "id": "n_m4kbpsa7ha",
+          "type": "subprocess",
+          "x": 2924,
+          "y": 460,
+          "w": 310,
+          "h": 60,
+          "text": "DayManager.Init()\nThe day's character queue is filled"
+        },
+        {
+          "id": "n_m2gy6rle77",
+          "type": "decision",
+          "x": 2959,
+          "y": 576,
+          "w": 240,
+          "h": 90,
+          "text": "Is it the first day?"
+        },
+        {
+          "id": "n_tj0lmt4s46",
+          "type": "process",
+          "x": 2737,
+          "y": 714,
+          "w": 310,
+          "h": 61,
+          "text": "CoreEventManager.StartGame()\nonGameStarted is raised"
+        },
+        {
+          "id": "n_u63d84ff0v",
+          "type": "process",
+          "x": 3187,
+          "y": 718,
+          "w": 280,
+          "h": 60,
+          "text": "GameManager.NextDay()\nonSkippedDay is raised"
+        },
+        {
+          "id": "n_e4k8j5085h",
+          "type": "process",
+          "x": 2959,
+          "y": 839,
+          "w": 240,
+          "h": 60,
+          "text": "Managers subscribed to the event run"
+        },
+        {
+          "id": "n_6as2fq9kra",
+          "type": "subprocess",
+          "x": 2592,
+          "y": 975,
+          "w": 180,
+          "h": 60,
+          "text": "UIManager.StartDay()"
+        },
+        {
+          "id": "n_v627xulkuu",
+          "type": "subprocess",
+          "x": 2969,
+          "y": 975,
+          "w": 220,
+          "h": 60,
+          "text": "CharacterManager.SetupManager()"
+        },
+        {
+          "id": "n_v4fusgqtdz",
+          "type": "subprocess",
+          "x": 3354,
+          "y": 975,
+          "w": 220,
+          "h": 60,
+          "text": "RadioManager.LoadCurrentDay()"
+        },
+        {
+          "id": "n_4et0o2sy26",
+          "type": "process",
+          "x": 2989,
+          "y": 1088,
+          "w": 180,
+          "h": 60,
+          "text": "Home screen is hidden"
+        },
+        {
+          "id": "n_cnkheffsa4",
+          "type": "terminator",
+          "x": 2999,
+          "y": 1197,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        },
+        {
+          "id": "n_nj2k4h1xlv",
+          "type": "text",
+          "x": 16,
+          "y": 1654,
+          "w": 260,
+          "h": 40,
+          "text": "Core - Event Subscriptions",
+          "fs": 18
+        },
+        {
+          "id": "n_3gciexeq6q",
+          "type": "terminator",
+          "x": 16,
+          "y": 1728,
+          "w": 200,
+          "h": 50,
+          "text": "UIManager.OnEnable()"
+        },
+        {
+          "id": "n_h6r20nznsz",
+          "type": "process",
+          "x": 16,
+          "y": 1831,
+          "w": 200,
+          "h": 60,
+          "text": "onGameStarted += StartDay"
+        },
+        {
+          "id": "n_6uwjmecdve",
+          "type": "process",
+          "x": 16,
+          "y": 1949,
+          "w": 200,
+          "h": 60,
+          "text": "onSkippedDay += StartDay"
+        },
+        {
+          "id": "n_30xbvl2qdd",
+          "type": "terminator",
+          "x": 36,
+          "y": 2048,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        },
+        {
+          "id": "n_q3obrzdn1g",
+          "type": "terminator",
+          "x": 361,
+          "y": 1728,
+          "w": 250,
+          "h": 50,
+          "text": "CharacterManager.OnEnable()"
+        },
+        {
+          "id": "n_udzh0f7swp",
+          "type": "process",
+          "x": 376,
+          "y": 1824,
+          "w": 220,
+          "h": 60,
+          "text": "onGameStarted += SetupManager"
+        },
+        {
+          "id": "n_b4k0ldx1zw",
+          "type": "process",
+          "x": 381,
+          "y": 1946,
+          "w": 210,
+          "h": 60,
+          "text": "onSkippedDay += SetupManager"
+        },
+        {
+          "id": "n_s99b0v4bum",
+          "type": "terminator",
+          "x": 406,
+          "y": 2048,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        },
+        {
+          "id": "n_phywyew04m",
+          "type": "terminator",
+          "x": 746,
+          "y": 1724,
+          "w": 220,
+          "h": 50,
+          "text": "RadioManager.OnEnable()"
+        },
+        {
+          "id": "n_xypxhse1tt",
+          "type": "process",
+          "x": 746,
+          "y": 1831,
+          "w": 220,
+          "h": 60,
+          "text": "onGameStarted += LoadCurrentDay"
+        },
+        {
+          "id": "n_3myn6u1x8v",
+          "type": "process",
+          "x": 746,
+          "y": 1948,
+          "w": 220,
+          "h": 61,
+          "text": "onSkippedDay += LoadCurrentDay"
+        },
+        {
+          "id": "n_lded2vmgoi",
+          "type": "terminator",
+          "x": 776,
+          "y": 2052,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        },
+        {
+          "id": "n_fbafqu9ypy",
+          "type": "text",
+          "x": 1142,
+          "y": 1630,
+          "w": 260,
+          "h": 40,
+          "text": "Core - Day Start (UI)",
+          "fs": 18
+        },
+        {
+          "id": "n_ebhykhgkep",
+          "type": "terminator",
+          "x": 1212,
+          "y": 1700,
+          "w": 200,
+          "h": 50,
+          "text": "UIManager.StartDay()"
+        },
+        {
+          "id": "n_mdvem4an7w",
+          "type": "subprocess",
+          "x": 1142,
+          "y": 1814,
+          "w": 340,
+          "h": 78,
+          "text": "ShowRules()\nRule book is filled with the day's rules (RuleBook.ShowRules)"
+        },
+        {
+          "id": "n_tv50xfwgvx",
+          "type": "subprocess",
+          "x": 1142,
+          "y": 1964,
+          "w": 340,
+          "h": 69,
+          "text": "CloseDayOverPanel()\nHides the old day over panel if it was left open"
+        },
+        {
+          "id": "n_lti3j536wn",
+          "type": "terminator",
+          "x": 1232,
+          "y": 2076,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        },
+        {
+          "id": "n_x48wt9i753",
+          "type": "text",
+          "x": 1763,
+          "y": 1663,
+          "w": 260,
+          "h": 40,
+          "text": "Day - Day Data and Queue",
+          "fs": 18
+        },
+        {
+          "id": "n_mj70cekjb3",
+          "type": "terminator",
+          "x": 1793,
+          "y": 1733,
+          "w": 180,
+          "h": 50,
+          "text": "DayManager.Init()"
+        },
+        {
+          "id": "n_ojjr87a61l",
+          "type": "decision",
+          "x": 1763,
+          "y": 1844,
+          "w": 240,
+          "h": 90,
+          "text": "Is currentDay null?"
+        },
+        {
+          "id": "n_j1p0m8da6g",
+          "type": "process",
+          "x": 1793,
+          "y": 1992,
+          "w": 180,
+          "h": 60,
+          "text": "currentDay = days[0]"
+        },
+        {
+          "id": "n_mv2ccpjgte",
+          "type": "subprocess",
+          "x": 1793,
+          "y": 2092,
+          "w": 180,
+          "h": 60,
+          "text": "FillTheQueue()"
+        },
+        {
+          "id": "n_ztaexfympy",
+          "type": "terminator",
+          "x": 1803,
+          "y": 2209,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        },
+        {
+          "id": "n_muh52w1v69",
+          "type": "terminator",
+          "x": 2407,
+          "y": 1733,
+          "w": 160,
+          "h": 50,
+          "text": "FillTheQueue()"
+        },
+        {
+          "id": "n_wz97ovrj0l",
+          "type": "preparation",
+          "x": 2377,
+          "y": 1855,
+          "w": 220,
+          "h": 60,
+          "text": "For each character of the day"
+        },
+        {
+          "id": "n_3rgczkvwbr",
+          "type": "process",
+          "x": 2327,
+          "y": 1995,
+          "w": 320,
+          "h": 60,
+          "text": "If the character is not null, add it to queueCharacters"
+        },
+        {
+          "id": "n_fj37a1nc1p",
+          "type": "terminator",
+          "x": 2797,
+          "y": 1867,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        },
+        {
+          "id": "n_hu0bmpz0ez",
+          "type": "text",
+          "x": 3204,
+          "y": 1672,
+          "w": 300,
+          "h": 40,
+          "text": "Character - Setup and Spawning",
+          "fs": 18
+        },
+        {
+          "id": "n_6yq8epzpx6",
+          "type": "terminator",
+          "x": 3229,
+          "y": 1742,
+          "w": 280,
+          "h": 50,
+          "text": "CharacterManager.SetupManager()"
+        },
+        {
+          "id": "n_t1gfms16yz",
+          "type": "decision",
+          "x": 3249,
+          "y": 1862,
+          "w": 240,
+          "h": 90,
+          "text": "Is the queue empty?"
+        },
+        {
+          "id": "n_dkpgty324c",
+          "type": "subprocess",
+          "x": 3523,
+          "y": 1881,
+          "w": 340,
+          "h": 60,
+          "text": "DayManager.DayOver()\n(a day without characters ends at once)"
+        },
+        {
+          "id": "n_cykjs67fc1",
+          "type": "subprocess",
+          "x": 3274,
+          "y": 2013,
+          "w": 190,
+          "h": 60,
+          "text": "InstantiateCharacter()"
+        },
+        {
+          "id": "n_b04ohdrtpc",
+          "type": "subprocess",
+          "x": 3204,
+          "y": 2113,
+          "w": 330,
+          "h": 60,
+          "text": "UIManager.ShowCharacterInformations()\nCase file is filled"
+        },
+        {
+          "id": "n_i8atcy1olz",
+          "type": "terminator",
+          "x": 3289,
+          "y": 2228,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        },
+        {
+          "id": "n_qdsdh99jtp",
+          "type": "terminator",
+          "x": 3951,
+          "y": 1742,
+          "w": 210,
+          "h": 50,
+          "text": "InstantiateCharacter()"
+        },
+        {
+          "id": "n_d2rplhx258",
+          "type": "decision",
+          "x": 3936,
+          "y": 1866,
+          "w": 240,
+          "h": 90,
+          "text": "Is the queue empty?"
+        },
+        {
+          "id": "n_6zchi4wumf",
+          "type": "process",
+          "x": 3886,
+          "y": 2020,
+          "w": 340,
+          "h": 60,
+          "text": "The prefab of the first queued character is added to the scene"
+        },
+        {
+          "id": "n_x43gpge08y",
+          "type": "process",
+          "x": 3901,
+          "y": 2120,
+          "w": 310,
+          "h": 60,
+          "text": "Character data is bound, added to the characters list"
+        },
+        {
+          "id": "n_ql2hpi4d9f",
+          "type": "process",
+          "x": 3911,
+          "y": 2229,
+          "w": 290,
+          "h": 61,
+          "text": "currentCharacter = first character in the queue"
+        },
+        {
+          "id": "n_v2r49z7lzp",
+          "type": "process",
+          "x": 3886,
+          "y": 2329,
+          "w": 340,
+          "h": 60,
+          "text": "CoreEventManager.CharacterArrived()\n(arrival dialogue, tutorial)"
+        },
+        {
+          "id": "n_rlp4tangxp",
+          "type": "subprocess",
+          "x": 3936,
+          "y": 2454,
+          "w": 240,
+          "h": 60,
+          "text": "TestManager.OnInterrogateRequested()"
+        },
+        {
+          "id": "n_x5blj3vyk4",
+          "type": "terminator",
+          "x": 3976,
+          "y": 2572,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        },
+        {
+          "id": "n_6c7gmoekt8",
+          "type": "text",
+          "x": -40,
+          "y": 2905,
+          "w": 320,
+          "h": 40,
+          "text": "Character - Quarantine / Release",
+          "fs": 18
+        },
+        {
+          "id": "n_6el79s6t39",
+          "type": "io",
+          "x": 0,
+          "y": 2975,
+          "w": 260,
+          "h": 60,
+          "text": "Player presses 'Quarantine' or 'Release'"
+        },
+        {
+          "id": "n_mk1wm43k8p",
+          "type": "process",
+          "x": -40,
+          "y": 3079,
+          "w": 340,
+          "h": 60,
+          "text": "TestManager.OnQuarantineRequested()\nor OnReleaseRequested()"
+        },
+        {
+          "id": "n_p6cmk52yrv",
+          "type": "decision",
+          "x": -10,
+          "y": 3189,
+          "w": 280,
+          "h": 101,
+          "text": "Is there a dialogue bridge?"
+        },
+        {
+          "id": "n_jorbgf4q8i",
+          "type": "subprocess",
+          "x": 327,
+          "y": 3210,
+          "w": 340,
+          "h": 60,
+          "text": "The character's reaction dialogue plays (CharacterDialogueBridge)"
+        },
+        {
+          "id": "n_gdb7x18qim",
+          "type": "process",
+          "x": -40,
+          "y": 3336,
+          "w": 340,
+          "h": 61,
+          "text": "CharacterManager.QuarantineCharacter()\nor ReleaseCharacter()"
+        },
+        {
+          "id": "n_942vrxp7zc",
+          "type": "subprocess",
+          "x": -40,
+          "y": 3450,
+          "w": 340,
+          "h": 78,
+          "text": "RecordDecision(): decision is saved to StoryState with the day number, the character's story variable is updated"
+        },
+        {
+          "id": "n_yzvvxnw5sm",
+          "type": "process",
+          "x": -30,
+          "y": 3578,
+          "w": 320,
+          "h": 60,
+          "text": "Character is removed from the queue and the scene list"
+        },
+        {
+          "id": "n_tbn3ko30ct",
+          "type": "subprocess",
+          "x": 40,
+          "y": 3695,
+          "w": 180,
+          "h": 60,
+          "text": "SwitchCharacter()"
+        },
+        {
+          "id": "n_0eb6olwhxt",
+          "type": "terminator",
+          "x": 50,
+          "y": 3805,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        },
+        {
+          "id": "n_cui8i9jwzi",
+          "type": "text",
+          "x": 955,
+          "y": 2873,
+          "w": 320,
+          "h": 40,
+          "text": "Character - Switching Characters",
+          "fs": 18
+        },
+        {
+          "id": "n_o5w359w6lu",
+          "type": "terminator",
+          "x": 985,
+          "y": 2943,
+          "w": 260,
+          "h": 50,
+          "text": "SwitchCharacter() (Coroutine)"
+        },
+        {
+          "id": "n_wwxbm652a0",
+          "type": "process",
+          "x": 1020,
+          "y": 3034,
+          "w": 190,
+          "h": 60,
+          "text": "currentCharacter = null"
+        },
+        {
+          "id": "n_3uedmcqdk2",
+          "type": "decision",
+          "x": 955,
+          "y": 3152,
+          "w": 320,
+          "h": 101,
+          "text": "Does the character have an Animator?"
+        },
+        {
+          "id": "n_e1u687d04a",
+          "type": "process",
+          "x": 1384,
+          "y": 3172,
+          "w": 230,
+          "h": 61,
+          "text": "Exit animation plays and finishes"
+        },
+        {
+          "id": "n_76l6ivbyq5",
+          "type": "process",
+          "x": 1005,
+          "y": 3315,
+          "w": 220,
+          "h": 60,
+          "text": "Character object is destroyed"
+        },
+        {
+          "id": "n_209dkdp4vn",
+          "type": "decision",
+          "x": 995,
+          "y": 3443,
+          "w": 240,
+          "h": 90,
+          "text": "Is the queue empty?"
+        },
+        {
+          "id": "n_n7smfe6wr6",
+          "type": "subprocess",
+          "x": 1409,
+          "y": 3458,
+          "w": 180,
+          "h": 60,
+          "text": "DayManager.DayOver()"
+        },
+        {
+          "id": "n_0o5mivwril",
+          "type": "terminator",
+          "x": 1419,
+          "y": 3611,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        },
+        {
+          "id": "n_uwd32zcch9",
+          "type": "process",
+          "x": 1010,
+          "y": 3603,
+          "w": 210,
+          "h": 60,
+          "text": "Wait for nextCharacterDelay"
+        },
+        {
+          "id": "n_ut3zdqjx9v",
+          "type": "process",
+          "x": 970,
+          "y": 3715,
+          "w": 290,
+          "h": 60,
+          "text": "currentCharacter = first character in the queue"
+        },
+        {
+          "id": "n_t0z43qx6p4",
+          "type": "subprocess",
+          "x": 1020,
+          "y": 3829,
+          "w": 190,
+          "h": 60,
+          "text": "InstantiateCharacter()"
+        },
+        {
+          "id": "n_wd3odif9cl",
+          "type": "subprocess",
+          "x": 990,
+          "y": 3944,
+          "w": 250,
+          "h": 60,
+          "text": "UIManager.ShowCharacterInformations()"
+        },
+        {
+          "id": "n_0qw5tz7u5n",
+          "type": "terminator",
+          "x": 1035,
+          "y": 4046,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        },
+        {
+          "id": "n_y39h5063cd",
+          "type": "text",
+          "x": 1856,
+          "y": 2912,
+          "w": 260,
+          "h": 40,
+          "text": "Day - End of Shift",
+          "fs": 18
+        },
+        {
+          "id": "n_zuglb84c10",
+          "type": "terminator",
+          "x": 1936,
+          "y": 2982,
+          "w": 200,
+          "h": 50,
+          "text": "DayManager.DayOver()"
+        },
+        {
+          "id": "n_l79sloqp2p",
+          "type": "subprocess",
+          "x": 1941,
+          "y": 3076,
+          "w": 190,
+          "h": 60,
+          "text": "GameManager.EndShift()"
+        },
+        {
+          "id": "n_gctqab81ki",
+          "type": "process",
+          "x": 1941,
+          "y": 3181,
+          "w": 190,
+          "h": 60,
+          "text": "Wait for shiftEndDelay"
+        },
+        {
+          "id": "n_btktkasyml",
+          "type": "process",
+          "x": 1876,
+          "y": 3296,
+          "w": 320,
+          "h": 60,
+          "text": "If another screen fade is running, wait for it to finish"
+        },
+        {
+          "id": "n_43twksv891",
+          "type": "process",
+          "x": 1876,
+          "y": 3409,
+          "w": 320,
+          "h": 60,
+          "text": "Screen fades out, 'My shift is over for today.' is shown"
+        },
+        {
+          "id": "n_3szfwjguv1",
+          "type": "process",
+          "x": 1866,
+          "y": 3527,
+          "w": 340,
+          "h": 60,
+          "text": "UIManager.CloseWorkScreens(): file, book and result panels close"
+        },
+        {
+          "id": "n_f7dx76l0z1",
+          "type": "decision",
+          "x": 1856,
+          "y": 3644,
+          "w": 360,
+          "h": 101,
+          "text": "Is there a next day? (DayManager.AdvanceDay)"
+        },
+        {
+          "id": "n_xnhzohenl9",
+          "type": "subprocess",
+          "x": 2339,
+          "y": 3665,
+          "w": 220,
+          "h": 60,
+          "text": "Ending screen is shown at once"
+        },
+        {
+          "id": "n_fhf1yo6ser",
+          "type": "decision",
+          "x": 1896,
+          "y": 3793,
+          "w": 280,
+          "h": 94,
+          "text": "Is the new day the final day?"
+        },
+        {
+          "id": "n_rhcdj5t36p",
+          "type": "subprocess",
+          "x": 2344,
+          "y": 3810,
+          "w": 210,
+          "h": 60,
+          "text": "GameManager.StartFinalDay()"
+        },
+        {
+          "id": "n_cqt7erz5q1",
+          "type": "process",
+          "x": 1891,
+          "y": 3949,
+          "w": 290,
+          "h": 60,
+          "text": "Home screen opens, the door can be clicked again"
+        },
+        {
+          "id": "n_zvn2gk2wsk",
+          "type": "terminator",
+          "x": 1956,
+          "y": 4070,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        },
+        {
+          "id": "n_qpucwpryl8",
+          "type": "terminator",
+          "x": 2701,
+          "y": 3670,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        },
+        {
+          "id": "n_9kgfeasmg1",
+          "type": "terminator",
+          "x": 2701,
+          "y": 3815,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        },
+        {
+          "id": "n_bgumy6afkh",
+          "type": "text",
+          "x": 3086,
+          "y": 2883,
+          "w": 310,
+          "h": 40,
+          "text": "Day - Advancing to the Next Day",
+          "fs": 18
+        },
+        {
+          "id": "n_64chuwylsq",
+          "type": "terminator",
+          "x": 3126,
+          "y": 2953,
+          "w": 220,
+          "h": 50,
+          "text": "DayManager.AdvanceDay()"
+        },
+        {
+          "id": "n_vm6w4ixbsy",
+          "type": "process",
+          "x": 3116,
+          "y": 3064,
+          "w": 240,
+          "h": 60,
+          "text": "Find currentDay's index in the list"
+        },
+        {
+          "id": "n_th2y8j2a9o",
+          "type": "decision",
+          "x": 3086,
+          "y": 3185,
+          "w": 300,
+          "h": 92,
+          "text": "In the list and not the last day?"
+        },
+        {
+          "id": "n_ftoy4r8i49",
+          "type": "io",
+          "x": 3526,
+          "y": 3197,
+          "w": 180,
+          "h": 60,
+          "text": "returns false"
+        },
+        {
+          "id": "n_ch5uow55pl",
+          "type": "process",
+          "x": 3146,
+          "y": 3346,
+          "w": 180,
+          "h": 60,
+          "text": "currentDay = next day"
+        },
+        {
+          "id": "n_5jkx6l97x8",
+          "type": "io",
+          "x": 3146,
+          "y": 3448,
+          "w": 180,
+          "h": 60,
+          "text": "returns true"
+        },
+        {
+          "id": "n_y1h64twjer",
+          "type": "terminator",
+          "x": 3156,
+          "y": 3575,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        },
+        {
+          "id": "n_7952pmqf9b",
+          "type": "terminator",
+          "x": 3536,
+          "y": 3354,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        },
+        {
+          "id": "n_29vlqya3je",
+          "type": "text",
+          "x": -17,
+          "y": 4308,
+          "w": 260,
+          "h": 40,
+          "text": "Inspect - Running a Test",
+          "fs": 18
+        },
+        {
+          "id": "n_r8itcvgvp3",
+          "type": "io",
+          "x": 33,
+          "y": 4378,
+          "w": 240,
+          "h": 61,
+          "text": "Player picks a test in the dialogue"
+        },
+        {
+          "id": "n_ethahjfi0j",
+          "type": "process",
+          "x": -17,
+          "y": 4504,
+          "w": 340,
+          "h": 60,
+          "text": "TestManager: test name is searched in the character's results"
+        },
+        {
+          "id": "n_6s2i9qo2ny",
+          "type": "decision",
+          "x": 13,
+          "y": 4599,
+          "w": 280,
+          "h": 94,
+          "text": "Is there a matching result?"
+        },
+        {
+          "id": "n_gbebtdw72n",
+          "type": "decision",
+          "x": 38,
+          "y": 4742,
+          "w": 230,
+          "h": 90,
+          "text": "Test type?"
+        },
+        {
+          "id": "n_b47dig4tlt",
+          "type": "process",
+          "x": 3,
+          "y": 4889,
+          "w": 300,
+          "h": 61,
+          "text": "Observable panel opens, the result image is shown"
+        },
+        {
+          "id": "n_41y60q8q6x",
+          "type": "decision",
+          "x": 13,
+          "y": 5004,
+          "w": 280,
+          "h": 98,
+          "text": "Is it the hand tremor test?"
+        },
+        {
+          "id": "n_xcrbkutbtr",
+          "type": "process",
+          "x": 368,
+          "y": 5023,
+          "w": 310,
+          "h": 60,
+          "text": "The image moves with the character's tremor strength"
+        },
+        {
+          "id": "n_ukl576ilsg",
+          "type": "process",
+          "x": 439,
+          "y": 4756,
+          "w": 290,
+          "h": 61,
+          "text": "Valuable panel opens: test name and result text"
+        },
+        {
+          "id": "n_ux2suaagk8",
+          "type": "subprocess",
+          "x": 3,
+          "y": 5168,
+          "w": 300,
+          "h": 60,
+          "text": "RecordFinding()\nFinding is added to the case file"
+        },
+        {
+          "id": "n_crr93wstny",
+          "type": "terminator",
+          "x": 73,
+          "y": 5295,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        },
+        {
+          "id": "n_b68yuptb5k",
+          "type": "text",
+          "x": 912,
+          "y": 4316,
+          "w": 340,
+          "h": 40,
+          "text": "Inspect - Closing the Result Panel",
+          "fs": 18
+        },
+        {
+          "id": "n_ctcyf40y8q",
+          "type": "io",
+          "x": 962,
+          "y": 4386,
+          "w": 220,
+          "h": 60,
+          "text": "Player closes the result panel"
+        },
+        {
+          "id": "n_aehalainpj",
+          "type": "process",
+          "x": 947,
+          "y": 4507,
+          "w": 250,
+          "h": 60,
+          "text": "TestManager.OnCloseResultsRequested()"
+        },
+        {
+          "id": "n_v6dh5qc7z6",
+          "type": "process",
+          "x": 912,
+          "y": 4618,
+          "w": 320,
+          "h": 60,
+          "text": "Observable and valuable panels close with an animation"
+        },
+        {
+          "id": "n_lr3fdwy0tm",
+          "type": "decision",
+          "x": 942,
+          "y": 4716,
+          "w": 260,
+          "h": 101,
+          "text": "Is a new finding waiting?"
+        },
+        {
+          "id": "n_x3b3725120",
+          "type": "decision",
+          "x": 912,
+          "y": 4858,
+          "w": 320,
+          "h": 94,
+          "text": "Is another result panel still open?"
+        },
+        {
+          "id": "n_zvlcp6piye",
+          "type": "process",
+          "x": 962,
+          "y": 4997,
+          "w": 220,
+          "h": 60,
+          "text": "Case file icon shakes (Nudge)"
+        },
+        {
+          "id": "n_vvfzj5195h",
+          "type": "process",
+          "x": 922,
+          "y": 5112,
+          "w": 300,
+          "h": 61,
+          "text": "If the file is open, the new finding is highlighted"
+        },
+        {
+          "id": "n_kxw2bxuiqv",
+          "type": "terminator",
+          "x": 1388,
+          "y": 5229,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        },
+        {
+          "id": "n_sjppyesc3t",
+          "type": "text",
+          "x": 1804,
+          "y": 4382,
+          "w": 260,
+          "h": 40,
+          "text": "Dialogue - Dialogue Bridge",
+          "fs": 18
+        },
+        {
+          "id": "n_in74qeryqa",
+          "type": "terminator",
+          "x": 1834,
+          "y": 4452,
+          "w": 250,
+          "h": 50,
+          "text": "Decide(character, decision)"
+        },
+        {
+          "id": "n_mkfg9epq8t",
+          "type": "decision",
+          "x": 1824,
+          "y": 4559,
+          "w": 270,
+          "h": 98,
+          "text": "Is a dialogue playing now?"
+        },
+        {
+          "id": "n_80zam3f3ue",
+          "type": "process",
+          "x": 2196,
+          "y": 4575,
+          "w": 210,
+          "h": 60,
+          "text": "Decision is applied at once"
+        },
+        {
+          "id": "n_0vuszu1czr",
+          "type": "decision",
+          "x": 1814,
+          "y": 4691,
+          "w": 290,
+          "h": 94,
+          "text": "Is a decision already waiting?"
+        },
+        {
+          "id": "n_nd1hcc5nat",
+          "type": "io",
+          "x": 2181,
+          "y": 4712,
+          "w": 240,
+          "h": 60,
+          "text": "Warning: the new decision is ignored"
+        },
+        {
+          "id": "n_koo2g06nsx",
+          "type": "process",
+          "x": 1824,
+          "y": 4834,
+          "w": 270,
+          "h": 60,
+          "text": "Decision is delayed until the dialogue ends"
+        },
+        {
+          "id": "n_1mwpr5kdry",
+          "type": "process",
+          "x": 1834,
+          "y": 4940,
+          "w": 250,
+          "h": 60,
+          "text": "When the dialogue ends, wait one frame"
+        },
+        {
+          "id": "n_rf99k18c9e",
+          "type": "decision",
+          "x": 1804,
+          "y": 5052,
+          "w": 310,
+          "h": 92,
+          "text": "Same character still at the front?"
+        },
+        {
+          "id": "n_4l4iabhcai",
+          "type": "process",
+          "x": 1869,
+          "y": 5212,
+          "w": 180,
+          "h": 60,
+          "text": "Decision is applied"
+        },
+        {
+          "id": "n_hgf9qqylyb",
+          "type": "terminator",
+          "x": 2221,
+          "y": 5318,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        },
+        {
+          "id": "n_d4gcwy9bok",
+          "type": "terminator",
+          "x": 2602,
+          "y": 4576,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        },
+        {
+          "id": "n_rwu2h7j33u",
+          "type": "terminator",
+          "x": 2602,
+          "y": 4717,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        },
+        {
+          "id": "n_mq5o5ps30u",
+          "type": "terminator",
+          "x": 2963,
+          "y": 4455,
+          "w": 240,
+          "h": 50,
+          "text": "Play(character, dialogue)"
+        },
+        {
+          "id": "n_ml4r69wqrw",
+          "type": "decision",
+          "x": 2953,
+          "y": 4563,
+          "w": 260,
+          "h": 90,
+          "text": "Is a dialogue assigned?"
+        },
+        {
+          "id": "n_jll5r02f1f",
+          "type": "process",
+          "x": 3266,
+          "y": 4578,
+          "w": 320,
+          "h": 60,
+          "text": "Continue without dialogue (onComplete is called at once)"
+        },
+        {
+          "id": "n_tgmec980eu",
+          "type": "process",
+          "x": 2913,
+          "y": 4708,
+          "w": 340,
+          "h": 60,
+          "text": "Character info is copied to dialogue variables (name, gender, diseased, day)"
+        },
+        {
+          "id": "n_j5dvv5e6mj",
+          "type": "process",
+          "x": 2973,
+          "y": 4834,
+          "w": 220,
+          "h": 60,
+          "text": "DialogueRunner.StartDialogue()"
+        },
+        {
+          "id": "n_y46jo0ms05",
+          "type": "terminator",
+          "x": 3003,
+          "y": 4949,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        },
+        {
+          "id": "n_a1i97qlovx",
+          "type": "text",
+          "x": 56,
+          "y": 5558,
+          "w": 460,
+          "h": 40,
+          "text": "Radio - Opening the Radio and Loading Channels",
+          "fs": 18
+        },
+        {
+          "id": "n_judup87fyw",
+          "type": "terminator",
+          "x": 131,
+          "y": 5628,
+          "w": 230,
+          "h": 50,
+          "text": "RadioManager.OpenRadio()"
+        },
+        {
+          "id": "n_vla4pry6z9",
+          "type": "process",
+          "x": 86,
+          "y": 5729,
+          "w": 320,
+          "h": 60,
+          "text": "Get the day data (first day if the day has not started)"
+        },
+        {
+          "id": "n_6vjz4mvnqk",
+          "type": "decision",
+          "x": 126,
+          "y": 5853,
+          "w": 240,
+          "h": 90,
+          "text": "Is it the final day?"
+        },
+        {
+          "id": "n_pvv9qsyxs2",
+          "type": "decision",
+          "x": 498,
+          "y": 5852,
+          "w": 280,
+          "h": 92,
+          "text": "Was the good ending earned?"
+        },
+        {
+          "id": "n_65dt9n1hor",
+          "type": "process",
+          "x": 528,
+          "y": 5990,
+          "w": 220,
+          "h": 60,
+          "text": "Add the good ending broadcast"
+        },
+        {
+          "id": "n_mnyk59oyrv",
+          "type": "process",
+          "x": 855,
+          "y": 5987,
+          "w": 210,
+          "h": 60,
+          "text": "Add the bad ending broadcast"
+        },
+        {
+          "id": "n_w67tc5s9e2",
+          "type": "process",
+          "x": 106,
+          "y": 5982,
+          "w": 280,
+          "h": 61,
+          "text": "Add the day's channels (government + pirate)"
+        },
+        {
+          "id": "n_6mig67erbs",
+          "type": "process",
+          "x": 76,
+          "y": 6117,
+          "w": 340,
+          "h": 60,
+          "text": "Add the conditional channels whose condition is met by earlier decisions"
+        },
+        {
+          "id": "n_fc43pe6ajr",
+          "type": "process",
+          "x": 76,
+          "y": 6223,
+          "w": 340,
+          "h": 61,
+          "text": "For each channel, pick the first extra line group whose condition is true"
+        },
+        {
+          "id": "n_s844k4rqdk",
+          "type": "decision",
+          "x": 56,
+          "y": 6352,
+          "w": 380,
+          "h": 98,
+          "text": "Are the channels and chosen lines already loaded?"
+        },
+        {
+          "id": "n_wy8mg3af01",
+          "type": "subprocess",
+          "x": 468,
+          "y": 6517,
+          "w": 340,
+          "h": 69,
+          "text": "Load(): channels are set up, pirate frequency is randomized, needle starts at random"
+        },
+        {
+          "id": "n_p876pyz66z",
+          "type": "process",
+          "x": 116,
+          "y": 6634,
+          "w": 260,
+          "h": 60,
+          "text": "Radio panel opens, static starts playing"
+        },
+        {
+          "id": "n_0bcv3lhrsw",
+          "type": "terminator",
+          "x": 166,
+          "y": 6745,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        },
+        {
+          "id": "n_9aqh4qtgz1",
+          "type": "text",
+          "x": 1263,
+          "y": 5603,
+          "w": 420,
+          "h": 40,
+          "text": "Radio - Tuning the Frequency (Every Frame)",
+          "fs": 18
+        },
+        {
+          "id": "n_e4y5pj3jls",
+          "type": "terminator",
+          "x": 1699,
+          "y": 5673,
+          "w": 210,
+          "h": 50,
+          "text": "RadioManager.Update()"
+        },
+        {
+          "id": "n_d8fe2ex1t7",
+          "type": "decision",
+          "x": 1689,
+          "y": 5783,
+          "w": 230,
+          "h": 90,
+          "text": "Is the radio open?"
+        },
+        {
+          "id": "n_bwfd7xatmr",
+          "type": "terminator",
+          "x": 2079,
+          "y": 5807,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        },
+        {
+          "id": "n_c7ug8cdh34",
+          "type": "decision",
+          "x": 1684,
+          "y": 5938,
+          "w": 240,
+          "h": 90,
+          "text": "Locked to a channel?"
+        },
+        {
+          "id": "n_rnwvifbxqy",
+          "type": "process",
+          "x": 1263,
+          "y": 6088,
+          "w": 340,
+          "h": 60,
+          "text": "Needle settles on the channel; pulling the knob too far breaks the lock"
+        },
+        {
+          "id": "n_p185f0cumr",
+          "type": "process",
+          "x": 1704,
+          "y": 6088,
+          "w": 200,
+          "h": 60,
+          "text": "Find the nearest channel"
+        },
+        {
+          "id": "n_l95054r3vv",
+          "type": "decision",
+          "x": 1614,
+          "y": 6215,
+          "w": 380,
+          "h": 134,
+          "text": "Did the frequency stay close enough to the channel for the lock time?"
+        },
+        {
+          "id": "n_kmpnf0vn3m",
+          "type": "process",
+          "x": 2069,
+          "y": 6252,
+          "w": 180,
+          "h": 60,
+          "text": "Lock to the channel"
+        },
+        {
+          "id": "n_1oetk490cl",
+          "type": "process",
+          "x": 1639,
+          "y": 6399,
+          "w": 330,
+          "h": 61,
+          "text": "Signal strength is calculated: static and voice mix is set"
+        },
+        {
+          "id": "n_hepnvcebtb",
+          "type": "process",
+          "x": 1654,
+          "y": 6527,
+          "w": 300,
+          "h": 60,
+          "text": "If locked, the broadcast text advances line by line"
+        },
+        {
+          "id": "n_8abasiv68i",
+          "type": "process",
+          "x": 1684,
+          "y": 6632,
+          "w": 240,
+          "h": 60,
+          "text": "Audio, hint and display are updated"
+        },
+        {
+          "id": "n_ij3mmim5dv",
+          "type": "terminator",
+          "x": 1724,
+          "y": 6760,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        },
+        {
+          "id": "n_lfkarr71td",
+          "type": "text",
+          "x": 2477,
+          "y": 5573,
+          "w": 270,
+          "h": 40,
+          "text": "Core - Final Day and Ending",
+          "fs": 18
+        },
+        {
+          "id": "n_6ewobsmy8r",
+          "type": "terminator",
+          "x": 2542,
+          "y": 5643,
+          "w": 250,
+          "h": 50,
+          "text": "GameManager.StartFinalDay()"
+        },
+        {
+          "id": "n_2e71qid0uz",
+          "type": "process",
+          "x": 2552,
+          "y": 5737,
+          "w": 230,
+          "h": 61,
+          "text": "Home screen and door are enabled"
+        },
+        {
+          "id": "n_5vym1njj0q",
+          "type": "io",
+          "x": 2502,
+          "y": 5868,
+          "w": 330,
+          "h": 60,
+          "text": "The radio plays the final broadcast for the ending earned"
+        },
+        {
+          "id": "n_zmb2buq5o8",
+          "type": "io",
+          "x": 2572,
+          "y": 5981,
+          "w": 190,
+          "h": 60,
+          "text": "Player clicks the door"
+        },
+        {
+          "id": "n_4ewetzm1on",
+          "type": "decision",
+          "x": 2547,
+          "y": 6086,
+          "w": 240,
+          "h": 90,
+          "text": "'Are you sure?' Yes?"
+        },
+        {
+          "id": "n_m85dnvukrp",
+          "type": "process",
+          "x": 2945,
+          "y": 6101,
+          "w": 240,
+          "h": 60,
+          "text": "Window closes, the player stays home"
+        },
+        {
+          "id": "n_xi8wk0ql05",
+          "type": "decision",
+          "x": 2477,
+          "y": 6263,
+          "w": 380,
+          "h": 98,
+          "text": "Were more than half of all diseased people let in?"
+        },
+        {
+          "id": "n_3wbrcztknp",
+          "type": "process",
+          "x": 2552,
+          "y": 6440,
+          "w": 230,
+          "h": 60,
+          "text": "Good Ending: the truth comes out"
+        },
+        {
+          "id": "n_ie3in7uhfh",
+          "type": "process",
+          "x": 2950,
+          "y": 6440,
+          "w": 230,
+          "h": 60,
+          "text": "Bad Ending: the gates are sealed"
+        },
+        {
+          "id": "n_ouq95ili89",
+          "type": "process",
+          "x": 2537,
+          "y": 6543,
+          "w": 260,
+          "h": 60,
+          "text": "Radio closes, the ending screen is shown"
+        },
+        {
+          "id": "n_xoqh5zp6mp",
+          "type": "io",
+          "x": 2577,
+          "y": 6668,
+          "w": 180,
+          "h": 60,
+          "text": "Main Menu or Quit"
+        },
+        {
+          "id": "n_d2a08hspbh",
+          "type": "terminator",
+          "x": 2587,
+          "y": 6775,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        },
+        {
+          "id": "n_g4zcn56k43",
+          "type": "text",
+          "x": 3373,
+          "y": 5575,
+          "w": 260,
+          "h": 40,
+          "text": "Tutorial - Guided Tutorial",
+          "fs": 18
+        },
+        {
+          "id": "n_em8aoanm8a",
+          "type": "terminator",
+          "x": 3403,
+          "y": 5645,
+          "w": 320,
+          "h": 50,
+          "text": "Character arrived (onCharacterArrived)"
+        },
+        {
+          "id": "n_ol2pv59df5",
+          "type": "decision",
+          "x": 3373,
+          "y": 5763,
+          "w": 380,
+          "h": 98,
+          "text": "Show the tutorial? (setting on, day 1, tutorial character)"
+        },
+        {
+          "id": "n_x0mbbz7osg",
+          "type": "process",
+          "x": 3398,
+          "y": 5944,
+          "w": 330,
+          "h": 61,
+          "text": "Input lock is turned on (TutorialGate), spotlight is shown"
+        },
+        {
+          "id": "n_6irxezjqee",
+          "type": "preparation",
+          "x": 3468,
+          "y": 6047,
+          "w": 190,
+          "h": 61,
+          "text": "For each tutorial step"
+        },
+        {
+          "id": "n_frj8g1nrd6",
+          "type": "process",
+          "x": 3428,
+          "y": 6177,
+          "w": 270,
+          "h": 60,
+          "text": "Step text is shown, the target area is lit"
+        },
+        {
+          "id": "n_ryxkcsi0ki",
+          "type": "decision",
+          "x": 3373,
+          "y": 6316,
+          "w": 380,
+          "h": 92,
+          "text": "Step completed? (click, test menu, opening the file ...)"
+        },
+        {
+          "id": "n_hugck5ozz0",
+          "type": "process",
+          "x": 3874,
+          "y": 6051,
+          "w": 280,
+          "h": 60,
+          "text": "Spotlight hides, the player makes the decision"
+        },
+        {
+          "id": "n_bmjpixw1u0",
+          "type": "process",
+          "x": 3849,
+          "y": 6170,
+          "w": 330,
+          "h": 60,
+          "text": "When the next character arrives, the closing text is shown"
+        },
+        {
+          "id": "n_w2idy120ia",
+          "type": "process",
+          "x": 3844,
+          "y": 6335,
+          "w": 340,
+          "h": 61,
+          "text": "Finish(): tutorial closes, 'don't show' is saved to settings"
+        },
+        {
+          "id": "n_jmyd54b6gl",
+          "type": "terminator",
+          "x": 3934,
+          "y": 6486,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        },
+        {
+          "id": "n_m8wxmgapkw",
+          "type": "process",
+          "x": 3458,
+          "y": 6484,
+          "w": 210,
+          "h": 60,
+          "text": "Wait for the player's action"
+        },
+        {
+          "id": "n_pyuk49mxct",
+          "type": "text",
+          "x": 41,
+          "y": 7006,
+          "w": 290,
+          "h": 40,
+          "text": "Settings - Changing a Setting",
+          "fs": 18
+        },
+        {
+          "id": "n_xnnihl20zz",
+          "type": "io",
+          "x": 76,
+          "y": 7076,
+          "w": 270,
+          "h": 60,
+          "text": "Player changes a value in the settings menu"
+        },
+        {
+          "id": "n_t54jq0wngc",
+          "type": "process",
+          "x": 111,
+          "y": 7204,
+          "w": 200,
+          "h": 60,
+          "text": "SettingsMenu.SetX(value)"
+        },
+        {
+          "id": "n_ua15npk7j2",
+          "type": "process",
+          "x": 41,
+          "y": 7308,
+          "w": 340,
+          "h": 60,
+          "text": "GameSettings.SetX(): value is clamped and written to PlayerPrefs"
+        },
+        {
+          "id": "n_p704l96ipc",
+          "type": "process",
+          "x": 111,
+          "y": 7436,
+          "w": 200,
+          "h": 60,
+          "text": "onChanged event is raised"
+        },
+        {
+          "id": "n_r85618nsk6",
+          "type": "process",
+          "x": 41,
+          "y": 7561,
+          "w": 340,
+          "h": 60,
+          "text": "Listeners apply it (e.g. AudioVolumeChannel updates the volume)"
+        },
+        {
+          "id": "n_md8lpf0cdi",
+          "type": "io",
+          "x": 51,
+          "y": 7684,
+          "w": 320,
+          "h": 60,
+          "text": "When the menu closes, settings are saved to disk (Save)"
+        },
+        {
+          "id": "n_ovmkxamt3g",
+          "type": "terminator",
+          "x": 131,
+          "y": 7813,
+          "w": 160,
+          "h": 50,
+          "text": "End"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e_rif9she02j",
+          "from": "n_9cyk21kkpd",
+          "to": "n_hi6eygsno0",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_9ykr5wgdr7",
+          "from": "n_hi6eygsno0",
+          "to": "n_frnzrvcma0",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_ilfkoaml43",
+          "from": "n_frnzrvcma0",
+          "to": "n_58m0ezmfjl",
+          "type": "flow",
+          "label": "Play",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_98yfl94q8e",
+          "from": "n_frnzrvcma0",
+          "to": "n_dy5ibp1hah",
+          "type": "flow",
+          "label": "Quit",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_b18t778e8t",
+          "from": "n_dy5ibp1hah",
+          "to": "n_mmvafi8b6f",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_eoigg53d5d",
+          "from": "n_58m0ezmfjl",
+          "to": "n_cdr9jrchzp",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_bxp3ox5pcf",
+          "from": "n_cdr9jrchzp",
+          "to": "n_k6cx7fwhx2",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_d00efmclfe",
+          "from": "n_k6cx7fwhx2",
+          "to": "n_nzmbyva1hn",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_bw4984bevf",
+          "from": "n_nzmbyva1hn",
+          "to": "n_o2ruftsg7d",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_ua32jy4igw",
+          "from": "n_o2ruftsg7d",
+          "to": "n_nzmbyva1hn",
+          "type": "flow",
+          "label": "Yes",
+          "fromSide": "right",
+          "toSide": "right"
+        },
+        {
+          "id": "e_o2imoghdhe",
+          "from": "n_o2ruftsg7d",
+          "to": "n_by915wpe1o",
+          "type": "flow",
+          "label": "No",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_fxgb37mxfp",
+          "from": "n_by915wpe1o",
+          "to": "n_gz6x9xiskq",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_aq7ma2qbg7",
+          "from": "n_gz6x9xiskq",
+          "to": "n_58m0ezmfjl",
+          "type": "flow",
+          "label": "No",
+          "fromSide": "left",
+          "toSide": "left"
+        },
+        {
+          "id": "e_0dq4uodrit",
+          "from": "n_gz6x9xiskq",
+          "to": "n_bdlqkhjadd",
+          "type": "flow",
+          "label": "Yes",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_clwzatgbu2",
+          "from": "n_bdlqkhjadd",
+          "to": "n_2nysawsj49",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_n6m1a9dw5x",
+          "from": "n_332ylvzduf",
+          "to": "n_ku8bmnxifv",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_dxz31m9gkf",
+          "from": "n_ku8bmnxifv",
+          "to": "n_2yn8veb904",
+          "type": "flow",
+          "label": "Yes",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_wqp47l7a8v",
+          "from": "n_ku8bmnxifv",
+          "to": "n_ou66g3as8n",
+          "type": "flow",
+          "label": "No",
+          "fromSide": "right",
+          "toSide": "top"
+        },
+        {
+          "id": "e_olbdmvsivt",
+          "from": "n_2yn8veb904",
+          "to": "n_eoaucfjvkg",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_zcezp33cul",
+          "from": "n_ou66g3as8n",
+          "to": "n_eoaucfjvkg",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "right"
+        },
+        {
+          "id": "e_jm7y6jyczi",
+          "from": "n_6zzy6i6wwr",
+          "to": "n_muyllkatbr",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_s04lg657qq",
+          "from": "n_muyllkatbr",
+          "to": "n_471frsj724",
+          "type": "flow",
+          "label": "Yes",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_xw8amd73tg",
+          "from": "n_muyllkatbr",
+          "to": "n_olvjwd8rwb",
+          "type": "flow",
+          "label": "No",
+          "fromSide": "right",
+          "toSide": "top"
+        },
+        {
+          "id": "e_nam3hqtsoa",
+          "from": "n_471frsj724",
+          "to": "n_l8g3ivn8i1",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_l0rxwu9k9b",
+          "from": "n_olvjwd8rwb",
+          "to": "n_l8g3ivn8i1",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "right"
+        },
+        {
+          "id": "e_sd2kkfrghk",
+          "from": "n_g01ldpj60x",
+          "to": "n_mw670ck8ur",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_qxqomm58m0",
+          "from": "n_mw670ck8ur",
+          "to": "n_3ss181gdwo",
+          "type": "flow",
+          "label": "Yes",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_r3pzfqrjlb",
+          "from": "n_mw670ck8ur",
+          "to": "n_hu15bt1fyq",
+          "type": "flow",
+          "label": "No",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_yi35hgyz8v",
+          "from": "n_3ss181gdwo",
+          "to": "n_0qx2xe06le",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_iovpw8fgfa",
+          "from": "n_hu15bt1fyq",
+          "to": "n_m4kbpsa7ha",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_x3xo28a2qv",
+          "from": "n_m4kbpsa7ha",
+          "to": "n_m2gy6rle77",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_kxesnrkzhb",
+          "from": "n_m2gy6rle77",
+          "to": "n_tj0lmt4s46",
+          "type": "flow",
+          "label": "Yes",
+          "fromSide": "left",
+          "toSide": "top"
+        },
+        {
+          "id": "e_pjblezi0r4",
+          "from": "n_m2gy6rle77",
+          "to": "n_u63d84ff0v",
+          "type": "flow",
+          "label": "No",
+          "fromSide": "right",
+          "toSide": "top"
+        },
+        {
+          "id": "e_e0jrg6jj47",
+          "from": "n_tj0lmt4s46",
+          "to": "n_e4k8j5085h",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "left"
+        },
+        {
+          "id": "e_qaxgshao49",
+          "from": "n_u63d84ff0v",
+          "to": "n_e4k8j5085h",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "right"
+        },
+        {
+          "id": "e_k7wrmkvbpf",
+          "from": "n_e4k8j5085h",
+          "to": "n_6as2fq9kra",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_maza4bdmtt",
+          "from": "n_6as2fq9kra",
+          "to": "n_4et0o2sy26",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_8e19n6nfgf",
+          "from": "n_e4k8j5085h",
+          "to": "n_v627xulkuu",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_nuc3lrwg9r",
+          "from": "n_v627xulkuu",
+          "to": "n_4et0o2sy26",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_qjdcxfjvbq",
+          "from": "n_e4k8j5085h",
+          "to": "n_v4fusgqtdz",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_plbd1aweim",
+          "from": "n_v4fusgqtdz",
+          "to": "n_4et0o2sy26",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_j383u25om4",
+          "from": "n_4et0o2sy26",
+          "to": "n_cnkheffsa4",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_wpwdksh6ia",
+          "from": "n_3gciexeq6q",
+          "to": "n_h6r20nznsz",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_bn6ozodtgy",
+          "from": "n_h6r20nznsz",
+          "to": "n_6uwjmecdve",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_drp62olxxr",
+          "from": "n_6uwjmecdve",
+          "to": "n_30xbvl2qdd",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_dautfahgkt",
+          "from": "n_q3obrzdn1g",
+          "to": "n_udzh0f7swp",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_o6b3x3gypj",
+          "from": "n_udzh0f7swp",
+          "to": "n_b4k0ldx1zw",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_6ua8ed86ad",
+          "from": "n_b4k0ldx1zw",
+          "to": "n_s99b0v4bum",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_gvfvchdk9d",
+          "from": "n_phywyew04m",
+          "to": "n_xypxhse1tt",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_znq8apdkpm",
+          "from": "n_xypxhse1tt",
+          "to": "n_3myn6u1x8v",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_2f9bn75u1f",
+          "from": "n_3myn6u1x8v",
+          "to": "n_lded2vmgoi",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_jeq5bk8gyb",
+          "from": "n_ebhykhgkep",
+          "to": "n_mdvem4an7w",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_1epn6gfn30",
+          "from": "n_mdvem4an7w",
+          "to": "n_tv50xfwgvx",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_casujfce55",
+          "from": "n_tv50xfwgvx",
+          "to": "n_lti3j536wn",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_633oip2w3o",
+          "from": "n_mj70cekjb3",
+          "to": "n_ojjr87a61l",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_ekv1z5z6zz",
+          "from": "n_ojjr87a61l",
+          "to": "n_j1p0m8da6g",
+          "type": "flow",
+          "label": "Yes",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_2f9s62lce5",
+          "from": "n_ojjr87a61l",
+          "to": "n_mv2ccpjgte",
+          "type": "flow",
+          "label": "No",
+          "fromSide": "left",
+          "toSide": "left"
+        },
+        {
+          "id": "e_km1688xbvm",
+          "from": "n_j1p0m8da6g",
+          "to": "n_mv2ccpjgte",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_hzptgvcog2",
+          "from": "n_mv2ccpjgte",
+          "to": "n_ztaexfympy",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_83z1nwra82",
+          "from": "n_muh52w1v69",
+          "to": "n_wz97ovrj0l",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_ehr3lxqno0",
+          "from": "n_wz97ovrj0l",
+          "to": "n_3rgczkvwbr",
+          "type": "flow",
+          "label": "Next",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_g976mq1cud",
+          "from": "n_3rgczkvwbr",
+          "to": "n_wz97ovrj0l",
+          "type": "flow",
+          "label": "",
+          "fromSide": "left",
+          "toSide": "left"
+        },
+        {
+          "id": "e_59vvef1jc0",
+          "from": "n_wz97ovrj0l",
+          "to": "n_fj37a1nc1p",
+          "type": "flow",
+          "label": "Done",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_tr7e402yyw",
+          "from": "n_6yq8epzpx6",
+          "to": "n_t1gfms16yz",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_odz1x4fa83",
+          "from": "n_t1gfms16yz",
+          "to": "n_dkpgty324c",
+          "type": "flow",
+          "label": "Yes",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_rkjrahdyfp",
+          "from": "n_t1gfms16yz",
+          "to": "n_cykjs67fc1",
+          "type": "flow",
+          "label": "No",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_lmvvm6gphy",
+          "from": "n_dkpgty324c",
+          "to": "n_i8atcy1olz",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "right"
+        },
+        {
+          "id": "e_fukz8l7gop",
+          "from": "n_cykjs67fc1",
+          "to": "n_b04ohdrtpc",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_wrudr59si8",
+          "from": "n_b04ohdrtpc",
+          "to": "n_i8atcy1olz",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_6w0bj2w88k",
+          "from": "n_qdsdh99jtp",
+          "to": "n_d2rplhx258",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_mjrc79ujjo",
+          "from": "n_d2rplhx258",
+          "to": "n_6zchi4wumf",
+          "type": "flow",
+          "label": "No",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_cvf9ceonga",
+          "from": "n_d2rplhx258",
+          "to": "n_x5blj3vyk4",
+          "type": "flow",
+          "label": "Yes",
+          "fromSide": "right",
+          "toSide": "right"
+        },
+        {
+          "id": "e_qozxhgt7ax",
+          "from": "n_6zchi4wumf",
+          "to": "n_x43gpge08y",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_4xhfuwx4of",
+          "from": "n_x43gpge08y",
+          "to": "n_ql2hpi4d9f",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_5hrbry4fox",
+          "from": "n_ql2hpi4d9f",
+          "to": "n_v2r49z7lzp",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_v1in5vfta5",
+          "from": "n_v2r49z7lzp",
+          "to": "n_rlp4tangxp",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_8xlx9urez6",
+          "from": "n_rlp4tangxp",
+          "to": "n_x5blj3vyk4",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_w49a3dz233",
+          "from": "n_6el79s6t39",
+          "to": "n_mk1wm43k8p",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_ny750urful",
+          "from": "n_mk1wm43k8p",
+          "to": "n_p6cmk52yrv",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_z449baioto",
+          "from": "n_p6cmk52yrv",
+          "to": "n_jorbgf4q8i",
+          "type": "flow",
+          "label": "Yes",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_tk003rkjk9",
+          "from": "n_p6cmk52yrv",
+          "to": "n_gdb7x18qim",
+          "type": "flow",
+          "label": "No",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_tim1ac7so5",
+          "from": "n_jorbgf4q8i",
+          "to": "n_gdb7x18qim",
+          "type": "flow",
+          "label": "After the dialogue",
+          "fromSide": "bottom",
+          "toSide": "right"
+        },
+        {
+          "id": "e_3k07k2gyku",
+          "from": "n_gdb7x18qim",
+          "to": "n_942vrxp7zc",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_2nu34bwvht",
+          "from": "n_942vrxp7zc",
+          "to": "n_yzvvxnw5sm",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_lpreyi7ooc",
+          "from": "n_yzvvxnw5sm",
+          "to": "n_tbn3ko30ct",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_xsugf0yyys",
+          "from": "n_tbn3ko30ct",
+          "to": "n_0eb6olwhxt",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_72y921fhp6",
+          "from": "n_o5w359w6lu",
+          "to": "n_wwxbm652a0",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_hdvvtgcsdt",
+          "from": "n_wwxbm652a0",
+          "to": "n_3uedmcqdk2",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_2wxhpfrtla",
+          "from": "n_3uedmcqdk2",
+          "to": "n_e1u687d04a",
+          "type": "flow",
+          "label": "Yes",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_ddpwb7hspx",
+          "from": "n_3uedmcqdk2",
+          "to": "n_76l6ivbyq5",
+          "type": "flow",
+          "label": "No",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_lw7ln6qyea",
+          "from": "n_e1u687d04a",
+          "to": "n_76l6ivbyq5",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "right"
+        },
+        {
+          "id": "e_jyfke254yc",
+          "from": "n_76l6ivbyq5",
+          "to": "n_209dkdp4vn",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_xtx5dx7on9",
+          "from": "n_209dkdp4vn",
+          "to": "n_n7smfe6wr6",
+          "type": "flow",
+          "label": "Yes",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_943s3chqfa",
+          "from": "n_n7smfe6wr6",
+          "to": "n_0o5mivwril",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_4mvw8mrafd",
+          "from": "n_209dkdp4vn",
+          "to": "n_uwd32zcch9",
+          "type": "flow",
+          "label": "No",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_3bz72g4jp5",
+          "from": "n_uwd32zcch9",
+          "to": "n_ut3zdqjx9v",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_t0i8pn7ig5",
+          "from": "n_ut3zdqjx9v",
+          "to": "n_t0z43qx6p4",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_er872qyq7h",
+          "from": "n_t0z43qx6p4",
+          "to": "n_wd3odif9cl",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_szlae27h19",
+          "from": "n_wd3odif9cl",
+          "to": "n_0qw5tz7u5n",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_02bc7uae0o",
+          "from": "n_zuglb84c10",
+          "to": "n_l79sloqp2p",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_32q04ydb63",
+          "from": "n_l79sloqp2p",
+          "to": "n_gctqab81ki",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_8cf1e5uzo2",
+          "from": "n_gctqab81ki",
+          "to": "n_btktkasyml",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_ozui9njlgl",
+          "from": "n_btktkasyml",
+          "to": "n_43twksv891",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_gh9h55pste",
+          "from": "n_43twksv891",
+          "to": "n_3szfwjguv1",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_43dz003k6x",
+          "from": "n_3szfwjguv1",
+          "to": "n_f7dx76l0z1",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_f2osv7e47i",
+          "from": "n_f7dx76l0z1",
+          "to": "n_xnhzohenl9",
+          "type": "flow",
+          "label": "No",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_yxkg1ybj8s",
+          "from": "n_xnhzohenl9",
+          "to": "n_qpucwpryl8",
+          "type": "flow",
+          "label": "",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_0c5besq8c3",
+          "from": "n_f7dx76l0z1",
+          "to": "n_fhf1yo6ser",
+          "type": "flow",
+          "label": "Yes",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_vk1u0t7bi1",
+          "from": "n_fhf1yo6ser",
+          "to": "n_rhcdj5t36p",
+          "type": "flow",
+          "label": "Yes",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_atewytlsi9",
+          "from": "n_rhcdj5t36p",
+          "to": "n_9kgfeasmg1",
+          "type": "flow",
+          "label": "",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_ui2388ky22",
+          "from": "n_fhf1yo6ser",
+          "to": "n_cqt7erz5q1",
+          "type": "flow",
+          "label": "No",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_nfwl7tbyln",
+          "from": "n_cqt7erz5q1",
+          "to": "n_zvn2gk2wsk",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_h983yrlcpm",
+          "from": "n_64chuwylsq",
+          "to": "n_vm6w4ixbsy",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_qckghd69nr",
+          "from": "n_vm6w4ixbsy",
+          "to": "n_th2y8j2a9o",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_seam9gq8d2",
+          "from": "n_th2y8j2a9o",
+          "to": "n_ch5uow55pl",
+          "type": "flow",
+          "label": "Yes",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_jv3u8klpqg",
+          "from": "n_th2y8j2a9o",
+          "to": "n_ftoy4r8i49",
+          "type": "flow",
+          "label": "No",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_hlfmeu69o5",
+          "from": "n_ftoy4r8i49",
+          "to": "n_7952pmqf9b",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_947lexxoft",
+          "from": "n_ch5uow55pl",
+          "to": "n_5jkx6l97x8",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_8rlinkdrb1",
+          "from": "n_5jkx6l97x8",
+          "to": "n_y1h64twjer",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_tatv1mfg7d",
+          "from": "n_r8itcvgvp3",
+          "to": "n_ethahjfi0j",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_dkw6u79btx",
+          "from": "n_ethahjfi0j",
+          "to": "n_6s2i9qo2ny",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_c0cutu06qx",
+          "from": "n_6s2i9qo2ny",
+          "to": "n_gbebtdw72n",
+          "type": "flow",
+          "label": "Yes",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_jgbda2n1h8",
+          "from": "n_6s2i9qo2ny",
+          "to": "n_crr93wstny",
+          "type": "flow",
+          "label": "No",
+          "fromSide": "left",
+          "toSide": "left"
+        },
+        {
+          "id": "e_jdhpo71hvv",
+          "from": "n_gbebtdw72n",
+          "to": "n_b47dig4tlt",
+          "type": "flow",
+          "label": "Observable",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_bitra2llz7",
+          "from": "n_gbebtdw72n",
+          "to": "n_ukl576ilsg",
+          "type": "flow",
+          "label": "Valuable",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_i6qr6eqm9z",
+          "from": "n_b47dig4tlt",
+          "to": "n_41y60q8q6x",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_9rj3jlx2et",
+          "from": "n_41y60q8q6x",
+          "to": "n_xcrbkutbtr",
+          "type": "flow",
+          "label": "Yes",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_iu2hofkxzm",
+          "from": "n_41y60q8q6x",
+          "to": "n_ux2suaagk8",
+          "type": "flow",
+          "label": "No",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_czczj8awa5",
+          "from": "n_xcrbkutbtr",
+          "to": "n_ux2suaagk8",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "right"
+        },
+        {
+          "id": "e_j3nfuejo9i",
+          "from": "n_ukl576ilsg",
+          "to": "n_ux2suaagk8",
+          "type": "flow",
+          "label": "",
+          "fromSide": "right",
+          "toSide": "right"
+        },
+        {
+          "id": "e_ukx8cso5ih",
+          "from": "n_ux2suaagk8",
+          "to": "n_crr93wstny",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_3vifb9hxid",
+          "from": "n_ctcyf40y8q",
+          "to": "n_aehalainpj",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_polzhtt8mo",
+          "from": "n_aehalainpj",
+          "to": "n_v6dh5qc7z6",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_20lag6xgpx",
+          "from": "n_v6dh5qc7z6",
+          "to": "n_lr3fdwy0tm",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_2c8hn67myx",
+          "from": "n_lr3fdwy0tm",
+          "to": "n_x3b3725120",
+          "type": "flow",
+          "label": "Yes",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_0xxl6nu5yy",
+          "from": "n_lr3fdwy0tm",
+          "to": "n_kxw2bxuiqv",
+          "type": "flow",
+          "label": "No",
+          "fromSide": "right",
+          "toSide": "right"
+        },
+        {
+          "id": "e_7rmzv3ttb4",
+          "from": "n_x3b3725120",
+          "to": "n_zvlcp6piye",
+          "type": "flow",
+          "label": "No",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_26j0h6kldo",
+          "from": "n_x3b3725120",
+          "to": "n_kxw2bxuiqv",
+          "type": "flow",
+          "label": "Yes",
+          "fromSide": "right",
+          "toSide": "top"
+        },
+        {
+          "id": "e_ronq2jwkls",
+          "from": "n_zvlcp6piye",
+          "to": "n_vvfzj5195h",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_dyhckujyca",
+          "from": "n_vvfzj5195h",
+          "to": "n_kxw2bxuiqv",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "left"
+        },
+        {
+          "id": "e_ulxyobwkii",
+          "from": "n_in74qeryqa",
+          "to": "n_mkfg9epq8t",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_1ollvwu4ld",
+          "from": "n_mkfg9epq8t",
+          "to": "n_80zam3f3ue",
+          "type": "flow",
+          "label": "No",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_1wmvsd0cef",
+          "from": "n_mkfg9epq8t",
+          "to": "n_0vuszu1czr",
+          "type": "flow",
+          "label": "Yes",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_ru6hd22dd1",
+          "from": "n_0vuszu1czr",
+          "to": "n_nd1hcc5nat",
+          "type": "flow",
+          "label": "Yes",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_93c5rjyrus",
+          "from": "n_0vuszu1czr",
+          "to": "n_koo2g06nsx",
+          "type": "flow",
+          "label": "No",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_7mrrertk32",
+          "from": "n_koo2g06nsx",
+          "to": "n_1mwpr5kdry",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_t0eq0x4p7g",
+          "from": "n_1mwpr5kdry",
+          "to": "n_rf99k18c9e",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_t3yn35ed2l",
+          "from": "n_rf99k18c9e",
+          "to": "n_4l4iabhcai",
+          "type": "flow",
+          "label": "Yes",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_i4ctcy7qrr",
+          "from": "n_rf99k18c9e",
+          "to": "n_hgf9qqylyb",
+          "type": "flow",
+          "label": "No",
+          "fromSide": "right",
+          "toSide": "top"
+        },
+        {
+          "id": "e_ch41puajto",
+          "from": "n_4l4iabhcai",
+          "to": "n_hgf9qqylyb",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "left"
+        },
+        {
+          "id": "e_v2e4jh5c7c",
+          "from": "n_80zam3f3ue",
+          "to": "n_d4gcwy9bok",
+          "type": "flow",
+          "label": "",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_jcomveo4yk",
+          "from": "n_nd1hcc5nat",
+          "to": "n_rwu2h7j33u",
+          "type": "flow",
+          "label": "",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_bthct0ymcq",
+          "from": "n_mq5o5ps30u",
+          "to": "n_ml4r69wqrw",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_ucnkrwpi7d",
+          "from": "n_ml4r69wqrw",
+          "to": "n_tgmec980eu",
+          "type": "flow",
+          "label": "Yes",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_y64a8bgrr8",
+          "from": "n_ml4r69wqrw",
+          "to": "n_jll5r02f1f",
+          "type": "flow",
+          "label": "No",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_hksncjdy3l",
+          "from": "n_tgmec980eu",
+          "to": "n_j5dvv5e6mj",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_4l7g1mgjum",
+          "from": "n_j5dvv5e6mj",
+          "to": "n_y46jo0ms05",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_u2nmeqcqne",
+          "from": "n_jll5r02f1f",
+          "to": "n_y46jo0ms05",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "right"
+        },
+        {
+          "id": "e_envc86izp4",
+          "from": "n_judup87fyw",
+          "to": "n_vla4pry6z9",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_b3xe3hf6fn",
+          "from": "n_vla4pry6z9",
+          "to": "n_6vjz4mvnqk",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_hlywspipc2",
+          "from": "n_6vjz4mvnqk",
+          "to": "n_pvv9qsyxs2",
+          "type": "flow",
+          "label": "Yes",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_1u3at42mmb",
+          "from": "n_6vjz4mvnqk",
+          "to": "n_w67tc5s9e2",
+          "type": "flow",
+          "label": "No",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_upbdkq8sc2",
+          "from": "n_pvv9qsyxs2",
+          "to": "n_65dt9n1hor",
+          "type": "flow",
+          "label": "Yes",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_12mnqjnqd8",
+          "from": "n_pvv9qsyxs2",
+          "to": "n_mnyk59oyrv",
+          "type": "flow",
+          "label": "No",
+          "fromSide": "right",
+          "toSide": "top"
+        },
+        {
+          "id": "e_21mgzoiwfq",
+          "from": "n_65dt9n1hor",
+          "to": "n_6mig67erbs",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "right"
+        },
+        {
+          "id": "e_v3dsr70k7n",
+          "from": "n_mnyk59oyrv",
+          "to": "n_6mig67erbs",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "right"
+        },
+        {
+          "id": "e_3fof8ahukp",
+          "from": "n_w67tc5s9e2",
+          "to": "n_6mig67erbs",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_b170atwfq5",
+          "from": "n_6mig67erbs",
+          "to": "n_fc43pe6ajr",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_zaw0nrlfh8",
+          "from": "n_fc43pe6ajr",
+          "to": "n_s844k4rqdk",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_p2dvynhgi0",
+          "from": "n_s844k4rqdk",
+          "to": "n_wy8mg3af01",
+          "type": "flow",
+          "label": "No",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_13uxypqlrw",
+          "from": "n_s844k4rqdk",
+          "to": "n_p876pyz66z",
+          "type": "flow",
+          "label": "Yes",
+          "fromSide": "left",
+          "toSide": "left"
+        },
+        {
+          "id": "e_o4qexr0r0u",
+          "from": "n_wy8mg3af01",
+          "to": "n_p876pyz66z",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "right"
+        },
+        {
+          "id": "e_rj1zdgctho",
+          "from": "n_p876pyz66z",
+          "to": "n_0bcv3lhrsw",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_01s4j9ic4x",
+          "from": "n_e4y5pj3jls",
+          "to": "n_d8fe2ex1t7",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_tj5ruldr8r",
+          "from": "n_d8fe2ex1t7",
+          "to": "n_c7ug8cdh34",
+          "type": "flow",
+          "label": "Yes",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_mzqok5dnga",
+          "from": "n_d8fe2ex1t7",
+          "to": "n_bwfd7xatmr",
+          "type": "flow",
+          "label": "No",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_j702q0x0av",
+          "from": "n_c7ug8cdh34",
+          "to": "n_rnwvifbxqy",
+          "type": "flow",
+          "label": "Yes",
+          "fromSide": "left",
+          "toSide": "top"
+        },
+        {
+          "id": "e_w6xi7tni5d",
+          "from": "n_c7ug8cdh34",
+          "to": "n_p185f0cumr",
+          "type": "flow",
+          "label": "No",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_y5nx4744mi",
+          "from": "n_p185f0cumr",
+          "to": "n_l95054r3vv",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_zlwocw3h9p",
+          "from": "n_l95054r3vv",
+          "to": "n_kmpnf0vn3m",
+          "type": "flow",
+          "label": "Yes",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_fvy49xy9cx",
+          "from": "n_l95054r3vv",
+          "to": "n_1oetk490cl",
+          "type": "flow",
+          "label": "No",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_3tauug924g",
+          "from": "n_rnwvifbxqy",
+          "to": "n_1oetk490cl",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "left"
+        },
+        {
+          "id": "e_rwix5bqe7c",
+          "from": "n_kmpnf0vn3m",
+          "to": "n_1oetk490cl",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "right"
+        },
+        {
+          "id": "e_enpcsclcrw",
+          "from": "n_1oetk490cl",
+          "to": "n_hepnvcebtb",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_2nbt127g6r",
+          "from": "n_hepnvcebtb",
+          "to": "n_8abasiv68i",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_7kuabn0ij3",
+          "from": "n_8abasiv68i",
+          "to": "n_ij3mmim5dv",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_t0u2zpba4k",
+          "from": "n_6ewobsmy8r",
+          "to": "n_2e71qid0uz",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_vd4irq9j0u",
+          "from": "n_2e71qid0uz",
+          "to": "n_5vym1njj0q",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_xo80l4n0be",
+          "from": "n_5vym1njj0q",
+          "to": "n_zmb2buq5o8",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_x8xvkyp7kh",
+          "from": "n_zmb2buq5o8",
+          "to": "n_4ewetzm1on",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_gfjmsekv6f",
+          "from": "n_4ewetzm1on",
+          "to": "n_m85dnvukrp",
+          "type": "flow",
+          "label": "No",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_vt3b60eolx",
+          "from": "n_m85dnvukrp",
+          "to": "n_zmb2buq5o8",
+          "type": "flow",
+          "label": "",
+          "fromSide": "top",
+          "toSide": "right"
+        },
+        {
+          "id": "e_vj2a08tl76",
+          "from": "n_4ewetzm1on",
+          "to": "n_xi8wk0ql05",
+          "type": "flow",
+          "label": "Yes",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_2jocy4dej2",
+          "from": "n_xi8wk0ql05",
+          "to": "n_3wbrcztknp",
+          "type": "flow",
+          "label": "Yes",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_4hg6uc2w36",
+          "from": "n_xi8wk0ql05",
+          "to": "n_ie3in7uhfh",
+          "type": "flow",
+          "label": "No",
+          "fromSide": "right",
+          "toSide": "top"
+        },
+        {
+          "id": "e_ugqw313ior",
+          "from": "n_3wbrcztknp",
+          "to": "n_ouq95ili89",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_3j3hr3g5m6",
+          "from": "n_ie3in7uhfh",
+          "to": "n_ouq95ili89",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "right"
+        },
+        {
+          "id": "e_eigfbwvk3x",
+          "from": "n_ouq95ili89",
+          "to": "n_xoqh5zp6mp",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_u2103prxob",
+          "from": "n_xoqh5zp6mp",
+          "to": "n_d2a08hspbh",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_0yat9zscqi",
+          "from": "n_em8aoanm8a",
+          "to": "n_ol2pv59df5",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_imz0s3vcku",
+          "from": "n_ol2pv59df5",
+          "to": "n_x0mbbz7osg",
+          "type": "flow",
+          "label": "Yes",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_lhb5xhrqle",
+          "from": "n_ol2pv59df5",
+          "to": "n_jmyd54b6gl",
+          "type": "flow",
+          "label": "No",
+          "fromSide": "right",
+          "toSide": "right"
+        },
+        {
+          "id": "e_ry47vy64um",
+          "from": "n_x0mbbz7osg",
+          "to": "n_6irxezjqee",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_yc3qr1way6",
+          "from": "n_6irxezjqee",
+          "to": "n_frj8g1nrd6",
+          "type": "flow",
+          "label": "Next",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_ebf9s69o4k",
+          "from": "n_frj8g1nrd6",
+          "to": "n_ryxkcsi0ki",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_cblpzak1ts",
+          "from": "n_ryxkcsi0ki",
+          "to": "n_6irxezjqee",
+          "type": "flow",
+          "label": "Yes",
+          "fromSide": "left",
+          "toSide": "left"
+        },
+        {
+          "id": "e_p1uwfep59a",
+          "from": "n_ryxkcsi0ki",
+          "to": "n_m8wxmgapkw",
+          "type": "flow",
+          "label": "No",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_tteylxws3j",
+          "from": "n_m8wxmgapkw",
+          "to": "n_ryxkcsi0ki",
+          "type": "flow",
+          "label": "",
+          "fromSide": "right",
+          "toSide": "right"
+        },
+        {
+          "id": "e_yivcckbszw",
+          "from": "n_6irxezjqee",
+          "to": "n_hugck5ozz0",
+          "type": "flow",
+          "label": "Done",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_es9vaamlhf",
+          "from": "n_hugck5ozz0",
+          "to": "n_bmjpixw1u0",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_ci73bkkkoy",
+          "from": "n_bmjpixw1u0",
+          "to": "n_w2idy120ia",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_htmr2lxc80",
+          "from": "n_w2idy120ia",
+          "to": "n_jmyd54b6gl",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_q2rjfcsb97",
+          "from": "n_xnnihl20zz",
+          "to": "n_t54jq0wngc",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_pbg0h5ijsa",
+          "from": "n_t54jq0wngc",
+          "to": "n_ua15npk7j2",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_gpbq2zr7qf",
+          "from": "n_ua15npk7j2",
+          "to": "n_p704l96ipc",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_q5q4iu8jli",
+          "from": "n_p704l96ipc",
+          "to": "n_r85618nsk6",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_7locx6z9cs",
+          "from": "n_r85618nsk6",
+          "to": "n_md8lpf0cdi",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_zucihlftea",
+          "from": "n_md8lpf0cdi",
+          "to": "n_ovmkxamt3g",
+          "type": "flow",
+          "label": "",
+          "fromSide": "bottom",
+          "toSide": "top"
+        }
+      ],
+      "routing": "orthogonal",
+      "view": {
+        "x": 80,
+        "y": 60,
+        "zoom": 0.3,
+        "fit": true
+      }
+    }
+  ],
+  "activeTab": "tab_z6tzo2yi6o"
+}

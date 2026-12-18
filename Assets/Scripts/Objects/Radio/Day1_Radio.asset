@@ -15,11 +15,12 @@ MonoBehaviour:
   channelType: 0
   frequency: 105.4
   lines:
-  - The government has announced the emergence of a new virus.
-  - Experts have named the virus, which silently paralyzes those it infects, "the
-    silent paralysis".
-  - According to initial findings, red eyes and trembling hands are among the symptoms
-    of the disease.
+  - "Good morning, citizens. This is the Central Ministry of Health and Quarantine."
+  - "As of today, the Border Quarantine Facility against the Latent Paralysis outbreak is open at full capacity."
+  - "Remember: the State leaves no citizen behind."
+  - "Our expert doctors at the border gates will find every carrier with scientific and fair tests, and admit them to our fully equipped treatment wards."
+  - "Do not panic. Follow the official notices."
+  conditionalLines: []
   secondsPerCharacter: 0.06
   minLineDuration: 2
   loop: 1

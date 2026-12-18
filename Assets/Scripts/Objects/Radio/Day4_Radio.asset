@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdcb8708ec6a0634daef2f4721bd2943, type: 3}
+  m_Name: Day4_Radio
+  m_EditorClassIdentifier: Assembly-CSharp::RadioSystem.RadioData
+  channelType: 0
+  frequency: 105.4
+  lines:
+  - "Central Ministry of Health and Quarantine, daily bulletin:"
+  - "The fourth screening shift has started at all border gates with standard procedures."
+  - "Test quotas have been raised back to their previous limit."
+  - "Quarantine work in the treatment wards continues as planned, under the watch of ministry inspectors."
+  - "Border doctors must save the test kits for high-priority cases only, and strictly follow the daily admission quotas."
+  - "Take your posts."
+  conditionalLines: []
+  secondsPerCharacter: 0.06
+  minLineDuration: 2
+  loop: 1
+  mumble: {fileID: 8300000, guid: f100a89666f04964da854e818a9e2668, type: 3}

@@ -15,17 +15,12 @@ MonoBehaviour:
   channelType: 0
   frequency: 105.4
   lines:
-  - 'The Central Ministry of Health and Quarantine announces:'
-  - Due to unauthorized admission breaches at our border facility, the emergency
-    protocol has been activated—
-  - (The signal breaks up. Alarms and the sound of a door being smashed in are heard
-    in the background.)
-  - —stop, you can't enter the broadcast room!
-  - All the leaked fake decrees and blacklists have been seized!
-  - Thanks to the real patients the doctor at the gate let in, the ministry's quarantine
-    lie has collapsed.
-  - The administration building has been surrounded by the resistance and the rescued
-    civilians. The outbreak is being brought under control!
+  - "The border gates have been sealed."
+  - "Last night, the ministry's approval list was broken. The real patients who were let in have started treatment, and the spread of Latent Paralysis was kept inside the border."
+  - "The central administration tried to hide the result, but the numbers are clear."
+  - "The officer at the gate did not follow orders. They did their job."
+  - "If there is still hope this morning, it is only because of those decisions."
+  conditionalLines: []
   secondsPerCharacter: 0.06
   minLineDuration: 2.5
   loop: 0

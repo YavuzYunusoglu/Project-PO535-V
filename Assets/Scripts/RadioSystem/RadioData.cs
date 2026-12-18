@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -23,6 +24,10 @@ namespace RadioSystem
         [Tooltip("Broadcast sentences, shown one by one. Progress only while the player is tuned in.")]
         [TextArea(2, 6)] public List<string> lines = new();
 
+        [Tooltip("Extra lines played after the transcript, depending on earlier decisions. " +
+                 "Checked top to bottom like if / else if: only the first branch whose condition is true is added.")]
+        public List<RadioLineBranch> conditionalLines = new();
+
         [Tooltip("Reading time per character (seconds).")]
         public float secondsPerCharacter = 0.06f;
 
@@ -35,5 +40,15 @@ namespace RadioSystem
         [Header("Audio")]
         [Tooltip("Looping mumble / 'bla bla' voice clip. Mixed with static depending on signal strength.")]
         public AudioClip mumble;
+    }
+
+    // Lines added to a broadcast when the player's earlier decisions match.
+    [Serializable]
+    public class RadioLineBranch
+    {
+        [Tooltip("Dialogue expression over the characters' story keys: \"none\", \"quarantined\" or \"released\". " +
+                 "e.g. walter == \"released\" && sophia == \"quarantined\". Empty = always.")]
+        public string condition;
+        [TextArea(2, 6)] public List<string> lines = new();
     }
 }

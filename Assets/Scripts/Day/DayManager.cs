@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using Core;
@@ -24,61 +23,24 @@ namespace Day
         {
             foreach (var currentDayCharacter in currentDay.characters)
             {
+                if (currentDayCharacter == null) continue;
                 GameManager.Instance.characterManager.queueCharacters.Add(currentDayCharacter); // An initialization to prevent conflicts.
             }
         }
-        
-        
-        public void DayOver(DayResults results) // Complete the day
-        {
-            currentDay.results = results;
-            GameManager.Instance.uiManager.ShowDayOverPanel(results); 
-        }
-        
-        public void NextDay() // GO Next Day
-        {
-            // Check potiontal bugs
-            if (GameManager.Instance.characterManager.currentCharacter != null)
-            {
-                print("There is a character didn't inspected yet!");
-                return;
-            }
 
-            if (days.Count <= 0 && days.LastOrDefault() == currentDay)
-            {
-                print("This is the end! or there is a bug maybe?????");
-                return;
-            }
-            
-            // Then go
-            
-            var index = GetDayIndex(currentDay);
 
-            try
-            {
-                currentDay = days[index + 1];
-                if (currentDay.isFinalDay)
-                {
-                    // No characters on the last day, only the radio. Day events are not fired.
-                    GameManager.Instance.StartFinalDay();
-                    return;
-                }
-                FillTheQueue();
-                GameManager.Instance.NextDay();
-            }
-            catch(Exception exception)
-            {
-                print(exception);
-                print("There is no day more. is it??");
-                return;
-            }
-            
-            
+        public void DayOver() // Complete the day
+        {
+            GameManager.Instance.EndShift();
         }
 
-        public int GetDayIndex(DayData day)
+        // Moves to the next day, false when there is none. Called inside the shift end fade.
+        public bool AdvanceDay()
         {
-            return days.FindIndex(x=> x.dayNumber == currentDay.dayNumber);
+            var index = days.IndexOf(currentDay);
+            if (index < 0 || index + 1 >= days.Count) return false;
+            currentDay = days[index + 1];
+            return true;
         }
 
         //------------- Ending -------------\\
@@ -91,32 +53,14 @@ namespace Day
         // Diseased people the player let in (quarantined).
         public int DiseasedLetInCount()
         {
-            return GameManager.Instance.characterManager.quarantinedCharacters.Count(c => c != null && c.isDiseased);
+            return GameManager.Instance.story.DiseasedLetInCount();
         }
 
-        // Good end: at least half of all diseased people were let in.
+        // Good end: more than half of all diseased people were let in (7 of 12).
         public bool IsGoodEnding()
         {
             if (endingOverride.HasValue) return endingOverride.Value;
-            return DiseasedLetInCount() * 2 >= TotalDiseasedCount();
-        }
-    }
-    
-    
-
-    public class DayResults
-    {
-        public int diseasedQuarantined { get ; private set; }
-        public int undiseasedQuarantined { get ; private set; }
-        public int diseasedReleased { get ; private set; }
-        public int undiseasedReleased { get ; private set; }
-
-        public DayResults(int _diseasedQuarantined, int _undiseasedQuarantined, int _diseasedReleased, int _undiseasedReleased)
-        {
-                diseasedQuarantined = _diseasedQuarantined;
-                undiseasedQuarantined = _undiseasedQuarantined;
-                diseasedReleased = _diseasedReleased;
-                undiseasedReleased = _undiseasedReleased;
+            return DiseasedLetInCount() * 2 > TotalDiseasedCount();
         }
     }
 }

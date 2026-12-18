@@ -109,6 +109,15 @@ namespace Book
             return null;
         }
 
+        // Highlighter marks on the given fields, every other row unmarked. Empty clears them all.
+        public void MarkRows(ICollection<CaseField> marked, Color color)
+        {
+            CacheFields();
+            foreach (var row in fields)
+                if (row != findingTemplate)
+                    row.SetMarked(marked != null && marked.Contains(row.Field), color);
+        }
+
         // Scrolls right away so the given rows are as centered as the content allows.
         public void ScrollTo(List<RectTransform> rows)
         {

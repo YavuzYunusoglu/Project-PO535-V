@@ -2,6 +2,7 @@ using System.Collections;
 using TMPro;
 using UIFeedback;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Book
 {
@@ -46,8 +47,32 @@ namespace Book
         private Color valueColor;
         private bool colorsCached;
         private Coroutine highlight;
+        private Image marker;
 
         public CaseField Field => field;
+
+        // Highlighter pen stroke behind the row, stays until turned off. Used by the tutorial.
+        public void SetMarked(bool marked, Color color)
+        {
+            if (marker == null)
+            {
+                if (!marked) return;
+                var markerObject = new GameObject("Marker", typeof(RectTransform));
+                markerObject.layer = gameObject.layer;
+                var markerRect = (RectTransform)markerObject.transform;
+                markerRect.SetParent(transform, false);
+                markerRect.SetAsFirstSibling(); // Behind the texts.
+                markerRect.anchorMin = Vector2.zero;
+                markerRect.anchorMax = Vector2.one;
+                markerRect.offsetMin = new Vector2(-6f, -2f);
+                markerRect.offsetMax = new Vector2(6f, 2f);
+                markerObject.AddComponent<LayoutElement>().ignoreLayout = true;
+                marker = markerObject.AddComponent<Image>();
+                marker.raycastTarget = false;
+            }
+            marker.color = color;
+            marker.gameObject.SetActive(marked);
+        }
 
         //------------- Core Code -------------\\
         public void Set(string text)

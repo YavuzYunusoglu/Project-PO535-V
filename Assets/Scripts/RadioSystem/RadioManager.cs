@@ -43,11 +43,11 @@ namespace RadioSystem
         [SerializeField] private float minFrequency = 88f;
         [SerializeField] private float maxFrequency = 108f;
         [Tooltip("Distance (MHz) at which the signal starts to be heard.")]
-        [SerializeField] private float signalRange = 4f;
+        [SerializeField] private float signalRange = 5f;
         [Tooltip("Distance (MHz) counted as 'on the frequency'. Player must hold it here for lockHoldTime to lock.")]
-        [SerializeField] private float lockTolerance = 0.3f;
+        [SerializeField] private float lockTolerance = 0.7f;
         [Tooltip("Seconds the frequency must stay within tolerance before it locks.")]
-        [SerializeField] private float lockHoldTime = 0.8f;
+        [SerializeField] private float lockHoldTime = 0.4f;
         [Tooltip("Max signal before locking, so text/voice is never fully clear until locked.")]
         [SerializeField, Range(0f, 1f)] private float preLockMaxSignal = 0.9f;
         [Tooltip("How fast the signal follows the bar. Higher = snappier.")]
@@ -58,8 +58,9 @@ namespace RadioSystem
         [SerializeField] private float staticFadeSpeed = 1.5f;
 
         [Header("Lock Break")]
-        [Tooltip("How far (MHz) the knob must be pulled away from a locked channel to break the lock.")]
-        [SerializeField] private float breakThreshold = 0.6f;
+        [Tooltip("How far (MHz) the knob must be pulled away from a locked channel to break the lock. " +
+                 "Keep it above Lock Tolerance, or the channel locks again right after breaking.")]
+        [SerializeField] private float breakThreshold = 1.2f;
         [Tooltip("How much of the pull is shown on the needle while still locked (rubber band feel).")]
         [SerializeField, Range(0f, 1f)] private float pullResistance = 0.35f;
         [Tooltip("Seconds without input before a pulled (but not broken) knob springs back.")]
@@ -86,6 +87,8 @@ namespace RadioSystem
         private class Channel
         {
             public RadioData data;
+            public List<string> lines; // Transcript + the conditional branch that matched
+            public int branch;         // Index of that branch in data.conditionalLines, -1 = none
             public float frequency; // Runtime frequency, pirate channels are randomized per day
             public int lineIndex;
             public float lineTimer;
@@ -96,6 +99,7 @@ namespace RadioSystem
         //------------- State -------------\\
         private readonly List<Channel> channels = new();
         private readonly List<RadioData> loadedRadios = new();
+        private readonly List<int> loadedBranches = new();
         private DayData loadedDay;
         private float lastPirateFrequency = -1f;
         private Channel nearest;       // Channel closest to the current frequency
@@ -159,7 +163,8 @@ namespace RadioSystem
         {
             var day = GetRadioDay();
             var dayRadios = GetDayRadios(day);
-            if (!SameRadios(day, dayRadios)) Load(day, dayRadios);
+            var branches = MatchBranches(dayRadios);
+            if (!SameRadios(day, dayRadios, branches)) Load(day, dayRadios, branches);
 
             UIPanelAnimator.ShowPanel(radioLayout);
             StartAudio();
@@ -178,15 +183,37 @@ namespace RadioSystem
             else OpenRadio();
         }
 
-        private void LoadCurrentDay()
+        // Also called by the dev console after it changes decisions or the ending.
+        public void LoadCurrentDay()
         {
             // Same channels (e.g. listened before the door was clicked) -> keep progress.
             var day = GetRadioDay();
             var dayRadios = GetDayRadios(day);
-            if (SameRadios(day, dayRadios)) return;
+            var branches = MatchBranches(dayRadios);
+            if (SameRadios(day, dayRadios, branches)) return;
 
-            Load(day, dayRadios);
+            Load(day, dayRadios, branches);
             if (IsOpen) StartAudio();
+        }
+
+        // Dev console: the broadcasts of the radio day and what each one plays.
+        public List<string> DescribeCurrentDay()
+        {
+            LoadCurrentDay();
+            var info = new List<string>
+            {
+                loadedDay == null ? "No day." : $"Radio of day {loadedDay.dayNumber}{(loadedDay.isFinalDay ? " (final day)" : string.Empty)}:"
+            };
+            if (channels.Count == 0) info.Add("  No channels.");
+            foreach (var channel in channels)
+            {
+                var data = channel.data;
+                var branch = channel.branch >= 0 ? $"branch {channel.branch + 1}: {data.conditionalLines[channel.branch].condition}"
+                    : data.conditionalLines != null && data.conditionalLines.Count > 0 ? "no branch matched" : "no branches";
+                info.Add($"  {data.channelType} {data.name} @ {channel.frequency:0.0} MHz, {channel.lines.Count} lines ({branch})" +
+                         (channel.found ? ", found" : string.Empty));
+            }
+            return info;
         }
 
         // Radio can be used before the day starts (currentDay is set on door click), so fall back to the first day.
@@ -203,40 +230,75 @@ namespace RadioSystem
             var radios = new List<RadioData>();
             if (day == null) return radios;
 
-            // Final day: only the broadcast of the ending the player earned.
+            // Final day: the broadcast of the ending the player earned instead of the normal channels.
             if (day.isFinalDay)
             {
                 var ending = GameManager.Instance.dayManager.IsGoodEnding() ? day.goodEndingRadio : day.badEndingRadio;
                 if (ending != null) radios.Add(ending);
-                return radios;
+            }
+            else if (day.radioChannels != null)
+            {
+                foreach (var radio in day.radioChannels)
+                    if (radio != null) radios.Add(radio);
             }
 
-            if (day.radioChannels == null) return radios;
-            foreach (var radio in day.radioChannels)
-                if (radio != null) radios.Add(radio);
+            // Broadcasts unlocked by earlier decisions.
+            if (day.conditionalChannels != null)
+            {
+                var story = GameManager.Instance.story;
+                foreach (var channel in day.conditionalChannels)
+                    if (channel != null && channel.radio != null && !radios.Contains(channel.radio) && story.Evaluate(channel.condition, day))
+                        radios.Add(channel.radio);
+            }
             return radios;
         }
 
-        private bool SameRadios(DayData day, List<RadioData> radios)
+        // Per radio: the first conditional branch whose condition is true, -1 when none.
+        private static List<int> MatchBranches(List<RadioData> radios)
+        {
+            var story = GameManager.Instance.story;
+            var branches = new List<int>();
+            foreach (var radio in radios)
+            {
+                var match = -1;
+                for (var i = 0; radio.conditionalLines != null && i < radio.conditionalLines.Count; i++)
+                {
+                    var branch = radio.conditionalLines[i];
+                    if (branch == null || !story.Evaluate(branch.condition, radio)) continue;
+                    match = i;
+                    break;
+                }
+                branches.Add(match);
+            }
+            return branches;
+        }
+
+        private bool SameRadios(DayData day, List<RadioData> radios, List<int> branches)
         {
             if (day != loadedDay) return false; // New day -> new pirate frequency even with the same assets.
             if (radios.Count != loadedRadios.Count) return false;
             for (var i = 0; i < radios.Count; i++)
-                if (radios[i] != loadedRadios[i]) return false;
+                if (radios[i] != loadedRadios[i] || branches[i] != loadedBranches[i]) return false; // Decisions changed -> other lines.
             return true;
         }
 
-        private void Load(DayData day, List<RadioData> radios)
+        private void Load(DayData day, List<RadioData> radios, List<int> branches)
         {
             loadedDay = day;
             loadedRadios.Clear();
             loadedRadios.AddRange(radios);
+            loadedBranches.Clear();
+            loadedBranches.AddRange(branches);
             channels.Clear();
-            foreach (var radio in radios)
+            for (var i = 0; i < radios.Count; i++)
             {
+                var radio = radios[i];
                 if (radio.frequency < minFrequency || radio.frequency > maxFrequency)
                     Debug.LogWarning($"[Radio] {radio.name} frequency {radio.frequency} is outside {minFrequency}-{maxFrequency} MHz, it can't be found.", radio);
-                channels.Add(new Channel { data = radio, frequency = radio.frequency, finished = radio.lines.Count == 0 });
+
+                var lines = new List<string>(radio.lines);
+                if (branches[i] >= 0) lines.AddRange(radio.conditionalLines[branches[i]].lines);
+                channels.Add(new Channel { data = radio, lines = lines, branch = branches[i], frequency = radio.frequency, finished = lines.Count == 0 });
             }
             RandomizePirateFrequencies();
 
@@ -367,7 +429,7 @@ namespace RadioSystem
             var channel = lockedChannel;
             if (channel == null || channel.finished || !LockComplete) return;
 
-            var lines = channel.data.lines;
+            var lines = channel.lines;
             channel.lineTimer += Time.deltaTime;
             if (channel.lineTimer < LineDuration(channel.data, lines[channel.lineIndex])) return;
 
@@ -505,14 +567,14 @@ namespace RadioSystem
                 cipherTick++;
             }
 
-            if (nearest == null || nearest.data.lines.Count == 0)
+            if (nearest == null || nearest.lines.Count == 0)
             {
                 transcriptText.text = string.Empty;
                 return;
             }
 
             var channel = lockedChannel ?? nearest;
-            transcriptText.text = Encrypt(channel.data.lines[channel.lineIndex], signal, channel.lineIndex, cipherTick);
+            transcriptText.text = Encrypt(channel.lines[channel.lineIndex], signal, channel.lineIndex, cipherTick);
         }
 
         // Cipher output uses only English letters. Turkish letters are folded to their base letter first.

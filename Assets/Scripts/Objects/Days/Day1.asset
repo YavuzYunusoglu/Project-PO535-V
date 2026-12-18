@@ -23,9 +23,11 @@ MonoBehaviour:
   rules:
   - {fileID: 11400000, guid: 39c628d19da25d24e91b9095695accff, type: 2}
   - {fileID: 11400000, guid: 25b9092d4034a8d4e94500146497117d, type: 2}
+  - {fileID: 11400000, guid: 472c5f6d68394da8a0f44d2513a3a0d3, type: 2}
+  - {fileID: 11400000, guid: 60ea1393fddd426c83c5f07e872b78cf, type: 2}
   radioChannels:
   - {fileID: 11400000, guid: 10f4c9c3ee88df842ad7b5b51ce2e43b, type: 2}
-  - {fileID: 11400000, guid: 6b582b834663b3b46858518524e1155b, type: 2}
+  conditionalChannels: []
   isFinalDay: 0
   goodEndingRadio: {fileID: 0}
   badEndingRadio: {fileID: 0}

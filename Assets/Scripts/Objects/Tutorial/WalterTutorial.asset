@@ -33,11 +33,11 @@ MonoBehaviour:
   - text: Asthma. He took his medication an hour ago. Worth remembering.
     hint: Click the file to close it
     target: 3
-    targetKey: ChronicIllness,RecentMedication
+    targetKey: ChronicIllness,RecentMedication,SubstanceUse
     noteTest: {fileID: 0}
     completeWhen: 3
     completeKey: 
-    padding: 12
+    padding: 0
   - text: I'll start with what I can see. His hands.
     hint: 
     target: 7

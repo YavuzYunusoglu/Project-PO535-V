@@ -301,7 +301,7 @@ MonoBehaviour:
           extraJson: '{"id":"n_mayadecs13.o2"}'
         - text: Run Another Test
           condition: 
-          maxPicks: 2
+          maxPicks: 1
           next: n_mayatest12
           isExit: 0
           eventKey: 

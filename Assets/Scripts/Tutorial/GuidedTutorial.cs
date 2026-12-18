@@ -60,6 +60,9 @@ namespace Tutorial
         [Header("Feedback")]
         [SerializeField]
         private UISound stepSound = UISound.Notification;
+        [Tooltip("Highlighter on the file rows a step points at. Same yellow as the marked note in the book.")]
+        [SerializeField]
+        private Color rowMarkColor = new Color(0.95f, 0.8f, 0.3f, 0.28f);
 
         private enum Phase { Idle, Steps, WaitingForLeave, Closing }
 
@@ -168,7 +171,10 @@ namespace Tutorial
             DialogueView.ChoiceKeysLocked = step.target != TutorialTarget.DialogueArea;
 
             if (ruleBook != null) ruleBook.HighlightNote(step.target == TutorialTarget.Note ? step.noteTest : null);
-            if (step.target == TutorialTarget.CaseHistoryRows && caseHistoryView != null && caseHistory != null && caseHistory.IsOpen)
+            // The whole file is lit so a click anywhere closes it, the rows that matter get a highlighter mark.
+            var rowsStep = step.target == TutorialTarget.CaseHistoryRows;
+            if (caseHistoryView != null) caseHistoryView.MarkRows(rowsStep ? CaseFields(step.targetKey) : null, rowMarkColor);
+            if (rowsStep && caseHistory != null && caseHistory.IsOpen)
                 caseHistoryView.ScrollTo(CaseRows(step.targetKey));
         }
 
@@ -222,6 +228,7 @@ namespace Tutorial
             phase = Phase.Idle;
             spotlight.Hide();
             if (ruleBook != null) ruleBook.HighlightNote(null);
+            if (caseHistoryView != null) caseHistoryView.MarkRows(null, rowMarkColor);
             Unlock();
             GameSettings.SetShowTutorial(false);
             GameSettings.Save();
@@ -309,7 +316,7 @@ namespace Tutorial
                     if (person != null) parts.Add(person);
                     return parts;
                 case TutorialTarget.CaseHistoryIcon: return Live(caseHistoryIcon);
-                case TutorialTarget.CaseHistoryRows: return Live(CaseRows(step.targetKey).ToArray());
+                case TutorialTarget.CaseHistoryRows: return caseHistory != null && caseHistory.IsOpen ? Live(caseHistory.OpenView) : new List<RectTransform>();
                 case TutorialTarget.RuleBookIcon: return Live(ruleBookIcon);
                 case TutorialTarget.NextPageButton: return Live(nextPageButton);
                 case TutorialTarget.ChoiceByEventKey: return FindChoices(option => KeyIn(option.eventKey, step.targetKey), null);
@@ -363,14 +370,22 @@ namespace Tutorial
         private List<RectTransform> CaseRows(string fields)
         {
             var rows = new List<RectTransform>();
-            if (caseHistoryView == null || caseHistory == null || !caseHistory.IsOpen || string.IsNullOrEmpty(fields)) return rows;
-            foreach (var name in fields.Split(','))
+            if (caseHistoryView == null || caseHistory == null || !caseHistory.IsOpen) return rows;
+            foreach (var field in CaseFields(fields))
             {
-                if (!System.Enum.TryParse<CaseField>(name.Trim(), out var field)) continue;
                 var row = caseHistoryView.FindRow(field);
                 if (row != null) rows.Add(row);
             }
             return rows;
+        }
+
+        private static List<CaseField> CaseFields(string fields)
+        {
+            var parsed = new List<CaseField>();
+            if (string.IsNullOrEmpty(fields)) return parsed;
+            foreach (var name in fields.Split(','))
+                if (System.Enum.TryParse<CaseField>(name.Trim(), out var field)) parsed.Add(field);
+            return parsed;
         }
 
         //------------- Helpers -------------\\

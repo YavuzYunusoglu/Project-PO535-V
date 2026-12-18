@@ -43,5 +43,8 @@ namespace Inspect
     {
         public TestData def;
         public Sprite result;
+        [Tooltip("Finding written into the case history. Empty writes \"Inspected\".")]
+        [TextArea]
+        public string description;
     }
 }

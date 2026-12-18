@@ -15,14 +15,12 @@ MonoBehaviour:
   channelType: 1
   frequency: 91.7
   lines:
-  - '...This is the underground network...'
-  - 'If anyone is still listening: the border gates have been sealed.'
-  - The doctor at the gate followed the regime's fake rules, and dozens of real patients
-    left outside were abandoned to die.
-  - The healthy elite who were let in locked the gates from the inside. The streets
-    are full of corpses.
-  - And the border officer received a medal for distinguished service from the ministry...
-  - This is the last broadcast from the town...
+  - "The gates closed last night."
+  - "The priority list was followed to the letter. The healthy are safe inside, the sick are silent outside."
+  - "This morning, the ministry announced the number of cases as zero."
+  - "On paper, everything looks perfect."
+  - "What really happened, only those left outside know now."
+  conditionalLines: []
   secondsPerCharacter: 0.06
   minLineDuration: 2.5
   loop: 0

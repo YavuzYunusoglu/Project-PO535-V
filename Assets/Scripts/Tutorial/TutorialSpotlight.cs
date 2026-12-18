@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -6,21 +7,16 @@ using UnityEngine.UI;
 
 namespace Tutorial
 {
-    // Darkens the screen around one hole. Four panels frame the hole, so they also block clicks outside it.
-    // The callout box sits next to the hole, the skip button stays clickable on every step.
+    // Darkens the screen around the holes; the dark layer also blocks clicks outside them.
+    // The callout box sits next to the holes, the skip button stays clickable on every step.
     public class TutorialSpotlight : MonoBehaviour, IPointerClickHandler
     {
         //------------- Refs -------------\\
         [SerializeField]
         private CanvasGroup group;
+        [Tooltip("Full screen dark layer that leaves the holes open.")]
         [SerializeField]
-        private RectTransform dimTop;
-        [SerializeField]
-        private RectTransform dimBottom;
-        [SerializeField]
-        private RectTransform dimLeft;
-        [SerializeField]
-        private RectTransform dimRight;
+        private SpotlightMask dim;
         [Tooltip("Full screen, clear. Takes the click on Click steps so nothing under the hole reacts.")]
         [SerializeField]
         private Graphic clickCatcher;
@@ -47,7 +43,7 @@ namespace Tutorial
         private float calloutMinWidth = 300f;
         [SerializeField]
         private float fadeDuration = 0.2f;
-        [Tooltip("How fast the hole slides to a new target.")]
+        [Tooltip("How fast the holes slide to a new target.")]
         [SerializeField]
         private float holeSpeed = 14f;
 
@@ -55,8 +51,9 @@ namespace Tutorial
         public event Action onSkip;
 
         private RectTransform rect;
-        private Rect hole;
-        private Rect holeTarget;
+        private readonly List<Rect> holes = new();
+        private readonly List<Rect> targets = new();
+        private Rect holeTarget; // All targets together, the callout keeps out of it.
         private bool hasHole;
         private bool snapHole = true;
         private float targetAlpha;
@@ -110,66 +107,74 @@ namespace Tutorial
             if (clickCatcher != null) clickCatcher.raycastTarget = waitForClick;
         }
 
-        // World corners of the target area, or none for a fully dark screen. Called every frame, targets can move.
         public void SetHole(Vector3 worldMin, Vector3 worldMax, float padding)
         {
-            var min = (Vector2)rect.InverseTransformPoint(worldMin);
-            var max = (Vector2)rect.InverseTransformPoint(worldMax);
-            var target = Rect.MinMaxRect(Mathf.Min(min.x, max.x) - padding, Mathf.Min(min.y, max.y) - padding,
-                Mathf.Max(min.x, max.x) + padding, Mathf.Max(min.y, max.y) + padding);
-            ApplyHole(target, true);
+            targets.Clear();
+            targets.Add(ToLocal(worldMin, worldMax, padding));
+            ApplyHoles();
+        }
+
+        // World space (min, max) pairs, one hole each. Called every frame, targets can move.
+        public void SetHoles(List<(Vector3 min, Vector3 max)> areas, float padding)
+        {
+            targets.Clear();
+            foreach (var area in areas) targets.Add(ToLocal(area.min, area.max, padding));
+            ApplyHoles();
         }
 
         public void ClearHole()
         {
-            var center = rect.rect.center;
-            ApplyHole(new Rect(center, Vector2.zero), false);
+            targets.Clear();
+            ApplyHoles();
         }
 
-        private void ApplyHole(Rect target, bool visible)
+        private Rect ToLocal(Vector3 worldMin, Vector3 worldMax, float padding)
         {
-            holeTarget = target;
-            if (snapHole || hasHole != visible)
+            var min = (Vector2)rect.InverseTransformPoint(worldMin);
+            var max = (Vector2)rect.InverseTransformPoint(worldMax);
+            return Rect.MinMaxRect(Mathf.Min(min.x, max.x) - padding, Mathf.Min(min.y, max.y) - padding,
+                Mathf.Max(min.x, max.x) + padding, Mathf.Max(min.y, max.y) + padding);
+        }
+
+        private void ApplyHoles()
+        {
+            var visible = targets.Count > 0;
+            if (snapHole || hasHole != visible || holes.Count != targets.Count)
             {
-                hole = target;
+                holes.Clear();
+                holes.AddRange(targets);
                 snapHole = false;
             }
             else
             {
+                // Same number of holes: each slides to its new place.
                 var t = 1f - Mathf.Exp(-holeSpeed * Time.unscaledDeltaTime);
-                hole = Rect.MinMaxRect(Mathf.Lerp(hole.xMin, target.xMin, t), Mathf.Lerp(hole.yMin, target.yMin, t),
-                    Mathf.Lerp(hole.xMax, target.xMax, t), Mathf.Lerp(hole.yMax, target.yMax, t));
+                for (var i = 0; i < holes.Count; i++)
+                {
+                    var from = holes[i];
+                    var to = targets[i];
+                    holes[i] = Rect.MinMaxRect(Mathf.Lerp(from.xMin, to.xMin, t), Mathf.Lerp(from.yMin, to.yMin, t),
+                        Mathf.Lerp(from.xMax, to.xMax, t), Mathf.Lerp(from.yMax, to.yMax, t));
+                }
             }
             hasHole = visible;
-            LayoutDim();
+            holeTarget = visible ? Union(targets) : new Rect(rect.rect.center, Vector2.zero);
+            if (dim != null) dim.SetHoles(holes);
             PlaceCallout();
+        }
+
+        private static Rect Union(List<Rect> rects)
+        {
+            var union = rects[0];
+            foreach (var r in rects)
+                union = Rect.MinMaxRect(Mathf.Min(union.xMin, r.xMin), Mathf.Min(union.yMin, r.yMin),
+                    Mathf.Max(union.xMax, r.xMax), Mathf.Max(union.yMax, r.yMax));
+            return union;
         }
 
         public void OnPointerClick(PointerEventData eventData) => onClicked?.Invoke();
 
         //------------- Layout -------------\\
-        private void LayoutDim()
-        {
-            var area = rect.rect;
-            var h = Rect.MinMaxRect(Mathf.Clamp(hole.xMin, area.xMin, area.xMax), Mathf.Clamp(hole.yMin, area.yMin, area.yMax),
-                Mathf.Clamp(hole.xMax, area.xMin, area.xMax), Mathf.Clamp(hole.yMax, area.yMin, area.yMax));
-
-            Place(dimTop, Rect.MinMaxRect(area.xMin, h.yMax, area.xMax, area.yMax));
-            Place(dimBottom, Rect.MinMaxRect(area.xMin, area.yMin, area.xMax, h.yMin));
-            Place(dimLeft, Rect.MinMaxRect(area.xMin, h.yMin, h.xMin, h.yMax));
-            Place(dimRight, Rect.MinMaxRect(h.xMax, h.yMin, area.xMax, h.yMax));
-        }
-
-        // Panels are anchored and pivoted at the bottom left of this rect.
-        private void Place(RectTransform panel, Rect area)
-        {
-            if (panel == null) return;
-            panel.anchorMin = panel.anchorMax = Vector2.zero;
-            panel.pivot = Vector2.zero;
-            panel.anchoredPosition = area.min - rect.rect.min;
-            panel.sizeDelta = new Vector2(Mathf.Max(0f, area.width), Mathf.Max(0f, area.height));
-        }
-
         private enum Side { Below, Above, Right, Left }
 
         // The callout goes in the dark only: below the hole, above it, right or left, the first side it fully fits.

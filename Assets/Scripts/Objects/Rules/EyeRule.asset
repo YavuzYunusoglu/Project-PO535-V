@@ -12,6 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17fec6f189458f6459bca3b7a503dd82, type: 3}
   m_Name: EyeRule
   m_EditorClassIdentifier: Assembly-CSharp::Day.Rule
-  ruleName: Bloody Eyes
-  description: It has been reported that individuals with eye redness are suspected
-    of carrying the disease!
+  ruleName: "Bloody Eyes"
+  description: "Bloodshot eyes are a sign of the \"Latent Paralysis\". Anyone with red eyes must be quarantined."

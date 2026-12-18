@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdcb8708ec6a0634daef2f4721bd2943, type: 3}
+  m_Name: Day4_PirateRadio
+  m_EditorClassIdentifier: Assembly-CSharp::RadioSystem.RadioData
+  channelType: 1
+  frequency: 91.7
+  lines:
+  - "...The health centers and pharmacies in town have been completely emptied, doctor."
+  - "Now no patient left outside has any chance of treatment. The only door is that desk in front of you."
+  - "Last night, convoys from the capital again placed healthy loyalists in the wards inside."
+  - "Don't look at the fake brochures. Look into the eyes of the person in front of you, and at their shaking hands..."
+  conditionalLines:
+  - condition: "owen == \"released\" && maya == \"quarantined\""
+    lines:
+    - "...Before we go off the air, we have a guest. Owen Bennett, the water treatment technician released at the gate yesterday... Can you hear us, Owen? Go ahead."
+    - "\"I begged you... I said 'Take me, but don't touch my sister, there's nothing wrong with her!' But you did the exact opposite.\""
+    - "\"Maya's eyes were only red because she was crying from fear. She was perfectly healthy!\""
+    - "\"Since you locked her in that ward, we've heard nothing from inside. A guard just whispered that Maya got worse and has a fever...\""
+    - "\"I was the one who dropped the glass at home last night. I was the one breathing the leak at the tank!\""
+    - "\"Now my hands are shaking badly, I can hardly breathe... You let the sick one go and locked up an innocent girl.\""
+    - "\"You broke a brother with your own hands.\""
+  - condition: "owen == \"released\" && maya == \"released\""
+    lines:
+    - "...Before we go off the air, bad news about the Bennett siblings, the two from the same house you let go yesterday, doctor."
+    - "Here is a voice recording their neighbors sent near dawn:"
+    - "\"Owen didn't go home last night, he went straight to the main tank at the treatment plant... He passed out while trying to fix the broken valves.\""
+    - "\"Maya found her brother like that and brought him home, but this morning she started coughing and shaking too.\""
+    - "\"You knew Owen had a fever last night and dropped a glass. You believed him when he blamed the shaking on cold water...\""
+    - "\"Now it's not just the two of them. People in the lower districts that get water from the plant are waking up with the same symptoms.\""
+  - condition: "owen == \"quarantined\" && maya == \"quarantined\""
+    lines:
+    - "...Before we go off the air, we want to read a short note smuggled out of the quarantine corridor. It was written by Owen Bennett, who was taken in yesterday:"
+    - "\"If this reaches the outside, someone please hear it... Yes, I was sick. I accept that, keeping me here was right.\""
+    - "\"But my sister Maya had nothing! She hasn't even left her room since the schools closed. Her eyes were red only because she cried at the gate.\""
+    - "\"You didn't bring her in to keep her with me. You stamped her without a second look and locked her in here.\""
+    - "\"Now, behind the same walls, you have put a healthy girl at risk with your own hands... All I wanted was for her to be safe at home.\""
+  secondsPerCharacter: 0.06
+  minLineDuration: 2
+  loop: 1
+  mumble: {fileID: 8300000, guid: f100a89666f04964da854e818a9e2668, type: 3}

@@ -24,7 +24,22 @@ namespace Dev
         private bool focusInput;
         private GUIStyle logStyle;
         private Vector2 scroll;
+
+        public IReadOnlyList<string> Log => log;
         private bool scrollToBottom;
+
+        private static bool isOpen;
+        private static int closedFrame = -1;
+
+        // Game shortcuts (documents, book pages, settings) skip input while typing, and on the frame the console closed.
+        public static bool BlocksInput => isOpen || closedFrame == Time.frameCount;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            isOpen = false;
+            closedFrame = -1;
+        }
 
         //------------- Setup -------------\\
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -47,10 +62,28 @@ namespace Dev
             if (keyboard == null) return;
             if (keyboard.f1Key.wasPressedThisFrame || keyboard.backquoteKey.wasPressedThisFrame)
             {
-                open = !open;
+                SetOpen(!open);
                 focusInput = open;
                 input = string.Empty;
             }
+            else if (open && keyboard.escapeKey.wasPressedThisFrame)
+            {
+                SetOpen(false);
+            }
+        }
+
+        private void SetOpen(bool value)
+        {
+            open = value;
+            isOpen = value;
+            if (!value) closedFrame = Time.frameCount;
+            // Space / Enter / number keys would advance the dialogue or pick a choice while typing.
+            DialogueSystem.DialogueView.InputLocked = value || GameOptions.SettingsMenu.IsOpen;
+        }
+
+        private void OnDestroy()
+        {
+            if (open) SetOpen(false);
         }
 
         private void OnGUI()
@@ -77,9 +110,8 @@ namespace Dev
                         e.Use();
                         break;
                     case KeyCode.Escape:
-                        open = false;
-                        e.Use();
-                        return;
+                        e.Use(); // Closed in Update, so the same frame's Esc is blocked for the game too.
+                        break;
                 }
             }
 
@@ -127,6 +159,13 @@ namespace Dev
         {
             var command = input.Trim();
             input = string.Empty;
+            RunCommand(command);
+        }
+
+        // Same as typing the command and pressing Enter. Also used by editor scripts to test the console.
+        public void RunCommand(string command)
+        {
+            command = command.Trim();
             if (command.Length == 0) return;
 
             history.Add(command);
@@ -154,6 +193,9 @@ namespace Dev
                     Print("<b>ending good|bad|auto</b>  -  force the ending (auto = earned by the player)");
                     Print("<b>end</b>  -  show the ending screen now");
                     Print("<b>stats</b>  -  diseased people let in / total");
+                    Print("<b>story</b>  -  every decision so far and its story variable");
+                    Print("<b>decide <key> q|r|none</b>  -  set a character's decision (quarantine / release / undecided), e.g. decide walter r");
+                    Print("<b>radio</b>  -  broadcasts of the radio day and which decision branch they play");
                     Print("<b>clear</b>  -  clear the console");
                     return;
                 case "clear":
@@ -191,6 +233,7 @@ namespace Dev
                         return;
                     }
                     Print($"Ending: {mode}. Now {(game.dayManager.IsGoodEnding() ? "good" : "bad")}.");
+                    RefreshRadio(game); // The final day's broadcast depends on the ending.
                     return;
 
                 case "end":
@@ -205,10 +248,89 @@ namespace Dev
                           (game.dayManager.endingOverride.HasValue ? " (forced)" : string.Empty));
                     return;
 
+                case "story":
+                    var any = false;
+                    foreach (var (character, decision, day) in game.story.Decisions)
+                    {
+                        any = true;
+                        Print($"Day {day}: {character.FullName} -> {decision}  <color=#9aa0a6>({character.StoryKey})</color>" +
+                              (character.isDiseased ? "  <color=#ff7b72>diseased</color>" : string.Empty));
+                    }
+                    if (!any) Print("No decisions yet.");
+                    return;
+
+                case "decide":
+                    Decide(game, args);
+                    return;
+
+                case "radio":
+                    if (game.radioManager == null)
+                    {
+                        Error("No radio in this scene.");
+                        return;
+                    }
+                    foreach (var line in game.radioManager.DescribeCurrentDay()) Print(line);
+                    return;
+
                 default:
                     Error($"Unknown command '{args[0]}'. Type 'help'.");
                     return;
             }
+        }
+
+        // Sets a decision without playing the day, so the radio branches of later days can be tested.
+        private void Decide(GameManager game, string[] args)
+        {
+            if (args.Length < 3)
+            {
+                Error("Usage: decide <key> q|r|none   (keys: type 'story' or see a character's Story Key)");
+                return;
+            }
+
+            Character.CharacterData character = null;
+            var dayNumber = 0;
+            foreach (var day in game.dayManager.days)
+            {
+                if (day == null || day.characters == null) continue;
+                character = day.characters.Find(c => c != null && c.StoryKey.ToLowerInvariant() == args[1]);
+                if (character == null) continue;
+                dayNumber = day.dayNumber;
+                break;
+            }
+            if (character == null)
+            {
+                Error($"No character with the story key '{args[1]}'.");
+                return;
+            }
+
+            switch (args[2])
+            {
+                case "q":
+                case "quarantine":
+                case "quarantined":
+                    game.story.Record(character, dayNumber, Story.Decision.Quarantined);
+                    break;
+                case "r":
+                case "release":
+                case "released":
+                    game.story.Record(character, dayNumber, Story.Decision.Released);
+                    break;
+                case "none":
+                    game.story.Forget(character);
+                    break;
+                default:
+                    Error("Usage: decide <key> q|r|none");
+                    return;
+            }
+
+            Print($"{character.FullName} (day {dayNumber}) -> {args[2]}");
+            RefreshRadio(game);
+        }
+
+        // An open radio switches to the broadcast that matches the new decisions right away.
+        private static void RefreshRadio(GameManager game)
+        {
+            if (game.radioManager != null) game.radioManager.LoadCurrentDay();
         }
     }
 }

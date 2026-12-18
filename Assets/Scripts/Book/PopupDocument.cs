@@ -71,6 +71,8 @@ namespace Book
         // Fires once the open transition has finished.
         public event Action onOpened;
         public bool IsOpen => isOpen;
+        // The opened document on screen.
+        public RectTransform OpenView => (RectTransform)openView.transform;
 
         private static int openCount;
         private static int closedFrame = -1;
@@ -115,7 +117,7 @@ namespace Book
         private void Update()
         {
             var keyboard = Keyboard.current;
-            if (keyboard == null || SettingsMenu.BlocksInput || !Tutorial.TutorialGate.Allows(this)) return;
+            if (keyboard == null || SettingsMenu.BlocksInput || Dev.DevConsole.BlocksInput || !Tutorial.TutorialGate.Allows(this)) return;
 
             if (isOpen && keyboard.escapeKey.wasPressedThisFrame)
                 Close();

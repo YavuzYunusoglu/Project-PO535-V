@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Core;
-using Day;
+using Story;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -12,13 +12,7 @@ namespace Character
     {
         //------------- Refs -------------\\
         public List<CharacterScript> characters;
-        public List<CharacterData> quarantinedCharacters;
         public List<CharacterData> queueCharacters = new List<CharacterData>();
-        
-        private int diseasedQuarantined = 0;
-        private int undiseasedQuarantined = 0;
-        private int diseasedReleased = 0;
-        private int undiseasedReleased = 0;
         
         public int currentCharacterIndex;
         public CharacterData currentCharacter;
@@ -49,14 +43,9 @@ namespace Character
        public void QuarantineCharacter()
        {
            if (currentCharacter == null) return;
-           // Collect data for day over
-           if (currentCharacter.isDiseased)
-               diseasedQuarantined++;
-           else
-            undiseasedQuarantined++;
+           RecordDecision(Decision.Quarantined);
            
-           // Remove and add to quarantine list character
-           quarantinedCharacters.Add(currentCharacter);
+           // Remove character
            queueCharacters.Remove(currentCharacter);
            var selectedCharacter =  characters.Find(c => c.data == currentCharacter);
            characters.Remove(selectedCharacter);
@@ -66,17 +55,19 @@ namespace Character
        public void ReleaseCharacter()
        {
            if (currentCharacter == null) return;
-           // Collect data for day over
-           if (currentCharacter.isDiseased)
-               diseasedReleased++;
-           else
-               undiseasedReleased++;
+           RecordDecision(Decision.Released);
            
            // Remove character
            queueCharacters.Remove(currentCharacter);
            var selectedCharacter =  characters.Find(c => c.data == currentCharacter);
            characters.Remove(selectedCharacter);
            StartCoroutine(SwitchCharacter(selectedCharacter));
+       }
+
+       private void RecordDecision(Decision decision)
+       {
+           var day = GameManager.Instance.dayManager.currentDay;
+           GameManager.Instance.story.Record(currentCharacter, day != null ? day.dayNumber : 0, decision);
        }
 
        private IEnumerator SwitchCharacter(CharacterScript leavingCharacter)
@@ -97,8 +88,7 @@ namespace Character
            // Day over if it is last character
            if (queueCharacters.Count <= 0)
            {
-               var results = new DayResults(diseasedQuarantined, undiseasedQuarantined, diseasedReleased, undiseasedReleased);
-               GameManager.Instance.dayManager.DayOver(results);
+               GameManager.Instance.dayManager.DayOver();
                yield break;
            }
            
@@ -133,12 +123,14 @@ namespace Character
 
        private void SetupManager() // Setup the class
        {
+           // A day without people would never end otherwise.
+           if (queueCharacters.Count == 0)
+           {
+               GameManager.Instance.dayManager.DayOver();
+               return;
+           }
            InstantiateCharacter();
            GameManager.Instance.uiManager.ShowCharacterInformations();
-           diseasedQuarantined = 0;
-           undiseasedQuarantined = 0;
-           diseasedReleased = 0;
-           undiseasedReleased = 0;
        }
        
        

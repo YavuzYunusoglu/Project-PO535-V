@@ -10,8 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 17fec6f189458f6459bca3b7a503dd82, type: 3}
-  m_Name: AlcholRule
+  m_Name: PulseRule
   m_EditorClassIdentifier: Assembly-CSharp::Day.Rule
-  ruleName: Alcol Suspection
-  description: It has been reported that individuals with alcohol in their bloodstream
-    are suspected of carrying the disease!
+  ruleName: "High Pulse"
+  description: "A high pulse is a sign of the \"Latent Paralysis\" infection. Anyone with a pulse above normal must be quarantined."

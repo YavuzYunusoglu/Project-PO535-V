@@ -35,10 +35,13 @@ MonoBehaviour:
   observableResults:
   - def: {fileID: 11400000, guid: 452a3952975ffe4469598025d7a9a186, type: 2}
     result: {fileID: 1789296225450767332, guid: bccee4e1b28d4bb4c95a08f2fcd61b8d, type: 3}
+    description: Eyes look normal.
   - def: {fileID: 11400000, guid: f082a6174549d48468fcb5f8a14fd4e0, type: 2}
     result: {fileID: 21300000, guid: fc231b777ac85374e8c44c47c0344b3b, type: 3}
+    description: Hands are steady.
   - def: {fileID: 11400000, guid: fa8eb7b2afd1c3d499726bcd05228226, type: 2}
     result: {fileID: 21300000, guid: 8c0a50704084dc348936fe809b1babab, type: 3}
+    description: Skin looks normal.
   valuableResults:
   - def: {fileID: 11400000, guid: 1b59c99dc87f7f2439a42d49eb470379, type: 2}
     result: A blood ethanol concentration of 0 g/L was detected.

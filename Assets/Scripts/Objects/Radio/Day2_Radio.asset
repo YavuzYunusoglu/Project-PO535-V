@@ -10,15 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fdcb8708ec6a0634daef2f4721bd2943, type: 3}
-  m_Name: Day1_PirateRadio
+  m_Name: Day2_Radio
   m_EditorClassIdentifier: Assembly-CSharp::RadioSystem.RadioData
-  channelType: 1
-  frequency: 91.7
+  channelType: 0
+  frequency: 105.4
   lines:
-  - If you can hear this broadcast, you are still free.
-  - The government isn't telling you everything. The quarantine lists have already
-    been drawn up.
-  - Red eyes alone prove nothing. Don't turn anyone in just because of their eyes.
+  - "Additional Ministry Notice:"
+  - "Based on reports from the border posts, the Latent Paralysis diagnosis criteria were updated yesterday."
+  - "Skin redness and burning eyes caused by dust storms and seasonal allergies in the border region will now be treated as a \"high infection risk\"."
+  - "Hand tremors caused by tiredness and stress, however, are removed from the screening."
+  - "Remember: questioning the rules serves the outbreak."
+  conditionalLines: []
   secondsPerCharacter: 0.06
   minLineDuration: 2
   loop: 1

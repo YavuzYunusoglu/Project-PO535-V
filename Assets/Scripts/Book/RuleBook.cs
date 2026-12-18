@@ -132,7 +132,7 @@ namespace Book
             PulseNextHint();
 
             var keyboard = Keyboard.current;
-            if (keyboard == null || document == null || !document.IsOpen || SettingsMenu.BlocksInput || !Tutorial.TutorialGate.Allows(this)) return;
+            if (keyboard == null || document == null || !document.IsOpen || SettingsMenu.BlocksInput || Dev.DevConsole.BlocksInput || !Tutorial.TutorialGate.Allows(this)) return;
             if (keyboard.rightArrowKey.wasPressedThisFrame) NextPage();
             else if (keyboard.leftArrowKey.wasPressedThisFrame) PreviousPage();
         }
@@ -355,7 +355,7 @@ namespace Book
             return $"<link=\"{NoteLinkId(test)}\">{entry}</link>";
         }
 
-        //------------- Navigation -------------\
+        //------------- Navigation -------------\\
         private void RefreshNavigation()
         {
             var hasPrevious = currentSpread > 0;

@@ -43,7 +43,25 @@ namespace Character
         [Tooltip("How the hand moves in the hand test. None still has a natural sway.")]
         public HandTremor handTremor = HandTremor.None;
 
+        [Header("Story")]
+        [Tooltip("Dialogue / radio condition variable holding this character's decision: \"none\", \"quarantined\" or \"released\". " +
+                 "Empty uses the first name in lower case (e.g. walter).")]
+        public string storyKey;
+
         public string FullName => string.IsNullOrEmpty(surname) ? charName : $"{charName} {surname}";
+
+        public string StoryKey
+        {
+            get
+            {
+                if (!string.IsNullOrWhiteSpace(storyKey)) return storyKey.Trim();
+                var source = (string.IsNullOrEmpty(charName) ? name : charName).ToLowerInvariant();
+                var key = new System.Text.StringBuilder();
+                foreach (var c in source)
+                    if ((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_') key.Append(c); // Expression identifiers.
+                return key.ToString();
+            }
+        }
 
         public Sprite Portrait
         {

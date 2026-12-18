@@ -43,7 +43,7 @@ namespace UIFeedback
 
         private void Update()
         {
-            if (IsOpen && closeWithEscape && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            if (IsOpen && closeWithEscape && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame && !Dev.DevConsole.BlocksInput)
                 Close();
         }
 

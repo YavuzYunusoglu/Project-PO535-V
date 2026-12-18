@@ -408,19 +408,25 @@ MonoBehaviour:
         maxTotalPicks: 0
         limitReachedNext: 
     - rid: 7469472122140885245
-      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
         id: n_40di4057d53
-        onEnterEventKey: 
+        onEnterEventKey:
         waitForEnterEvent: 0
         editorPosition: {x: 2520, y: 115}
-        extraJson: 
-        speaker: oyuncu
-        text: No matter what, I have to test you.
-        next: n_3zwmm66eg4p
-        emotion: 
-        voiceClip: {fileID: 0}
-        translations: []
+        extraJson:
+        choices:
+        - text: No matter what, I have to test you.
+          condition:
+          maxPicks: 0
+          next: n_3zwmm66eg4p
+          isExit: 0
+          eventKey:
+          waitForEvent: 0
+          translations: []
+          extraJson: '{"id":"n_40di4057d53.o1"}'
+        maxTotalPicks: 0
+        limitReachedNext:
     - rid: 7469472122140885246
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:

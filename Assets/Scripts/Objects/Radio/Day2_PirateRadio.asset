@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdcb8708ec6a0634daef2f4721bd2943, type: 3}
+  m_Name: Day2_PirateRadio
+  m_EditorClassIdentifier: Assembly-CSharp::RadioSystem.RadioData
+  channelType: 1
+  frequency: 91.7
+  lines:
+  - "...If you caught this frequency, listen closely, doctor."
+  - "Last night, three working families from the outer districts were turned away at the gate. They did not live to see the morning."
+  - "At the same hours, healthy officials came in black cars with the ministry seal, and they were let in with an \"allergy\" excuse."
+  - "They are not changing the criteria to stop the disease. They are changing them to choose who gets to live..."
+  conditionalLines:
+  - condition: "walter == \"released\" && sophia == \"quarantined\""
+    lines:
+    - "...Before we go off the air, we have a guest. A father who was released at the gate on the first day... Walter, can you hear us?"
+    - "\"I just got the news... My daughter... Sophia died inside.\""
+    - "\"Only a few days ago I buried my wife and my son in our garden with my own hands. She was all I had left of my family.\""
+    - "\"I thought the quarantine would help her, that she would get better... But it was too late for her.\""
+    - "\"This disease is much crueler than you think. It leaves you alone with death, in silence...\""
+    - "\"There is nothing left of me now.\""
+  - condition: "walter == \"quarantined\" && sophia == \"released\""
+    lines:
+    - "...Before we go off the air, we have a guest. Sophia, can you hear us? Please, tell us."
+    - "\"My d-dad... My dad is dead. After we lost my mom and my brother, he was all I had left.\""
+    - "\"There was nothing wrong with him, he was perfectly healthy! He only used his asthma medicine...\""
+    - "\"They thought he was sick and locked him inside. He was healthy, but he died in there because they kept him inside!\""
+    - "\"They killed my dad too...\""
+  secondsPerCharacter: 0.06
+  minLineDuration: 2
+  loop: 1
+  mumble: {fileID: 8300000, guid: f100a89666f04964da854e818a9e2668, type: 3}

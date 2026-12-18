@@ -250,7 +250,7 @@ MonoBehaviour:
           maxPicks: 1
           next: n_irisdecs13
           isExit: 0
-          eventKey: eye_Test
+          eventKey: skin_test
           waitForEvent: 0
           translations: []
           extraJson: '{"id":"n_iristest12.o_wmpc5mbon2p"}'

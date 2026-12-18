@@ -87,6 +87,7 @@ namespace GameOptions
         private void Update()
         {
             if (!toggleWithEscape || Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame) return;
+            if (Dev.DevConsole.BlocksInput) return; // Esc closes the dev console first.
             if (IsOpen) Close();
             // Esc closes an open document or window (credits) first.
             else if (!PopupDocument.AnyOpen && !PopupDocument.ClosedThisFrame && !UIModalWindow.BlocksEscape) Open();
@@ -120,7 +121,7 @@ namespace GameOptions
         {
             IsOpen = open;
             if (!open) closedFrame = Time.frameCount;
-            DialogueView.InputLocked = open;
+            DialogueView.InputLocked = open || Dev.DevConsole.BlocksInput;
 
             if (!pauseGame) return;
             if (open && !paused)

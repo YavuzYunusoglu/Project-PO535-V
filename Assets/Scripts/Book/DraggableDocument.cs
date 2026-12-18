@@ -35,10 +35,17 @@ namespace Book
         private UISound pickupSound = UISound.Pickup;
         [SerializeField]
         private UISound dropSound = UISound.Drop;
+        [Tooltip("Looping clip that fades in with drag speed.")]
         [SerializeField]
-        private UISound moveSound = UISound.Rustle;
+        private AudioClip moveLoop;
         [SerializeField]
-        private float moveSoundDistance = 90f;
+        [Range(0f, 1f)]
+        private float moveLoopVolume = 0.35f;
+        [Tooltip("Drag speed that reaches full loop volume.")]
+        [SerializeField]
+        private float moveLoopFullSpeed = 1500f;
+        [SerializeField]
+        private float moveLoopFadeSpeed = 8f;
 
         public event Action onClicked;
         public event Action onPressed;
@@ -50,7 +57,8 @@ namespace Book
         private Vector2 grabOffset;
         private bool isHovered;
         private bool isHeld;
-        private float dragDistance;
+        private AudioSource moveSource;
+        private float moveLevel;
         private float tiltAngle;
         private float wobbleAngle;
         private float wobbleDuration;
@@ -61,6 +69,23 @@ namespace Book
         {
             rectTransform = (RectTransform)transform;
             area = (RectTransform)transform.parent;
+
+            if (moveLoop != null)
+            {
+                moveSource = gameObject.AddComponent<AudioSource>();
+                moveSource.playOnAwake = false;
+                moveSource.loop = true;
+                moveSource.clip = moveLoop;
+                moveSource.spatialBlend = 0f;
+                moveSource.ignoreListenerPause = true;
+                moveSource.volume = 0f;
+            }
+        }
+
+        private void OnDisable()
+        {
+            moveLevel = 0f;
+            if (moveSource != null) moveSource.Stop();
         }
 
         private void OnEnable()
@@ -86,6 +111,30 @@ namespace Book
             var tilt = reduceMotion ? 0f : Mathf.Clamp(-velocity.x * tiltPerSpeed, -maxTilt, maxTilt);
             tiltAngle = Mathf.LerpAngle(tiltAngle, tilt, Damp(tiltSpeed, deltaTime));
             rectTransform.localEulerAngles = new Vector3(0f, 0f, tiltAngle + WobbleOffset(deltaTime));
+
+            UpdateMoveLoop(deltaTime);
+        }
+
+        // Fades the loop with drag speed so it never retriggers.
+        private void UpdateMoveLoop(float deltaTime)
+        {
+            if (moveSource == null) return;
+
+            var target = isHeld ? Mathf.Clamp01(velocity.magnitude / moveLoopFullSpeed) : 0f;
+            moveLevel = Mathf.Lerp(moveLevel, target, Damp(moveLoopFadeSpeed, deltaTime));
+            moveSource.volume = moveLevel * moveLoopVolume * GameSettings.UIVolume;
+            moveSource.pitch = 0.9f + moveLevel * 0.2f;
+
+            if (moveLevel > 0.001f)
+            {
+                if (moveSource.isPlaying) return;
+                moveSource.time = UnityEngine.Random.Range(0f, moveLoop.length);
+                moveSource.Play();
+            }
+            else if (moveSource.isPlaying)
+            {
+                moveSource.Stop();
+            }
         }
 
         // Shakes the open document to draw attention, on top of the drag tilt.
@@ -136,21 +185,13 @@ namespace Book
         {
             if (eventData.button != PointerEventData.InputButton.Left) return;
             grabOffset = targetPosition - PointerPosition(eventData);
-            dragDistance = 0f;
             UIAudio.Play(pickupSound);
         }
 
         public void OnDrag(PointerEventData eventData)
         {
             if (eventData.button != PointerEventData.InputButton.Left) return;
-            var next = ClampToArea(PointerPosition(eventData) + grabOffset);
-            dragDistance += Vector2.Distance(targetPosition, next);
-            targetPosition = next;
-            if (dragDistance >= moveSoundDistance)
-            {
-                dragDistance = 0f;
-                UIAudio.Play(moveSound);
-            }
+            targetPosition = ClampToArea(PointerPosition(eventData) + grabOffset);
         }
 
         public void OnEndDrag(PointerEventData eventData)

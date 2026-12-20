@@ -16,9 +16,10 @@ MonoBehaviour:
   frequency: 105.4
   lines:
   - "Attention! Order and quarantine discipline on the border line have been raised to the highest level."
+  - "How the virus spreads is still under investigation. Treat every contact as a risk."
   - "Because of temporary problems in the supply of test kits, the daily test quotas of border doctors have been reduced."
-  - "The previous update on hand tremors is cancelled. Hand tremors will be screened again."
-  - "Staff who ignore the State's priority citizen lists and fill the wards with \"unregistered\" cases will face a treason investigation."
+  - "The heart rate monitors have been repaired and are giving accurate readings again."
+  - "The State continues to protect you day and night, together with all its appointed units. Trust your State."
   - "Loyalty is the most effective treatment."
   conditionalLines: []
   secondsPerCharacter: 0.06

@@ -15,14 +15,14 @@ MonoBehaviour:
   channelType: 1
   frequency: 91.7
   lines:
-  - "...The health centers and pharmacies in town have been completely emptied, doctor."
-  - "Now no patient left outside has any chance of treatment. The only door is that desk in front of you."
-  - "Last night, convoys from the capital again placed healthy loyalists in the wards inside."
-  - "Don't look at the fake brochures. Look into the eyes of the person in front of you, and at their shaking hands..."
+  - "...The health centers and pharmacies in town have been completely emptied."
+  - "Now no patient left outside has any chance of treatment. The only way to treatment now goes through the border gate."
+  - "Last night, convoys from the capital again threw people the government doesn't want into the wards inside."
+  - "Don't trust the fake brochures. Look into people's eyes, and at their shaking hands..."
   conditionalLines:
   - condition: "owen == \"released\" && maya == \"quarantined\""
     lines:
-    - "...Before we go off the air, we have a guest. Owen Bennett, the water treatment technician released at the gate yesterday... Can you hear us, Owen? Go ahead."
+    - "...Before we go off the air, we have a guest. Owen Bennett, the water treatment technician released at the gate yesterday, has a message for the officer who let him go. Go ahead, Owen."
     - "\"I begged you... I said 'Take me, but don't touch my sister, there's nothing wrong with her!' But you did the exact opposite.\""
     - "\"Maya's eyes were only red because she was crying from fear. She was perfectly healthy!\""
     - "\"Since you locked her in that ward, we've heard nothing from inside. A guard just whispered that Maya got worse and has a fever...\""
@@ -31,15 +31,15 @@ MonoBehaviour:
     - "\"You broke a brother with your own hands.\""
   - condition: "owen == \"released\" && maya == \"released\""
     lines:
-    - "...Before we go off the air, bad news about the Bennett siblings, the two from the same house you let go yesterday, doctor."
+    - "...Before we go off the air, bad news about the Bennett siblings, the two from the same house who were let go at the gate yesterday."
     - "Here is a voice recording their neighbors sent near dawn:"
     - "\"Owen didn't go home last night, he went straight to the main tank at the treatment plant... He passed out while trying to fix the broken valves.\""
     - "\"Maya found her brother like that and brought him home, but this morning she started coughing and shaking too.\""
-    - "\"You knew Owen had a fever last night and dropped a glass. You believed him when he blamed the shaking on cold water...\""
+    - "\"He told the officer about the fever and the glass he dropped. Still, he was believed when he blamed the shaking on cold water...\""
     - "\"Now it's not just the two of them. People in the lower districts that get water from the plant are waking up with the same symptoms.\""
   - condition: "owen == \"quarantined\" && maya == \"quarantined\""
     lines:
-    - "...Before we go off the air, we want to read a short note smuggled out of the quarantine corridor. It was written by Owen Bennett, who was taken in yesterday:"
+    - "...Before we go off the air, we want to read a short note smuggled out of the quarantine corridor. Owen Bennett, who was taken in yesterday, wrote it to the officer:"
     - "\"If this reaches the outside, someone please hear it... Yes, I was sick. I accept that, keeping me here was right.\""
     - "\"But my sister Maya had nothing! She hasn't even left her room since the schools closed. Her eyes were red only because she cried at the gate.\""
     - "\"You didn't bring her in to keep her with me. You stamped her without a second look and locked her in here.\""

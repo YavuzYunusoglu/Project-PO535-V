@@ -16,9 +16,9 @@ MonoBehaviour:
   frequency: 105.4
   lines:
   - "Additional Ministry Notice:"
-  - "Based on reports from the border posts, the Latent Paralysis diagnosis criteria were updated yesterday."
-  - "Skin redness and burning eyes caused by dust storms and seasonal allergies in the border region will now be treated as a \"high infection risk\"."
-  - "Hand tremors caused by tiredness and stress, however, are removed from the screening."
+  - "Our understanding of the virus is changing by the hour."
+  - "Due to a technical fault, the heart rate monitors at the border gates are out of service today. Screening will continue with the remaining tests."
+  - "Replacement parts have been requested from the capital."
   - "Remember: questioning the rules serves the outbreak."
   conditionalLines: []
   secondsPerCharacter: 0.06

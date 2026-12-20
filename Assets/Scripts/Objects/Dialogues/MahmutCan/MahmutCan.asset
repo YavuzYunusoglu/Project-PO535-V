@@ -33,8 +33,9 @@ MonoBehaviour:
   - rid: 7469472207176990811
   - rid: 7469472207176990812
   database: {fileID: 11400000}
-  sourceLanguage: tr
-  languages: []
+  sourceLanguage: en
+  languages:
+  - tr
   startNodePosition: {x: -216.00002, y: 0}
   extraJson: '{"character":"mahmut_can"}'
   references:
@@ -53,7 +54,10 @@ MonoBehaviour:
         next: n_zuky7w8s014
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Selamlar olsun! Neden buraday\u0131m?"
+          sourceText: "Greetings! Why am I here?"
     - rid: 7469472207176990798
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -70,7 +74,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Burada test edileceksiniz."
+            sourceText: "You'll be tested here."
           extraJson: '{"id":"n_zuky7w8s014.o_zuky7hyg015"}'
         - text: The town has been put under quarantine. The townspeople will be tested,
             and the sick ones will be taken to quarantine rooms.
@@ -80,7 +87,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Kasaba karantina alt\u0131na al\u0131nd\u0131. Kasabadakiler teste girecek, hastal\u0131kl\u0131 olanlar karantina odalar\u0131na al\u0131nacak."
+            sourceText: "The town has been put under quarantine. The townspeople will be tested, and the sick ones will be taken to quarantine rooms."
           extraJson: '{"id":"n_zuky7w8s014.o_zv0u0jyi817"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -97,7 +107,10 @@ MonoBehaviour:
         next: n_zzhsobrmf1f
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Beni b\u0131rak\u0131n, ben tezimle ilgileniyorum."
+          sourceText: "Let me go, I'm working on my thesis."
     - rid: 7469472207176990800
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -111,7 +124,10 @@ MonoBehaviour:
         next: n_zymwo1czp1c
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Ne testi yap\u0131lacak? \u0130\u015Fimiz g\xFCc\xFCm\xFCz var!"
+          sourceText: "What test? We have our own business to attend to!"
     - rid: 7469472207176990801
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -129,7 +145,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Ne tezi Mahmut Bey. Sizinle i\u015Fimiz var sormam\u0131z gereken sorular ve yapmam\u0131z gereken testler var."
+            sourceText: "What thesis, Mr. Mahmut? We have business with you, there are questions we need to ask and tests we need to run."
           extraJson: '{"id":"n_zzhsobrmf1f.o_zzhspjeqh1g"}'
         - text: This is no time to deal with theses. The world is on the brink of
             extinction.
@@ -139,7 +158,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Tezlerle u\u011Fra\u015F\u0131lacak zaman de\u011Fil. D\xFCnya yok olman\u0131n e\u015Fi\u011Finde."
+            sourceText: "This is no time to deal with theses. The world is on the brink of extinction."
           extraJson: '{"id":"n_zzhsobrmf1f.o_01hqy3ec31i"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -160,7 +182,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Olanlardan haberiniz yok galiba. Kasaba karantinaya al\u0131nd\u0131. Vir\xFCsl\xFCleri tespit ediyoruz."
+            sourceText: "You don't seem to know what's been going on. The town has been quarantined. We're identifying the infected."
           extraJson: '{"id":"n_zymwo1czp1c.o_zymwo40x01d"}'
         - text: Our job is to run these tests and detect the virus.
           condition: 
@@ -169,7 +194,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Bizim i\u015Fimiz de bu testleri yap\u0131p vir\xFCs\xFC tespit etmemiz."
+            sourceText: "Our job is to run these tests and detect the virus."
           extraJson: '{"id":"n_zymwo1czp1c.o_06wsfxnqc1o"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -187,7 +215,10 @@ MonoBehaviour:
         next: n_0atco3o3g1t
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Hay\u0131r! Bu tez bitecek. D\xFCnya umrumda de\u011Fil anlam\u0131yor musunuz!"
+          sourceText: "No! This thesis will be finished. I don't care about the world, don't you understand!"
     - rid: 7469472207176990804
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -201,7 +232,10 @@ MonoBehaviour:
         next: n_0atco3o3g1t
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Tamam ne yap\u0131yorsan\u0131z yap\u0131n!"
+          sourceText: "Fine, do whatever you're doing!"
     - rid: 7469472207176990805
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -215,7 +249,10 @@ MonoBehaviour:
         next: n_0atco3o3g1t
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Size de bana da kolayl\u0131k olur i\u015Fte."
+          sourceText: "It'll make things easier for both you and me."
     - rid: 7469472207176990806
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -229,7 +266,10 @@ MonoBehaviour:
         next: n_0atco3o3g1t
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Ben evimden \xE7\u0131kmad\u0131m vir\xFCsl\xFC de\u011Filim beni sal\u0131n."
+          sourceText: "I haven't left my house, I'm not infected, release me."
     - rid: 7469472207176990807
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -246,7 +286,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Yak\u0131n zamanda kim veya kimlerle g\xF6r\xFC\u015Ft\xFCn\xFCz?"
+            sourceText: "Who have you talked to recently?"
           extraJson: '{"id":"n_0atco3o3g1t.o1"}'
         - text: How many times did you leave your home in the last three days?
           condition: 
@@ -255,7 +298,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Ka\xE7 kere evden \xE7\u0131kt\u0131n\u0131z son \xFC\xE7 g\xFCn i\xE7erisinde?"
+            sourceText: "How many times did you leave your home in the last three days?"
           extraJson: '{"id":"n_0atco3o3g1t.o2"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -274,7 +320,10 @@ MonoBehaviour:
         next: n_aqdfwe2lr1
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "4 g\xFCnd\xFCr tez yaz\u0131yorum evden d\u0131\u015Far\u0131 \xE7\u0131kmad\u0131m. Buraya getirilmeden \xF6nce de buz gibi Malt'\u0131m\u0131 yudumluyordum. Eve gitti\u011Fimde s\u0131cac\u0131k olacak sizin y\xFCz\xFCn\xFCzden."
+          sourceText: "I've been writing my thesis for 4 days and haven't gone outside. Before I was brought here I was sipping my ice-cold Malt. By the time I get home it'll be warm because of you."
     - rid: 7469472207176990809
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -292,7 +341,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "\u015Eu an ne tezin ne de Malt'\u0131n s\u0131ras\u0131 Mahmut Bey. \u0130\u015Fimize odaklanal\u0131m."
+            sourceText: "This is not the time for your thesis or your Malt, Mr. Mahmut. Let's focus on our work."
           extraJson: '{"id":"n_aqdfwe2lr1.o_aqdfxylzr2"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -312,7 +364,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: blood_test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( Kan Testi Yap )"
+            sourceText: "( Do Blood Test )"
           extraJson: '{"id":"n_ar18yq95m4.o1"}'
         - text: ( Urine Test )
           condition: 
@@ -321,7 +376,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: urine_test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( \u0130drar Testi )"
+            sourceText: "( Urine Test )"
           extraJson: '{"id":"n_ar18yq95m4.o2"}'
         - text: ( Pulse Test )
           condition: 
@@ -330,7 +388,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: pulse_test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( Nab\u0131z Testi )"
+            sourceText: "( Pulse Test )"
           extraJson: '{"id":"n_ar18yq95m4.o_wmk1sfuc92j"}'
         - text: ( Eye Test )
           condition: 
@@ -339,7 +400,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: eye_Test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( G\xF6z Testi )"
+            sourceText: "( Eye Test )"
           extraJson: '{"id":"n_ar18yq95m4.o_wmkiwl6v52m"}'
         - text: ( Skin Test )
           condition: 
@@ -348,7 +412,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: skin_test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( Cilt Testi )"
+            sourceText: "( Skin Test )"
           extraJson: '{"id":"n_ar18yq95m4.o_wmpc5mbon2p"}'
         - text: ( Hand Test )
           condition: 
@@ -357,7 +424,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: hand_test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( El Testi )"
+            sourceText: "( Hand Test )"
           extraJson: '{"id":"n_ar18yq95m4.o_wmpttwi5w2s"}'
         - text: ( Continue Without Testing )
           condition: 
@@ -366,7 +436,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( Test Yapmadan Devam Et )"
+            sourceText: "( Continue Without Testing )"
           extraJson: '{"id":"n_ar18yq95m4.o_wnruf4uvp2v"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -386,7 +459,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: quarantine_character
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Karantinaya Al"
+            sourceText: "Quarantine"
           extraJson: '{"id":"n_ar18zas6m5.o1"}'
         - text: Release
           condition: 
@@ -395,7 +471,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: release_character
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Serbest B\u0131rak"
+            sourceText: "Release"
           extraJson: '{"id":"n_ar18zas6m5.o2"}'
         - text: Run Another Test
           condition: 
@@ -404,7 +483,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Yeni Bir Test Yap"
+            sourceText: "Run Another Test"
           extraJson: '{"id":"n_ar18zas6m5.o_xhozqyxb84u"}'
         maxTotalPicks: 0
         limitReachedNext: 

@@ -13,15 +13,15 @@ MonoBehaviour:
   m_Name: DialogueSettings
   m_EditorClassIdentifier: DialogueSystem.Runtime::DialogueSystem.DialogueSettings
   languages:
-  - code: tr
-    displayName: "T\xFCrk\xE7e"
-    answersLeftFormat: 'Kalan soru: {0}'
   - code: en
     displayName: English
     answersLeftFormat: 'Questions left: {0}'
-  defaultLanguage: tr
+  - code: tr
+    displayName: "T\xFCrk\xE7e"
+    answersLeftFormat: 'Kalan soru: {0}'
+  defaultLanguage: en
   rememberLanguage: 1
-  useSystemLanguage: 0
+  useSystemLanguage: 1
   useTypewriter: 1
   charactersPerSecond: 45
   punctuationPause: 0.12

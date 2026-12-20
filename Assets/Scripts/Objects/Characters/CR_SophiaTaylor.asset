@@ -21,26 +21,27 @@ MonoBehaviour:
   age: 14
   weight: 51
   height: 145
-  occupation:
+  occupation: 
   chronicIllness: No chronic illness
   allergies: No known allergies
   sleepPattern: Normal
   regularMedication: No regular medication
   recentMedication: No recent medication
   heartCondition: No heart problems
-  substanceUse:
+  substanceUse: 
   speechStyle: Frightened
   symptoms: Red eyes, skin redness
   handTremor: 0
+  storyKey: 
   observableResults:
   - def: {fileID: 11400000, guid: 452a3952975ffe4469598025d7a9a186, type: 2}
-    result: {fileID: -5443466064734638744, guid: c529ae3f9c47b444ea1bac16f6be23b8, type: 3}
+    result: {fileID: 21300000, guid: 488eb7ca26dca8b4fa0dea5b48d92152, type: 3}
     description: Eyes are noticeably red.
   - def: {fileID: 11400000, guid: f082a6174549d48468fcb5f8a14fd4e0, type: 2}
-    result: {fileID: 21300000, guid: fc231b777ac85374e8c44c47c0344b3b, type: 3}
+    result: {fileID: 21300000, guid: 3dcdb0e01101afe4ea6e9da33690ecdc, type: 3}
     description: Hands are steady.
   - def: {fileID: 11400000, guid: fa8eb7b2afd1c3d499726bcd05228226, type: 2}
-    result: {fileID: 21300000, guid: 8c0a50704084dc348936fe809b1babab, type: 3}
+    result: {fileID: 21300000, guid: d3a28ce299a3c4241bb3b32ddc3e461e, type: 3}
     description: Redness visible on the skin.
   valuableResults:
   - def: {fileID: 11400000, guid: 1b59c99dc87f7f2439a42d49eb470379, type: 2}
@@ -48,7 +49,7 @@ MonoBehaviour:
   - def: {fileID: 11400000, guid: 238fb7c4dd4c5904c8403a3593724b24, type: 2}
     result: 88 BPM
   - def: {fileID: 11400000, guid: 6a6e8a4e00afd594980b2cf68c07013e, type: 2}
-    result: No symptoms have been observed
+    result: No substances detected.
   arrivalDialogue: {fileID: 0}
   interrogationDialogue: {fileID: 3632586703550551220, guid: 901cd43ac34c30c40b41a67a98de7a0a, type: 2}
   quarantineDialogue: {fileID: 0}

@@ -15,10 +15,10 @@ MonoBehaviour:
   channelType: 1
   frequency: 91.7
   lines:
-  - "...There are not enough antivirals in the wards for everyone. The ministry sealed the lists long ago."
-  - "They also played with the settings of the devices in the border lab. The data can no longer be trusted."
-  - "You have to tell alcohol, medicine and fear apart from the virus, doctor."
-  - "Every real patient left outside means a new grave in town. Don't waste your quota..."
+  - "...There are not enough antivirals in the wards for everyone. The ministry fills the beds with the people on its own lists."
+  - "But the devices in the border lab tell the truth. Trust the readings, not the lists."
+  - "The officer has to tell alcohol, medicine and fear apart from the virus. The ministry's list won't do it for them."
+  - "Every real patient left outside means a new grave in town. The wards only have so many beds..."
   conditionalLines:
   - condition: "davis == \"released\" && elisha == \"quarantined\""
     lines:
@@ -26,7 +26,7 @@ MonoBehaviour:
     - "Davis Miller, released at the gate on the first day, was a pilot... And according to a leaked flight log, he just left town and took off."
     - "Here is the last voice from the cockpit:"
     - "\"I was so scared of staying here. All I wanted was to get back home, to my family...\""
-    - "\"But Elisha Blue was taken into quarantine. I stayed at her place last night, so I caught it too.\""
+    - "\"But Elisha Blue was taken into quarantine. I stayed at her place the other night, so I caught it too.\""
     - "\"Red rashes are starting on my arms and chest... but I'm in the air now...\""
   - condition: "davis == \"quarantined\" && elisha == \"released\""
     lines:

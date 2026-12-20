@@ -1,6 +1,8 @@
 ﻿using Book;
 using Day;
 using Inspect;
+using Localization;
+using Playtest;
 using TMPro;
 using UIFeedback;
 using UnityEngine;
@@ -71,6 +73,7 @@ namespace Core
         private Color badEndingColor = new Color(0.85f, 0.35f, 0.3f, 1f);
         private GameObject endingPanel;
         private GameObject finalDoorConfirm;
+        private TextMeshProUGUI playtestStatus;
         
         
         
@@ -125,17 +128,24 @@ namespace Core
             endingPanel.AddComponent<Image>().color = endingBackground;
 
             var accent = good ? goodEndingColor : badEndingColor;
-            CreateText("Title", endingPanel.transform, "THE END", 96, Color.white, new Vector2(0.1f, 0.62f), new Vector2(0.9f, 0.8f));
-            CreateText("Ending", endingPanel.transform, good ? "Good Ending" : "Bad Ending", 48, accent, new Vector2(0.1f, 0.52f), new Vector2(0.9f, 0.62f));
+            CreateText("Title", endingPanel.transform, Loc.T("THE END"), 96, Color.white, new Vector2(0.1f, 0.62f), new Vector2(0.9f, 0.8f));
+            CreateText("Ending", endingPanel.transform, Loc.T(good ? "Good Ending" : "Bad Ending"), 48, accent, new Vector2(0.1f, 0.52f), new Vector2(0.9f, 0.62f));
             CreateText("Summary", endingPanel.transform,
-                (forced ? "(Ending forced from dev console)\n" : $"You let {diseasedLetIn} of the {totalDiseased} diseased people in.\n") +
-                (good ? "The truth got out. The quarantine lie fell apart." : "The gates were sealed. The town went silent."),
+                (forced ? "(Ending forced from dev console)\n" : Loc.Format("You let {0} of the {1} diseased people in.", diseasedLetIn, totalDiseased) + "\n") +
+                Loc.T(good ? "The truth got out. The quarantine lie fell apart." : "The gates were sealed. The town went silent."),
                 30, new Color(1f, 1f, 1f, 0.75f), new Vector2(0.1f, 0.36f), new Vector2(0.9f, 0.52f));
 
-            CreateButton("MainMenuButton", endingPanel.transform, "Main Menu", new Vector2(0.5f, 0.22f), new Vector2(-170f, 0f),
+            CreateButton("MainMenuButton", endingPanel.transform, Loc.T("Main Menu"), new Vector2(0.5f, 0.22f), new Vector2(-170f, 0f),
                 GameManager.Instance.ReturnToMainMenu);
-            CreateButton("QuitButton", endingPanel.transform, "Quit", new Vector2(0.5f, 0.22f), new Vector2(170f, 0f),
+            CreateButton("QuitButton", endingPanel.transform, Loc.T("Quit"), new Vector2(0.5f, 0.22f), new Vector2(170f, 0f),
                 GameManager.Instance.QuitGame);
+
+            // Playtest data of this run, written next to the game files.
+            CreateButton("SaveDataButton", endingPanel.transform, Loc.T("Save Data"), new Vector2(0.5f, 0.11f), Vector2.zero,
+                SavePlaytestData, 380f);
+            playtestStatus = CreateText("SaveDataStatus", endingPanel.transform, string.Empty, 22, new Color(1f, 1f, 1f, 0.6f),
+                new Vector2(0.05f, 0.005f), new Vector2(0.95f, 0.07f));
+            playtestStatus.richText = false;
 
             endingPanel.transform.SetAsLastSibling();
         }
@@ -155,13 +165,13 @@ namespace Core
             rect.sizeDelta = new Vector2(640f, 320f);
             window.AddComponent<Image>().color = endingBackground;
 
-            CreateText("Question", window.transform, "Are you sure?", 52, Color.white, new Vector2(0.05f, 0.6f), new Vector2(0.95f, 0.9f));
-            CreateText("Info", window.transform, "There is no turning back.", 28, new Color(1f, 1f, 1f, 0.6f), new Vector2(0.05f, 0.42f), new Vector2(0.95f, 0.6f));
-            CreateButton("YesButton", window.transform, "Yes", new Vector2(0.5f, 0.2f), new Vector2(-150f, 0f), () =>
+            CreateText("Question", window.transform, Loc.T("Are you sure?"), 52, Color.white, new Vector2(0.05f, 0.6f), new Vector2(0.95f, 0.9f));
+            CreateText("Info", window.transform, Loc.T("There is no turning back."), 28, new Color(1f, 1f, 1f, 0.6f), new Vector2(0.05f, 0.42f), new Vector2(0.95f, 0.6f));
+            CreateButton("YesButton", window.transform, Loc.T("Yes"), new Vector2(0.5f, 0.2f), new Vector2(-150f, 0f), () =>
             {
                 onConfirm?.Invoke();
             });
-            CreateButton("NoButton", window.transform, "No", new Vector2(0.5f, 0.2f), new Vector2(150f, 0f), CloseFinalDoorConfirm);
+            CreateButton("NoButton", window.transform, Loc.T("No"), new Vector2(0.5f, 0.2f), new Vector2(150f, 0f), CloseFinalDoorConfirm);
 
             finalDoorConfirm.transform.SetAsLastSibling();
             UIAudio.Play(UISound.PopupOpen);
@@ -175,6 +185,14 @@ namespace Core
             finalDoorConfirm = null; // The door can ask again.
             UIAudio.Play(UISound.Back);
             UIPanelAnimator.HidePanel(confirm, () => Destroy(confirm));
+        }
+
+        private void SavePlaytestData()
+        {
+            if (playtestStatus == null) return;
+            playtestStatus.text = PlaytestRecorder.Save(out var folder)
+                ? Loc.Format("Data saved to:\n{0}", folder)
+                : Loc.T("The data could not be saved.");
         }
 
         public void ClearEndingScreens()
@@ -214,13 +232,14 @@ namespace Core
             return tmp;
         }
 
-        private void CreateButton(string objectName, Transform parent, string label, Vector2 anchor, Vector2 offset, UnityEngine.Events.UnityAction onClick)
+        private void CreateButton(string objectName, Transform parent, string label, Vector2 anchor, Vector2 offset, UnityEngine.Events.UnityAction onClick,
+            float width = 280f)
         {
             var go = CreateRect(objectName, parent);
             var rect = (RectTransform)go.transform;
             rect.anchorMin = anchor;
             rect.anchorMax = anchor;
-            rect.sizeDelta = new Vector2(280f, 72f);
+            rect.sizeDelta = new Vector2(width, 72f);
             rect.anchoredPosition = offset;
 
             go.AddComponent<Image>().color = new Color(1f, 1f, 1f, 0.08f);
@@ -241,9 +260,9 @@ namespace Core
         
         
         // Writes a test result into the case history and shakes its icon so the player notices.
-        private void RecordFinding(string testName, string result)
+        private void RecordFinding(TestData test, string result)
         {
-            if (caseHistoryView != null) caseHistoryView.AddFinding(testName, result);
+            if (caseHistoryView != null) caseHistoryView.AddFinding(test, result);
             findingPending = true; // Shown once the result panel closes, see OnTestResultClosed.
         }
 
@@ -286,7 +305,8 @@ namespace Core
             observableImage.gameObject.SetActive(true);
             UIPanelAnimator.ShowPanel(observablePanel != null ? observablePanel : observableImage.gameObject);
             UpdateHandTremor(result.def);
-            RecordFinding(result.def.DisplayName, string.IsNullOrEmpty(result.description) ? "Inspected" : result.description);
+            PlaytestRecorder.TestRun(result.def, "observable", string.IsNullOrEmpty(result.description) ? "Inspected" : result.description);
+            RecordFinding(result.def, string.IsNullOrEmpty(result.description) ? "Inspected" : result.description);
         }
         
         private void UpdateHandTremor(TestData test)
@@ -311,9 +331,10 @@ namespace Core
         public void OnValuableTestRequested(ValuableResult result)
         {
             UIPanelAnimator.ShowPanel(valuablePanel);
-            valuableHeader.text = result.def.DisplayName;
-            valuableDescription.text = result.result;
-            RecordFinding(result.def.DisplayName, result.result);
+            valuableHeader.text = Loc.T(result.def.DisplayName);
+            valuableDescription.text = Loc.T(result.result);
+            PlaytestRecorder.TestRun(result.def, "valuable", result.result);
+            RecordFinding(result.def, result.result);
         }
         
 

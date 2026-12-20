@@ -17,5 +17,5 @@ MonoBehaviour:
   displayName: Blood Test
   dialogueEventKey: blood_test
   revealedData: meds, alcohol
-  triggeredSymptoms: fast pulse, red skin
-  confusionNote: booze? antibiotics? same look
+  triggeredSymptoms: shaky hands, fast pulse, red eyes
+  confusionNote: inhalers, heart pills, booze - all show up here

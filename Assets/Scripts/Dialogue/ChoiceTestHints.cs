@@ -1,9 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
+using Core;
 using DialogueSystem;
 using Inspect;
+using Localization;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Dialogue
 {
@@ -36,10 +39,22 @@ namespace Dialogue
         [SerializeField]
         private float fadeDuration = 0.12f;
 
+        [Header("Test Budget")]
+        [Tooltip("Adds the tests left under the test hints. The budget is the maxPicks of the option that loops back to the tests.")]
+        [SerializeField]
+        private bool showTestBudget = true;
+
+        [Header("Disabled Tests")]
+        [Tooltip("Shown instead of the hint on a test the day has turned off (DayData.disabledTests).")]
+        [SerializeField]
+        private string disabledText = "Temporarily disabled";
+
         private DialogueRunner subscribed;
         private Coroutine attach;
         private ChoiceHintTarget owner;
         private float targetAlpha;
+        // Tests left note for the current test choices, null when there is no limit.
+        private string budgetNote;
 
         private DialogueRunner Runner => runner != null ? runner : DialogueRunner.Main;
 
@@ -84,6 +99,7 @@ namespace Dialogue
             // Read the node now, the processor moves on once a choice is picked.
             var node = subscribed.Processor.CurrentNode as ChoiceNode;
             if (node == null || choiceContainer == null) return;
+            ReadTestBudget(node);
             if (attach != null) StopCoroutine(attach);
             attach = StartCoroutine(Attach(set, node));
         }
@@ -105,10 +121,62 @@ namespace Dialogue
                 var test = FindTest(node.choices[optionIndex].eventKey);
                 if (test == null) continue;
 
+                // A test that is out of order today stays on screen but can't be picked (mouse or number key).
+                var disabled = IsDisabledToday(test);
+                if (disabled)
+                {
+                    var button = buttons[i].GetComponent<Button>();
+                    if (button != null) button.interactable = false;
+                }
+
                 var target = buttons[i].GetComponent<ChoiceHintTarget>();
                 if (target == null) target = buttons[i].gameObject.AddComponent<ChoiceHintTarget>();
-                target.Bind(this, test);
+                target.Bind(this, test, disabled);
             }
+        }
+
+        private static bool IsDisabledToday(TestData test)
+        {
+            var day = GameManager.Instance != null ? GameManager.Instance.dayManager.currentDay : null;
+            return day != null && day.disabledTests != null && day.disabledTests.Contains(test);
+        }
+
+        //------------- Test Budget -------------\\
+        private void ReadTestBudget(ChoiceNode node)
+        {
+            budgetNote = null;
+            var processor = subscribed.Processor;
+            var graph = processor.Graph;
+            if (!showTestBudget || graph == null || !HasTestChoice(node)) return;
+
+            // This test plus the unused picks of the options that loop back to these test choices.
+            var limited = false;
+            var retriesLeft = 0;
+            foreach (var other in graph.nodes)
+            {
+                if (other is not ChoiceNode choiceNode || choiceNode == node) continue;
+                for (var i = 0; i < choiceNode.choices.Count; i++)
+                {
+                    var option = choiceNode.choices[i];
+                    if (option.next != node.id || option.maxPicks <= 0) continue;
+                    limited = true;
+                    retriesLeft += Mathf.Max(0, option.maxPicks - processor.GetPickCount(choiceNode, i));
+                }
+            }
+            if (!limited) return;
+            budgetNote = retriesLeft == 0 ? Loc.T("This is your last test for this case.") : Loc.Format("Tests left: {0}", retriesLeft + 1);
+        }
+
+        private bool HasTestChoice(ChoiceNode node)
+        {
+            foreach (var option in node.choices)
+            {
+                if (string.IsNullOrEmpty(option.eventKey)) continue;
+                foreach (var test in tests)
+                    if (test != null && test.MatchesEvent(option.eventKey))
+                        return true;
+            }
+            return false;
         }
 
         private TestData FindTest(string eventKey)
@@ -121,13 +189,13 @@ namespace Dialogue
         }
 
         //------------- Tooltip -------------\\
-        public void Show(ChoiceHintTarget target, TestData test)
+        public void Show(ChoiceHintTarget target, TestData test, bool disabled)
         {
             if (tooltip == null || tooltipText == null) return;
             owner = target;
             if (!tooltip.gameObject.activeSelf) tooltip.gameObject.SetActive(true);
 
-            tooltipText.text = HintText(test);
+            tooltipText.text = disabled ? $"<b>{Loc.T(test.DisplayName)}</b>\n<size=90%><i>{Loc.T(disabledText)}</i></size>" : HintText(test);
             // Panel height = text height + the text's vertical offsets inside the panel.
             var textRect = tooltipText.rectTransform;
             var verticalPadding = tooltip.rect.height - textRect.rect.height;
@@ -155,9 +223,10 @@ namespace Dialogue
 
         private string HintText(TestData test)
         {
-            var text = $"<b>{test.DisplayName}</b>";
+            var text = $"<b>{Loc.T(test.DisplayName)}</b>";
             if (!string.IsNullOrEmpty(test.revealedData))
-                text += $"\n<size=90%>{test.revealedData}</size>";
+                text += $"\n<size=90%>{Loc.T(test.revealedData)}</size>";
+            if (budgetNote != null) text += $"\n<size=80%><i>{budgetNote}</i></size>";
             return text;
         }
 

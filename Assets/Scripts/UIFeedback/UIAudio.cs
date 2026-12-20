@@ -56,6 +56,12 @@ namespace UIFeedback
         //------------- Setup -------------\\
         private void Awake()
         {
+            CreateVoices();
+            BuildLookup();
+        }
+
+        private void CreateVoices()
+        {
             voicePool = new Voice[voices];
             for (var i = 0; i < voices; i++)
             {
@@ -65,7 +71,6 @@ namespace UIFeedback
                 source.ignoreListenerPause = true;
                 voicePool[i] = new Voice { source = source, stopTime = float.MaxValue, fadeStart = float.MaxValue };
             }
-            BuildLookup();
         }
 
         private void OnEnable()
@@ -86,6 +91,7 @@ namespace UIFeedback
 
         private void Update()
         {
+            if (voicePool == null) return;
             var now = Time.unscaledTime;
             for (var i = 0; i < voicePool.Length; i++)
             {
@@ -111,6 +117,8 @@ namespace UIFeedback
         private void PlaySound(UISound sound, float volumeScale, float pitch)
         {
             if (!lookup.TryGetValue(sound, out var entry) || entry.clips == null || entry.clips.Length == 0) return;
+            // A script reload in play mode clears the pool (the AudioSources stay and are left unused).
+            if (voicePool == null) CreateVoices();
 
             var now = Time.unscaledTime;
             if (lastPlayTimes.TryGetValue(sound, out var lastTime) && now - lastTime < entry.cooldown) return;

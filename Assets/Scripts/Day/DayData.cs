@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Character;
+using Inspect;
 using RadioSystem;
 using UnityEngine;
 
@@ -12,6 +13,8 @@ namespace Day
         public List<CharacterData> characters;
         public int dayNumber;
         public List<Rule> rules;
+        [Tooltip("Tests that can't be run this day (e.g. a broken device). Their choices show but can't be picked.")]
+        public List<TestData> disabledTests = new();
         [Tooltip("Radio channels of the day (e.g. government + pirate). Each must have a different frequency.")]
         public List<RadioData> radioChannels = new();
         [Tooltip("Channels added only when their condition is true, checked when the radio is opened. " +

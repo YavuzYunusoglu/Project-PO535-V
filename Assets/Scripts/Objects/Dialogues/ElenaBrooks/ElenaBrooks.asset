@@ -57,8 +57,9 @@ MonoBehaviour:
   - rid: 4365749833046687768
   - rid: 4365749833046687769
   database: {fileID: 11400000}
-  sourceLanguage: tr
-  languages: []
+  sourceLanguage: en
+  languages:
+  - tr
   startNodePosition: {x: -216.00002, y: 0}
   extraJson: '{"character":"elena_brooks"}'
   references:
@@ -78,7 +79,10 @@ MonoBehaviour:
         next: n_elenchc106
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "L\xFCtfen... Benim kedilerim evde yaln\u0131z kald\u0131. Onlara benden ba\u015Fka kimse bakamaz, neden getirdiniz beni buraya?"
+          sourceText: "Please... My cats were left alone at home. No one but me can look after them, why did you bring me here?"
     - rid: 4365749833046687758
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -96,7 +100,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Endi\u015Felenmeyin Elena Han\u0131m. Sa\u011Fl\u0131kl\u0131 oldu\u011Funuz anla\u015F\u0131l\u0131rsa hemen evinize d\xF6neceksiniz."
+            sourceText: "Don't worry, Ms. Elena. If it turns out you're healthy, you'll return home right away."
           extraJson: '{"id":"n_elenchc106.o1"}'
         - text: We're in no position to think about anyone's pets right now. Let's
             proceed with the check.
@@ -106,7 +113,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "\u015Eu an kimsenin evcil hayvan\u0131n\u0131 d\xFC\u015F\xFCnecek durumda de\u011Filiz. Kontrole ge\xE7elim."
+            sourceText: "We're in no position to think about anyone's pets right now. Let's proceed with the check."
           extraJson: '{"id":"n_elenchc106.o2"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -124,7 +134,10 @@ MonoBehaviour:
         next: n_elenchc209
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Sa\u011Fl\u0131kl\u0131y\u0131m tabii ki. Kasaban\u0131n en ucunda, orman s\u0131n\u0131r\u0131ndaki seramda tek ba\u015F\u0131ma ya\u015F\u0131yorum. Haftalard\u0131r kimseyle konu\u015Fmad\u0131m."
+          sourceText: "Of course I'm healthy. I live alone in my greenhouse at the far edge of town, by the forest border. I haven't talked to anyone in weeks."
     - rid: 4365749833046687760
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -139,7 +152,10 @@ MonoBehaviour:
         next: n_elenchc209
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Ne kadar ac\u0131mas\u0131zs\u0131n\u0131z... Zaten kimsem yok, bir de hasta muamelesi g\xF6r\xFCyorum."
+          sourceText: "How cruel you are... I have no one anyway, and now I'm being treated like a sick person too."
     - rid: 4365749833046687761
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -157,7 +173,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Orman s\u0131n\u0131r\u0131nda ya\u015F\u0131yorsunuz. Orada s\u0131ra d\u0131\u015F\u0131 bir \u015Fey fark ettiniz mi?"
+            sourceText: "You live by the forest border. Did you notice anything out of the ordinary there?"
           extraJson: '{"id":"n_elenchc209.o1"}'
         - text: Have you gone down to the town center at all in the last few days?
           condition: 
@@ -166,7 +185,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Son birka\xE7 g\xFCn i\xE7inde kasaba merkezine hi\xE7 indiniz mi?"
+            sourceText: "Have you gone down to the town center at all in the last few days?"
           extraJson: '{"id":"n_elenchc209.o2"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -184,7 +206,10 @@ MonoBehaviour:
         next: n_elentest12
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "\xDC\xE7 g\xFCn \xF6nce gece yar\u0131s\u0131 eski maden yolundan kasabaya do\u011Fru siyah tankerler ge\xE7ti. Ertesi sabah deredeki bal\u0131klar \xF6lm\xFC\u015Ft\xFC..."
+          sourceText: "Three days ago at midnight, black tankers passed along the old mine road toward the town. The next morning the fish in the creek were dead..."
     - rid: 4365749833046687763
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -199,7 +224,10 @@ MonoBehaviour:
         next: n_elentest12
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Hay\u0131r, kasabaya hi\xE7 inmedim. Kendi yeti\u015Ftirdi\u011Fim sebzeleri yiyorum ve ya\u011Fmur suyu biriktiriyorum."
+          sourceText: "No, I haven't gone down to town at all. I eat the vegetables I grow myself and I collect rainwater."
     - rid: 4365749833046687764
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -216,7 +244,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: blood_test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( Kan Testi Yap )"
+            sourceText: "( Do Blood Test )"
           extraJson: '{"id":"n_elentest12.o1"}'
         - text: ( Urine Test )
           condition: 
@@ -225,7 +256,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: urine_test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( \u0130drar Testi )"
+            sourceText: "( Urine Test )"
           extraJson: '{"id":"n_elentest12.o2"}'
         - text: ( Pulse Test )
           condition: 
@@ -234,7 +268,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: pulse_test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( Nab\u0131z Testi )"
+            sourceText: "( Pulse Test )"
           extraJson: '{"id":"n_elentest12.o_wmk1sfuc92j"}'
         - text: ( Eye Test )
           condition: 
@@ -243,7 +280,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: eye_Test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( G\xF6z Testi )"
+            sourceText: "( Eye Test )"
           extraJson: '{"id":"n_elentest12.o_wmkiwl6v52m"}'
         - text: ( Skin Test )
           condition: 
@@ -252,7 +292,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: skin_test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( Cilt Testi )"
+            sourceText: "( Skin Test )"
           extraJson: '{"id":"n_elentest12.o_wmpc5mbon2p"}'
         - text: ( Hand Test )
           condition: 
@@ -261,7 +304,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: hand_test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( El Testi )"
+            sourceText: "( Hand Test )"
           extraJson: '{"id":"n_elentest12.o_wmpttwi5w2s"}'
         - text: ( Continue Without Testing )
           condition: 
@@ -270,7 +316,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( Test Yapmadan Devam Et )"
+            sourceText: "( Continue Without Testing )"
           extraJson: '{"id":"n_elentest12.o_wnruf4uvp2v"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -290,7 +339,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: quarantine_character
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Karantinaya Al"
+            sourceText: "Quarantine"
           extraJson: '{"id":"n_elendecs13.o1"}'
         - text: Release
           condition: 
@@ -299,7 +351,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: release_character
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Serbest B\u0131rak"
+            sourceText: "Release"
           extraJson: '{"id":"n_elendecs13.o2"}'
         - text: Run Another Test
           condition: 
@@ -308,7 +363,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Yeni Bir Test Yap"
+            sourceText: "Run Another Test"
           extraJson: '{"id":"n_elendecs13.o_xhozqyxb84u"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -326,7 +384,10 @@ MonoBehaviour:
         next: n_elendecs13
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Ellerimdeki ve boynumdaki k\u0131zar\u0131kl\u0131klar seradaki g\xFCbreden oldu, her bahar alerjim azar benim."
+          sourceText: "The redness on my hands and neck is from the fertilizer in the greenhouse, I get allergies every spring."
     - rid: 4365749833046687767
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -340,7 +401,10 @@ MonoBehaviour:
         next: n_elenend16
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Hay\u0131r, l\xFCtfen! Ben hasta de\u011Filim, kedilerim evde a\xE7 kalacak!"
+          sourceText: "No, please! I'm not sick, my cats will go hungry at home!"
     - rid: 4365749833046687768
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -354,7 +418,10 @@ MonoBehaviour:
         next: n_elenend16
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "\xC7ok te\u015Fekk\xFCr ederim, hemen eve gidip kedilerime bakaca\u011F\u0131m."
+          sourceText: "Thank you so much, I'll go home right away and take care of my cats."
     - rid: 4365749833046687769
       type: {class: EndNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:

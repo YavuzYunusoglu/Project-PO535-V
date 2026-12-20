@@ -82,6 +82,13 @@ namespace Book
             if (value != null) value.text = isEmpty ? emptyText : text;
         }
 
+        // Row stays on screen with nothing written in it, not even the empty placeholder.
+        public void SetBlank()
+        {
+            gameObject.SetActive(true);
+            if (value != null) value.text = string.Empty;
+        }
+
         public void Set(string labelText, string text)
         {
             if (label != null) label.text = labelText;

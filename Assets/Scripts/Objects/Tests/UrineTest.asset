@@ -16,6 +16,6 @@ MonoBehaviour:
   animatesHandTremor: 0
   displayName: Urine Test
   dialogueEventKey: urine_test
-  revealedData: drugs, meds
-  triggeredSymptoms: fast pulse, shaky hands
-  confusionNote: users shake too
+  revealedData: drugs, caffeine
+  triggeredSymptoms: red eyes, fast pulse, shaky hands
+  confusionNote: users shake too. coffee races the heart

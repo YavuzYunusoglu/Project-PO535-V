@@ -21,6 +21,9 @@ namespace DialogueSystem
         [Tooltip("Full screen image that blocks clicks on the game UI.")]
         [SerializeField]
         private GameObject blocker;
+        [Tooltip("Hidden until the dialogue shows its first line, so a dialogue that opens with choices shows no empty box (e.g. the text box and name bar).")]
+        [SerializeField]
+        private GameObject[] hideUntilFirstLine = new GameObject[0];
 
         [Header("Line")]
         [SerializeField]
@@ -123,6 +126,9 @@ namespace DialogueSystem
             SetVisible(true);
             if (blocker != null) blocker.SetActive(settings.blockInputBehindDialogue);
             ClearChoices();
+            // The previous dialogue's speaker must not stay on screen if this one starts with choices.
+            ClearSpeaker();
+            SetLineAreaVisible(false);
             if (bodyText != null) bodyText.text = string.Empty;
             if (history != null)
             {
@@ -139,6 +145,7 @@ namespace DialogueSystem
             var settings = Settings;
             currentLine = line;
             autoAdvanceTimer = 0f;
+            SetLineAreaVisible(true);
             ClearChoices();
             if (answersLeftText != null) answersLeftText.gameObject.SetActive(false);
             if (continueIndicator != null) continueIndicator.SetActive(false);
@@ -221,6 +228,7 @@ namespace DialogueSystem
         public void Close()
         {
             ClearChoices();
+            ClearSpeaker();
             if (typewriter != null) typewriter.ShowInstant(string.Empty);
             if (dialogueAudio != null) dialogueAudio.StopAll();
             if (history != null) history.Hide();
@@ -359,6 +367,18 @@ namespace DialogueSystem
                 if (choice != null) Destroy(choice.gameObject);
             }
             spawnedChoices.Clear();
+        }
+
+        private void SetLineAreaVisible(bool visible)
+        {
+            foreach (var item in hideUntilFirstLine)
+                if (item != null && item != root) item.SetActive(visible);
+        }
+
+        private void ClearSpeaker()
+        {
+            if (speakerNamePanel != null) speakerNamePanel.SetActive(false);
+            if (speakerNameText != null) speakerNameText.text = string.Empty;
         }
 
         private void SetVisible(bool visible)

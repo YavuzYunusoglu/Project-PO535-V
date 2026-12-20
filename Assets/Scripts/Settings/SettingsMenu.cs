@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Book;
 using DialogueSystem;
+using Localization;
 using TMPro;
 using UIFeedback;
 using UnityEngine;
@@ -44,6 +45,9 @@ namespace GameOptions
         private Toggle reduceMotionToggle;
         [SerializeField]
         private Toggle showTutorialToggle;
+        [Tooltip("Filled with the languages of the Dialogue Settings (English, Türkçe). Wired in code.")]
+        [SerializeField]
+        private TMP_Dropdown languageDropdown;
 
         [Header("Behaviour")]
         [SerializeField]
@@ -68,6 +72,7 @@ namespace GameOptions
         }
 
         private readonly List<Vector2Int> resolutions = new List<Vector2Int>();
+        private readonly List<string> languageCodes = new List<string>();
         private float previousTimeScale = 1f;
         private bool paused;
 
@@ -77,11 +82,27 @@ namespace GameOptions
             if (window != null) window.SetActive(false);
             BuildResolutionOptions();
             BuildFpsOptions();
+            BuildLanguageOptions();
+            if (languageDropdown != null) languageDropdown.onValueChanged.AddListener(SetLanguage);
+            Loc.onLanguageChanged += OnLanguageChanged;
+        }
+
+        private void OnDestroy()
+        {
+            if (languageDropdown != null) languageDropdown.onValueChanged.RemoveListener(SetLanguage);
+            Loc.onLanguageChanged -= OnLanguageChanged;
         }
 
         private void OnDisable()
         {
             if (IsOpen) SetOpenState(false);
+        }
+
+        // Option texts made in code follow the language, the labels in the window do it themselves (LocalizedLabel).
+        private void OnLanguageChanged()
+        {
+            BuildFpsOptions();
+            RefreshControls();
         }
 
         private void Update()
@@ -164,6 +185,12 @@ namespace GameOptions
         public void SetReduceMotion(bool on) => GameSettings.SetReduceMotion(on);
         public void SetShowTutorial(bool on) => GameSettings.SetShowTutorial(on);
 
+        public void SetLanguage(int index)
+        {
+            if (index < 0 || index >= languageCodes.Count) return;
+            Loc.SetLanguage(languageCodes[index]);
+        }
+
         //------------- Controls -------------\\
         // Shows saved values without firing the events.
         private void RefreshControls()
@@ -184,6 +211,12 @@ namespace GameOptions
             if (autoSkipDialoguesToggle != null) autoSkipDialoguesToggle.SetIsOnWithoutNotify(GameSettings.AutoSkipDialogues);
             if (reduceMotionToggle != null) reduceMotionToggle.SetIsOnWithoutNotify(GameSettings.ReduceMotion);
             if (showTutorialToggle != null) showTutorialToggle.SetIsOnWithoutNotify(GameSettings.ShowTutorial);
+
+            if (languageDropdown != null)
+            {
+                var index = languageCodes.FindIndex(code => DialogueTranslations.SameLanguage(code, Loc.Language));
+                languageDropdown.SetValueWithoutNotify(Mathf.Max(0, index));
+            }
         }
 
         // VSync locks the frame rate to the screen, so the box shows the refresh rate instead of the saved limit.
@@ -219,9 +252,25 @@ namespace GameOptions
         {
             if (fpsDropdown == null) return;
             var options = new List<string>();
-            foreach (var fps in fpsOptions) options.Add(fps > 0 ? fps.ToString() : "UNLIMITED");
+            foreach (var fps in fpsOptions) options.Add(fps > 0 ? fps.ToString() : Loc.T("UNLIMITED"));
             fpsDropdown.ClearOptions();
             fpsDropdown.AddOptions(options);
+        }
+
+        // Each language is shown in its own name (English, Türkçe), so it is never translated.
+        private void BuildLanguageOptions()
+        {
+            languageCodes.Clear();
+            var names = new List<string>();
+            foreach (var language in DialogueLocalization.Languages)
+            {
+                if (language == null || string.IsNullOrWhiteSpace(language.code)) continue;
+                languageCodes.Add(language.code);
+                names.Add(language.DisplayName);
+            }
+            if (languageDropdown == null) return;
+            languageDropdown.ClearOptions();
+            languageDropdown.AddOptions(names);
         }
     }
 }

@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: SkinRule
   m_EditorClassIdentifier: Assembly-CSharp::Day.Rule
   ruleName: "Skin Rash"
-  description: "Redness or a rash on the skin is a sign of infection. Anyone with redness in the skin test must be taken in."
+  description: "Redness or a rash on the skin is a sign of the virus. Anyone with redness in the skin test must be taken in."

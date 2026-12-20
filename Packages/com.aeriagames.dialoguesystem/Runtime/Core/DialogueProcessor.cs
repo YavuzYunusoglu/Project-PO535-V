@@ -434,6 +434,10 @@ namespace DialogueSystem
             return interpolationRegex.Replace(text, m => Variables.TryGetVariable(m.Groups[1].Value, out var value) ? value.ToString() : m.Value);
         }
 
+        // How many times an option was picked (same scope as its maxPicks limit).
+        public int GetPickCount(ChoiceNode node, int optionIndex)
+            => node != null && Graph != null ? GetPicks(OptionKey(node, optionIndex)) : 0;
+
         private string OptionKey(ChoiceNode node, int index) => $"{Graph.id}:{node.id}:{index}";
         private string TotalKey(ChoiceNode node) => $"{Graph.id}:{node.id}:total";
 

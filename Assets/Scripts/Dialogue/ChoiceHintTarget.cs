@@ -9,11 +9,13 @@ namespace Dialogue
     {
         private ChoiceTestHints hints;
         private TestData test;
+        private bool disabled;
 
-        public void Bind(ChoiceTestHints owner, TestData data)
+        public void Bind(ChoiceTestHints owner, TestData data, bool isDisabled)
         {
             hints = owner;
             test = data;
+            disabled = isDisabled;
         }
 
         public void OnPointerEnter(PointerEventData eventData) => Show();
@@ -25,7 +27,7 @@ namespace Dialogue
 
         private void Show()
         {
-            if (hints != null && test != null) hints.Show(this, test);
+            if (hints != null && test != null) hints.Show(this, test, disabled);
         }
 
         private void Hide()

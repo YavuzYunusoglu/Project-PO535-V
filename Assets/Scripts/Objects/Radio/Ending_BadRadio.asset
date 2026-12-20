@@ -16,12 +16,13 @@ MonoBehaviour:
   frequency: 91.7
   lines:
   - "The gates closed last night."
-  - "The priority list was followed to the letter. The healthy are safe inside, the sick are silent outside."
+  - "The government's list was applied without question. Dissidents were left to die inside, and the real patients were ignored."
   - "This morning, the ministry announced the number of cases as zero."
   - "On paper, everything looks perfect."
+  - "What the virus is, no one can say yet."
   - "What really happened, only those left outside know now."
   conditionalLines: []
   secondsPerCharacter: 0.06
   minLineDuration: 2.5
-  loop: 0
+  loop: 1
   mumble: {fileID: 8300000, guid: f100a89666f04964da854e818a9e2668, type: 3}

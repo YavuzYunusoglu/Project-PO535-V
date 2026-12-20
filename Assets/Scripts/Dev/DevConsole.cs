@@ -169,6 +169,7 @@ namespace Dev
             if (command.Length == 0) return;
 
             history.Add(command);
+            Playtest.PlaytestRecorder.DevCommand(command);
             historyIndex = history.Count;
             Print($"<color=#9aa0a6>> {command}</color>");
             Execute(command.ToLowerInvariant().Split(' ', System.StringSplitOptions.RemoveEmptyEntries));
@@ -189,7 +190,7 @@ namespace Dev
             switch (args[0])
             {
                 case "help":
-                    Print("<b>day <n></b>  -  go to the home screen of day n (day 1 also resets choices)");
+                    Print("<b>day <n></b>  -  start day n over from its home screen (also from its middle: its decisions, choices and tests are undone)");
                     Print("<b>ending good|bad|auto</b>  -  force the ending (auto = earned by the player)");
                     Print("<b>end</b>  -  show the ending screen now");
                     Print("<b>stats</b>  -  diseased people let in / total");

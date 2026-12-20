@@ -25,7 +25,8 @@ namespace RadioSystem
         [TextArea(2, 6)] public List<string> lines = new();
 
         [Tooltip("Extra lines played after the transcript, depending on earlier decisions. " +
-                 "Checked top to bottom like if / else if: only the first branch whose condition is true is added.")]
+                 "Every branch whose condition is true is added, one after another in list order. " +
+                 "Order doesn't decide which one plays, so a broadcast can react to several decisions at once.")]
         public List<RadioLineBranch> conditionalLines = new();
 
         [Tooltip("Reading time per character (seconds).")]

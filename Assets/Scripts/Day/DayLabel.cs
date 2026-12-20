@@ -1,4 +1,5 @@
 using Core;
+using Localization;
 using TMPro;
 using UnityEngine;
 
@@ -24,6 +25,18 @@ namespace Day
         {
             shownDay = -1;
             Refresh();
+            Loc.onLanguageChanged += OnLanguageChanged;
+        }
+
+        private void OnDisable()
+        {
+            Loc.onLanguageChanged -= OnLanguageChanged;
+        }
+
+        private void OnLanguageChanged()
+        {
+            shownDay = -1;
+            Refresh();
         }
 
         // Day can change while the label is visible (dev console), so it is checked every frame.
@@ -40,7 +53,7 @@ namespace Day
             if (day == null || day.dayNumber == shownDay) return;
 
             shownDay = day.dayNumber;
-            label.text = string.Format(format, shownDay);
+            label.text = Loc.Format(format, shownDay);
         }
     }
 }

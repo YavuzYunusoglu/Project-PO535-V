@@ -30,10 +30,10 @@ MonoBehaviour:
     completeWhen: 2
     completeKey: 
     padding: 12
-  - text: Asthma. He took his medication an hour ago. Worth remembering.
+  - text: Asthma. What he takes for it stays hidden until I test him.
     hint: Click the file to close it
     target: 3
-    targetKey: ChronicIllness,RecentMedication,SubstanceUse
+    targetKey: ChronicIllness,RegularMedication,RecentMedication
     noteTest: {fileID: 0}
     completeWhen: 3
     completeKey: 
@@ -72,7 +72,7 @@ MonoBehaviour:
     completeKey: 
     padding: 12
   - text: Inhalers and some medicines shake hands too. If that's it, it'll show in
-      his urine.
+      his blood.
     hint: Click the book to close it
     target: 6
     targetKey: 
@@ -88,13 +88,13 @@ MonoBehaviour:
     completeWhen: 1
     completeKey: 
     padding: 12
-  - text: His urine will tell me what he's taken.
+  - text: His blood will tell me what he's taken.
     hint: 
     target: 7
-    targetKey: urine_test
+    targetKey: blood_test
     noteTest: {fileID: 0}
     completeWhen: 7
-    completeKey: urine_test
+    completeKey: blood_test
     padding: 12
   - text: Asthma medication. That's why his hands shake.
     hint: Click to close
@@ -104,7 +104,7 @@ MonoBehaviour:
     completeWhen: 8
     completeKey: 
     padding: 0
-  - text: Every result goes into his file. I can check it any time.
+  - text: Every result goes into his file. Now his medication shows there too.
     hint: 
     target: 2
     targetKey: 

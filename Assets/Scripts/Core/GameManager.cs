@@ -1,8 +1,13 @@
 using System.Collections;
+using System.Collections.Generic;
 using Character;
 using Day;
+using DialogueSystem;
 using Inspect;
+using Localization;
+using Playtest;
 using RadioSystem;
+using Save;
 using Story;
 using UIFeedback;
 using UnityEngine;
@@ -40,7 +45,9 @@ namespace Core
 
         // Decisions of this run. Read by the ending, the dev console and the conditional radio channels.
         public readonly StoryState story = new();
-        
+        // Dialogue variables at the home screen of each day of this run, for the dev console's day jumps.
+        private readonly Dictionary<int, string> dayStartVariables = new();
+
         //------------- Events Setup -------------\
         private void OnEnable()
         {
@@ -72,12 +79,90 @@ namespace Core
             {
                 Instance = this;
                 DontDestroyOnLoad(transform.root.gameObject);
+                // The session variables outlive the scene: a new game must not keep the last run's choices and test budgets.
+                DialogueVariableStore.Session.Clear();
                 story.Initialize(dayManager.days);
             }
             else
             {
                 Destroy(gameObject);
             }
+        }
+
+        // Start, not Awake: the other managers are set up, so a saved day can be opened.
+        private void Start()
+        {
+            if (Instance != this) return;
+            var save = GameSave.TakeContinue();
+            if (save != null && LoadSave(save)) return;
+
+            var firstDay = dayManager.currentDay != null ? dayManager.currentDay : dayManager.days.Count > 0 ? dayManager.days[0] : null;
+            if (firstDay == null) return;
+            PlaytestRecorder.BeginRun(firstDay.dayNumber, firstDay.isFinalDay);
+            SaveDayStart(firstDay);
+        }
+
+        //------------- Save -------------\
+        // Home screen of a day: the state before anything of this day happened. Written to the auto save and kept for
+        // the dev console, so going back to a day undoes its dialogue choices and test budgets too.
+        private void SaveDayStart(DayData day)
+        {
+            if (day == null) return;
+            var variables = DialogueVariableStore.Session.SaveToJson();
+            dayStartVariables[day.dayNumber] = variables;
+
+            var data = new SaveData
+            {
+                dayNumber = day.dayNumber,
+                savedLocal = System.DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
+                dialogueVariables = variables
+            };
+            foreach (var (character, decision, decisionDay) in story.Decisions)
+                data.decisions.Add(new SavedDecision { storyKey = character.StoryKey, day = decisionDay, quarantined = decision == Decision.Quarantined });
+            data.playtestReport = PlaytestRecorder.SnapshotJson(out data.playtestRunTime);
+            GameSave.Write(data);
+        }
+
+        // Continue: the saved day starts again from its home screen.
+        private bool LoadSave(SaveData save)
+        {
+            var day = dayManager.days.Find(d => d != null && d.dayNumber == save.dayNumber);
+            if (day == null)
+            {
+                Debug.LogWarning($"[GameManager] Saved day {save.dayNumber} does not exist, starting a new game.", this);
+                return false;
+            }
+
+            DialogueVariableStore.Session.LoadFromJson(save.dialogueVariables);
+            foreach (var saved in save.decisions)
+            {
+                var character = FindCharacter(saved.storyKey);
+                if (character != null) story.Record(character, saved.day, saved.quarantined ? Decision.Quarantined : Decision.Released);
+            }
+            dayManager.currentDay = day;
+            dayStartVariables[day.dayNumber] = DialogueVariableStore.Session.SaveToJson();
+
+            if (!PlaytestRecorder.ResumeRun(save.playtestReport, save.playtestRunTime, day.dayNumber, day.isFinalDay))
+                PlaytestRecorder.BeginRun(day.dayNumber, day.isFinalDay);
+
+            if (day.isFinalDay) StartFinalDay();
+            else
+            {
+                homeCanvas.SetActive(true);
+                if (doorButton != null) doorButton.interactable = true;
+            }
+            return true;
+        }
+
+        private CharacterData FindCharacter(string storyKey)
+        {
+            foreach (var day in dayManager.days)
+            {
+                if (day == null || day.characters == null) continue;
+                var character = day.characters.Find(c => c != null && c.StoryKey == storyKey);
+                if (character != null) return character;
+            }
+            return null;
         }
 
         
@@ -87,6 +172,7 @@ namespace Core
             {
                 // Last day: leaving the house ends the story. The player confirms or stays home.
                 if (endingStarted) return;
+                PlaytestRecorder.FinalDoorPrompt();
                 uiManager.ShowFinalDoorConfirm(homeCanvas.transform, ShowEnding);
                 return;
             }
@@ -96,6 +182,7 @@ namespace Core
                 if (radioManager != null && radioManager.IsOpen) radioManager.CloseRadio();
                 var firstDay = dayManager.currentDay == null || dayManager.currentDay == dayManager.days[0];
                 dayManager.Init();
+                PlaytestRecorder.ShiftStarted(dayManager.currentDay.dayNumber);
                 // Later days fire the next day event (it also closes a tutorial that never finished).
                 if (firstDay) StartGame();
                 else NextDay();
@@ -107,6 +194,7 @@ namespace Core
         // Last person of the day left: the screen goes dark, the doctor's note shows, then the home screen of the next day.
         public void EndShift()
         {
+            PlaytestRecorder.ShiftEnded();
             if (shiftEnd != null) StopCoroutine(shiftEnd);
             shiftEnd = StartCoroutine(EndShiftRoutine());
         }
@@ -117,19 +205,22 @@ namespace Core
             // Another fade would swallow this one and the day would never end.
             while (UIScreenFader.Instance != null && UIScreenFader.Instance.IsBusy) yield return null;
             shiftEnd = null;
-            UIScreenFader.Through(GoHome, UISound.Transition, shiftEndText, shiftEndTextDuration, uiManager.ScreenFont);
+            UIScreenFader.Through(GoHome, UISound.Transition, Loc.T(shiftEndText), shiftEndTextDuration, uiManager.ScreenFont);
         }
 
         // Inside the fade: work screens away, the next day's home screen on.
         private void GoHome()
         {
             uiManager.CloseWorkScreens();
+            PlaytestRecorder.DayCompleted(dayManager.currentDay.dayNumber);
             if (!dayManager.AdvanceDay())
             {
                 Debug.LogWarning($"[GameManager] No day after day {dayManager.currentDay.dayNumber}, showing the ending.", this);
                 ShowEndingScreenNow();
                 return;
             }
+            PlaytestRecorder.HomeScreenShown(dayManager.currentDay.dayNumber, dayManager.currentDay.isFinalDay);
+            SaveDayStart(dayManager.currentDay);
             if (dayManager.currentDay.isFinalDay)
             {
                 StartFinalDay();
@@ -160,14 +251,18 @@ namespace Core
         private void ShowEndingScreenNow()
         {
             endingStarted = true;
+            GameSave.Delete(); // The story is over, there is nothing to continue.
             if (radioManager != null) radioManager.CloseRadio();
             homeCanvas.SetActive(false);
+            PlaytestRecorder.EndingReached(dayManager.IsGoodEnding(), dayManager.DiseasedLetInCount(), dayManager.TotalDiseasedCount(),
+                dayManager.endingOverride.HasValue);
             uiManager.ShowEndingScreen(dayManager.IsGoodEnding(), dayManager.DiseasedLetInCount(), dayManager.TotalDiseasedCount(),
                 dayManager.endingOverride.HasValue);
         }
 
         //------------- Dev Console -------------\
-        // Goes to the home screen of a day: radio first, the door starts the day. Decisions of that day and later are undone.
+        // Goes to the home screen of a day: radio first, the door starts the day. The day starts over, also from its middle:
+        // decisions, dialogue choices and test budgets of that day and later are undone, the radio is tuned again.
         public bool DevJumpToDay(int dayNumber)
         {
             var day = dayManager.days.Find(d => d != null && d.dayNumber == dayNumber);
@@ -178,15 +273,29 @@ namespace Core
                 if (shiftEnd != null) StopCoroutine(shiftEnd);
                 shiftEnd = null;
                 if (radioManager != null && radioManager.IsOpen) radioManager.CloseRadio();
+                // A running dialogue would go on over the new day (its decision is dropped, nobody is there anymore).
                 characterManager.ClearForDayJump();
+                if (DialogueRunner.Main != null) DialogueRunner.Main.Stop();
                 uiManager.CloseWorkScreens();
                 uiManager.ClearEndingScreens();
                 uiManager.CloseDayOverPanel();
                 endingStarted = false;
 
+                // Dialogue state as it was when this day began (only known for days reached in this run).
+                if (dayStartVariables.TryGetValue(day.dayNumber, out var variables))
+                    DialogueVariableStore.Session.LoadFromJson(variables);
+                // Later days are played again, their old start states may hold other decisions.
+                var later = new List<int>();
+                foreach (var number in dayStartVariables.Keys)
+                    if (number > day.dayNumber) later.Add(number);
+                foreach (var number in later) dayStartVariables.Remove(number);
                 story.RewindFrom(day.dayNumber); // Decisions of this day and later are made again.
 
                 dayManager.currentDay = day;
+                if (radioManager != null) radioManager.ReloadDay();
+                PlaytestRecorder.RewindToDay(day.dayNumber);
+                PlaytestRecorder.HomeScreenShown(day.dayNumber, day.isFinalDay);
+                SaveDayStart(day);
                 if (day.isFinalDay)
                 {
                     StartFinalDay();
@@ -207,6 +316,7 @@ namespace Core
 
         public void ReturnToMainMenu()
         {
+            PlaytestRecorder.EndRun("main_menu");
             UIScreenFader.Out(() =>
             {
                 // This object survives scene loads, a fresh one comes with the core scene next time.
@@ -217,6 +327,7 @@ namespace Core
 
         public void QuitGame()
         {
+            PlaytestRecorder.EndRun("quit");
             UIScreenFader.Out(() =>
             {
 #if UNITY_EDITOR

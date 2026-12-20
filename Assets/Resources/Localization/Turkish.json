@@ -1,0 +1,1376 @@
+{
+  "entries": [
+    {
+      "en": "PLAY",
+      "tr": "OYNA"
+    },
+    {
+      "en": "SETTINGS",
+      "tr": "AYARLAR"
+    },
+    {
+      "en": "CREDITS",
+      "tr": "YAPIMCILAR"
+    },
+    {
+      "en": "EXIT",
+      "tr": "ÇIKIŞ"
+    },
+    {
+      "en": "Latent\nParalysis",
+      "tr": "Sessiz\nFelç"
+    },
+    {
+      "en": "NARRATIVE DESIGNER",
+      "tr": "ANLATI TASARIMCISI"
+    },
+    {
+      "en": "ART DESIGNER",
+      "tr": "SANAT TASARIMCISI"
+    },
+    {
+      "en": "SOFTWARE DESIGNER\nUI DESIGNER",
+      "tr": "YAZILIM TASARIMCISI\nARAYÜZ TASARIMCISI"
+    },
+    {
+      "en": "GAME DESIGNER\nPROJECT MANAGER",
+      "tr": "OYUN TASARIMCISI\nPROJE YÖNETİCİSİ"
+    },
+    {
+      "en": "SOUNDS",
+      "tr": "SESLER"
+    },
+    {
+      "en": "UI SOUNDS",
+      "tr": "ARAYÜZ SESİ"
+    },
+    {
+      "en": "EFFECT SOUNDS",
+      "tr": "EFEKT SESİ"
+    },
+    {
+      "en": "MUSIC SOUNDS",
+      "tr": "MÜZİK SESİ"
+    },
+    {
+      "en": "GRAPHICS",
+      "tr": "GRAFİK"
+    },
+    {
+      "en": "RESOLUTION",
+      "tr": "ÇÖZÜNÜRLÜK"
+    },
+    {
+      "en": "FPS LIMIT",
+      "tr": "FPS SINIRI"
+    },
+    {
+      "en": "VSYNC",
+      "tr": "VSYNC"
+    },
+    {
+      "en": "UNLIMITED",
+      "tr": "SINIRSIZ"
+    },
+    {
+      "en": "GAMEPLAY & ACCESSIBILITY",
+      "tr": "OYNANIŞ & ERİŞİLEBİLİRLİK"
+    },
+    {
+      "en": "AUTO SKIP DIALOGUES",
+      "tr": "OTOMATİK DİYALOG"
+    },
+    {
+      "en": "REDUCE MOTION",
+      "tr": "HAREKETİ AZALT"
+    },
+    {
+      "en": "TUTORIAL HINTS",
+      "tr": "ÖĞRETİCİ İPUÇLARI"
+    },
+    {
+      "en": "LANGUAGE",
+      "tr": "DİL"
+    },
+    {
+      "en": "Next Day",
+      "tr": "Sonraki Gün"
+    },
+    {
+      "en": "DAY {0}",
+      "tr": "{0}. GÜN"
+    },
+    {
+      "en": "DAY 1 is OVER",
+      "tr": "1. GÜN BİTTİ"
+    },
+    {
+      "en": "An unknown virus has arrived.",
+      "tr": "Bilinmeyen bir virüs ortaya çıktı."
+    },
+    {
+      "en": "My shift is over for today.",
+      "tr": "Bugünkü vardiyam bitti."
+    },
+    {
+      "en": "Keep turning the dial... there might be other stations out there.",
+      "tr": "Kadranı çevirmeye devam et... başka istasyonlar da olabilir."
+    },
+    {
+      "en": "Case History",
+      "tr": "Vaka Dosyası"
+    },
+    {
+      "en": "PROFILE",
+      "tr": "PROFİL"
+    },
+    {
+      "en": "Age",
+      "tr": "Yaş"
+    },
+    {
+      "en": "Gender",
+      "tr": "Cinsiyet"
+    },
+    {
+      "en": "Weight",
+      "tr": "Kilo"
+    },
+    {
+      "en": "Height",
+      "tr": "Boy"
+    },
+    {
+      "en": "Occupation",
+      "tr": "Meslek"
+    },
+    {
+      "en": "MEDICAL RECORD",
+      "tr": "TIBBİ KAYIT"
+    },
+    {
+      "en": "Chronic illness",
+      "tr": "Kronik hastalık"
+    },
+    {
+      "en": "Allergies",
+      "tr": "Alerjiler"
+    },
+    {
+      "en": "Sleep pattern",
+      "tr": "Uyku düzeni"
+    },
+    {
+      "en": "Regular medication",
+      "tr": "Düzenli ilaç"
+    },
+    {
+      "en": "Recent medication",
+      "tr": "Son alınan ilaç"
+    },
+    {
+      "en": "Heart condition",
+      "tr": "Kalp durumu"
+    },
+    {
+      "en": "Substance use",
+      "tr": "Madde kullanımı"
+    },
+    {
+      "en": "EXAMINATION FINDINGS",
+      "tr": "MUAYENE BULGULARI"
+    },
+    {
+      "en": "No tests performed yet.",
+      "tr": "Henüz test yapılmadı."
+    },
+    {
+      "en": "Inspected",
+      "tr": "İncelendi"
+    },
+    {
+      "en": "Rules",
+      "tr": "Kurallar"
+    },
+    {
+      "en": "< Rules",
+      "tr": "< Kurallar"
+    },
+    {
+      "en": "Personal Notes",
+      "tr": "Kişisel Notlar"
+    },
+    {
+      "en": "Personal Notes >",
+      "tr": "Kişisel Notlar >"
+    },
+    {
+      "en": "Not everything is the virus. Check the file first.",
+      "tr": "Her şey virüs değildir. Önce dosyaya bak."
+    },
+    {
+      "en": "Log",
+      "tr": "Kayıt"
+    },
+    {
+      "en": "History",
+      "tr": "Geçmiş"
+    },
+    {
+      "en": "Close",
+      "tr": "Kapat"
+    },
+    {
+      "en": "Skip tutorial",
+      "tr": "Öğreticiyi geç"
+    },
+    {
+      "en": "Click to continue",
+      "tr": "Devam etmek için tıkla"
+    },
+    {
+      "en": "THE END",
+      "tr": "SON"
+    },
+    {
+      "en": "Good Ending",
+      "tr": "İyi Son"
+    },
+    {
+      "en": "Bad Ending",
+      "tr": "Kötü Son"
+    },
+    {
+      "en": "You let {0} of the {1} diseased people in.",
+      "tr": "{1} hastadan {0} tanesini içeri aldın."
+    },
+    {
+      "en": "The truth got out. The quarantine lie fell apart.",
+      "tr": "Gerçek ortaya çıktı. Karantina yalanı çöktü."
+    },
+    {
+      "en": "The gates were sealed. The town went silent.",
+      "tr": "Kapılar mühürlendi. Kasaba sessizliğe gömüldü."
+    },
+    {
+      "en": "Main Menu",
+      "tr": "Ana Menü"
+    },
+    {
+      "en": "Quit",
+      "tr": "Çıkış"
+    },
+    {
+      "en": "Are you sure?",
+      "tr": "Emin misin?"
+    },
+    {
+      "en": "There is no turning back.",
+      "tr": "Bunun geri dönüşü yok."
+    },
+    {
+      "en": "Yes",
+      "tr": "Evet"
+    },
+    {
+      "en": "No",
+      "tr": "Hayır"
+    },
+    {
+      "en": "My first patient. Those aren't frightened eyes. He's lost someone. Let him talk.",
+      "tr": "İlk hastam. O gözlerdeki şey korku değil, birini kaybetmiş. Önce onu dinleyeyim."
+    },
+    {
+      "en": "Before any test, I read his file.",
+      "tr": "Teste geçmeden önce dosyasına bir göz atayım."
+    },
+    {
+      "en": "Asthma. What he takes for it stays hidden until I test him.",
+      "tr": "Astım hastası. Ne kullandığını test etmeden göremem."
+    },
+    {
+      "en": "Click the file to close it",
+      "tr": "Dosyayı kapatmak için üzerine tıkla"
+    },
+    {
+      "en": "I'll start with what I can see. His hands.",
+      "tr": "Önce gözle görülene bakayım. Ellerine."
+    },
+    {
+      "en": "They're shaking. That's how the virus starts... but is that all it could be?",
+      "tr": "Elleri titriyor. Virüs de böyle başlıyor... ama tek açıklaması bu mu?"
+    },
+    {
+      "en": "Click to close",
+      "tr": "Kapatmak için tıkla"
+    },
+    {
+      "en": "I wrote something about this. My notes.",
+      "tr": "Bununla ilgili bir not almıştım. Notlarıma bakayım."
+    },
+    {
+      "en": "My own notes are at the back.",
+      "tr": "Kendi notlarım kitabın arka sayfalarında."
+    },
+    {
+      "en": "Inhalers and some medicines shake hands too. If that's it, it'll show in his blood.",
+      "tr": "Astım spreyleri ve bazı ilaçlar da elleri titretebilir. Sebep buysa kan testinde ortaya çıkar."
+    },
+    {
+      "en": "Click the book to close it",
+      "tr": "Kitabı kapatmak için üzerine tıkla"
+    },
+    {
+      "en": "Let's find out.",
+      "tr": "Bakalım öyle mi."
+    },
+    {
+      "en": "His blood will tell me what he's taken.",
+      "tr": "Kan testi ne kullandığını gösterecek."
+    },
+    {
+      "en": "Asthma medication. That's why his hands shake.",
+      "tr": "Astım ilacı çıktı. Elleri bu yüzden titriyormuş."
+    },
+    {
+      "en": "Every result goes into his file. Now his medication shows there too.",
+      "tr": "Her sonuç dosyasına işleniyor. Artık kullandığı ilaç da orada görünüyor."
+    },
+    {
+      "en": "Every sign has an explanation. The decision is mine.",
+      "tr": "Her belirtinin bir açıklaması var. Kararı ben vereceğim."
+    },
+    {
+      "en": "One down. From now on, no one tells me what to look at.",
+      "tr": "Bir hasta tamam. Bundan sonra neye bakmam gerektiğini kimse söylemeyecek."
+    },
+    {
+      "en": "Bloody Eyes",
+      "tr": "Kanlı Gözler"
+    },
+    {
+      "en": "Bloodshot eyes are a sign of the \"Latent Paralysis\". Anyone with red eyes must be quarantined.",
+      "tr": "Göz akının kanlanması \"Sessiz Felç\" belirtisidir. Gözlerinde kızarıklık tespit edilen kişiler karantinaya alınmalıdır."
+    },
+    {
+      "en": "Hand Tremor",
+      "tr": "El Titremesi"
+    },
+    {
+      "en": "The virus attacks the motor nerves and makes the hands shake. Anyone whose hands shake in the hand test must be taken in.",
+      "tr": "Virüs motor sinirleri etkileyerek ellerde titremeye yol açar. El testinde titreme görülen kişiler içeri alınmalıdır."
+    },
+    {
+      "en": "High Pulse",
+      "tr": "Yüksek Nabız"
+    },
+    {
+      "en": "A high pulse is a sign of the \"Latent Paralysis\" infection. Anyone with a pulse above normal must be quarantined.",
+      "tr": "Yüksek nabız \"Sessiz Felç\" enfeksiyonuna işaret eder. Nabzı normalin üzerinde çıkan kişiler karantinaya alınmalıdır."
+    },
+    {
+      "en": "Skin Rash",
+      "tr": "Cilt Döküntüsü"
+    },
+    {
+      "en": "Redness or a rash on the skin is a sign of the virus. Anyone with redness in the skin test must be taken in.",
+      "tr": "Ciltte kızarıklık veya döküntü virüs belirtisidir. Cilt testinde kızarıklık saptanan kişiler içeri alınmalıdır."
+    },
+    {
+      "en": "Blood Test",
+      "tr": "Kan Testi"
+    },
+    {
+      "en": "meds, alcohol",
+      "tr": "ilaç, alkol"
+    },
+    {
+      "en": "shaky hands, fast pulse, red eyes",
+      "tr": "el titremesi, hızlı nabız, kırmızı göz"
+    },
+    {
+      "en": "inhalers, heart pills, booze - all show up here",
+      "tr": "astım spreyi, kalp hapı, içki - hepsi burada görünür"
+    },
+    {
+      "en": "Eye Check",
+      "tr": "Göz Kontrolü"
+    },
+    {
+      "en": "whites of the eyes",
+      "tr": "göz akı"
+    },
+    {
+      "en": "red eyes",
+      "tr": "kızarık gözler"
+    },
+    {
+      "en": "drugs, no sleep, dust - all redden eyes",
+      "tr": "uyuşturucu, uykusuzluk, toz - hepsi gözü kızartır"
+    },
+    {
+      "en": "Hand Check",
+      "tr": "El Kontrolü"
+    },
+    {
+      "en": "reflexes, shaking",
+      "tr": "refleksler, titreme"
+    },
+    {
+      "en": "shaky hands",
+      "tr": "titreyen eller"
+    },
+    {
+      "en": "inhalers & some meds shake hands too",
+      "tr": "astım spreyi ve bazı ilaçlar da eli titretir"
+    },
+    {
+      "en": "Pulse Rate",
+      "tr": "Nabız"
+    },
+    {
+      "en": "heart rate",
+      "tr": "kalp atışı"
+    },
+    {
+      "en": "fast pulse",
+      "tr": "hızlı nabız"
+    },
+    {
+      "en": "scared? hearts race at the gate",
+      "tr": "korku mu? kapıda herkesin kalbi hızlanır"
+    },
+    {
+      "en": "Skin Check",
+      "tr": "Cilt Kontrolü"
+    },
+    {
+      "en": "rashes, spots",
+      "tr": "döküntü, leke"
+    },
+    {
+      "en": "red skin",
+      "tr": "kızarık cilt"
+    },
+    {
+      "en": "allergy?",
+      "tr": "alerji?"
+    },
+    {
+      "en": "Urine Test",
+      "tr": "İdrar Testi"
+    },
+    {
+      "en": "drugs, caffeine",
+      "tr": "uyuşturucu, kafein"
+    },
+    {
+      "en": "red eyes, fast pulse, shaky hands",
+      "tr": "kırmızı göz, hızlı nabız, el titremesi"
+    },
+    {
+      "en": "users shake too. coffee races the heart",
+      "tr": "madde kullananlar da titrer. kahve de kalbi hızlandırır"
+    },
+    {
+      "en": "Female",
+      "tr": "Kadın"
+    },
+    {
+      "en": "Male",
+      "tr": "Erkek"
+    },
+    {
+      "en": "Yacht Captain",
+      "tr": "Yat Kaptanı"
+    },
+    {
+      "en": "Journalist",
+      "tr": "Gazeteci"
+    },
+    {
+      "en": "Illegal work",
+      "tr": "Kaçak iş"
+    },
+    {
+      "en": "Pharmacist",
+      "tr": "Eczacı"
+    },
+    {
+      "en": "Pilot",
+      "tr": "Pilot"
+    },
+    {
+      "en": "Dentist",
+      "tr": "Diş Hekimi"
+    },
+    {
+      "en": "Greenhouse Grower / Florist",
+      "tr": "Seracı / Çiçekçi"
+    },
+    {
+      "en": "Influencer",
+      "tr": "Sosyal Medya Fenomeni"
+    },
+    {
+      "en": "Lab Assistant",
+      "tr": "Laboratuvar Asistanı"
+    },
+    {
+      "en": "Retired Police Officer",
+      "tr": "Emekli Polis"
+    },
+    {
+      "en": "Librarian",
+      "tr": "Kütüphaneci"
+    },
+    {
+      "en": "Merchant / Businessman",
+      "tr": "Tüccar / İş İnsanı"
+    },
+    {
+      "en": "Auto Mechanic",
+      "tr": "Oto Tamircisi"
+    },
+    {
+      "en": "Lecturer",
+      "tr": "Öğretim Görevlisi"
+    },
+    {
+      "en": "Gravedigger",
+      "tr": "Mezarcı"
+    },
+    {
+      "en": "Student",
+      "tr": "Öğrenci"
+    },
+    {
+      "en": "Barista",
+      "tr": "Barista"
+    },
+    {
+      "en": "Water Treatment Technician",
+      "tr": "Su Arıtma Teknisyeni"
+    },
+    {
+      "en": "Sex Worker",
+      "tr": "Seks İşçisi"
+    },
+    {
+      "en": "Baker",
+      "tr": "Fırıncı"
+    },
+    {
+      "en": "Scientist",
+      "tr": "Bilim İnsanı"
+    },
+    {
+      "en": "Truck Driver",
+      "tr": "Tır Şoförü"
+    },
+    {
+      "en": "Bus Driver",
+      "tr": "Otobüs Şoförü"
+    },
+    {
+      "en": "No chronic illness",
+      "tr": "Kronik hastalık yok"
+    },
+    {
+      "en": "No chronic illness (psychologically unwell)",
+      "tr": "Kronik hastalık yok (psikolojik olarak iyi değil)"
+    },
+    {
+      "en": "No known allergies",
+      "tr": "Bilinen alerji yok"
+    },
+    {
+      "en": "Good",
+      "tr": "İyi"
+    },
+    {
+      "en": "Normal",
+      "tr": "Normal"
+    },
+    {
+      "en": "Poor",
+      "tr": "Kötü"
+    },
+    {
+      "en": "Very good",
+      "tr": "Çok iyi"
+    },
+    {
+      "en": "Very poor",
+      "tr": "Çok kötü"
+    },
+    {
+      "en": "Irregular",
+      "tr": "Düzensiz"
+    },
+    {
+      "en": "No regular medication",
+      "tr": "Düzenli ilaç kullanmıyor"
+    },
+    {
+      "en": "No recent medication",
+      "tr": "Yakın zamanda ilaç almadı"
+    },
+    {
+      "en": "No heart problems",
+      "tr": "Kalp rahatsızlığı yok"
+    },
+    {
+      "en": "Has a heart condition",
+      "tr": "Kalp rahatsızlığı var"
+    },
+    {
+      "en": "Psychiatric medication",
+      "tr": "Psikiyatrik ilaç"
+    },
+    {
+      "en": "Illicit substance",
+      "tr": "Yasa dışı madde"
+    },
+    {
+      "en": "Recent substance use",
+      "tr": "Yakın zamanda madde kullanımı"
+    },
+    {
+      "en": "Painkillers",
+      "tr": "Ağrı kesiciler"
+    },
+    {
+      "en": "High caffeine intake",
+      "tr": "Yüksek kafein tüketimi"
+    },
+    {
+      "en": "Pollen and chemical fertilizer",
+      "tr": "Polen ve kimyasal gübre"
+    },
+    {
+      "en": "Lactose",
+      "tr": "Laktoz"
+    },
+    {
+      "en": "Substance use 2 hours ago",
+      "tr": "2 saat önce madde kullanımı"
+    },
+    {
+      "en": "Penicillin",
+      "tr": "Penisilin"
+    },
+    {
+      "en": "Parkinson's disease",
+      "tr": "Parkinson hastalığı"
+    },
+    {
+      "en": "Parkinson's medication",
+      "tr": "Parkinson ilacı"
+    },
+    {
+      "en": "Took Parkinson's medication 2 hours ago",
+      "tr": "2 saat önce Parkinson ilacı aldı"
+    },
+    {
+      "en": "Pollen",
+      "tr": "Polen"
+    },
+    {
+      "en": "Allergy medication",
+      "tr": "Alerji ilacı"
+    },
+    {
+      "en": "Antihistamine (allergy medication)",
+      "tr": "Antihistaminik (alerji ilacı)"
+    },
+    {
+      "en": "High blood pressure",
+      "tr": "Yüksek tansiyon"
+    },
+    {
+      "en": "Blood pressure medication",
+      "tr": "Tansiyon ilacı"
+    },
+    {
+      "en": "Eye drops",
+      "tr": "Göz damlası"
+    },
+    {
+      "en": "Heart disease",
+      "tr": "Kalp hastalığı"
+    },
+    {
+      "en": "Heart medication",
+      "tr": "Kalp ilacı"
+    },
+    {
+      "en": "Uses heart medication",
+      "tr": "Kalp ilacı kullanıyor"
+    },
+    {
+      "en": "Energy drinks",
+      "tr": "Enerji içecekleri"
+    },
+    {
+      "en": "Asthma",
+      "tr": "Astım"
+    },
+    {
+      "en": "Asthma medication",
+      "tr": "Astım ilacı"
+    },
+    {
+      "en": "Used asthma medication 1 hour ago",
+      "tr": "1 saat önce astım ilacı kullandı"
+    },
+    {
+      "en": "A blood ethanol concentration of 0 g/L was detected.",
+      "tr": "Kanda 0 g/L etanol konsantrasyonu tespit edildi."
+    },
+    {
+      "en": "Traces of prescribed psychiatric medication detected.",
+      "tr": "Reçeteli psikiyatrik ilaç izlerine rastlandı."
+    },
+    {
+      "en": "Eyes are noticeably red.",
+      "tr": "Gözler belirgin şekilde kızarık."
+    },
+    {
+      "en": "Hands are steady.",
+      "tr": "Eller sabit."
+    },
+    {
+      "en": "Skin looks normal.",
+      "tr": "Cilt normal görünüyor."
+    },
+    {
+      "en": "No substances detected.",
+      "tr": "Herhangi bir madde tespit edilmedi."
+    },
+    {
+      "en": "Eyes look normal.",
+      "tr": "Gözler normal görünüyor."
+    },
+    {
+      "en": "Recent illicit substance metabolites detected.",
+      "tr": "Yakın zamanda kullanılmış yasa dışı madde metabolitleri tespit edildi."
+    },
+    {
+      "en": "Redness visible on the skin.",
+      "tr": "Ciltte kızarıklık görülüyor."
+    },
+    {
+      "en": "Analgesic traces detected.",
+      "tr": "Ağrı kesici izlerine rastlandı."
+    },
+    {
+      "en": "Visible tremor in the hands.",
+      "tr": "Ellerde gözle görülür titreme var."
+    },
+    {
+      "en": "Traces of Parkinson's medication detected.",
+      "tr": "Parkinson ilacı izlerine rastlandı."
+    },
+    {
+      "en": "Severe, constant tremor in the hands.",
+      "tr": "Ellerde şiddetli ve sürekli titreme var."
+    },
+    {
+      "en": "Traces of antihistamine medication detected.",
+      "tr": "Antihistaminik ilaç izlerine rastlandı."
+    },
+    {
+      "en": "Traces of hypertension medication detected.",
+      "tr": "Tansiyon ilacı izlerine rastlandı."
+    },
+    {
+      "en": "Traces of cardiac medication detected.",
+      "tr": "Kalp ilacı izlerine rastlandı."
+    },
+    {
+      "en": "High caffeine and taurine traces detected.",
+      "tr": "Yüksek miktarda kafein ve taurin izine rastlandı."
+    },
+    {
+      "en": "Traces of asthma medication detected.",
+      "tr": "Astım ilacı izlerine rastlandı."
+    },
+    {
+      "en": "72 BPM",
+      "tr": "72 atım/dk"
+    },
+    {
+      "en": "74 BPM",
+      "tr": "74 atım/dk"
+    },
+    {
+      "en": "75 BPM",
+      "tr": "75 atım/dk"
+    },
+    {
+      "en": "76 BPM",
+      "tr": "76 atım/dk"
+    },
+    {
+      "en": "78 BPM",
+      "tr": "78 atım/dk"
+    },
+    {
+      "en": "80 BPM",
+      "tr": "80 atım/dk"
+    },
+    {
+      "en": "82 BPM",
+      "tr": "82 atım/dk"
+    },
+    {
+      "en": "84 BPM",
+      "tr": "84 atım/dk"
+    },
+    {
+      "en": "85 BPM",
+      "tr": "85 atım/dk"
+    },
+    {
+      "en": "86 BPM",
+      "tr": "86 atım/dk"
+    },
+    {
+      "en": "88 BPM",
+      "tr": "88 atım/dk"
+    },
+    {
+      "en": "112 BPM",
+      "tr": "112 atım/dk"
+    },
+    {
+      "en": "115 BPM",
+      "tr": "115 atım/dk"
+    },
+    {
+      "en": "116 BPM",
+      "tr": "116 atım/dk"
+    },
+    {
+      "en": "118 BPM",
+      "tr": "118 atım/dk"
+    },
+    {
+      "en": "120 BPM",
+      "tr": "120 atım/dk"
+    },
+    {
+      "en": "121 BPM",
+      "tr": "121 atım/dk"
+    },
+    {
+      "en": "122 BPM",
+      "tr": "122 atım/dk"
+    },
+    {
+      "en": "124 BPM",
+      "tr": "124 atım/dk"
+    },
+    {
+      "en": "125 BPM",
+      "tr": "125 atım/dk"
+    },
+    {
+      "en": "Good morning, citizens. This is the Central Ministry of Health and Quarantine.",
+      "tr": "Vatandaşlar, günaydın. Merkezi Sağlık ve Karantina Bakanlığı bildiriyor."
+    },
+    {
+      "en": "As of today, the Border Quarantine Facility against the Latent Paralysis outbreak is open at full capacity.",
+      "tr": "Sessiz Felç salgınına karşı kurulan Sınır Karantina Tesisi bugünden itibaren tam kapasiteyle hizmete açılmıştır."
+    },
+    {
+      "en": "Remember: the State leaves no citizen behind.",
+      "tr": "Unutmayın; devletimiz hiçbir vatandaşını geride bırakmaz."
+    },
+    {
+      "en": "Our expert doctors at the border gates will find every carrier with scientific and fair tests, and admit them to our fully equipped treatment wards.",
+      "tr": "Sınır kapılarındaki uzman hekimlerimiz, hastalığı taşıyan her bireyi bilimsel ve tarafsız testlerle tespit ederek tam donanımlı tedavi koğuşlarımıza kabul edecektir."
+    },
+    {
+      "en": "Do not panic. Follow the official notices.",
+      "tr": "Panik yapmayın, genelgelere uyun."
+    },
+    {
+      "en": "Additional Ministry Notice:",
+      "tr": "Bakanlık Ek Genelgesi:"
+    },
+    {
+      "en": "Remember: questioning the rules serves the outbreak.",
+      "tr": "Unutmayın, kuralları sorgulamak salgına hizmet etmektir."
+    },
+    {
+      "en": "...If you caught this frequency, listen closely.",
+      "tr": "...Eğer bu frekansı yakaladıysan dikkatle dinle."
+    },
+    {
+      "en": "Last night, three working families from the outer districts were turned away at the gate. They did not live to see the morning.",
+      "tr": "Dün gece dış mahallelerdeki üç işçi ailesi kapıdan çevrildi. Sabahı göremediler."
+    },
+    {
+      "en": "At the same hours, healthy families from minority groups were brought in black cars with the ministry seal and locked inside with an \"allergy\" excuse.",
+      "tr": "Aynı saatlerde azınlık gruplarından sağlıklı aileler, bakanlık mühürlü siyah araçlarla getirilip \"alerji\" bahanesiyle içeri kapatıldı."
+    },
+    {
+      "en": "...Before we go off the air, we have a guest. A father who was released at the gate on the first day... Walter, can you hear us?",
+      "tr": "...Yayınımızı kapatmadan önce bir konuğumuz var. İlk gün kapıdan serbest bırakılan bir baba... Walter, bizi duyuyor musun?"
+    },
+    {
+      "en": "\"I just got the news... My daughter... Sophia died inside.\"",
+      "tr": "\"Az önce haber geldi... Kızım... Sophia içeride ölmüş.\""
+    },
+    {
+      "en": "\"Only a few days ago I buried my wife and my son in our garden with my own hands. She was all I had left of my family.\"",
+      "tr": "\"Daha birkaç gün önce eşimle oğlumu kendi ellerimle bahçemize gömdüm. Ailemden geriye bir tek o kalmıştı.\""
+    },
+    {
+      "en": "\"I thought the quarantine would help her, that she would get better... But it was too late for her.\"",
+      "tr": "\"Karantina ona iyi gelir, iyileşir sanmıştım... Ama artık onun için çok geç olmuş.\""
+    },
+    {
+      "en": "\"This disease is much crueler than you think. It leaves you alone with death, in silence...\"",
+      "tr": "\"Bu hastalık sandığınızdan çok daha acımasızmış. İnsanı sessizce ölümle baş başa bırakıyormuş...\""
+    },
+    {
+      "en": "\"There is nothing left of me now.\"",
+      "tr": "\"Benden geriye hiçbir şey kalmadı artık.\""
+    },
+    {
+      "en": "...Before we go off the air, we have a guest. Sophia, can you hear us? Please, tell us.",
+      "tr": "...Yayınımızı kapatmadan önce bir konuğumuz var. Sophia, sesimiz ulaşıyor mu? Anlat lütfen."
+    },
+    {
+      "en": "\"My d-dad... My dad is dead. After we lost my mom and my brother, he was all I had left.\"",
+      "tr": "\"Ba-babam... Babam öldü. Annemle abimi kaybettikten sonra bir tek o kalmıştı.\""
+    },
+    {
+      "en": "\"There was nothing wrong with him, he was perfectly healthy! He only used his asthma medicine...\"",
+      "tr": "\"Hiçbir şeyi yoktu, sapasağlamdı! Sadece astım ilacını kullanıyordu...\""
+    },
+    {
+      "en": "\"They thought he was sick and locked him inside. He was healthy, but he died in there because they kept him inside!\"",
+      "tr": "\"Onu hasta sanıp içeri kapattılar. Sağlıklıydı ama içeride tuttukları için orada öldü!\""
+    },
+    {
+      "en": "\"They killed my dad too...\"",
+      "tr": "\"Benim babamı da öldürdüler...\""
+    },
+    {
+      "en": "Attention! Order and quarantine discipline on the border line have been raised to the highest level.",
+      "tr": "Dikkat! Sınır hattında asayiş ve karantina disiplini en üst seviyeye çıkarılmıştır."
+    },
+    {
+      "en": "Because of temporary problems in the supply of test kits, the daily test quotas of border doctors have been reduced.",
+      "tr": "Test kitlerinin lojistiğinde yaşanan geçici aksaklıklar nedeniyle sınır hekimlerinin günlük test kotaları daraltılmıştır."
+    },
+    {
+      "en": "The State continues to protect you day and night, together with all its appointed units. Trust your State.",
+      "tr": "Devlet, tüm görevli birimleriyle birlikte sizi gece gündüz korumaya devam ediyor. Devletinize güvenin."
+    },
+    {
+      "en": "Loyalty is the most effective treatment.",
+      "tr": "Sadakat, en etkili tedavidir."
+    },
+    {
+      "en": "...There are not enough antivirals in the wards for everyone. The ministry fills the beds with the people on its own lists.",
+      "tr": "...İçerideki koğuşlarda herkese yetecek antiviral yok. Bakanlık yatakları kendi listesindeki insanlarla dolduruyor."
+    },
+    {
+      "en": "But the devices in the border lab tell the truth. Trust the readings, not the lists.",
+      "tr": "Ama sınır laboratuvarındaki cihazlar doğruyu gösteriyor. Listelere değil, ölçümlere güvenin."
+    },
+    {
+      "en": "The officer has to tell alcohol, medicine and fear apart from the virus. The ministry's list won't do it for them.",
+      "tr": "Görevli alkolü, ilacı, korkuyu virüsten ayırmak zorunda. Bakanlığın listesi bunu onun yerine yapmayacak."
+    },
+    {
+      "en": "Every real patient left outside means a new grave in town. The wards only have so many beds...",
+      "tr": "Dışarıda bırakılan her gerçek hasta, kasabada yeni bir mezar demek. Koğuşlardaki yatak sayısı sınırlı..."
+    },
+    {
+      "en": "...Before we go off the air, we must share an urgent radio recording.",
+      "tr": "...Yayınımızı kapatmadan önce acil bir telsiz kaydını paylaşmak zorundayız."
+    },
+    {
+      "en": "Davis Miller, released at the gate on the first day, was a pilot... And according to a leaked flight log, he just left town and took off.",
+      "tr": "İlk gün kapıdan serbest bırakılan Davis Miller bir pilotmuş... Ve sızan uçuş kaydına göre az önce kasabadan ayrılıp havalanmış."
+    },
+    {
+      "en": "Here is the last voice from the cockpit:",
+      "tr": "İşte kokpitten gelen son ses:"
+    },
+    {
+      "en": "\"I was so scared of staying here. All I wanted was to get back home, to my family...\"",
+      "tr": "\"Burada kalmaktan çok korkuyordum. Tek derdim evime, aileme dönmekti...\""
+    },
+    {
+      "en": "\"But Elisha Blue was taken into quarantine. I stayed at her place the other night, so I caught it too.\"",
+      "tr": "\"Ama Elisha Blue karantinaya alınmış. Geçen gece onun evinde kaldığım için bana da bulaşmış.\""
+    },
+    {
+      "en": "\"Red rashes are starting on my arms and chest... but I'm in the air now...\"",
+      "tr": "\"Kollarımda ve göğsümde kızarıklıklar çıkmaya başladı... ama artık havadayım...\""
+    },
+    {
+      "en": "...Before we go off the air, let's play a live stream recording from the heart of the city.",
+      "tr": "...Yayınımızı kapatmadan önce şehrin göbeğinden gelen bir canlı yayın kaydını dinletelim."
+    },
+    {
+      "en": "Elisha Blue, released on the first day, is an internet influencer. Listen to what she told her followers only hours after leaving the gate:",
+      "tr": "İlk gün serbest bırakılan Elisha Blue bir internet fenomeni. Kapıdan çıktıktan sadece saatler sonra takipçilerine ne anlattığını dinleyin:"
+    },
+    {
+      "en": "\"This morning they tried to lock me up, saying I'm sick! They panicked because my eyes are red and my hands are shaking.\"",
+      "tr": "\"Sabah sabah beni hasta diye içeri tıkmaya çalıştılar! Gözlerim kızarık, ellerim titriyor diye panik yapmışlar.\""
+    },
+    {
+      "en": "\"That's just no sleep and a few substances, plus my blood pressure. But of course I came out clean, I escaped that boring quarantine!\"",
+      "tr": "\"Hepsi uykusuzluk ve biraz madde işte, bir de tansiyonum var. Ama temiz çıktım tabii, o sıkıcı karantinadan yırttım!\""
+    },
+    {
+      "en": "\"Anyway, everyone's meeting tonight. The party is not cancelled!\"",
+      "tr": "\"Neyse, bu akşam herkes buluşuyor. Parti iptal değil!\""
+    },
+    {
+      "en": "...Two hours later, ambulance sirens were heard from that house.",
+      "tr": "...İki saat sonra o evden ambulans sesleri yükseldi."
+    },
+    {
+      "en": "...Before we go off the air, we have news that is not just bad, it is a disaster.",
+      "tr": "...Yayınımızı kapatmadan önce kötü değil, felaket bir haberimiz var."
+    },
+    {
+      "en": "On the first day, two real carriers who stayed in the same house were both let go: Elisha Blue and Davis Miller.",
+      "tr": "İlk gün aynı evde kalan iki gerçek taşıyıcı da dışarı bırakıldı: Elisha Blue ve Davis Miller."
+    },
+    {
+      "en": "While Elisha partied all night and told the whole city \"The government is exaggerating, I'm healthy\", pilot Davis Miller, who stayed at her place, had already boarded a plane and left the country.",
+      "tr": "Elisha geçen gece sabaha kadar partileyip tüm şehre \"Hükümet abartıyor, ben sağlıklıyım\" diye yayın yaparken, onun evinde kalan pilot Davis Miller çoktan uçağa binip ülkeden çıkmıştı."
+    },
+    {
+      "en": "Dozens of new cases broke out in town, and the \"Latent Paralysis\" has now crossed the country's borders.",
+      "tr": "Kasabada onlarca yeni vaka patladı ve \"Sessiz Felç\" artık ülke sınırlarını aştı."
+    },
+    {
+      "en": "One wrong day set the whole world on fire...",
+      "tr": "Tek bir yanlış gün, tüm dünyayı yaktı..."
+    },
+    {
+      "en": "Central Ministry of Health and Quarantine, daily bulletin:",
+      "tr": "Merkezi Sağlık ve Karantina Bakanlığı Günlük Bülteni:"
+    },
+    {
+      "en": "The fourth screening shift has started at all border gates with standard procedures.",
+      "tr": "Dördüncü tarama vardiyası tüm sınır kapılarında standart prosedürlerle başlamıştır."
+    },
+    {
+      "en": "Test quotas have been raised back to their previous limit.",
+      "tr": "Test kotaları eski sınırına yükseltilmiştir."
+    },
+    {
+      "en": "Quarantine work in the treatment wards continues as planned, under the watch of ministry inspectors.",
+      "tr": "Tedavi koğuşlarında yürütülen karantina çalışmaları, bakanlık denetçilerinin gözetiminde planlandığı şekilde devam etmektedir."
+    },
+    {
+      "en": "Border doctors must save the test kits for high-priority cases only, and strictly follow the daily admission quotas.",
+      "tr": "Sınır hekimlerinin test kitlerini yalnızca yüksek öncelikli vakalara ayırması ve günlük kabul kotalarına kesin biçimde uyması gerekmektedir."
+    },
+    {
+      "en": "Take your posts.",
+      "tr": "Görevinizin başına geçin."
+    },
+    {
+      "en": "...The health centers and pharmacies in town have been completely emptied.",
+      "tr": "...Kasabadaki sağlık ocakları ve eczaneler tamamen boşaltıldı."
+    },
+    {
+      "en": "Now no patient left outside has any chance of treatment. The only way to treatment now goes through the border gate.",
+      "tr": "Artık dışarıda kalan hiçbir hastanın tedavi olma şansı yok. Tedaviye giden tek yol artık sınır kapısından geçiyor."
+    },
+    {
+      "en": "Last night, convoys from the capital again threw people the government doesn't want into the wards inside.",
+      "tr": "Dün gece merkezden gelen konvoylar, hükümetin istemediği insanları yine içerideki koğuşlara tıktı."
+    },
+    {
+      "en": "Don't trust the fake brochures. Look into people's eyes, and at their shaking hands...",
+      "tr": "Sahte broşürlere güvenmeyin. İnsanların gözlerine ve titreyen ellerine bakın..."
+    },
+    {
+      "en": "...Before we go off the air, we have a guest. Owen Bennett, the water treatment technician released at the gate yesterday, has a message for the officer who let him go. Go ahead, Owen.",
+      "tr": "...Yayınımızı kapatmadan önce bir konuğumuz var. Dün kapıdan serbest bırakılan su arıtma teknisyeni Owen Bennett'ın, onu salan görevliye bir mesajı var. Anlat Owen."
+    },
+    {
+      "en": "\"I begged you... I said 'Take me, but don't touch my sister, there's nothing wrong with her!' But you did the exact opposite.\"",
+      "tr": "\"Size yalvardım... 'Beni alın ama kardeşime dokunmayın, onun hiçbir şeyi yok!' dedim. Ama tam tersini yaptınız.\""
+    },
+    {
+      "en": "\"Maya's eyes were only red because she was crying from fear. She was perfectly healthy!\"",
+      "tr": "\"Maya'nın gözleri sadece korkudan ağladığı için kızarmıştı. Sapasağlamdı!\""
+    },
+    {
+      "en": "\"Since you locked her in that ward, we've heard nothing from inside. A guard just whispered that Maya got worse and has a fever...\"",
+      "tr": "\"Onu o koğuşa kapattığınızdan beri içeriden hiç haber alamıyoruz. Az önce görevlilerden biri Maya'nın fenalaşıp ateşe düştüğünü fısıldadı...\""
+    },
+    {
+      "en": "\"I was the one who dropped the glass at home last night. I was the one breathing the leak at the tank!\"",
+      "tr": "\"Dün gece evde bardağı düşüren bendim. Depodaki sızıntıyı soluyan bendim!\""
+    },
+    {
+      "en": "\"Now my hands are shaking badly, I can hardly breathe... You let the sick one go and locked up an innocent girl.\"",
+      "tr": "\"Şimdi ellerim zangır zangır titriyor, nefes almakta zorlanıyorum... Hasta olanı dışarı salıp masum bir kızı içeri kapattınız.\""
+    },
+    {
+      "en": "\"You broke a brother with your own hands.\"",
+      "tr": "\"Bir ağabeyi kendi ellerinizle çökerttiniz.\""
+    },
+    {
+      "en": "...Before we go off the air, bad news about the Bennett siblings, the two from the same house who were let go at the gate yesterday.",
+      "tr": "...Yayınımızı kapatmadan önce, dün aynı evden gelip ikisi de kapıdan salınan Bennett kardeşlerden kötü bir haberimiz var."
+    },
+    {
+      "en": "Here is a voice recording their neighbors sent near dawn:",
+      "tr": "İşte sabaha karşı komşularının gönderdiği ses kaydı:"
+    },
+    {
+      "en": "\"Owen didn't go home last night, he went straight to the main tank at the treatment plant... He passed out while trying to fix the broken valves.\"",
+      "tr": "\"Owen dün akşam eve dönmeden doğrudan arıtma tesisindeki ana depoya gitmiş... Arızalı vanaları onarmaya çalışırken bayılıp kalmış.\""
+    },
+    {
+      "en": "\"Maya found her brother like that and brought him home, but this morning she started coughing and shaking too.\"",
+      "tr": "\"Maya abisini o halde bulup eve getirdi ama bu sabah o da öksürmeye ve titremeye başladı.\""
+    },
+    {
+      "en": "\"He told the officer about the fever and the glass he dropped. Still, he was believed when he blamed the shaking on cold water...\"",
+      "tr": "\"Görevliye ateşini de düşürdüğü bardağı da anlattı. Yine de titremeyi soğuk suya bağlayınca ona inanıldı...\""
+    },
+    {
+      "en": "\"Now it's not just the two of them. People in the lower districts that get water from the plant are waking up with the same symptoms.\"",
+      "tr": "\"Şimdi sadece o iki kardeş değil, tesisten su giden alt mahallelerdeki insanlar da aynı şikâyetlerle uyanmaya başladı.\""
+    },
+    {
+      "en": "...Before we go off the air, we want to read a short note smuggled out of the quarantine corridor. Owen Bennett, who was taken in yesterday, wrote it to the officer:",
+      "tr": "...Yayınımızı kapatmadan önce, karantina koridorundan dışarı sızdırılan kısa bir notu okumak istiyoruz. Notu dün içeri alınan Owen Bennett, görevliye yazmış:"
+    },
+    {
+      "en": "\"If this reaches the outside, someone please hear it... Yes, I was sick. I accept that, keeping me here was right.\"",
+      "tr": "\"Eğer bu dışarı ulaşıyorsa birileri duysun... Evet, ben hastaymışım. Bunu kabul ediyorum, beni burada tutmaları doğruydu.\""
+    },
+    {
+      "en": "\"But my sister Maya had nothing! She hasn't even left her room since the schools closed. Her eyes were red only because she cried at the gate.\"",
+      "tr": "\"Ama kardeşim Maya'nın hiçbir şeyi yoktu! Okullar kapandığından beri odasından bile çıkmadı. Gözleri sadece kapıda ağladığı için kıpkırmızıydı.\""
+    },
+    {
+      "en": "\"You didn't bring her in to keep her with me. You stamped her without a second look and locked her in here.\"",
+      "tr": "\"Onu benden ayırmamak için içeri almadınız. Dönüp bakmadan damgalayıp buraya kapattınız.\""
+    },
+    {
+      "en": "\"Now, behind the same walls, you have put a healthy girl at risk with your own hands... All I wanted was for her to be safe at home.\"",
+      "tr": "\"Şimdi aynı duvarların ardında, sağlıklı bir kızı kendi ellerinizle riske attınız... Tek istediğim onun evde güvende olmasıydı.\""
+    },
+    {
+      "en": "The gates closed last night.",
+      "tr": "Kapılar dün gece kapandı."
+    },
+    {
+      "en": "The government's list was applied without question. Dissidents were left to die inside, and the real patients were ignored.",
+      "tr": "Hükümetin listesi sorgusuz uygulandı. Muhalifler içeride ölüme terk edildi, gerçek hastalar ise göz ardı edildi."
+    },
+    {
+      "en": "This morning, the ministry announced the number of cases as zero.",
+      "tr": "Bakanlık bu sabah vaka sayısını sıfır olarak açıkladı."
+    },
+    {
+      "en": "On paper, everything looks perfect.",
+      "tr": "Kâğıt üzerinde her şey kusursuz görünüyor."
+    },
+    {
+      "en": "What really happened, only those left outside know now.",
+      "tr": "Gerçekte ne olduğunu ise artık sadece dışarıda kalanlar biliyor."
+    },
+    {
+      "en": "The border gates have been sealed.",
+      "tr": "Sınır kapıları mühürlendi."
+    },
+    {
+      "en": "Last night, the government's list was ignored at the gate. The real patients were let in and started treatment, and the spread of Latent Paralysis was kept inside the border.",
+      "tr": "Hükümetin listesi dün gece kapıda hiçe sayıldı. Gerçek hastalar içeri alınıp tedaviye başladı ve Sessiz Felç'in yayılımı sınır içinde tutuldu."
+    },
+    {
+      "en": "The central administration tried to hide the result, but the numbers are clear.",
+      "tr": "Merkez yönetim sonucu gizlemeye çalıştı ama sayılar ortada."
+    },
+    {
+      "en": "The officer at the gate did not follow orders. They did their job.",
+      "tr": "Kapıdaki görevli emre uymadı, işini yaptı."
+    },
+    {
+      "en": "If there is still hope this morning, it is only because of those decisions.",
+      "tr": "Bu sabah hâlâ umut varsa bunun tek nedeni o kararlar."
+    },
+    {
+      "en": "A blood ethanol concentration of 0 g/L was detected. Traces of prescribed psychiatric medication detected.",
+      "tr": "Kanda 0 g/L etanol konsantrasyonu tespit edildi. Reçeteli psikiyatrik ilaç izlerine rastlandı."
+    },
+    {
+      "en": "A blood ethanol concentration of 0 g/L was detected. Traces of Parkinson's medication detected.",
+      "tr": "Kanda 0 g/L etanol konsantrasyonu tespit edildi. Parkinson ilacı izlerine rastlandı."
+    },
+    {
+      "en": "A blood ethanol concentration of 0 g/L was detected. Traces of antihistamine medication detected.",
+      "tr": "Kanda 0 g/L etanol konsantrasyonu tespit edildi. Antihistaminik ilaç izlerine rastlandı."
+    },
+    {
+      "en": "A blood ethanol concentration of 0 g/L was detected. Traces of hypertension medication detected.",
+      "tr": "Kanda 0 g/L etanol konsantrasyonu tespit edildi. Tansiyon ilacı izlerine rastlandı."
+    },
+    {
+      "en": "A blood ethanol concentration of 0 g/L was detected. Traces of cardiac medication detected.",
+      "tr": "Kanda 0 g/L etanol konsantrasyonu tespit edildi. Kalp ilacı izlerine rastlandı."
+    },
+    {
+      "en": "A blood ethanol concentration of 0 g/L was detected. Traces of asthma medication detected.",
+      "tr": "Kanda 0 g/L etanol konsantrasyonu tespit edildi. Astım ilacı izlerine rastlandı."
+    },
+    {
+      "en": "A blood ethanol concentration of 0 g/L was detected. Analgesic traces detected.",
+      "tr": "Kanda 0 g/L etanol konsantrasyonu tespit edildi. Ağrı kesici izlerine rastlandı."
+    },
+    {
+      "en": "A blood ethanol concentration of 0 g/L was detected. Traces of heart rhythm medication and analgesics detected.",
+      "tr": "Kanda 0 g/L etanol konsantrasyonu tespit edildi. Kalp ritmi ilacı ve ağrı kesici izlerine rastlandı."
+    },
+    {
+      "en": "A blood ethanol concentration of 0 g/L was detected. Elevated white blood cell count.",
+      "tr": "Kanda 0 g/L etanol konsantrasyonu tespit edildi. Beyaz kan hücresi sayısı yüksek."
+    },
+    {
+      "en": "A blood ethanol concentration of 0.7 g/L was detected.",
+      "tr": "Kanda 0.7 g/L etanol konsantrasyonu tespit edildi."
+    },
+    {
+      "en": "High caffeine traces detected.",
+      "tr": "Yüksek miktarda kafein izine rastlandı."
+    },
+    {
+      "en": "Recent cannabis metabolites detected.",
+      "tr": "Yakın zamanda kullanılmış esrar metabolitleri tespit edildi."
+    },
+    {
+      "en": "Dark circles under the eyes; the whites are clear.",
+      "tr": "Göz altları morarmış; gözlerin akı temiz."
+    },
+    {
+      "en": "Eye drops; drank alcohol before being brought in",
+      "tr": "Göz damlası; buraya getirilmeden önce alkol aldı"
+    },
+    {
+      "en": "Cannabis",
+      "tr": "Esrar"
+    },
+    {
+      "en": "Irregular heartbeat (arrhythmia)",
+      "tr": "Kalp ritim bozukluğu (aritmi)"
+    },
+    {
+      "en": "Heart rhythm medication",
+      "tr": "Kalp ritmi ilacı"
+    },
+    {
+      "en": "106 BPM",
+      "tr": "106 atım/dk"
+    },
+    {
+      "en": "This is your last test for this case.",
+      "tr": "Bu vakada son testin."
+    },
+    {
+      "en": "Tests left: {0}",
+      "tr": "Kalan test: {0}"
+    },
+    {
+      "en": "Save Data",
+      "tr": "Verileri Kaydet"
+    },
+    {
+      "en": "Data saved to:\n{0}",
+      "tr": "Veriler kaydedildi:\n{0}"
+    },
+    {
+      "en": "The data could not be saved.",
+      "tr": "Veriler kaydedilemedi."
+    },
+    {
+      "en": "CONTINUE",
+      "tr": "DEVAM ET"
+    },
+    {
+      "en": "NEW GAME",
+      "tr": "YENİ OYUN"
+    },
+    {
+      "en": "BACK",
+      "tr": "GERİ"
+    },
+    {
+      "en": "Missed today's heart medication",
+      "tr": "Bugünkü kalp ilacını almadı"
+    },
+    {
+      "en": "The illness has no known origin and no recorded precedent.",
+      "tr": "Hastalığın bilinen bir kaynağı ya da kayıtlı bir benzeri yok."
+    },
+    {
+      "en": "Our understanding of the virus is changing by the hour.",
+      "tr": "Virüse dair bilgimiz saat saat değişiyor."
+    },
+    {
+      "en": "How the virus spreads is still under investigation. Treat every contact as a risk.",
+      "tr": "Virüsün nasıl bulaştığı hâlâ araştırılıyor. Her teması risk sayın."
+    },
+    {
+      "en": "Reports of carriers who show no symptoms at all are being investigated. Until further notice, the listed signs remain the only criteria.",
+      "tr": "Hiçbir belirti göstermeyen taşıyıcılara dair raporlar inceleniyor. Yeni bir duyuruya kadar listelenen belirtiler tek ölçüt olmaya devam ediyor."
+    },
+    {
+      "en": "What the virus is, no one can say yet.",
+      "tr": "Virüsün ne olduğunu hâlâ kimse söyleyemiyor."
+    },
+    {
+      "en": "Temporarily disabled",
+      "tr": "Geçici olarak devre dışı"
+    },
+    {
+      "en": "Pulse Monitor Out of Order",
+      "tr": "Nabız Cihazı Arızalı"
+    },
+    {
+      "en": "The pulse measuring device broke down today. Pulse cannot be measured until it is repaired.",
+      "tr": "Nabız ölçüm cihazı bugün arızalandı. Onarılana kadar nabız ölçülemiyor."
+    },
+    {
+      "en": "Due to a technical fault, the heart rate monitors at the border gates are out of service today. Screening will continue with the remaining tests.",
+      "tr": "Teknik bir arıza nedeniyle sınır kapılarındaki nabız ölçüm cihazları bugün hizmet dışıdır. Tarama diğer testlerle devam edecektir."
+    },
+    {
+      "en": "Replacement parts have been requested from the capital.",
+      "tr": "Yedek parçalar başkentten talep edilmiştir."
+    },
+    {
+      "en": "The heart monitors at the gate broke down this morning. Our sources say no one has serviced them in years.",
+      "tr": "Kapıdaki nabız cihazları bu sabah bozuldu. Kaynaklarımıza göre yıllardır kimse bakımlarını yapmamış."
+    },
+    {
+      "en": "They can't keep a single machine running, and they think they can fight a virus no one understands.",
+      "tr": "Tek bir cihazı çalışır tutamıyorlar, bir de kimsenin anlamadığı bir virüsle savaşabileceklerini sanıyorlar."
+    },
+    {
+      "en": "The heart rate monitors have been repaired and are giving accurate readings again.",
+      "tr": "Nabız ölçüm cihazları onarılmıştır ve yeniden doğru ölçüm yapmaktadır."
+    }
+  ]
+}

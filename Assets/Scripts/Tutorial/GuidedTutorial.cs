@@ -5,6 +5,7 @@ using Core;
 using DialogueSystem;
 using GameOptions;
 using Inspect;
+using Localization;
 using UIFeedback;
 using UnityEngine;
 
@@ -100,6 +101,7 @@ namespace Tutorial
                 subscribed.OnChoices += OnChoices;
                 subscribed.OnEventTriggered += OnDialogueEvent;
             }
+            Loc.onLanguageChanged += OnLanguageChanged;
         }
 
         private void OnDestroy()
@@ -121,6 +123,22 @@ namespace Tutorial
                 subscribed.OnEventTriggered -= OnDialogueEvent;
             }
             if (phase != Phase.Idle) Unlock();
+            Loc.onLanguageChanged -= OnLanguageChanged;
+        }
+
+        // The language can be changed from the settings while a step is on screen.
+        private void OnLanguageChanged()
+        {
+            if (phase == Phase.Closing)
+            {
+                spotlight.SetText(Loc.T(sequence.closingText), Loc.T(sequence.continueHint), true);
+                return;
+            }
+            var step = Step;
+            if (step == null) return;
+            var waitsForClick = step.completeWhen == TutorialCompletion.Click;
+            var hint = !string.IsNullOrEmpty(step.hint) ? step.hint : waitsForClick ? sequence.continueHint : null;
+            spotlight.SetText(Loc.T(step.text), Loc.T(hint), waitsForClick);
         }
 
         //------------- Flow -------------\\
@@ -138,6 +156,7 @@ namespace Tutorial
             if (character != tutorialCharacter || day == null || day.dayNumber != dayNumber) return;
 
             phase = Phase.Steps;
+            Playtest.PlaytestRecorder.TutorialStarted(sequence.steps.Count);
             TutorialGate.Begin();
             spotlight.Show();
             EnterStep(0);
@@ -150,6 +169,7 @@ namespace Tutorial
             {
                 // Last step done (the verdict). The reaction plays freely, the closing comes when the next person arrives.
                 phase = Phase.WaitingForLeave;
+                Playtest.PlaytestRecorder.TutorialStepsDone();
                 spotlight.Hide();
                 Unlock();
                 TutorialGate.Begin(); // Shortcuts stay off until the closing is read.
@@ -158,16 +178,18 @@ namespace Tutorial
             }
 
             var step = Step;
+            Playtest.PlaytestRecorder.TutorialStepEntered(stepIndex, step.text);
             testMenuShown = notesShown = resultWasOpen = false;
             lastEvent = null;
 
             var waitsForClick = step.completeWhen == TutorialCompletion.Click;
             var hint = !string.IsNullOrEmpty(step.hint) ? step.hint : waitsForClick ? sequence.continueHint : null;
-            spotlight.SetText(step.text, hint, waitsForClick);
+            spotlight.SetText(Loc.T(step.text), Loc.T(hint), waitsForClick);
             UIAudio.Play(stepSound);
 
             // Only the lit thing answers to its keyboard shortcut. Choices are picked by mouse, except while chatting.
-            TutorialGate.Allow(ShortcutOwner(step.target));
+            // Page steps also allow the book's own key, in case it gets closed and has to be opened again.
+            TutorialGate.Allow(ShortcutOwner(step.target), step.target == TutorialTarget.NextPageButton && ruleBook != null ? ruleBook.Document : null);
             DialogueView.ChoiceKeysLocked = step.target != TutorialTarget.DialogueArea;
 
             if (ruleBook != null) ruleBook.HighlightNote(step.target == TutorialTarget.Note ? step.noteTest : null);
@@ -215,7 +237,7 @@ namespace Tutorial
         private void ShowClosing()
         {
             phase = Phase.Closing;
-            spotlight.SetText(sequence.closingText, sequence.continueHint, true);
+            spotlight.SetText(Loc.T(sequence.closingText), Loc.T(sequence.continueHint), true);
             spotlight.ClearHole();
             spotlight.Show();
             UIAudio.Play(stepSound);
@@ -226,6 +248,7 @@ namespace Tutorial
         {
             if (phase == Phase.Idle) return;
             phase = Phase.Idle;
+            Playtest.PlaytestRecorder.TutorialFinished();
             spotlight.Hide();
             if (ruleBook != null) ruleBook.HighlightNote(null);
             if (caseHistoryView != null) caseHistoryView.MarkRows(null, rowMarkColor);
@@ -318,7 +341,8 @@ namespace Tutorial
                 case TutorialTarget.CaseHistoryIcon: return Live(caseHistoryIcon);
                 case TutorialTarget.CaseHistoryRows: return caseHistory != null && caseHistory.IsOpen ? Live(caseHistory.OpenView) : new List<RectTransform>();
                 case TutorialTarget.RuleBookIcon: return Live(ruleBookIcon);
-                case TutorialTarget.NextPageButton: return Live(nextPageButton);
+                // A stray click on the open book closes it; then the book icon is lit so it can be opened again.
+                case TutorialTarget.NextPageButton: return BookClosed ? Live(ruleBookIcon) : Live(nextPageButton);
                 case TutorialTarget.ChoiceByEventKey: return FindChoices(option => KeyIn(option.eventKey, step.targetKey), null);
                 case TutorialTarget.ChoiceByText: return FindChoices(null, step.targetKey);
                 case TutorialTarget.ObservableResult: return Live(observableResult != null ? (RectTransform)observableResult.transform : null);
@@ -361,11 +385,15 @@ namespace Tutorial
             {
                 var option = set.choices[i].optionIndex < node.choices.Count ? node.choices[set.choices[i].optionIndex] : null;
                 var hit = matches != null ? option != null && matches(option)
-                    : !string.IsNullOrEmpty(text) && set.choices[i].text.IndexOf(text, System.StringComparison.OrdinalIgnoreCase) >= 0;
+                    : !string.IsNullOrEmpty(text) && (Contains(set.choices[i].text, text) || option != null && Contains(option.text, text));
                 if (hit) found.Add((RectTransform)buttons[i].transform);
             }
             return found;
         }
+
+        // Target keys are English, the shown choice may be Turkish, so both texts are checked.
+        private static bool Contains(string choiceText, string part)
+            => !string.IsNullOrEmpty(choiceText) && choiceText.IndexOf(part, System.StringComparison.OrdinalIgnoreCase) >= 0;
 
         private List<RectTransform> CaseRows(string fields)
         {
@@ -396,6 +424,8 @@ namespace Tutorial
             TutorialTarget.NextPageButton => ruleBook,
             _ => null
         };
+
+        private bool BookClosed => ruleBook != null && !ruleBook.Document.IsOpen;
 
         private static bool IsChoiceTarget(TutorialTarget target)
             => target is TutorialTarget.ChoiceByEventKey or TutorialTarget.ChoiceByText;

@@ -48,7 +48,7 @@ MonoBehaviour:
   - def: {fileID: 11400000, guid: 238fb7c4dd4c5904c8403a3593724b24, type: 2}
     result: 115 BPM
   - def: {fileID: 11400000, guid: 6a6e8a4e00afd594980b2cf68c07013e, type: 2}
-    result: No symptoms have been observed
+    result: No substances detected.
   arrivalDialogue: {fileID: 0}
   interrogationDialogue: {fileID: 3819692159979701051, guid: 225b416df7fb9e949a47bab715bbc1c5, type: 2}
   quarantineDialogue: {fileID: 0}

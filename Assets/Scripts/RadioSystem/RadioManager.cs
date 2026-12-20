@@ -1,10 +1,13 @@
 using System.Collections.Generic;
+using System.Linq;
 using UIFeedback;
 using System.Text;
 using Core;
 using Day;
 using TMPro;
 using GameOptions;
+using Localization;
+using Playtest;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -38,6 +41,14 @@ namespace RadioSystem
         [SerializeField, Range(0f, 1f)] private float staticMaxVolume = 0.6f;
         [SerializeField, Range(0f, 1f)] private float staticMinVolume = 0.04f;
         [SerializeField, Range(0f, 1f)] private float voiceMaxVolume = 0.9f;
+        [Tooltip("Locked broadcast: the voice goes quiet for the last seconds of every line, like a speaker taking a breath.")]
+        [SerializeField, Min(0f)] private float linePause = 0.8f;
+        [Tooltip("Silence (seconds) before a looping broadcast starts again from the first line.")]
+        [SerializeField, Min(0f)] private float loopPause = 5f;
+        [Tooltip("Fade time (seconds) of the voice between lines.")]
+        [SerializeField, Min(0.01f)] private float voiceFade = 0.25f;
+        [Tooltip("Every line starts at a random point of the mumble clip with a slightly different pitch, so the loop is not heard.")]
+        [SerializeField, Range(0f, 0.2f)] private float voicePitchVariation = 0.05f;
 
         [Header("Tuning")]
         [SerializeField] private float minFrequency = 88f;
@@ -87,11 +98,12 @@ namespace RadioSystem
         private class Channel
         {
             public RadioData data;
-            public List<string> lines; // Transcript + the conditional branch that matched
-            public int branch;         // Index of that branch in data.conditionalLines, -1 = none
+            public List<string> lines;  // Transcript + every conditional branch that matched
+            public List<int> branches;  // Indices of those branches in data.conditionalLines, empty = none
             public float frequency; // Runtime frequency, pirate channels are randomized per day
             public int lineIndex;
             public float lineTimer;
+            public float restartTimer; // Silence before a looping broadcast starts again
             public bool finished;
             public bool found;     // Locked at least once
         }
@@ -99,7 +111,7 @@ namespace RadioSystem
         //------------- State -------------\\
         private readonly List<Channel> channels = new();
         private readonly List<RadioData> loadedRadios = new();
-        private readonly List<int> loadedBranches = new();
+        private readonly List<List<int>> loadedBranches = new();
         private DayData loadedDay;
         private float lastPirateFrequency = -1f;
         private Channel nearest;       // Channel closest to the current frequency
@@ -113,6 +125,7 @@ namespace RadioSystem
         private float pull;            // Locked: how far (MHz) the player turned the knob away
         private float lastKnobInputTime;
         private float hintAlpha;
+        private float speechLevel;     // 0..1, voice envelope of the locked broadcast
         private bool hintVisible;
 
         private float cipherTimer;
@@ -131,6 +144,7 @@ namespace RadioSystem
         private void OnEnable()
         {
             if (frequencyKnob != null) frequencyKnob.onValueChanged += OnKnobChanged;
+            Loc.onLanguageChanged += OnLanguageChanged;
             if (CoreEventManager.Instance == null) return;
             CoreEventManager.Instance.onGameStarted += LoadCurrentDay;
             CoreEventManager.Instance.onSkippedDay += LoadCurrentDay;
@@ -139,6 +153,7 @@ namespace RadioSystem
         private void OnDisable()
         {
             if (frequencyKnob != null) frequencyKnob.onValueChanged -= OnKnobChanged;
+            Loc.onLanguageChanged -= OnLanguageChanged;
             if (CoreEventManager.Instance == null) return;
             CoreEventManager.Instance.onGameStarted -= LoadCurrentDay;
             CoreEventManager.Instance.onSkippedDay -= LoadCurrentDay;
@@ -167,6 +182,7 @@ namespace RadioSystem
             if (!SameRadios(day, dayRadios, branches)) Load(day, dayRadios, branches);
 
             UIPanelAnimator.ShowPanel(radioLayout);
+            PlaytestRecorder.RadioOpened();
             StartAudio();
             Refresh(true);
         }
@@ -174,6 +190,7 @@ namespace RadioSystem
         public void CloseRadio()
         {
             UIPanelAnimator.HidePanel(radioLayout);
+            PlaytestRecorder.RadioClosed();
             StopAudio();
         }
 
@@ -196,6 +213,13 @@ namespace RadioSystem
             if (IsOpen) StartAudio();
         }
 
+        // Dev console day jump: the day's channels start over (not found yet, new pirate frequency) even on the same day.
+        public void ReloadDay()
+        {
+            loadedDay = null;
+            LoadCurrentDay();
+        }
+
         // Dev console: the broadcasts of the radio day and what each one plays.
         public List<string> DescribeCurrentDay()
         {
@@ -208,7 +232,8 @@ namespace RadioSystem
             foreach (var channel in channels)
             {
                 var data = channel.data;
-                var branch = channel.branch >= 0 ? $"branch {channel.branch + 1}: {data.conditionalLines[channel.branch].condition}"
+                var branch = channel.branches.Count > 0
+                    ? string.Join(", ", channel.branches.ConvertAll(b => $"branch {b + 1}: {data.conditionalLines[b].condition}"))
                     : data.conditionalLines != null && data.conditionalLines.Count > 0 ? "no branch matched" : "no branches";
                 info.Add($"  {data.channelType} {data.name} @ {channel.frequency:0.0} MHz, {channel.lines.Count} lines ({branch})" +
                          (channel.found ? ", found" : string.Empty));
@@ -253,36 +278,52 @@ namespace RadioSystem
             return radios;
         }
 
-        // Per radio: the first conditional branch whose condition is true, -1 when none.
-        private static List<int> MatchBranches(List<RadioData> radios)
+        // Per radio: every conditional branch whose condition is true. Order of the list doesn't decide which one plays,
+        // all matches are played one after another (in list order).
+        private static List<List<int>> MatchBranches(List<RadioData> radios)
         {
             var story = GameManager.Instance.story;
-            var branches = new List<int>();
+            var branches = new List<List<int>>();
             foreach (var radio in radios)
             {
-                var match = -1;
+                var matches = new List<int>();
                 for (var i = 0; radio.conditionalLines != null && i < radio.conditionalLines.Count; i++)
                 {
                     var branch = radio.conditionalLines[i];
-                    if (branch == null || !story.Evaluate(branch.condition, radio)) continue;
-                    match = i;
-                    break;
+                    if (branch != null && story.Evaluate(branch.condition, radio)) matches.Add(i);
                 }
-                branches.Add(match);
+                branches.Add(matches);
             }
             return branches;
         }
 
-        private bool SameRadios(DayData day, List<RadioData> radios, List<int> branches)
+        private bool SameRadios(DayData day, List<RadioData> radios, List<List<int>> branches)
         {
             if (day != loadedDay) return false; // New day -> new pirate frequency even with the same assets.
             if (radios.Count != loadedRadios.Count) return false;
             for (var i = 0; i < radios.Count; i++)
-                if (radios[i] != loadedRadios[i] || branches[i] != loadedBranches[i]) return false; // Decisions changed -> other lines.
+                if (radios[i] != loadedRadios[i] || !branches[i].SequenceEqual(loadedBranches[i])) return false; // Decisions changed -> other lines.
             return true;
         }
 
-        private void Load(DayData day, List<RadioData> radios, List<int> branches)
+        // Transcript plus every matched branch, in the current language.
+        private static List<string> BuildLines(RadioData radio, List<int> branches)
+        {
+            var lines = new List<string>();
+            foreach (var line in radio.lines) lines.Add(Loc.T(line));
+            foreach (var branch in branches)
+                foreach (var line in radio.conditionalLines[branch].lines) lines.Add(Loc.T(line));
+            return lines;
+        }
+
+        // Same lines in the new language, the broadcast goes on from where it was.
+        private void OnLanguageChanged()
+        {
+            foreach (var channel in channels)
+                channel.lines = BuildLines(channel.data, channel.branches);
+        }
+
+        private void Load(DayData day, List<RadioData> radios, List<List<int>> branches)
         {
             loadedDay = day;
             loadedRadios.Clear();
@@ -296,11 +337,11 @@ namespace RadioSystem
                 if (radio.frequency < minFrequency || radio.frequency > maxFrequency)
                     Debug.LogWarning($"[Radio] {radio.name} frequency {radio.frequency} is outside {minFrequency}-{maxFrequency} MHz, it can't be found.", radio);
 
-                var lines = new List<string>(radio.lines);
-                if (branches[i] >= 0) lines.AddRange(radio.conditionalLines[branches[i]].lines);
-                channels.Add(new Channel { data = radio, lines = lines, branch = branches[i], frequency = radio.frequency, finished = lines.Count == 0 });
+                var lines = BuildLines(radio, branches[i]);
+                channels.Add(new Channel { data = radio, lines = lines, branches = branches[i], frequency = radio.frequency, finished = lines.Count == 0 });
             }
             RandomizePirateFrequencies();
+            PlaytestRecorder.RadioLoaded(day != null ? day.dayNumber : 0, channels.ConvertAll(c => (c.data, c.frequency, c.lines.Count)));
 
             lockedChannel = null;
             signal = 0f;
@@ -409,7 +450,11 @@ namespace RadioSystem
             lockBlend = Mathf.MoveTowards(lockBlend, lockedChannel != null ? 1f : 0f, staticFadeSpeed * Time.deltaTime);
             signal = Mathf.Lerp(signal, TargetSignal(), 1f - Mathf.Exp(-signalSmoothing * Time.deltaTime));
 
-            if (!wasComplete && LockComplete) OnChannelFound(lockedChannel);
+            if (!wasComplete && LockComplete)
+            {
+                OnChannelFound(lockedChannel);
+                PlaytestRecorder.RadioLine(lockedChannel.data, lockedChannel.lineIndex, false, false);
+            }
 
             AdvanceTranscript();
             UpdateAudio();
@@ -429,20 +474,58 @@ namespace RadioSystem
             var channel = lockedChannel;
             if (channel == null || channel.finished || !LockComplete) return;
 
+            // Between two rounds of a looping broadcast: the last line stays, the voice is silent.
+            if (channel.restartTimer > 0f)
+            {
+                channel.restartTimer -= Time.deltaTime;
+                if (channel.restartTimer > 0f) return;
+                channel.lineIndex = 0;
+                channel.lineTimer = 0f;
+                VaryVoice();
+                return;
+            }
+
             var lines = channel.lines;
             channel.lineTimer += Time.deltaTime;
             if (channel.lineTimer < LineDuration(channel.data, lines[channel.lineIndex])) return;
 
             channel.lineTimer = 0f;
             channel.lineIndex++;
-            if (channel.lineIndex < lines.Count) return;
+            if (channel.lineIndex < lines.Count)
+            {
+                PlaytestRecorder.RadioLine(channel.data, channel.lineIndex, false, false);
+                VaryVoice();
+                return;
+            }
 
-            if (channel.data.loop) channel.lineIndex = 0;
+            if (channel.data.loop)
+            {
+                channel.lineIndex = lines.Count - 1;
+                channel.restartTimer = Mathf.Max(0.01f, loopPause);
+                PlaytestRecorder.RadioLine(channel.data, channel.lineIndex, true, false);
+            }
             else
             {
                 channel.lineIndex = lines.Count - 1;
                 channel.finished = true;
+                PlaytestRecorder.RadioLine(channel.data, channel.lineIndex, false, true);
             }
+        }
+
+        // The locked voice talks only while a line is read, not in the pause at its end or between rounds.
+        private bool IsSpeaking(Channel channel)
+        {
+            if (channel.finished || channel.restartTimer > 0f || channel.lines.Count == 0) return false;
+            var duration = LineDuration(channel.data, channel.lines[channel.lineIndex]);
+            return channel.lineTimer < duration - Mathf.Min(linePause, duration * 0.5f);
+        }
+
+        // New line: jump to another part of the mumble clip with another pitch. Called while the voice is faded out.
+        private void VaryVoice()
+        {
+            if (voiceSource == null || voiceSource.clip == null) return;
+            voiceSource.pitch = 1f + Random.Range(-voicePitchVariation, voicePitchVariation);
+            voiceSource.time = Random.Range(0f, voiceSource.clip.length * 0.9f);
         }
 
         private static float LineDuration(RadioData radio, string line)
@@ -455,6 +538,7 @@ namespace RadioSystem
         private void OnKnobChanged(float value)
         {
             lastKnobInputTime = Time.time;
+            PlaytestRecorder.RadioKnobInput();
             var knobFrequency = ValueToFrequency(value);
 
             if (lockedChannel == null)
@@ -494,6 +578,7 @@ namespace RadioSystem
             snapFrequency = currentFrequency;
             pull = 0f;
             holdTimer = 0f;
+            PlaytestRecorder.RadioLocked(channel.data);
             if (IsOpen) UIAudio.Play(UISound.Confirm);
             PlayChannelVoice(channel);
         }
@@ -505,6 +590,7 @@ namespace RadioSystem
             holdTimer = 0f;
             SetFrequency(knobFrequency, false);
             nearest = FindNearest();
+            PlaytestRecorder.RadioUnlocked();
             if (IsOpen) UIAudio.Play(UISound.ClickSoft);
         }
 
@@ -516,6 +602,7 @@ namespace RadioSystem
             // Let the player know there is more to find.
             var undiscovered = channels.Exists(c => !c.found);
             hintVisible = undiscovered;
+            PlaytestRecorder.RadioChannelFound(channel.data, undiscovered);
         }
 
         private void SetFrequency(float frequency, bool updateKnob = true)
@@ -532,6 +619,7 @@ namespace RadioSystem
             }
 
             if (frequencyText != null) frequencyText.text = $"{currentFrequency:0.0} MHz";
+            PlaytestRecorder.RadioFrequency(currentFrequency);
         }
 
 
@@ -689,7 +777,10 @@ namespace RadioSystem
             {
                 var channel = lockedChannel ?? nearest;
                 var silent = channel == null || channel.finished;
-                voiceSource.volume = silent ? 0f : voiceMaxVolume * s * (1f - pullAmount * 0.5f) * GameSettings.EffectVolume;
+                // While tuning the mumble is continuous so the station can be found, once locked it follows the lines.
+                var speaking = !LockComplete || IsSpeaking(lockedChannel);
+                speechLevel = Mathf.MoveTowards(speechLevel, speaking ? 1f : 0f, Time.deltaTime / voiceFade);
+                voiceSource.volume = silent ? 0f : voiceMaxVolume * s * speechLevel * (1f - pullAmount * 0.5f) * GameSettings.EffectVolume;
                 if (voiceLowPass != null) voiceLowPass.cutoffFrequency = Mathf.Lerp(600f, 22000f, s * s * (1f - pullAmount * 0.6f));
             }
         }

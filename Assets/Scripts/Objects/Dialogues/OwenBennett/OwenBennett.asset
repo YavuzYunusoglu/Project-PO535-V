@@ -58,8 +58,9 @@ MonoBehaviour:
   - rid: 4365749833046687987
   - rid: 4365749833046687988
   database: {fileID: 11400000}
-  sourceLanguage: tr
-  languages: []
+  sourceLanguage: en
+  languages:
+  - tr
   startNodePosition: {x: -216.00002, y: 0}
   extraJson: '{"character":"owen_bennet"}'
   references:
@@ -79,7 +80,10 @@ MonoBehaviour:
         next: n_owenchc106
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Karde\u015Fim Maya'y\u0131 da ald\u0131n\u0131z m\u0131? D\u0131\u015Far\u0131da kap\u0131n\u0131n \xF6n\xFCnde ba\u011F\u0131r\u0131yordu en son, ona bir \u015Fey oldu mu?"
+          sourceText: "Did you take my sister Maya too? She was shouting outside the door last I saw, did something happen to her?"
     - rid: 4365749833046687976
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -97,7 +101,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Sakin ol Owen. Karde\u015Fin de herkes gibi kontrol edilecek, g\xFCvende."
+            sourceText: "Calm down, Owen. Your sister will be checked like everyone else, she's safe."
           extraJson: '{"id":"n_owenchc106.o1"}'
         - text: I can't give information about others. Focus on your own situation
             now.
@@ -107,7 +114,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Ba\u015Fkalar\u0131 hakk\u0131nda bilgi veremem. \u015Eimdi kendi durumuna odaklan."
+            sourceText: "I can't give information about others. Focus on your own situation now."
           extraJson: '{"id":"n_owenchc106.o2"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -125,7 +135,10 @@ MonoBehaviour:
         next: n_owenchc209
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "O daha \xE7ok gen\xE7 ve \xE7ok korkuyor. E\u011Fer birimiz karantinaya girecekse bile onun hi\xE7bir \u015Feyi yok, onu b\u0131rak\u0131n."
+          sourceText: "She's very young and very scared. Even if one of us has to go into quarantine, there's nothing wrong with her, let her go."
     - rid: 4365749833046687978
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -140,7 +153,10 @@ MonoBehaviour:
         next: n_owenchc209
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Benim durumum gayet iyi! As\u0131l siz Maya'y\u0131 korkutuyorsunuz, ne soracaksan\u0131z \xE7abuk sorun."
+          sourceText: "I'm perfectly fine! You're the ones scaring Maya, ask whatever you're going to ask and be quick about it."
     - rid: 4365749833046687979
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -157,7 +173,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Nerede \xE7al\u0131\u015F\u0131yorsun? Son g\xFCnlerde kimlerle temas ettin?"
+            sourceText: "Where do you work? Who have you been in contact with recently?"
           extraJson: '{"id":"n_owenchc209.o1"}'
         - text: Did either of you at home show any symptoms of illness?
           condition: 
@@ -166,7 +185,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Evde ikinizden birinde hastal\u0131k belirtisi var m\u0131yd\u0131?"
+            sourceText: "Did either of you at home show any symptoms of illness?"
           extraJson: '{"id":"n_owenchc209.o2"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -185,7 +207,10 @@ MonoBehaviour:
         next: n_owentest12
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Kasaban\u0131n su ar\u0131tma tesisinde teknisyenim. \u0130ki g\xFCnd\xFCr ana depoda tuhaf bir koku ve s\u0131z\u0131nt\u0131 vard\u0131, onu temizliyordum."
+          sourceText: "I'm a technician at the town's water treatment plant. For two days there's been a strange smell and a leak in the main storage room, I was cleaning it up."
     - rid: 4365749833046687981
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -200,7 +225,10 @@ MonoBehaviour:
         next: n_owentest12
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Hay\u0131r, ikimiz de sapasa\u011Flam\u0131z. Sadece d\xFCn gece biraz \xFC\u015F\xFCtm\xFC\u015F\xFCm, sabaha kadar terledim ama ge\xE7ti."
+          sourceText: "No, we're both perfectly healthy. I just caught a bit of a chill last night and sweated until morning, but it passed."
     - rid: 4365749833046687982
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -217,7 +245,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: blood_test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( Kan Testi Yap )"
+            sourceText: "( Do Blood Test )"
           extraJson: '{"id":"n_owentest12.o1"}'
         - text: ( Urine Test )
           condition: 
@@ -226,7 +257,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: urine_test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( \u0130drar Testi )"
+            sourceText: "( Urine Test )"
           extraJson: '{"id":"n_owentest12.o2"}'
         - text: ( Pulse Test )
           condition: 
@@ -235,7 +269,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: pulse_test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( Nab\u0131z Testi )"
+            sourceText: "( Pulse Test )"
           extraJson: '{"id":"n_owentest12.o_wmk1sfuc92j"}'
         - text: ( Eye Test )
           condition: 
@@ -244,7 +281,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: eye_Test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( G\xF6z Testi )"
+            sourceText: "( Eye Test )"
           extraJson: '{"id":"n_owentest12.o_wmkiwl6v52m"}'
         - text: ( Skin Test )
           condition: 
@@ -253,7 +293,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: skin_test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( Cilt Testi )"
+            sourceText: "( Skin Test )"
           extraJson: '{"id":"n_owentest12.o_wmpc5mbon2p"}'
         - text: ( Hand Test )
           condition: 
@@ -262,7 +305,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: hand_test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( El Testi )"
+            sourceText: "( Hand Test )"
           extraJson: '{"id":"n_owentest12.o_wmpttwi5w2s"}'
         - text: ( Continue Without Testing )
           condition: 
@@ -271,7 +317,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( Test Yapmadan Devam Et )"
+            sourceText: "( Continue Without Testing )"
           extraJson: '{"id":"n_owentest12.o_wnruf4uvp2v"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -291,7 +340,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: quarantine_character
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Karantinaya Al"
+            sourceText: "Quarantine"
           extraJson: '{"id":"n_owendecs13.o1"}'
         - text: Release
           condition: 
@@ -300,7 +352,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: release_character
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Serbest B\u0131rak"
+            sourceText: "Release"
           extraJson: '{"id":"n_owendecs13.o2"}'
         - text: Run Another Test
           condition: 
@@ -309,7 +364,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Yeni Bir Test Yap"
+            sourceText: "Run Another Test"
           extraJson: '{"id":"n_owendecs13.o_xhozqyxb84u"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -326,7 +384,10 @@ MonoBehaviour:
         next: n_owendecs13
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Merdivenleri h\u0131zl\u0131 \xE7\u0131kt\u0131k, o y\xFCzden kalbim h\u0131zl\u0131 at\u0131yor. Bir \u015Feyim yok."
+          sourceText: "We climbed the stairs fast, that's why my heart is racing. I'm fine."
     - rid: 4365749833046687985
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -341,7 +402,10 @@ MonoBehaviour:
         next: n_owendecs13
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Ellerim so\u011Fuk sudan ve a\u011F\u0131r vana anahtar\u0131 tutmaktan titriyor, kas yorgunlu\u011Fu sadece."
+          sourceText: "My hands are shaking from the cold water and from holding the heavy valve wrench, it's just muscle fatigue."
     - rid: 4365749833046687986
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -355,7 +419,10 @@ MonoBehaviour:
         next: n_owenend16
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Tamam beni al\u0131n ama Maya'ya dokunmay\u0131n! O tamamen sa\u011Fl\u0131kl\u0131!"
+          sourceText: "Okay, take me, but don't touch Maya! She's completely healthy!"
     - rid: 4365749833046687987
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -369,7 +436,10 @@ MonoBehaviour:
         next: n_owenend16
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Te\u015Fekk\xFCrler, hemen karde\u015Fimi al\u0131p eve gidece\u011Fim."
+          sourceText: "Thank you, I'll take my sister and go home right away."
     - rid: 4365749833046687988
       type: {class: EndNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:

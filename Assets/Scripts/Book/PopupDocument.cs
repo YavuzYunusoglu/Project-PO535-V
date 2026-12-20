@@ -142,6 +142,7 @@ namespace Book
             closeAngle = 0f;
             BringToFront();
             UIAudio.Play(openSound);
+            Playtest.PlaytestRecorder.DocumentToggled(this, true);
             StartTransition(1f);
         }
 
@@ -158,6 +159,7 @@ namespace Book
             }
             UIAudio.Play(closeSound);
             StartTransition(0f);
+            Playtest.PlaytestRecorder.DocumentToggled(this, false);
         }
 
         public void Nudge(float delay = 0f)

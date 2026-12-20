@@ -32,23 +32,25 @@ MonoBehaviour:
   speechStyle: Serious
   symptoms: High pulse
   handTremor: 0
+  storyKey: 
   observableResults:
   - def: {fileID: 11400000, guid: 452a3952975ffe4469598025d7a9a186, type: 2}
     result: {fileID: -5443466064734638744, guid: c529ae3f9c47b444ea1bac16f6be23b8, type: 3}
     description: Eyes look normal.
   - def: {fileID: 11400000, guid: f082a6174549d48468fcb5f8a14fd4e0, type: 2}
-    result: {fileID: 21300000, guid: fc231b777ac85374e8c44c47c0344b3b, type: 3}
+    result: {fileID: 21300000, guid: 83d00ed54e129744195e808bdb8a81f3, type: 3}
     description: Hands are steady.
   - def: {fileID: 11400000, guid: fa8eb7b2afd1c3d499726bcd05228226, type: 2}
     result: {fileID: 21300000, guid: 8c0a50704084dc348936fe809b1babab, type: 3}
     description: Skin looks normal.
   valuableResults:
   - def: {fileID: 11400000, guid: 1b59c99dc87f7f2439a42d49eb470379, type: 2}
-    result: A blood ethanol concentration of 0 g/L was detected.
+    result: A blood ethanol concentration of 0 g/L was detected. Analgesic traces
+      detected.
   - def: {fileID: 11400000, guid: 238fb7c4dd4c5904c8403a3593724b24, type: 2}
     result: 112 BPM
   - def: {fileID: 11400000, guid: 6a6e8a4e00afd594980b2cf68c07013e, type: 2}
-    result: No symptoms have been observed
+    result: High caffeine traces detected.
   arrivalDialogue: {fileID: 0}
   interrogationDialogue: {fileID: -3940287306431090620, guid: 4be2bf891f7e92543b961f7024695785, type: 2}
   quarantineDialogue: {fileID: 0}

@@ -2,6 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using Character;
 using GameOptions;
+using Inspect;
+using Localization;
 using TMPro;
 using UIFeedback;
 using UnityEngine;
@@ -45,7 +47,17 @@ namespace Book
         [SerializeField]
         private float scrollDuration = 0.6f;
 
+        [Header("Test Locked Rows")]
+        [Tooltip("Test (testName) that unlocks the regular and recent medication rows.")]
+        [SerializeField]
+        private string medicationTest = "BloodTest";
+        [Tooltip("Tests (testName) that all must run before the substance use row unlocks.")]
+        [SerializeField]
+        private string[] substanceTests = { "BloodTest", "UrineTest" };
+
         private readonly List<KeyValuePair<string, string>> findings = new();
+        private readonly HashSet<string> testsRun = new();
+        private readonly HashSet<CaseField> unseenUnlocks = new();
         private readonly List<CaseHistoryField> findingRows = new();
         private readonly HashSet<int> unseenFindings = new();
         private Coroutine reveal;
@@ -58,11 +70,20 @@ namespace Book
             CacheFields();
             if (findingTemplate != null) findingTemplate.gameObject.SetActive(false);
             if (document != null) document.onOpened += OnDocumentOpened;
+            Loc.onLanguageChanged += OnLanguageChanged;
         }
 
         private void OnDestroy()
         {
             if (document != null) document.onOpened -= OnDocumentOpened;
+            Loc.onLanguageChanged -= OnLanguageChanged;
+        }
+
+        // Findings keep their English text, so the whole card can be shown again in the new language.
+        private void OnLanguageChanged()
+        {
+            if (character == null) return;
+            Refresh();
         }
 
         //------------- Core Code -------------\\
@@ -72,6 +93,8 @@ namespace Book
             {
                 findings.Clear();
                 unseenFindings.Clear();
+                testsRun.Clear();
+                unseenUnlocks.Clear();
                 StopReveal();
             }
             character = data;
@@ -81,8 +104,24 @@ namespace Book
         }
 
         // Adds a test result once per character; running the same test again updates it.
-        public void AddFinding(string testName, string result)
+        // Medication and substance rows stay locked until the tests that reveal them have run.
+        public void AddFinding(TestData test, string result)
         {
+            var wasMedicationOpen = IsMedicationUnlocked();
+            var wasSubstanceOpen = IsSubstanceUnlocked();
+            if (test != null && testsRun.Add(test.testName))
+            {
+                if (!wasMedicationOpen && IsMedicationUnlocked())
+                {
+                    unseenUnlocks.Add(CaseField.RegularMedication);
+                    unseenUnlocks.Add(CaseField.RecentMedication);
+                }
+                if (!wasSubstanceOpen && IsSubstanceUnlocked())
+                    unseenUnlocks.Add(CaseField.SubstanceUse);
+                RefreshFields();
+            }
+
+            var testName = test != null ? test.DisplayName : string.Empty;
             var index = findings.FindIndex(f => f.Key == testName);
             var entry = new KeyValuePair<string, string>(testName, result);
             if (index >= 0)
@@ -185,6 +224,12 @@ namespace Book
                     findingRows[index].Highlight(highlightColor, highlightDuration);
             }
             unseenFindings.Clear();
+            foreach (var row in fields)
+            {
+                if (row != findingTemplate && unseenUnlocks.Contains(row.Field))
+                    row.Highlight(highlightColor, highlightDuration);
+            }
+            unseenUnlocks.Clear();
 
             if (scrollRect != null)
             {
@@ -206,15 +251,23 @@ namespace Book
             CacheFields();
             if (nameLabel != null) nameLabel.text = character != null ? character.FullName : string.Empty;
 
+            RefreshFields();
+            RefreshFindings();
+            RebuildLayout();
+        }
+
+        private void RefreshFields()
+        {
+            CacheFields();
             foreach (var field in fields)
             {
                 if (field == findingTemplate || field.Field == CaseField.None) continue;
-                field.Set(character != null ? GetValue(character, field.Field) : null);
+                if (character != null && IsLocked(field.Field))
+                    field.SetBlank();
+                else
+                    field.Set(character != null ? GetValue(character, field.Field) : null);
             }
-
             HideEmptySections();
-            RefreshFindings();
-            RebuildLayout();
         }
 
         private void RefreshFindings()
@@ -233,7 +286,7 @@ namespace Book
             for (var i = 0; i < findingRows.Count; i++)
             {
                 if (i < findings.Count)
-                    findingRows[i].Set(findings[i].Key, findings[i].Value);
+                    findingRows[i].Set(Loc.T(findings[i].Key), Loc.T(findings[i].Value));
                 else
                     findingRows[i].gameObject.SetActive(false);
             }
@@ -241,20 +294,37 @@ namespace Book
 
         private static string GetValue(CharacterData c, CaseField field) => field switch
         {
-            CaseField.ChronicIllness => c.chronicIllness,
-            CaseField.Allergies => c.allergies,
-            CaseField.SleepPattern => c.sleepPattern,
-            CaseField.RegularMedication => c.regularMedication,
-            CaseField.RecentMedication => c.recentMedication,
-            CaseField.HeartCondition => c.heartCondition,
+            CaseField.ChronicIllness => Loc.T(c.chronicIllness),
+            CaseField.Allergies => Loc.T(c.allergies),
+            CaseField.SleepPattern => Loc.T(c.sleepPattern),
+            CaseField.RegularMedication => Loc.T(c.regularMedication),
+            CaseField.RecentMedication => Loc.T(c.recentMedication),
+            CaseField.HeartCondition => Loc.T(c.heartCondition),
             CaseField.Age => c.age > 0 ? c.age.ToString() : null,
             CaseField.Weight => c.weight > 0 ? $"{c.weight} kg" : null,
             CaseField.Height => c.height > 0 ? $"{c.height} cm" : null,
-            CaseField.Gender => c.gender,
-            CaseField.Occupation => c.occupation,
-            CaseField.SubstanceUse => c.substanceUse,
+            CaseField.Gender => Loc.T(c.gender),
+            CaseField.Occupation => Loc.T(c.occupation),
+            CaseField.SubstanceUse => Loc.T(c.substanceUse),
             _ => null
         };
+
+        // Locked rows stay blank for every character, so they never hint at what a test will find.
+        private bool IsLocked(CaseField field) => field switch
+        {
+            CaseField.RegularMedication or CaseField.RecentMedication => !IsMedicationUnlocked(),
+            CaseField.SubstanceUse => !IsSubstanceUnlocked(),
+            _ => false
+        };
+
+        private bool IsMedicationUnlocked() => string.IsNullOrEmpty(medicationTest) || testsRun.Contains(medicationTest);
+
+        private bool IsSubstanceUnlocked()
+        {
+            foreach (var test in substanceTests)
+                if (!string.IsNullOrEmpty(test) && !testsRun.Contains(test)) return false;
+            return true;
+        }
 
         private void ShowPortrait()
         {

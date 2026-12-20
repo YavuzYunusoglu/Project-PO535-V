@@ -5,6 +5,7 @@ using System.Text;
 using Day;
 using GameOptions;
 using Inspect;
+using Localization;
 using TMPro;
 using UIFeedback;
 using UnityEngine;
@@ -59,6 +60,9 @@ namespace Book
         [Tooltip("Bold strokes on the notes pages. Thin handwriting reads better thicker.")]
         [SerializeField]
         private bool notesBold = true;
+        [Tooltip("Base font size of the notes pages, the scales above are relative to it. The rules use the pages' own size.")]
+        [SerializeField]
+        private float notesFontSize = 22f;
 
         [Header("Page Turning")]
         [Tooltip("Calls PreviousPage. Hidden on the first spread.")]
@@ -107,9 +111,11 @@ namespace Book
 
         private TMP_FontAsset rulesFont;
         private FontStyles rulesFontStyle;
+        private float rulesFontSize;
         private float fit = 1f; // Shrink applied to the notes so they stay on one spread.
 
         private TestData highlightedNote;
+        private List<Rule> shownRules;
 
         // Fires when a notes spread is shown.
         public event Action onNotesShown;
@@ -122,9 +128,24 @@ namespace Book
         {
             rulesFont = leftPage.font;
             rulesFontStyle = leftPage.fontStyle;
+            rulesFontSize = leftPage.fontSize;
             // <font="..."> tags look fonts up by name, register it so it does not have to sit in Resources.
             if (scribbleFont != null) MaterialReferenceManager.AddFontAsset(scribbleFont);
             RefreshNavigation();
+            Loc.onLanguageChanged += OnLanguageChanged;
+        }
+
+        private void OnDestroy()
+        {
+            Loc.onLanguageChanged -= OnLanguageChanged;
+        }
+
+        // Lays the same pages out again in the new language, staying on the open spread.
+        private void OnLanguageChanged()
+        {
+            if (shownRules == null) return;
+            LayoutPages();
+            ShowSpread(currentSpread);
         }
 
         private void Update()
@@ -140,12 +161,22 @@ namespace Book
         //------------- Core Code -------------\\
         public void ShowRules(List<Rule> rules)
         {
+            shownRules = rules;
+            LayoutPages();
+            // A new day always opens on its rules.
+            ShowSpread(0);
+
+            if (document != null) document.Nudge(nudgeDelay);
+        }
+
+        private void LayoutPages()
+        {
             SetPageStyle(false); // Rules are measured in their own font.
             var blocks = new List<string>();
-            foreach (var rule in rules)
+            foreach (var rule in shownRules)
             {
                 if (rule == null) continue;
-                blocks.Add($"<b>{rule.ruleName}</b>\n{rule.description}");
+                blocks.Add($"<b>{Loc.T(rule.ruleName)}</b>\n{Loc.T(rule.description)}");
             }
 
             // Fill the left page rule by rule, a rule that doesn't fit moves to the right page as a whole.
@@ -169,15 +200,34 @@ namespace Book
             else
             {
                 rulesLinked = false;
-                rulesLeft = left.ToString();
+                if (index == blocks.Count) index = BalancedSplit(blocks, index);
+                rulesLeft = string.Join(RuleSeparator, blocks.GetRange(0, index));
                 rulesRight = string.Join(RuleSeparator, blocks.GetRange(index, blocks.Count - index));
             }
 
             BuildReference();
-            // A new day always opens on its rules.
-            ShowSpread(0);
+        }
 
-            if (document != null) document.Nudge(nudgeDelay);
+        // Everything fits on the left page, so share the rules between both pages instead.
+        // Picks the split whose two pages are closest in height, on a tie the left page gets more.
+        private int BalancedSplit(List<string> blocks, int fallback)
+        {
+            if (blocks.Count < 2) return fallback;
+            var best = fallback;
+            var bestDiff = float.MaxValue;
+            for (var split = blocks.Count - 1; split >= 1; split--)
+            {
+                var right = string.Join(RuleSeparator, blocks.GetRange(split, blocks.Count - split));
+                if (!Fits(rightPage, right)) break; // Moving more rules right only makes it taller.
+                var left = string.Join(RuleSeparator, blocks.GetRange(0, split));
+                var diff = Mathf.Abs(Height(leftPage, left) - Height(rightPage, right));
+                if (diff < bestDiff)
+                {
+                    bestDiff = diff;
+                    best = split;
+                }
+            }
+            return best;
         }
 
         // Wired to the page buttons in the scene.
@@ -234,6 +284,7 @@ namespace Book
         {
             if (spread < 0 || spread >= SpreadCount || spread == currentSpread) return;
             UIAudio.Play(pageTurnSound);
+            Playtest.PlaytestRecorder.RuleBookPageTurned(spread);
             if (pageTurn != null) StopCoroutine(pageTurn);
             pageTurn = StartCoroutine(PageTurn(spread));
         }
@@ -302,8 +353,8 @@ namespace Book
         {
             var blocks = new List<string>();
             // Title a bit bigger than the notes themselves, whatever their scale is.
-            var header = Scribble($"<b><size={Percent(referenceTextScale * 1.2f)}>{referenceTitle}</size></b>");
-            blocks.Add(string.IsNullOrEmpty(referenceIntro) ? header : $"{header}\n{Scribble(referenceIntro)}");
+            var header = Scribble($"<b><size={Percent(referenceTextScale * 1.2f)}>{Loc.T(referenceTitle)}</size></b>");
+            blocks.Add(string.IsNullOrEmpty(referenceIntro) ? header : $"{header}\n{Scribble(Loc.T(referenceIntro))}");
             foreach (var test in referenceTests)
             {
                 if (test == null || !test.HasReference) continue;
@@ -340,14 +391,14 @@ namespace Book
         {
             // Written like the doctor's own scribbles: no labels, the margin note in another ink.
             // What the player needs (name, symptom, margin note) stays in the readable hand.
-            var entry = new StringBuilder($"<b>{test.DisplayName}</b>");
+            var entry = new StringBuilder($"<b>{Loc.T(test.DisplayName)}</b>");
             if (!string.IsNullOrEmpty(test.revealedData))
-                entry.Append(Scribble($" – {test.revealedData}"));
+                entry.Append(Scribble($" – {Loc.T(test.revealedData)}"));
             if (!string.IsNullOrEmpty(test.triggeredSymptoms))
-                entry.Append($"\n- {test.triggeredSymptoms}");
+                entry.Append($"\n- {Loc.T(test.triggeredSymptoms)}");
             if (!string.IsNullOrEmpty(test.confusionNote))
             {
-                var note = $"<color=#{ColorUtility.ToHtmlStringRGB(marginNoteInk)}><i>{test.confusionNote}</i></color>";
+                var note = $"<color=#{ColorUtility.ToHtmlStringRGB(marginNoteInk)}><i>{Loc.T(test.confusionNote)}</i></color>";
                 if (test == highlightedNote) note = $"<mark=#{ColorUtility.ToHtmlStringRGBA(highlightColor)}>{note}</mark>";
                 entry.Append($"\n{note}");
             }
@@ -362,18 +413,18 @@ namespace Book
             var hasNext = currentSpread < SpreadCount - 1;
             if (previousButton != null) previousButton.gameObject.SetActive(hasPrevious);
             if (nextButton != null) nextButton.gameObject.SetActive(hasNext);
-            if (hasPrevious && previousLabel != null) previousLabel.text = string.Format(previousFormat, SpreadTitle(currentSpread - 1));
-            if (hasNext && nextLabel != null) nextLabel.text = string.Format(nextFormat, SpreadTitle(currentSpread + 1));
+            if (hasPrevious && previousLabel != null) previousLabel.text = Loc.Format(previousFormat, SpreadTitle(currentSpread - 1));
+            if (hasNext && nextLabel != null) nextLabel.text = Loc.Format(nextFormat, SpreadTitle(currentSpread + 1));
 
             if (pageCounter == null) return;
             pageCounter.gameObject.SetActive(SpreadCount > 1);
-            pageCounter.text = string.Format(counterFormat, currentSpread + 1, SpreadCount);
+            pageCounter.text = Loc.Format(counterFormat, currentSpread + 1, SpreadCount);
         }
 
         private string SpreadTitle(int spread)
         {
-            if (spread == 0) return rulesTitle;
-            return spreads.Count > 1 ? $"{referenceTitle} {spread}" : referenceTitle;
+            if (spread == 0) return Loc.T(rulesTitle);
+            return spreads.Count > 1 ? $"{Loc.T(referenceTitle)} {spread}" : Loc.T(referenceTitle);
         }
 
         // Shows the player there is more to read, until they look once.
@@ -407,10 +458,12 @@ namespace Book
         {
             var font = notes ? NotesFont : rulesFont;
             var style = notes && notesBold ? rulesFontStyle | FontStyles.Bold : rulesFontStyle;
+            var size = notes ? notesFontSize : rulesFontSize;
             foreach (var page in new[] { leftPage, rightPage })
             {
                 if (font != null) page.font = font;
                 page.fontStyle = style;
+                page.fontSize = size;
             }
         }
 
@@ -424,9 +477,15 @@ namespace Book
         {
             var rect = page.rectTransform.rect;
             var margin = page.margin; // x left, y top, z right, w bottom
-            var width = rect.width - margin.x - margin.z;
-            var height = rect.height - margin.y - margin.w;
-            return page.GetPreferredValues(text, width, Mathf.Infinity).y <= height;
+            return Height(page, text) <= rect.height - margin.y - margin.w;
+        }
+
+        // Height the text takes on the page at the page's width.
+        private static float Height(TextMeshProUGUI page, string text)
+        {
+            var rect = page.rectTransform.rect;
+            var margin = page.margin;
+            return page.GetPreferredValues(text, rect.width - margin.x - margin.z, Mathf.Infinity).y;
         }
     }
 }

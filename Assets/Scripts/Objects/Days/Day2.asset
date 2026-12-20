@@ -23,8 +23,15 @@ MonoBehaviour:
   rules:
   - {fileID: 11400000, guid: 39c628d19da25d24e91b9095695accff, type: 2}
   - {fileID: 11400000, guid: 25b9092d4034a8d4e94500146497117d, type: 2}
+  - {fileID: 11400000, guid: 472c5f6d68394da8a0f44d2513a3a0d3, type: 2}
   - {fileID: 11400000, guid: 60ea1393fddd426c83c5f07e872b78cf, type: 2}
+  - {fileID: 11400000, guid: 1d9de5535af4ac24fb124c5483dc7ac1, type: 2}
+  disabledTests:
+  - {fileID: 11400000, guid: 238fb7c4dd4c5904c8403a3593724b24, type: 2}
   radioChannels:
   - {fileID: 11400000, guid: d5088d9982b445e4b3139cf40d6602de, type: 2}
   - {fileID: 11400000, guid: 6b582b834663b3b46858518524e1155b, type: 2}
   conditionalChannels: []
+  isFinalDay: 0
+  goodEndingRadio: {fileID: 0}
+  badEndingRadio: {fileID: 0}

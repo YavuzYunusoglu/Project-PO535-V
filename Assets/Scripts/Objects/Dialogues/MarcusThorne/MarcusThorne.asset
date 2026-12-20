@@ -58,8 +58,9 @@ MonoBehaviour:
   - rid: 4365749833046687960
   - rid: 4365749833046687961
   database: {fileID: 11400000}
-  sourceLanguage: tr
-  languages: []
+  sourceLanguage: en
+  languages:
+  - tr
   startNodePosition: {x: -216.00002, y: 0}
   extraJson: '{"character":"marcus_thorne"}'
   references:
@@ -79,7 +80,10 @@ MonoBehaviour:
         next: n_marcchc106
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "K\xFCrek elimdeyken al\u0131p getirdiniz beni. Mezarl\u0131kta bekleyen i\u015Fler var, ne istiyorsunuz?"
+          sourceText: "You dragged me here with the shovel still in my hands. There's work waiting at the cemetery, what do you want?"
     - rid: 4365749833046687949
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -96,7 +100,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "\xD6lenlerle do\u011Frudan temas halindesiniz Bay Thorne. Kontrol edilmeniz \u015Fart."
+            sourceText: "You're in direct contact with the dead, Mr. Thorne. You must be examined."
           extraJson: '{"id":"n_marcchc106.o1"}'
         - text: Stay calm. If your tests come back clean, you'll be back to your
             duties right away.
@@ -106,7 +113,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Sakin olun, testleriniz temiz \xE7\u0131karsa hemen g\xF6revinize d\xF6neceksiniz."
+            sourceText: "Stay calm. If your tests come back clean, you'll be back to your duties right away."
           extraJson: '{"id":"n_marcchc106.o2"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -124,7 +134,10 @@ MonoBehaviour:
         next: n_marcchc209
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "K\u0131rk y\u0131ld\u0131r bu mezarl\u0131ktay\u0131m. \xD6l\xFClerden hastal\u0131k kapacak olsam \u015Fimdiye \xE7oktan topra\u011F\u0131n alt\u0131ndayd\u0131m."
+          sourceText: "I've been at this cemetery for forty years. If I were going to catch something from the dead, I'd have been under the ground long ago."
     - rid: 4365749833046687951
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -138,7 +151,10 @@ MonoBehaviour:
         next: n_marcchc209
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Elimizi \xE7abuk tutal\u0131m o zaman. Hava kararmadan kazmam gereken \xE7ukurlar var."
+          sourceText: "Then let's be quick about it. I have graves to dig before dark."
     - rid: 4365749833046687952
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -155,7 +171,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Son g\xFCnlerde defin say\u0131s\u0131 normalden fazla m\u0131 artt\u0131?"
+            sourceText: "Have burials gone up more than usual in recent days?"
           extraJson: '{"id":"n_marcchc209.o1"}'
         - text: Do you feel any symptoms yourself?
           condition: 
@@ -164,7 +183,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Kendinizde herhangi bir belirti hissediyor musunuz?"
+            sourceText: "Do you feel any symptoms yourself?"
           extraJson: '{"id":"n_marcchc209.o2"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -182,7 +204,10 @@ MonoBehaviour:
         next: n_marctest12
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Son \xFC\xE7 g\xFCnde son alt\u0131 ayda g\xF6md\xFC\u011F\xFCmden fazla insan g\xF6md\xFCm. Hepsinin y\xFCz\xFC kaskat\u0131 kesilmi\u015Fti."
+          sourceText: "In the last three days I've buried more people than in the last six months. Every one of their faces had gone stiff as stone."
     - rid: 4365749833046687954
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -197,7 +222,10 @@ MonoBehaviour:
         next: n_marctest12
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Sadece s\u0131rt\u0131m tutulmu\u015F, o da so\u011Fuk toprakta kazma sallamaktan. Ate\u015Fim de yok, titremem de."
+          sourceText: "Just a stiff back, from swinging a pickaxe in the cold ground. No fever, no shivering either."
     - rid: 4365749833046687955
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -214,7 +242,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: blood_test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( Kan Testi Yap )"
+            sourceText: "( Do Blood Test )"
           extraJson: '{"id":"n_marctest12.o1"}'
         - text: ( Urine Test )
           condition: 
@@ -223,7 +254,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: urine_test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( \u0130drar Testi )"
+            sourceText: "( Urine Test )"
           extraJson: '{"id":"n_marctest12.o2"}'
         - text: ( Pulse Test )
           condition: 
@@ -232,7 +266,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: pulse_test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( Nab\u0131z Testi )"
+            sourceText: "( Pulse Test )"
           extraJson: '{"id":"n_marctest12.o_wmk1sfuc92j"}'
         - text: ( Eye Test )
           condition: 
@@ -241,7 +278,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: eye_Test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( G\xF6z Testi )"
+            sourceText: "( Eye Test )"
           extraJson: '{"id":"n_marctest12.o_wmkiwl6v52m"}'
         - text: ( Skin Test )
           condition: 
@@ -250,7 +290,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: skin_test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( Cilt Testi )"
+            sourceText: "( Skin Test )"
           extraJson: '{"id":"n_marctest12.o_wmpc5mbon2p"}'
         - text: ( Hand Test )
           condition: 
@@ -259,7 +302,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: hand_test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( El Testi )"
+            sourceText: "( Hand Test )"
           extraJson: '{"id":"n_marctest12.o_wmpttwi5w2s"}'
         - text: ( Continue Without Testing )
           condition: 
@@ -268,7 +314,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( Test Yapmadan Devam Et )"
+            sourceText: "( Continue Without Testing )"
           extraJson: '{"id":"n_marctest12.o_wnruf4uvp2v"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -288,7 +337,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: quarantine_character
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Karantinaya Al"
+            sourceText: "Quarantine"
           extraJson: '{"id":"n_marcdecs13.o1"}'
         - text: Release
           condition: 
@@ -297,7 +349,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: release_character
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Serbest B\u0131rak"
+            sourceText: "Release"
           extraJson: '{"id":"n_marcdecs13.o2"}'
         - text: Run Another Test
           condition: 
@@ -306,7 +361,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Yeni Bir Test Yap"
+            sourceText: "Run Another Test"
           extraJson: '{"id":"n_marcdecs13.o_xhozqyxb84u"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -324,7 +382,10 @@ MonoBehaviour:
         next: n_marcdecs13
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "\xDC\xE7 gecedir g\xF6z\xFCme uyku girmedi, mezarl\u0131kta yer kalmad\u0131. G\xF6z altlar\u0131m\u0131n morarmas\u0131 bundan."
+          sourceText: "I haven't slept a wink in three nights, there's no room left in the cemetery. That's why I've got dark circles under my eyes."
     - rid: 4365749833046687958
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -339,7 +400,10 @@ MonoBehaviour:
         next: n_marcdecs13
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "T\u0131rnaklar\u0131mdaki ve ellerimdeki toprak lekesi, cesetleri g\xF6merken eldivenlerim y\u0131rt\u0131ld\u0131 ama hepsini kire\xE7ledik."
+          sourceText: "The dirt stains on my nails and hands. My gloves tore while burying the bodies, but we limed every one of them."
     - rid: 4365749833046687959
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -354,7 +418,10 @@ MonoBehaviour:
         next: n_marcend16
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Beni i\xE7eri atarsan\u0131z d\u0131\u015Far\u0131da \xF6lenleri kim g\xF6mecek? Bir d\xFC\u015F\xFCn\xFCn!"
+          sourceText: "If you lock me up, who's going to bury the ones dying out there? Think about that!"
     - rid: 4365749833046687960
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -368,7 +435,10 @@ MonoBehaviour:
         next: n_marcend16
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Sa\u011F olas\u0131n evlat. \u0130\u015Fimin ba\u015F\u0131na d\xF6nmem gerek."
+          sourceText: "Bless you, son. I need to get back to my work."
     - rid: 4365749833046687961
       type: {class: EndNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:

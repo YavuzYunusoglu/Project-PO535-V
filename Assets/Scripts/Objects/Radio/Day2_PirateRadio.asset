@@ -15,10 +15,11 @@ MonoBehaviour:
   channelType: 1
   frequency: 91.7
   lines:
-  - "...If you caught this frequency, listen closely, doctor."
+  - "...If you caught this frequency, listen closely."
   - "Last night, three working families from the outer districts were turned away at the gate. They did not live to see the morning."
-  - "At the same hours, healthy officials came in black cars with the ministry seal, and they were let in with an \"allergy\" excuse."
-  - "They are not changing the criteria to stop the disease. They are changing them to choose who gets to live..."
+  - "At the same hours, healthy families from minority groups were brought in black cars with the ministry seal and locked inside with an \"allergy\" excuse."
+  - "The heart monitors at the gate broke down this morning. Our sources say no one has serviced them in years."
+  - "They can't keep a single machine running, and they think they can fight a virus no one understands."
   conditionalLines:
   - condition: "walter == \"released\" && sophia == \"quarantined\""
     lines:

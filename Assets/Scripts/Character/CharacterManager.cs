@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Core;
+using Playtest;
 using Story;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -68,6 +69,7 @@ namespace Character
        {
            var day = GameManager.Instance.dayManager.currentDay;
            GameManager.Instance.story.Record(currentCharacter, day != null ? day.dayNumber : 0, decision);
+           PlaytestRecorder.DecisionMade(currentCharacter, decision);
        }
 
        private IEnumerator SwitchCharacter(CharacterScript leavingCharacter)
@@ -151,6 +153,7 @@ namespace Character
             {
                 currentCharacter = queueCharacters[0];
             }
+            PlaytestRecorder.CharacterArrived(currentCharacter);
             CoreEventManager.Instance.CharacterArrived(currentCharacter); // Arrival dialogue etc.
             GameManager.Instance.testManager.OnInterrogateRequested();
         }

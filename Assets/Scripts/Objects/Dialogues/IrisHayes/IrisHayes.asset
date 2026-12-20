@@ -58,8 +58,9 @@ MonoBehaviour:
   - rid: 4365749833046687918
   - rid: 4365749833046687919
   database: {fileID: 11400000}
-  sourceLanguage: tr
-  languages: []
+  sourceLanguage: en
+  languages:
+  - tr
   startNodePosition: {x: -216.00002, y: 0}
   extraJson: '{"character":"iris_hayes"}'
   references:
@@ -79,7 +80,10 @@ MonoBehaviour:
         next: n_irischc106
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "\u0130yi g\xFCnler memur bey. K\xFCt\xFCphaneyi kapat\u0131p eve y\xFCr\xFCyordum, askerleriniz kontrol i\xE7in buraya gelmem gerekti\u011Fini s\xF6yledi. Nas\u0131l yard\u0131mc\u0131 olabilirim?"
+          sourceText: "Good day, officer. I was closing the library and walking home when your soldiers said I needed to come here for a check. How can I help?"
     - rid: 4365749833046687907
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -97,7 +101,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Kasabada salg\u0131n var Iris Han\u0131m. \xD6nlem ama\xE7l\u0131 herkesi testten ge\xE7iriyoruz."
+            sourceText: "There's an outbreak in town, Ms. Iris. We're putting everyone through testing as a precaution."
           extraJson: '{"id":"n_irischc106.o1"}'
         - text: Your eyes look a bit red. Do you have any ailment?
           condition: 
@@ -106,7 +113,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "G\xF6zleriniz biraz k\u0131zarm\u0131\u015F g\xF6r\xFCn\xFCyor. Herhangi bir rahats\u0131zl\u0131\u011F\u0131n\u0131z var m\u0131?"
+            sourceText: "Your eyes look a bit red. Do you have any ailment?"
           extraJson: '{"id":"n_irischc106.o2"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -123,7 +133,10 @@ MonoBehaviour:
         next: n_irischc209
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Elbette, anl\u0131yorum. Halk sa\u011Fl\u0131\u011F\u0131 i\xE7in \xFCzerime d\xFC\u015Feni yapmaya haz\u0131r\u0131m."
+          sourceText: "Of course, I understand. I'm ready to do my part for public health."
     - rid: 4365749833046687909
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -139,7 +152,10 @@ MonoBehaviour:
         next: n_irischc209
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Ah, fark ettiniz mi? Bahar polenlerine kar\u015F\u0131 \u015Fiddetli alerjim var. Sabah alerji ilac\u0131m\u0131 i\xE7tim ama tozlu raflar\u0131n aras\u0131nda \xE7al\u0131\u015F\u0131nca g\xF6zlerim yine k\u0131zard\u0131."
+          sourceText: "Oh, you noticed? I have a severe allergy to spring pollen. I took my allergy medicine this morning, but working among the dusty shelves made my eyes turn red again."
     - rid: 4365749833046687910
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -156,7 +172,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "K\xFCt\xFCphaneye son g\xFCnlerde hasta g\xF6r\xFCnen biri geldi mi?"
+            sourceText: "Has anyone who looked sick visited the library in recent days?"
           extraJson: '{"id":"n_irischc209.o1"}'
         - text: Do you have any other complaints like hand tremors, fever or palpitations?
           condition: 
@@ -165,7 +184,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Ellerinizde titreme, ate\u015F veya \xE7arp\u0131nt\u0131 gibi ba\u015Fka bir \u015Fikayetiniz var m\u0131?"
+            sourceText: "Do you have any other complaints like hand tremors, fever or palpitations?"
           extraJson: '{"id":"n_irischc209.o2"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -184,7 +206,10 @@ MonoBehaviour:
         next: n_iristest12
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Salg\u0131n s\xF6ylentileri \xE7\u0131kt\u0131\u011F\u0131ndan beri k\xFCt\xFCphaneye neredeyse kimse u\u011Fram\u0131yor. \xDC\xE7 g\xFCnd\xFCr ar\u015Fiv odas\u0131nda tek ba\u015F\u0131ma eski gazete ciltlerini tasnif ediyordum."
+          sourceText: "Since the outbreak rumors started, almost no one comes to the library. For three days I've been alone in the archive room sorting old newspaper volumes."
     - rid: 4365749833046687912
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -199,7 +224,10 @@ MonoBehaviour:
         next: n_iristest12
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Hay\u0131r, hi\xE7bir \u015Fikayetim yok. Nabz\u0131m da ate\u015Fim de gayet normal, kendimi \xE7ok iyi hissediyorum."
+          sourceText: "No, I have no complaints at all. My pulse and temperature are perfectly normal too, I feel very well."
     - rid: 4365749833046687913
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -216,7 +244,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: blood_test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( Kan Testi Yap )"
+            sourceText: "( Do Blood Test )"
           extraJson: '{"id":"n_iristest12.o1"}'
         - text: ( Urine Test )
           condition: 
@@ -225,7 +256,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: urine_test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( \u0130drar Testi )"
+            sourceText: "( Urine Test )"
           extraJson: '{"id":"n_iristest12.o2"}'
         - text: ( Pulse Test )
           condition: 
@@ -234,7 +268,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: pulse_test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( Nab\u0131z Testi )"
+            sourceText: "( Pulse Test )"
           extraJson: '{"id":"n_iristest12.o_wmk1sfuc92j"}'
         - text: ( Eye Test )
           condition: 
@@ -243,7 +280,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: eye_Test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( G\xF6z Testi )"
+            sourceText: "( Eye Test )"
           extraJson: '{"id":"n_iristest12.o_wmkiwl6v52m"}'
         - text: ( Skin Test )
           condition: 
@@ -252,7 +292,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: skin_test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( Cilt Testi )"
+            sourceText: "( Skin Test )"
           extraJson: '{"id":"n_iristest12.o_wmpc5mbon2p"}'
         - text: ( Hand Test )
           condition: 
@@ -261,7 +304,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: hand_test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( El Testi )"
+            sourceText: "( Hand Test )"
           extraJson: '{"id":"n_iristest12.o_wmpttwi5w2s"}'
         - text: ( Continue Without Testing )
           condition: 
@@ -270,7 +316,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( Test Yapmadan Devam Et )"
+            sourceText: "( Continue Without Testing )"
           extraJson: '{"id":"n_iristest12.o_wnruf4uvp2v"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -288,7 +337,10 @@ MonoBehaviour:
         next: n_irisdecs13
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Kan tahlilinde muhtemelen sabah ald\u0131\u011F\u0131m antihistaminik alerji ilac\u0131 \xE7\u0131kacakt\u0131r, ba\u015Fka bir ila\xE7 kullanm\u0131yorum."
+          sourceText: "The blood test will probably show the antihistamine allergy medicine I took this morning, I don't use any other medication."
     - rid: 4365749833046687915
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -305,7 +357,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: quarantine_character
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Karantinaya Al"
+            sourceText: "Quarantine"
           extraJson: '{"id":"n_irisdecs13.o1"}'
         - text: Release
           condition: 
@@ -314,7 +369,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: release_character
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Serbest B\u0131rak"
+            sourceText: "Release"
           extraJson: '{"id":"n_irisdecs13.o2"}'
         - text: Run Another Test
           condition: 
@@ -323,7 +381,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Yeni Bir Test Yap"
+            sourceText: "Run Another Test"
           extraJson: '{"id":"n_irisdecs13.o_xhozqyxb84u"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -341,7 +402,10 @@ MonoBehaviour:
         next: n_irisdecs13
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Dedi\u011Fim gibi, eski kitaplar\u0131n tozu ve bahar polenleri y\xFCz\xFCnden g\xF6zlerim sulan\u0131p k\u0131zar\u0131yor."
+          sourceText: "As I said, my eyes water and turn red from the dust of old books and spring pollen."
     - rid: 4365749833046687917
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -356,7 +420,10 @@ MonoBehaviour:
         next: n_irisend16
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Anl\u0131yorum... Ama ger\xE7ekten sadece polen alerjim vard\u0131. Umar\u0131m bir yanl\u0131\u015Fl\u0131k yapm\u0131yorsunuzdur."
+          sourceText: "I understand... But I really only had a pollen allergy. I hope you're not making a mistake."
     - rid: 4365749833046687918
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -371,7 +438,10 @@ MonoBehaviour:
         next: n_irisend16
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Te\u015Fekk\xFCr ederim memur bey. \u0130yi \xE7al\u0131\u015Fmalar, l\xFCtfen kendinize dikkat edin."
+          sourceText: "Thank you, officer. Good luck with your work, and please take care of yourselves."
     - rid: 4365749833046687919
       type: {class: EndNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:

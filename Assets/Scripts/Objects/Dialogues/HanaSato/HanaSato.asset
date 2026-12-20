@@ -58,8 +58,9 @@ MonoBehaviour:
   - rid: 4365749833046687891
   - rid: 4365749833046687892
   database: {fileID: 11400000}
-  sourceLanguage: tr
-  languages: []
+  sourceLanguage: en
+  languages:
+  - tr
   startNodePosition: {x: -216.00002, y: 0}
   extraJson: '{"character":"hana_sato"}'
   references:
@@ -78,7 +79,10 @@ MonoBehaviour:
         next: n_hanachc106
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "L\xFCtfen bana yakla\u015Fmay\u0131n! Masan\u0131n arkas\u0131nda kal\u0131n, mesafeyi koruyun!"
+          sourceText: "Please don't come near me! Stay behind the desk, keep your distance!"
     - rid: 4365749833046687880
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -95,7 +99,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Neden bu kadar panik halindesin? Hasta m\u0131s\u0131n?"
+            sourceText: "Why are you panicking so much? Are you sick?"
           extraJson: '{"id":"n_hanachc106.o1"}'
         - text: Calm down and put your hands on the desk where I can see them.
           condition: 
@@ -104,7 +111,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Sakin ol ve ellerini g\xF6rebilece\u011Fim \u015Fekilde masaya koy."
+            sourceText: "Calm down and put your hands on the desk where I can see them."
           extraJson: '{"id":"n_hanachc106.o2"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -122,7 +132,10 @@ MonoBehaviour:
         next: n_hanachc209
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Eski kasaba klini\u011Finin laboratuvar\u0131nda asistan\u0131m. Vir\xFCs \xF6rneklerini incelerken bir kaza ya\u015Fad\u0131m ama bula\u015F\u0131p bula\u015Fmad\u0131\u011F\u0131ndan emin de\u011Filim!"
+          sourceText: "I'm an assistant in the old town clinic's laboratory. I had an accident while examining virus samples, but I'm not sure whether I got infected!"
     - rid: 4365749833046687882
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -137,7 +150,10 @@ MonoBehaviour:
         next: n_hanachc209
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Bak\u0131n, sol elim sarg\u0131l\u0131. D\xFCn ak\u015Fam bir numune t\xFCp\xFC elimden kay\u0131p k\u0131r\u0131ld\u0131 ve avucumu kesti."
+          sourceText: "Look, my left hand is bandaged. Last evening a sample tube slipped from my hand and broke, and it cut my palm."
     - rid: 4365749833046687883
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -147,14 +163,17 @@ MonoBehaviour:
         editorPosition: {x: 1080, y: 0}
         extraJson: 
         choices:
-        - text: What was in the broken tube? Have symptoms started?
-          condition: 
+        - text: What happened exactly? What were you working on, and have symptoms started?
+          condition:
           maxPicks: 0
           next: n_hanaln2110
           isExit: 0
-          eventKey: 
+          eventKey:
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Tam olarak ne oldu? Neyle \xE7al\u0131\u015F\u0131yordun, belirtiler ba\u015Flad\u0131 m\u0131?"
+            sourceText: "What happened exactly? What were you working on, and have symptoms started?"
           extraJson: '{"id":"n_hanachc209.o1"}'
         - text: Who have you been in contact with since the incident?
           condition: 
@@ -163,7 +182,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Olaydan sonra kimlerle temas ettin?"
+            sourceText: "Who have you been in contact with since the incident?"
           extraJson: '{"id":"n_hanachc209.o2"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -181,7 +203,10 @@ MonoBehaviour:
         next: n_hanatest12
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Mutasyona u\u011Fram\u0131\u015F kan \xF6rne\u011Fiydi... Bir saattir kalbim g\xF6\u011Fs\xFCmden \xE7\u0131kacak gibi at\u0131yor ve kulaklar\u0131m u\u011Fulduyor."
+          sourceText: "It was a mutated blood sample... For an hour my heart has been pounding like it's going to burst out of my chest and my ears are ringing."
     - rid: 4365749833046687885
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -196,7 +221,10 @@ MonoBehaviour:
         next: n_hanatest12
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Kimseye dokunmad\u0131m! Hemen kendimi depoya kilitledim, askerleriniz kap\u0131y\u0131 k\u0131r\u0131p beni buraya getirdi."
+          sourceText: "I didn't touch anyone! I locked myself in the storage room right away, your soldiers broke down the door and brought me here."
     - rid: 4365749833046687886
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -213,7 +241,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: blood_test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( Kan Testi Yap )"
+            sourceText: "( Do Blood Test )"
           extraJson: '{"id":"n_hanatest12.o1"}'
         - text: ( Urine Test )
           condition: 
@@ -222,7 +253,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: urine_test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( \u0130drar Testi )"
+            sourceText: "( Urine Test )"
           extraJson: '{"id":"n_hanatest12.o2"}'
         - text: ( Pulse Test )
           condition: 
@@ -231,7 +265,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: pulse_test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( Nab\u0131z Testi )"
+            sourceText: "( Pulse Test )"
           extraJson: '{"id":"n_hanatest12.o_wmk1sfuc92j"}'
         - text: ( Eye Test )
           condition: 
@@ -240,7 +277,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: eye_Test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( G\xF6z Testi )"
+            sourceText: "( Eye Test )"
           extraJson: '{"id":"n_hanatest12.o_wmkiwl6v52m"}'
         - text: ( Skin Test )
           condition: 
@@ -249,7 +289,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: skin_test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( Cilt Testi )"
+            sourceText: "( Skin Test )"
           extraJson: '{"id":"n_hanatest12.o_wmpc5mbon2p"}'
         - text: ( Hand Test )
           condition: 
@@ -258,7 +301,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: hand_test
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( El Testi )"
+            sourceText: "( Hand Test )"
           extraJson: '{"id":"n_hanatest12.o_wmpttwi5w2s"}'
         - text: ( Continue Without Testing )
           condition: 
@@ -267,7 +313,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "( Test Yapmadan Devam Et )"
+            sourceText: "( Continue Without Testing )"
           extraJson: '{"id":"n_hanatest12.o_wnruf4uvp2v"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -285,7 +334,10 @@ MonoBehaviour:
         next: n_hanadecs13
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Kan de\u011Ferlerimdeki o sapma... D\xFCn ak\u015Fam\xFCst\xFC laboratuvarda yanl\u0131\u015Fl\u0131kla bir numune t\xFCp\xFCn\xFC d\xFC\u015F\xFCrd\xFCm, cam elimi kesti!"
+          sourceText: "That deviation in my blood values... Yesterday evening in the laboratory I accidentally dropped a sample tube, the glass cut my hand!"
     - rid: 4365749833046687888
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -302,7 +354,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: quarantine_character
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Karantinaya Al"
+            sourceText: "Quarantine"
           extraJson: '{"id":"n_hanadecs13.o1"}'
         - text: Release
           condition: 
@@ -311,7 +366,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: release_character
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Serbest B\u0131rak"
+            sourceText: "Release"
           extraJson: '{"id":"n_hanadecs13.o2"}'
         - text: Run Another Test
           condition: 
@@ -320,7 +378,10 @@ MonoBehaviour:
           isExit: 0
           eventKey: 
           waitForEvent: 0
-          translations: []
+          translations:
+          - language: tr
+            text: "Yeni Bir Test Yap"
+            sourceText: "Run Another Test"
           extraJson: '{"id":"n_hanadecs13.o_xhozqyxb84u"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -338,7 +399,10 @@ MonoBehaviour:
         next: n_hanadecs13
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Elimdeki \u015Fu sarg\u0131y\u0131 g\xF6r\xFCyor musunuz? Cam kesi\u011Fi y\xFCz\xFCnden parmaklar\u0131m uyu\u015Ftu ve titriyor!"
+          sourceText: "Do you see this bandage on my hand? Because of the glass cut my fingers have gone numb and they're trembling!"
     - rid: 4365749833046687890
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -353,7 +417,10 @@ MonoBehaviour:
         next: n_hanaend16
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Biliyordum... Vir\xFCs kana kar\u0131\u015Ft\u0131\u011F\u0131 an geri d\xF6n\xFC\u015F\xFC olmad\u0131\u011F\u0131n\u0131 biliyordum. L\xFCtfen kimseyi yan\u0131ma yakla\u015Ft\u0131rmay\u0131n!"
+          sourceText: "I knew it... I knew there was no going back the moment the virus entered the blood. Please don't let anyone near me!"
     - rid: 4365749833046687891
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -367,7 +434,10 @@ MonoBehaviour:
         next: n_hanaend16
         emotion: 
         voiceClip: {fileID: 0}
-        translations: []
+        translations:
+        - language: tr
+          text: "Beni serbest mi b\u0131rak\u0131yorsunuz?! Ama... Peki, siz bilirsiniz..."
+          sourceText: "You're releasing me?! But... Well, it's up to you..."
     - rid: 4365749833046687892
       type: {class: EndNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:

@@ -91,7 +91,6 @@ namespace DialogueSystem
         }
 
         public void SetView(IDialogueView newView) => dialogueView = newView;
-
         //------------- Control -------------\\
         // onComplete receives the end result (null when the dialogue ended without an end node).
         public bool StartDialogue(DialogueGraph graph, Action<string> onComplete = null)

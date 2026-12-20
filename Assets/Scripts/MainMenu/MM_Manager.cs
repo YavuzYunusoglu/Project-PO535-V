@@ -10,14 +10,20 @@ using UnityEngine.UI;
 public class MM_Manager : MonoBehaviour
 {
     [Header("Continue")]
-    [Tooltip("With a save, Play becomes New Game and a Continue button (a copy of Play) appears this far above it.")]
-    [SerializeField] private float continueSpacing = 85f;
+    [Tooltip("With a save, Play becomes New Game and a Continue button (a copy of Play) appears this far above it. The buttons are spaced by this instead of their scene spacing.")]
+    [SerializeField] private float continueSpacing = 70f;
+    [Tooltip("Button label size once Continue makes the list one row longer.")]
+    [SerializeField] private float compactFontSize = 48f;
+    [Tooltip("Button height once Continue makes the list one row longer.")]
+    [SerializeField] private float compactHeight = 64f;
     [SerializeField] private string continueText = "CONTINUE";
     [SerializeField] private string newGameText = "NEW GAME";
 
     private Button playButton;
-    // Play and the buttons under it move one row down so Continue takes Play's place (the title stays clear).
+    // With Continue the list is respaced around the centre the scene gives the original buttons
+    // (the wall's blue band), so the longer list stays centred there too.
     private readonly List<RectTransform> shifted = new();
+    private readonly List<float> shiftOffsets = new();
     private readonly List<Vector2> shiftedWritten = new();
     private RectTransform continueRect;
     private CanvasGroup continueGroup;
@@ -38,7 +44,7 @@ public class MM_Manager : MonoBehaviour
         for (var i = 0; i < shifted.Count; i++)
         {
             if (shifted[i] == null || shifted[i].anchoredPosition == shiftedWritten[i]) continue;
-            shifted[i].anchoredPosition += new Vector2(0f, -continueSpacing);
+            shifted[i].anchoredPosition += new Vector2(0f, shiftOffsets[i]);
             shiftedWritten[i] = shifted[i].anchoredPosition;
         }
         continueRect.anchoredPosition = ((RectTransform)playButton.transform).anchoredPosition + new Vector2(0f, continueSpacing);
@@ -83,12 +89,22 @@ public class MM_Manager : MonoBehaviour
     {
         SetLabel(playButton.gameObject, newGameText);
 
-        var playY = ((RectTransform)playButton.transform).anchoredPosition.y;
+        // Menu buttons top to bottom; Continue takes a row right above Play.
+        var buttons = new List<RectTransform>();
         foreach (Transform sibling in playButton.transform.parent)
+            if (sibling.GetComponent<Button>() != null) buttons.Add((RectTransform)sibling);
+        buttons.Sort((a, b) => b.anchoredPosition.y.CompareTo(a.anchoredPosition.y));
+        var centre = (buttons[0].anchoredPosition.y + buttons[^1].anchoredPosition.y) * 0.5f;
+        var top = centre + buttons.Count * 0.5f * continueSpacing; // Rows: buttons.Count + 1.
+        var playIndex = buttons.IndexOf((RectTransform)playButton.transform);
+
+        for (var i = 0; i < buttons.Count; i++)
         {
-            if (sibling.GetComponent<Button>() == null || ((RectTransform)sibling).anchoredPosition.y > playY + 0.01f) continue;
-            shifted.Add((RectTransform)sibling);
+            var row = i < playIndex ? i : i + 1;
+            shifted.Add(buttons[i]);
+            shiftOffsets.Add(top - row * continueSpacing - buttons[i].anchoredPosition.y);
             shiftedWritten.Add(new Vector2(float.NaN, float.NaN)); // Not shifted yet.
+            Shrink(buttons[i]);
         }
 
         // Copied while the original is inactive, so the copy's hover/intro scripts read its new position in Awake.
@@ -109,6 +125,14 @@ public class MM_Manager : MonoBehaviour
         SetLabel(copy, continueText);
         LateUpdate();
         copy.SetActive(true);
+    }
+
+    // Five rows need smaller buttons to fit the band; Continue copies Play after this.
+    private void Shrink(RectTransform button)
+    {
+        button.sizeDelta = new Vector2(button.sizeDelta.x, compactHeight);
+        foreach (var tmp in button.GetComponentsInChildren<TMP_Text>(true))
+            tmp.fontSize = compactFontSize;
     }
 
     // English text, kept in the current language by a LocalizedLabel.

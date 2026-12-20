@@ -19,7 +19,7 @@ MonoBehaviour:
   - "Our understanding of the virus is changing by the hour."
   - "Due to a technical fault, the heart rate monitors at the border gates are out of service today. Screening will continue with the remaining tests."
   - "Replacement parts have been requested from the capital."
-  - "Remember: questioning the rules serves the outbreak."
+  - "Remember, every time you question the rules, you help the outbreak spread."
   conditionalLines: []
   secondsPerCharacter: 0.06
   minLineDuration: 2

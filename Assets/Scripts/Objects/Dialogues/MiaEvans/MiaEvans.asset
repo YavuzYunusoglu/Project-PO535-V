@@ -58,6 +58,7 @@ MonoBehaviour:
   - rid: 7469472207176990794
   - rid: 7469472207176990795
   - rid: 7469472207176990796
+  - rid: 7469472207176990797
   database: {fileID: 11400000}
   sourceLanguage: en
   languages:
@@ -129,15 +130,14 @@ MonoBehaviour:
         editorPosition: {x: 720, y: 115}
         extraJson: 
         speaker: mia_evans
-        text: I would know if I were sick. Besides, I just got over my illness. I
-          won't get sick again.
+        text: "I'd know if I were sick. Besides, I've only just recovered. I won't get sick again."
         next: n_0rw6bdhxc2
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Ben hasta olsam bilirdim. Daha yeni atlatt\u0131m hem hastal\u0131\u011F\u0131m\u0131. Tekrar olmam."
-          sourceText: "I would know if I were sick. Besides, I just got over my illness. I won't get sick again."
+          sourceText: "I'd know if I were sick. Besides, I've only just recovered. I won't get sick again."
     - rid: 7469472207176990784
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -147,14 +147,14 @@ MonoBehaviour:
         editorPosition: {x: 720, y: -115}
         extraJson: 
         speaker: mia_evans
-        text: Don't put me among sick people. I'm healthy.
+        text: "Don't put me in with sick people. I'm healthy."
         next: n_op8qehotgm
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Beni hasta insanlar\u0131n i\xE7ine koymay\u0131n. Ben sa\u011Fl\u0131kl\u0131y\u0131m."
-          sourceText: "Don't put me among sick people. I'm healthy."
+          sourceText: "Don't put me in with sick people. I'm healthy."
     - rid: 7469472207176990785
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -164,7 +164,7 @@ MonoBehaviour:
         editorPosition: {x: 1080, y: 0}
         extraJson: 
         choices:
-        - text: What illness did you get over? How long has it been?
+        - text: "What did you recover from? How long ago was that?"
           condition: 
           maxPicks: 0
           next: n_0sxsyig1v8
@@ -174,9 +174,9 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "Ne hastal\u0131\u011F\u0131 atlatt\u0131n? Ne kadar s\xFCre ge\xE7ti aradan?"
-            sourceText: "What illness did you get over? How long has it been?"
+            sourceText: "What did you recover from? How long ago was that?"
           extraJson: '{"id":"n_0rw6bdhxc2.o_0rw6b7pn33"}'
-        - text: What were the symptoms of the illness you had?
+        - text: "What symptoms did you have when you were sick?"
           condition: 
           maxPicks: 0
           next: n_0ryslne8z6
@@ -186,7 +186,7 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "Ge\xE7irdi\u011Fin hastal\u0131\u011F\u0131n belirtileri neydi?"
-            sourceText: "What were the symptoms of the illness you had?"
+            sourceText: "What symptoms did you have when you were sick?"
           extraJson: '{"id":"n_0rw6bdhxc2.o_0ryslpn7p5"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -199,16 +199,14 @@ MonoBehaviour:
         editorPosition: {x: 1440, y: 115}
         extraJson: 
         speaker: mia_evans
-        text: I couldn't get out of bed. My pulse had risen a lot and because of
-          it my hands and feet were trembling. That illness wouldn't let me sleep,
-          and from not sleeping the skin under my eyes turned deep purple.
+        text: "I couldn't get out of bed. My pulse was so high it made my hands and feet shake. I couldn't sleep at all when I was sick. The skin under my eyes turned dark purple from lack of sleep."
         next: n_11wzbvldfu
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Yerimden kalkam\u0131yordum. Nabz\u0131m \xE7ok artm\u0131\u015Ft\u0131 ve ona ba\u011Fl\u0131 olarak ellerim ve ayaklar\u0131m titriyordu. Beni uyutmad\u0131 o hastal\u0131k uyuyamay\u0131nca g\xF6z altlar\u0131m mosmor olmu\u015Ftu."
-          sourceText: "I couldn't get out of bed. My pulse had risen a lot and because of it my hands and feet were trembling. That illness wouldn't let me sleep, and from not sleeping the skin under my eyes turned deep purple."
+          sourceText: "I couldn't get out of bed. My pulse was so high it made my hands and feet shake. I couldn't sleep at all when I was sick. The skin under my eyes turned dark purple from lack of sleep."
     - rid: 7469472207176990787
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -236,7 +234,7 @@ MonoBehaviour:
         editorPosition: {x: 1800, y: 115}
         extraJson: 
         choices:
-        - text: Those are exactly virus symptoms, your situation is very suspicious.
+        - text: "Those symptoms match the virus exactly. That's very suspicious."
           condition: 
           maxPicks: 0
           next: n_0wlg2kflmg
@@ -246,10 +244,9 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "Tam olarak vir\xFCs belirtisi \xE7ok \u015F\xFCpheli bir durumdas\u0131n."
-            sourceText: "Those are exactly virus symptoms, your situation is very suspicious."
+            sourceText: "Those symptoms match the virus exactly. That's very suspicious."
           extraJson: '{"id":"n_11wzbvldfu.o_11wzbbf0bv"}'
-        - text: Do you have any of these symptoms right now? Do you feel anything
-            strange in your body?
+        - text: "Do you have any of those symptoms now? Does anything feel unusual?"
           condition: 
           maxPicks: 0
           next: n_12bavkk4cy
@@ -259,7 +256,7 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "\u015Eu an bu belirtilerden herhangi birisi var m\u0131? Bir gariplik hissediyor musun v\xFCcudunda?"
-            sourceText: "Do you have any of these symptoms right now? Do you feel anything strange in your body?"
+            sourceText: "Do you have any of those symptoms now? Does anything feel unusual?"
           extraJson: '{"id":"n_11wzbvldfu.o_12bavc4bcx"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -307,32 +304,31 @@ MonoBehaviour:
         editorPosition: {x: 2160, y: 230}
         extraJson: 
         speaker: mia_evans
-        text: No. I have nothing right now. I told you, I've fully recovered.
+        text: "No. I'm fine now. I told you, I've made a full recovery."
         next: n_16dxc7c7f11
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Hay\u0131r. \u015Eu an hi\xE7bir \u015Feyim yok. Tamamen iyile\u015Ftim dedim ya."
-          sourceText: "No. I have nothing right now. I told you, I've fully recovered."
+          sourceText: "No. I'm fine now. I told you, I've made a full recovery."
     - rid: 7469472207176990791
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
         id: n_0wlg2kflmg
-        onEnterEventKey: 
+        onEnterEventKey:
         waitForEnterEvent: 0
         editorPosition: {x: 2160, y: 0}
-        extraJson: 
+        extraJson:
         speaker: mia_evans
-        text: NO! I'm not infected. I got sick before this virus appeared and recovered
-          before it appeared. I have nothing right now.
+        text: "NO! I was already back on my feet before the first reports of the outbreak. I'm fine now."
         next: n_16dxc7c7f11
-        emotion: 
+        emotion:
         voiceClip: {fileID: 0}
         translations:
         - language: tr
-          text: "HAYIR! Vir\xFCsl\xFC de\u011Filim. Bu vir\xFCs \xE7\u0131kmadan \xF6nce hasta oldum ve \xE7\u0131kmadan \xF6nce iyile\u015Ftim. \u015Eu an hi\xE7bir \u015Feyim yok."
-          sourceText: "NO! I'm not infected. I got sick before this virus appeared and recovered before it appeared. I have nothing right now."
+          text: "HAYIR! Salgın haberleri çıkmadan önce iyileşmiştim bile. Şu an hiçbir şeyim yok."
+          sourceText: "NO! I was already back on my feet before the first reports of the outbreak. I'm fine now."
     - rid: 7469472207176990792
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -342,25 +338,25 @@ MonoBehaviour:
         editorPosition: {x: 2160, y: -230}
         extraJson: 
         speaker: mia_evans
-        text: I didn't want to go because I don't like going to the doctor.
+        text: "I didn't want to go. I don't like seeing doctors."
         next: n_102u4mwuwk
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Doktora gitmeyi sevmedi\u011Fim i\xE7in gitmek istemedim."
-          sourceText: "I didn't want to go because I don't like going to the doctor."
+          sourceText: "I didn't want to go. I don't like seeing doctors."
     - rid: 7469472207176990793
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
         id: n_16dxc7c7f11
-        onEnterEventKey: 
+        onEnterEventKey:
         waitForEnterEvent: 0
         editorPosition: {x: 2520, y: 115}
-        extraJson: 
+        extraJson:
         choices:
-        - text: ( Do Blood Test )
-          condition: 
+        - text: "( Do a Blood Test )"
+          condition:
           maxPicks: 1
           next: n_16dxcffsy12
           isExit: 0
@@ -369,10 +365,10 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "( Kan Testi Yap )"
-            sourceText: "( Do Blood Test )"
-          extraJson: '{"id":"n_16dxc7c7f11.o1"}'
-        - text: ( Urine Test )
-          condition: 
+            sourceText: "( Do a Blood Test )"
+          extraJson: "{\"id\":\"n_16dxc7c7f11.o1\"}"
+        - text: "( Urine Test )"
+          condition:
           maxPicks: 1
           next: n_16dxcffsy12
           isExit: 0
@@ -380,11 +376,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( \u0130drar Testi )"
+            text: "( İdrar Testi )"
             sourceText: "( Urine Test )"
-          extraJson: '{"id":"n_16dxc7c7f11.o2"}'
-        - text: ( Pulse Test )
-          condition: 
+          extraJson: "{\"id\":\"n_16dxc7c7f11.o2\"}"
+        - text: "( Pulse Test )"
+          condition:
           maxPicks: 1
           next: n_16dxcffsy12
           isExit: 0
@@ -392,11 +388,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( Nab\u0131z Testi )"
+            text: "( Nabız Testi )"
             sourceText: "( Pulse Test )"
-          extraJson: '{"id":"n_16dxc7c7f11.o_wmk1sfuc92j"}'
-        - text: ( Eye Test )
-          condition: 
+          extraJson: "{\"id\":\"n_16dxc7c7f11.o_wmk1sfuc92j\"}"
+        - text: "( Eye Test )"
+          condition:
           maxPicks: 1
           next: n_16dxcffsy12
           isExit: 0
@@ -404,11 +400,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( G\xF6z Testi )"
+            text: "( Göz Testi )"
             sourceText: "( Eye Test )"
-          extraJson: '{"id":"n_16dxc7c7f11.o_wmkiwl6v52m"}'
-        - text: ( Skin Test )
-          condition: 
+          extraJson: "{\"id\":\"n_16dxc7c7f11.o_wmkiwl6v52m\"}"
+        - text: "( Skin Test )"
+          condition:
           maxPicks: 1
           next: n_16dxcffsy12
           isExit: 0
@@ -418,9 +414,9 @@ MonoBehaviour:
           - language: tr
             text: "( Cilt Testi )"
             sourceText: "( Skin Test )"
-          extraJson: '{"id":"n_16dxc7c7f11.o_wmpc5mbon2p"}'
-        - text: ( Hand Test )
-          condition: 
+          extraJson: "{\"id\":\"n_16dxc7c7f11.o_wmpc5mbon2p\"}"
+        - text: "( Hand Test )"
+          condition:
           maxPicks: 1
           next: n_16dxcffsy12
           isExit: 0
@@ -430,21 +426,21 @@ MonoBehaviour:
           - language: tr
             text: "( El Testi )"
             sourceText: "( Hand Test )"
-          extraJson: '{"id":"n_16dxc7c7f11.o_wmpttwi5w2s"}'
-        - text: ( Continue Without Testing )
-          condition: 
+          extraJson: "{\"id\":\"n_16dxc7c7f11.o_wmpttwi5w2s\"}"
+        - text: "( Continue Without Testing )"
+          condition:
           maxPicks: 1
-          next: n_16dxcffsy12
+          next: after_skip
           isExit: 0
-          eventKey: 
+          eventKey:
           waitForEvent: 0
           translations:
           - language: tr
             text: "( Test Yapmadan Devam Et )"
             sourceText: "( Continue Without Testing )"
-          extraJson: '{"id":"n_16dxc7c7f11.o_wnruf4uvp2v"}'
+          extraJson: "{\"id\":\"n_16dxc7c7f11.o_wnruf4uvp2v\"}"
         maxTotalPicks: 0
-        limitReachedNext: 
+        limitReachedNext:
     - rid: 7469472207176990794
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -454,7 +450,7 @@ MonoBehaviour:
         editorPosition: {x: 2520, y: -115}
         extraJson: 
         choices:
-        - text: Could the virus have infected you too?
+        - text: "Could you have caught the virus too?"
           condition: 
           maxPicks: 0
           next: n_0wlg2kflmg
@@ -464,7 +460,7 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "Vir\xFCs sana da bula\u015Fm\u0131\u015F olabilir mi?"
-            sourceText: "Could the virus have infected you too?"
+            sourceText: "Could you have caught the virus too?"
           extraJson: '{"id":"n_102u4mwuwk.o_102u4ezctl"}'
         - text: It's highly likely that you're infected. You need to be examined.
           condition: 
@@ -536,3 +532,50 @@ MonoBehaviour:
         editorPosition: {x: 3240, y: 0}
         extraJson: 
         result: 
+    - rid: 7469472207176990797
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: after_skip
+        onEnterEventKey:
+        waitForEnterEvent: 0
+        editorPosition: {x: 2880, y: 1500}
+        extraJson:
+        choices:
+        - text: "Quarantine"
+          condition:
+          maxPicks: 0
+          next: n_16dxcr83713
+          isExit: 0
+          eventKey: quarantine_character
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Karantinaya Al"
+            sourceText: "Quarantine"
+          extraJson: "{\"id\":\"after_skip.o1\"}"
+        - text: "Release"
+          condition:
+          maxPicks: 0
+          next: n_16dxcr83713
+          isExit: 0
+          eventKey: release_character
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Serbest Bırak"
+            sourceText: "Release"
+          extraJson: "{\"id\":\"after_skip.o2\"}"
+        - text: "Back to tests"
+          condition:
+          maxPicks: 0
+          next: n_16dxc7c7f11
+          isExit: 0
+          eventKey:
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Testlere Dön"
+            sourceText: "Back to tests"
+          extraJson: "{\"id\":\"after_skip.o3\"}"
+        maxTotalPicks: 0
+        limitReachedNext:

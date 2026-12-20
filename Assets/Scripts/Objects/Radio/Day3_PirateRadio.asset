@@ -15,34 +15,38 @@ MonoBehaviour:
   channelType: 1
   frequency: 91.7
   lines:
-  - "...There are not enough antivirals in the wards for everyone. The ministry fills the beds with the people on its own lists."
+  - "...There aren't enough antivirals in the wards to go around. The Ministry is filling the beds with people on its own list."
   - "But the devices in the border lab tell the truth. Trust the readings, not the lists."
-  - "The officer has to tell alcohol, medicine and fear apart from the virus. The ministry's list won't do it for them."
-  - "Every real patient left outside means a new grave in town. The wards only have so many beds..."
+  - "The officer has to tell what's caused by the virus and what's caused by alcohol, medication or fear. The Ministry's list won't do that for them."
+  - "Every sick person they leave outside means another grave in town. There are only so many beds in those wards..."
   conditionalLines:
+  - condition: "benjamin == \"arrested\""
+    lines:
+    - "Our colleague Benjamin Welson was arrested during his screening yesterday morning. We haven't heard from him since."
+    - "The paper they gave his family had just one line on it. \"He made inappropriate remarks during questioning.\""
   - condition: "davis == \"released\" && elisha == \"quarantined\""
     lines:
-    - "...Before we go off the air, we must share an urgent radio recording."
-    - "Davis Miller, released at the gate on the first day, was a pilot... And according to a leaked flight log, he just left town and took off."
-    - "Here is the last voice from the cockpit:"
+    - "...Before we sign off, there's an urgent radio transmission you need to hear."
+    - "It turns out Davis Miller, who was released at the gate on day one, is a pilot... And according to a leaked flight log, he's just taken off from town."
+    - "This is the last transmission from the cockpit:"
     - "\"I was so scared of staying here. All I wanted was to get back home, to my family...\""
-    - "\"But Elisha Blue was taken into quarantine. I stayed at her place the other night, so I caught it too.\""
-    - "\"Red rashes are starting on my arms and chest... but I'm in the air now...\""
+    - "\"But I just found out Elisha Blue was quarantined. I stayed at her place the other night... I must've caught it from her.\""
+    - "\"The redness is spreading to my arms and chest... I'm already in the air.\""
   - condition: "davis == \"quarantined\" && elisha == \"released\""
     lines:
-    - "...Before we go off the air, let's play a live stream recording from the heart of the city."
-    - "Elisha Blue, released on the first day, is an internet influencer. Listen to what she told her followers only hours after leaving the gate:"
-    - "\"This morning they tried to lock me up, saying I'm sick! They panicked because my eyes are red and my hands are shaking.\""
-    - "\"That's just no sleep and a few substances, plus my blood pressure. But of course I came out clean, I escaped that boring quarantine!\""
-    - "\"Anyway, everyone's meeting tonight. The party is not cancelled!\""
-    - "...Two hours later, ambulance sirens were heard from that house."
+    - "...Before we sign off, let's play a recording of a livestream from the heart of the city."
+    - "Elisha Blue, who was released on day one, is a social media influencer. Listen to what she told her followers just hours after leaving the gate:"
+    - "\"They tried to lock me up first thing this morning, saying I was sick! They freaked out because my eyes were red and my hands were shaking.\""
+    - "\"It's just lack of sleep and a little drug use. Plus, I've got high blood pressure. But of course I tested clean. Got out of that boring quarantine!\""
+    - "\"Anyway, we're all getting together tonight. The party's still on!\""
+    - "...Two hours later, ambulance sirens rang out at that house."
   - condition: "davis == \"released\" && elisha == \"released\""
     lines:
-    - "...Before we go off the air, we have news that is not just bad, it is a disaster."
-    - "On the first day, two real carriers who stayed in the same house were both let go: Elisha Blue and Davis Miller."
-    - "While Elisha partied all night and told the whole city \"The government is exaggerating, I'm healthy\", pilot Davis Miller, who stayed at her place, had already boarded a plane and left the country."
-    - "Dozens of new cases broke out in town, and the \"Latent Paralysis\" has now crossed the country's borders."
-    - "One wrong day set the whole world on fire..."
+    - "...Two names from the first day at the gate keep turning up in our reports. Elisha Blue and Davis Miller. Both were released."
+    - "Elisha held a party that night. By morning, several of her guests had been taken to the clinic."
+    - "Davis Miller, the pilot who stayed at Elisha's house the night before his screening, flew out of the country."
+    - "This morning a hospital near the airport where he landed reported a patient with the same symptoms."
+    - "We can't confirm a connection yet. We've asked the Ministry for the passenger list. So far, silence."
   secondsPerCharacter: 0.06
   minLineDuration: 2
   loop: 1

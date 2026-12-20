@@ -44,7 +44,7 @@ namespace Character
         public HandTremor handTremor = HandTremor.None;
 
         [Header("Story")]
-        [Tooltip("Dialogue / radio condition variable holding this character's decision: \"none\", \"quarantined\" or \"released\". " +
+        [Tooltip("Dialogue / radio condition variable holding this character's decision: \"none\", \"quarantined\", \"released\" or \"arrested\". " +
                  "Empty uses the first name in lower case (e.g. walter).")]
         public string storyKey;
 

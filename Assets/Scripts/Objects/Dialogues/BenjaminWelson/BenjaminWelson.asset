@@ -64,6 +64,7 @@ MonoBehaviour:
   - rid: 7469472122140885245
   - rid: 7469472122140885246
   - rid: 7469472122140885247
+  - rid: 7469472122140885248
   database: {fileID: 11400000}
   sourceLanguage: en
   languages:
@@ -82,14 +83,14 @@ MonoBehaviour:
         editorPosition: {x: 0, y: 0}
         extraJson: 
         speaker: benjamin_welson
-        text: Hello! Hope work's going easy on you, brother.
+        text: "Hey, brother! Hope they're not working you too hard."
         next: n_3j593ryrc3n
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Merhaba! Kolay gelsin karde\u015Fim."
-          sourceText: "Hello! Hope work's going easy on you, brother."
+          sourceText: "Hey, brother! Hope they're not working you too hard."
     - rid: 7469472122140885232
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -111,8 +112,7 @@ MonoBehaviour:
             text: "Merhaba. Neden getirildi\u011Fini biliyorsundur diye umuyorum."
             sourceText: "Hello. I hope you know why you've been brought here."
           extraJson: '{"id":"n_3j593ryrc3n.o_3j59380mu3o"}'
-        - text: You've been brought here for an inspection. If you're sick, you'll
-            be quarantined.
+        - text: "You're here for a health check. If you're sick, you'll be quarantined."
           condition: 
           maxPicks: 0
           next: n_3jjpjulnx3r
@@ -122,7 +122,7 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "Buraya denetim i\xE7in getirildin. E\u011Fer hastaysan karantinaya al\u0131nacaks\u0131n."
-            sourceText: "You've been brought here for an inspection. If you're sick, you'll be quarantined."
+            sourceText: "You're here for a health check. If you're sick, you'll be quarantined."
           extraJson: '{"id":"n_3j593ryrc3n.o_3jjpj7jp53q"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -135,16 +135,14 @@ MonoBehaviour:
         editorPosition: {x: 720, y: 115}
         extraJson: 
         speaker: benjamin_welson
-        text: I'm not sick. And I know why I was brought here. So you're quarantining
-          people based on symptoms that aren't even known yet, symptoms the government
-          made up?
+        text: "I'm not sick. And I know why I'm here. We don't even know what the symptoms are yet, and you're locking people up on the strength of a list the government made up?"
         next: n_3pdvckl4q48
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Hasta de\u011Filim. Neden getirildi\u011Fimi de biliyorum. Daha bilinmeyen, h\xFCk\xFCmetin uydurdu\u011Fu belirtilere dayanarak m\u0131 insanlar\u0131 karantina alt\u0131na al\u0131yorsunuz."
-          sourceText: "I'm not sick. And I know why I was brought here. So you're quarantining people based on symptoms that aren't even known yet, symptoms the government made up?"
+          sourceText: "I'm not sick. And I know why I'm here. We don't even know what the symptoms are yet, and you're locking people up on the strength of a list the government made up?"
     - rid: 7469472122140885234
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -171,8 +169,7 @@ MonoBehaviour:
         editorPosition: {x: 1080, y: 115}
         extraJson: 
         choices:
-        - text: No! If you keep talking like this, I'll report you to the authorities
-            and have the necessary action taken. You can't badmouth the government.
+        - text: "No! Keep talking like that and I'll report you to the authorities. They'll deal with you. You can't talk about the government that way."
           condition: 
           maxPicks: 0
           next: n_3qk0krcid4e
@@ -182,9 +179,9 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "Hay\u0131r! E\u011Fer b\xF6yle konu\u015Fmaya devam edersen yetkililere haber verip gerekeni yapt\u0131r\u0131r\u0131m. H\xFCk\xFCmet hakk\u0131nda ileri geri konu\u015Famazs\u0131n."
-            sourceText: "No! If you keep talking like this, I'll report you to the authorities and have the necessary action taken. You can't badmouth the government."
+            sourceText: "No! Keep talking like that and I'll report you to the authorities. They'll deal with you. You can't talk about the government that way."
           extraJson: '{"id":"n_3pdvckl4q48.o_3pdvcirzd49"}'
-        - text: What's this about? Tell me without beating around the bush.
+        - text: "What's this about? Give me a straight answer."
           condition: 
           maxPicks: 0
           next: n_3qiwq0u544c
@@ -194,7 +191,7 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "Bu ne oluyor? Laf\u0131 doland\u0131rmadan anlat."
-            sourceText: "What's this about? Tell me without beating around the bush."
+            sourceText: "What's this about? Give me a straight answer."
           extraJson: '{"id":"n_3pdvckl4q48.o_3qiwqpwda4b"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -243,15 +240,14 @@ MonoBehaviour:
         editorPosition: {x: 1440, y: 115}
         extraJson: 
         speaker: benjamin_welson
-        text: I work for the news bulletin. The government doesn't know anything.
-          They're doing all of this purely for their own interests.
+        text: "I work on the news bulletin. The government knows nothing. Everything they're doing is in their own interest."
         next: n_3txv5ncnf4h
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Ben haber b\xFCltenine \xE7al\u0131\u015F\u0131yorum. H\xFCk\xFCmet hi\xE7bir \u015Fey bilmiyor. Bu yapt\u0131klar\u0131 \u015Feyleri tamamen kendi \xE7\u0131karlar\u0131 i\xE7in yap\u0131yorlar."
-          sourceText: "I work for the news bulletin. The government doesn't know anything. They're doing all of this purely for their own interests."
+          sourceText: "I work on the news bulletin. The government knows nothing. Everything they're doing is in their own interest."
     - rid: 7469472122140885238
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -261,15 +257,14 @@ MonoBehaviour:
         editorPosition: {x: 1440, y: -115}
         extraJson: 
         speaker: benjamin_welson
-        text: So you're one of the government's dogs too. Do whatever test you're
-          going to do. One day, all of you will find out.
+        text: "So you're one of the government's dogs too. Run whatever tests you want. One day you'll all find out."
         next: n_4159ep4xf56
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Sen de h\xFCk\xFCmetin k\xF6peklerindensin demek ki. Ne testi yapacaksan yap. Bir g\xFCn hepiniz \xF6\u011Freneceksiniz."
-          sourceText: "So you're one of the government's dogs too. Do whatever test you're going to do. One day, all of you will find out."
+          sourceText: "So you're one of the government's dogs too. Run whatever tests you want. One day you'll all find out."
     - rid: 7469472122140885239
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -279,8 +274,7 @@ MonoBehaviour:
         editorPosition: {x: 1800, y: 115}
         extraJson: 
         choices:
-        - text: I hope you realize how serious what you're saying is. What are you
-            basing this on?
+        - text: "I hope you understand the gravity of that accusation. What are you basing it on?"
           condition: 
           maxPicks: 0
           next: n_3wwtn30ck4n
@@ -290,7 +284,7 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "S\xF6yledi\u011Fin \u015Feyin ne kadar b\xFCy\xFCk bir \u015Fey oldu\u011Funun fark\u0131nda olarak s\xF6yl\xFCyorsundur umar\u0131m. Bunlar\u0131 neye dayanarak s\xF6yl\xFCyorsun?"
-            sourceText: "I hope you realize how serious what you're saying is. What are you basing this on?"
+            sourceText: "I hope you understand the gravity of that accusation. What are you basing it on?"
           extraJson: '{"id":"n_3txv5ncnf4h.o_3txv5snq84i"}'
         - text: Speak plainly!
           condition: 
@@ -310,37 +304,37 @@ MonoBehaviour:
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
         id: n_4159ep4xf56
-        onEnterEventKey: 
+        onEnterEventKey:
         waitForEnterEvent: 0
         editorPosition: {x: 1800, y: -115}
-        extraJson: 
+        extraJson:
         choices:
-        - text: ARREST
-          condition: 
+        - text: "ARREST"
+          condition:
           maxPicks: 0
           next: n_3zwmn93l94r
           isExit: 0
-          eventKey: quarantine_character
+          eventKey: arrest_character
           waitForEvent: 0
           translations:
           - language: tr
             text: "TUTUKLA"
             sourceText: "ARREST"
-          extraJson: '{"id":"n_4159ep4xf56.o_4159ew8wy57"}'
-        - text: Continue without arresting
-          condition: 
+          extraJson: "{\"id\":\"n_4159ep4xf56.o_4159ew8wy57\"}"
+        - text: "Continue without arresting"
+          condition:
           maxPicks: 0
           next: n_3zwmm66eg4p
           isExit: 0
-          eventKey: 
+          eventKey:
           waitForEvent: 0
           translations:
           - language: tr
             text: "Tutuklamadan devam et"
             sourceText: "Continue without arresting"
-          extraJson: '{"id":"n_4159ep4xf56.o_41apnd58m59"}'
+          extraJson: "{\"id\":\"n_4159ep4xf56.o_41apnd58m59\"}"
         maxTotalPicks: 0
-        limitReachedNext: 
+        limitReachedNext:
     - rid: 7469472122140885241
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -350,15 +344,14 @@ MonoBehaviour:
         editorPosition: {x: 2160, y: 345}
         extraJson: 
         speaker: benjamin_welson
-        text: I'm saying there may be people you're holding here unjustly. I'm saying
-          some of the published symptoms aren't true.
+        text: "I'm saying you might be holding people here for no good reason. I'm saying some of the symptoms on that list are wrong."
         next: n_40di4057d53
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Burada haks\u0131z yere tuttu\u011Funuz insanlar olabilir diyorum. Yay\u0131nlanan belirtilerin baz\u0131lar\u0131 do\u011Fru de\u011Fil diyorum."
-          sourceText: "I'm saying there may be people you're holding here unjustly. I'm saying some of the published symptoms aren't true."
+          sourceText: "I'm saying you might be holding people here for no good reason. I'm saying some of the symptoms on that list are wrong."
     - rid: 7469472122140885242
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -368,15 +361,14 @@ MonoBehaviour:
         editorPosition: {x: 2160, y: 115}
         extraJson: 
         speaker: benjamin_welson
-        text: I'm aware of everything, but you're not. You do whatever you're told
-          without questioning it.
+        text: "I know exactly what's going on. You don't. You just do as you're told without asking questions."
         next: n_40di4057d53
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Ben her \u015Feyin fark\u0131nday\u0131m ama siz de\u011Filsiniz. Size ne denilirse sorgulamadan yap\u0131yorsunuz."
-          sourceText: "I'm aware of everything, but you're not. You do whatever you're told without questioning it."
+          sourceText: "I know exactly what's going on. You don't. You just do as you're told without asking questions."
     - rid: 7469472122140885243
       type: {class: EndNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -390,13 +382,13 @@ MonoBehaviour:
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
         id: n_3zwmm66eg4p
-        onEnterEventKey: 
+        onEnterEventKey:
         waitForEnterEvent: 0
         editorPosition: {x: 2160, y: -116}
-        extraJson: 
+        extraJson:
         choices:
-        - text: ( Do a Blood Test )
-          condition: 
+        - text: "( Do a Blood Test )"
+          condition:
           maxPicks: 1
           next: n_3zwmm6pu04q
           isExit: 0
@@ -406,9 +398,9 @@ MonoBehaviour:
           - language: tr
             text: "( Kan Testi Yap )"
             sourceText: "( Do a Blood Test )"
-          extraJson: '{"id":"n_3zwmm66eg4p.o1"}'
-        - text: ( Urine Test )
-          condition: 
+          extraJson: "{\"id\":\"n_3zwmm66eg4p.o1\"}"
+        - text: "( Urine Test )"
+          condition:
           maxPicks: 1
           next: n_benjtburine
           isExit: 0
@@ -416,11 +408,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( \u0130drar Testi )"
+            text: "( İdrar Testi )"
             sourceText: "( Urine Test )"
-          extraJson: '{"id":"n_3zwmm66eg4p.o2"}'
-        - text: ( Pulse Test )
-          condition: 
+          extraJson: "{\"id\":\"n_3zwmm66eg4p.o2\"}"
+        - text: "( Pulse Test )"
+          condition:
           maxPicks: 1
           next: n_3zwmm6pu04q
           isExit: 0
@@ -428,11 +420,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( Nab\u0131z Testi )"
+            text: "( Nabız Testi )"
             sourceText: "( Pulse Test )"
-          extraJson: '{"id":"n_3zwmm66eg4p.o_wmk1sfuc92j"}'
-        - text: ( Eye Test )
-          condition: 
+          extraJson: "{\"id\":\"n_3zwmm66eg4p.o_wmk1sfuc92j\"}"
+        - text: "( Eye Test )"
+          condition:
           maxPicks: 1
           next: n_3zwmm6pu04q
           isExit: 0
@@ -440,11 +432,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( G\xF6z Testi )"
+            text: "( Göz Testi )"
             sourceText: "( Eye Test )"
-          extraJson: '{"id":"n_3zwmm66eg4p.o_wmkiwl6v52m"}'
-        - text: ( Skin Test )
-          condition: 
+          extraJson: "{\"id\":\"n_3zwmm66eg4p.o_wmkiwl6v52m\"}"
+        - text: "( Skin Test )"
+          condition:
           maxPicks: 1
           next: n_3zwmm6pu04q
           isExit: 0
@@ -454,9 +446,9 @@ MonoBehaviour:
           - language: tr
             text: "( Cilt Testi )"
             sourceText: "( Skin Test )"
-          extraJson: '{"id":"n_3zwmm66eg4p.o_wmpc5mbon2p"}'
-        - text: ( Hand Test )
-          condition: 
+          extraJson: "{\"id\":\"n_3zwmm66eg4p.o_wmpc5mbon2p\"}"
+        - text: "( Hand Test )"
+          condition:
           maxPicks: 1
           next: n_3zwmm6pu04q
           isExit: 0
@@ -466,21 +458,21 @@ MonoBehaviour:
           - language: tr
             text: "( El Testi )"
             sourceText: "( Hand Test )"
-          extraJson: '{"id":"n_3zwmm66eg4p.o_wmpttwi5w2s"}'
-        - text: ( Continue Without Testing )
-          condition: 
+          extraJson: "{\"id\":\"n_3zwmm66eg4p.o_wmpttwi5w2s\"}"
+        - text: "( Continue Without Testing )"
+          condition:
           maxPicks: 1
-          next: n_3zwmm6pu04q
+          next: after_skip
           isExit: 0
-          eventKey: 
+          eventKey:
           waitForEvent: 0
           translations:
           - language: tr
             text: "( Test Yapmadan Devam Et )"
             sourceText: "( Continue Without Testing )"
-          extraJson: '{"id":"n_3zwmm66eg4p.o_wnruf4uvp2v"}'
+          extraJson: "{\"id\":\"n_3zwmm66eg4p.o_wnruf4uvp2v\"}"
         maxTotalPicks: 0
-        limitReachedNext: 
+        limitReachedNext:
     - rid: 7469472122140885245
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -490,7 +482,7 @@ MonoBehaviour:
         editorPosition: {x: 2520, y: 115}
         extraJson:
         choices:
-        - text: No matter what, I have to test you.
+        - text: "I still have to decide whether to quarantine you."
           condition:
           maxPicks: 0
           next: n_3zwmm66eg4p
@@ -499,9 +491,9 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "Ne olursa olsun seni test etmek zorunday\u0131m."
-            sourceText: "No matter what, I have to test you."
-          extraJson: '{"id":"n_40di4057d53.o1"}'
+            text: "Yine de karantinaya alınman gerekip gerekmediğine karar vermeliyim."
+            sourceText: "I still have to decide whether to quarantine you."
+          extraJson: "{\"id\":\"n_40di4057d53.o1\"}"
         maxTotalPicks: 0
         limitReachedNext:
     - rid: 7469472122140885246
@@ -537,7 +529,7 @@ MonoBehaviour:
             text: "Serbest B\u0131rak"
             sourceText: "Release"
           extraJson: '{"id":"n_3zwmm6pu04q.o2"}'
-        - text: Do Another Test
+        - text: "Run Another Test"
           condition: 
           maxPicks: 2
           next: n_3zwmm66eg4p
@@ -547,7 +539,7 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "Yeni Bir Test Yap"
-            sourceText: "Do Another Test"
+            sourceText: "Run Another Test"
           extraJson: '{"id":"n_3zwmm6pu04q.o_xhozqyxb84u"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -568,3 +560,50 @@ MonoBehaviour:
         - language: tr
           text: "\u0130\u00e7inde biraz esrar bulacaks\u0131n\u0131z. Gazetedeki gece mesailerinden sonra kafam\u0131 da\u011f\u0131tmak i\u00e7in i\u00e7iyorum. Bu beni hasta yapmaz."
           sourceText: "You'll find a little weed in there. I smoke to unwind after night shifts at the paper. That doesn't make me sick."
+    - rid: 7469472122140885248
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: after_skip
+        onEnterEventKey:
+        waitForEnterEvent: 0
+        editorPosition: {x: 2520, y: 1500}
+        extraJson:
+        choices:
+        - text: "Quarantine"
+          condition:
+          maxPicks: 0
+          next: n_3zwmn93l94r
+          isExit: 0
+          eventKey: quarantine_character
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Karantinaya Al"
+            sourceText: "Quarantine"
+          extraJson: "{\"id\":\"after_skip.o1\"}"
+        - text: "Release"
+          condition:
+          maxPicks: 0
+          next: n_3zwmn93l94r
+          isExit: 0
+          eventKey: release_character
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Serbest Bırak"
+            sourceText: "Release"
+          extraJson: "{\"id\":\"after_skip.o2\"}"
+        - text: "Back to tests"
+          condition:
+          maxPicks: 0
+          next: n_3zwmm66eg4p
+          isExit: 0
+          eventKey:
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Testlere Dön"
+            sourceText: "Back to tests"
+          extraJson: "{\"id\":\"after_skip.o3\"}"
+        maxTotalPicks: 0
+        limitReachedNext:

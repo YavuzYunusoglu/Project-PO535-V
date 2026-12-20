@@ -27,6 +27,7 @@ MonoBehaviour:
   - rid: 7469472207176990779
   - rid: 7469472207176990780
   - rid: 7469472207176990781
+  - rid: 7469472207176990782
   database: {fileID: 11400000}
   sourceLanguage: en
   languages:
@@ -45,14 +46,14 @@ MonoBehaviour:
         editorPosition: {x: 0, y: 0}
         extraJson: '{"tags":["intro"]}'
         speaker: dorman_tee
-        text: Why did you bring me here? I'm healthy, please don't hurt me.
+        text: "Why did you bring me here? I'm healthy. Please don't hurt me."
         next: n_u8ve54xku1k
         emotion: afraid
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Beni neden getirdiniz buraya? Ben sa\u011Fl\u0131kl\u0131y\u0131m l\xFCtfen bana zarar vermeyin."
-          sourceText: "Why did you bring me here? I'm healthy, please don't hurt me."
+          sourceText: "Why did you bring me here? I'm healthy. Please don't hurt me."
     - rid: 7469472207176990772
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -62,8 +63,7 @@ MonoBehaviour:
         editorPosition: {x: 360, y: 0}
         extraJson: 
         choices:
-        - text: There's nothing to be afraid of, you've just been brought in for
-            an inspection. If you're sick, you'll stay in quarantine.
+        - text: "There's nothing to be afraid of. You're just here for a checkup. If you're sick, you'll stay in quarantine."
           condition: 
           maxPicks: 0
           next: n_ub7bxemcn1q
@@ -73,9 +73,9 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "Korkulacak bir \u015Fey yok sadece denetim i\xE7in getirildin. E\u011Fer hastaysan karantinada kalacaks\u0131n."
-            sourceText: "There's nothing to be afraid of, you've just been brought in for an inspection. If you're sick, you'll stay in quarantine."
+            sourceText: "There's nothing to be afraid of. You're just here for a checkup. If you're sick, you'll stay in quarantine."
           extraJson: '{"id":"n_u8ve54xku1k.o_u8ve51att1l"}'
-        - text: Shut up and just do what you're told. Don't ask so many questions
+        - text: "Shut up and do as you're told. Don't ask so many questions."
           condition: 
           maxPicks: 0
           next: n_ud58rujx31s
@@ -85,7 +85,7 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "Sus ve sadece sana denileni yap. \xC7ok soru sorma"
-            sourceText: "Shut up and just do what you're told. Don't ask so many questions"
+            sourceText: "Shut up and do as you're told. Don't ask so many questions."
           extraJson: '{"id":"n_u8ve54xku1k.o_u9o7yu2d71n"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -163,13 +163,13 @@ MonoBehaviour:
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
         id: n_wlnbvxwu12e
-        onEnterEventKey: 
+        onEnterEventKey:
         waitForEnterEvent: 0
         editorPosition: {x: 1080, y: 115}
-        extraJson: 
+        extraJson:
         choices:
-        - text: ( Do a Blood Test )
-          condition: 
+        - text: "( Do a Blood Test )"
+          condition:
           maxPicks: 1
           next: n_wzf50d7u43c
           isExit: 0
@@ -179,9 +179,9 @@ MonoBehaviour:
           - language: tr
             text: "( Kan Testi Yap )"
             sourceText: "( Do a Blood Test )"
-          extraJson: '{"id":"n_wlnbvxwu12e.o1"}'
-        - text: ( Urine Test )
-          condition: 
+          extraJson: "{\"id\":\"n_wlnbvxwu12e.o1\"}"
+        - text: "( Urine Test )"
+          condition:
           maxPicks: 1
           next: n_wzf50d7u43c
           isExit: 0
@@ -189,11 +189,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( \u0130drar Testi )"
+            text: "( İdrar Testi )"
             sourceText: "( Urine Test )"
-          extraJson: '{"id":"n_wlnbvxwu12e.o2"}'
-        - text: ( Pulse Test )
-          condition: 
+          extraJson: "{\"id\":\"n_wlnbvxwu12e.o2\"}"
+        - text: "( Pulse Test )"
+          condition:
           maxPicks: 1
           next: n_dormantbpulse
           isExit: 0
@@ -201,11 +201,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( Nab\u0131z Testi )"
+            text: "( Nabız Testi )"
             sourceText: "( Pulse Test )"
-          extraJson: '{"id":"n_wlnbvxwu12e.o_wmk1sfuc92j"}'
-        - text: ( Eye Test )
-          condition: 
+          extraJson: "{\"id\":\"n_wlnbvxwu12e.o_wmk1sfuc92j\"}"
+        - text: "( Eye Test )"
+          condition:
           maxPicks: 1
           next: n_wzf50d7u43c
           isExit: 0
@@ -213,11 +213,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( G\xF6z Testi )"
+            text: "( Göz Testi )"
             sourceText: "( Eye Test )"
-          extraJson: '{"id":"n_wlnbvxwu12e.o_wmkiwl6v52m"}'
-        - text: ( Skin Test )
-          condition: 
+          extraJson: "{\"id\":\"n_wlnbvxwu12e.o_wmkiwl6v52m\"}"
+        - text: "( Skin Test )"
+          condition:
           maxPicks: 1
           next: n_wzf50d7u43c
           isExit: 0
@@ -227,9 +227,9 @@ MonoBehaviour:
           - language: tr
             text: "( Cilt Testi )"
             sourceText: "( Skin Test )"
-          extraJson: '{"id":"n_wlnbvxwu12e.o_wmpc5mbon2p"}'
-        - text: ( Hand Test )
-          condition: 
+          extraJson: "{\"id\":\"n_wlnbvxwu12e.o_wmpc5mbon2p\"}"
+        - text: "( Hand Test )"
+          condition:
           maxPicks: 1
           next: n_wzf50d7u43c
           isExit: 0
@@ -239,21 +239,21 @@ MonoBehaviour:
           - language: tr
             text: "( El Testi )"
             sourceText: "( Hand Test )"
-          extraJson: '{"id":"n_wlnbvxwu12e.o_wmpttwi5w2s"}'
-        - text: ( Continue Without Testing )
-          condition: 
+          extraJson: "{\"id\":\"n_wlnbvxwu12e.o_wmpttwi5w2s\"}"
+        - text: "( Continue Without Testing )"
+          condition:
           maxPicks: 1
-          next: n_wzf50d7u43c
+          next: after_skip
           isExit: 0
-          eventKey: 
+          eventKey:
           waitForEvent: 0
           translations:
           - language: tr
             text: "( Test Yapmadan Devam Et )"
             sourceText: "( Continue Without Testing )"
-          extraJson: '{"id":"n_wlnbvxwu12e.o_wnruf4uvp2v"}'
+          extraJson: "{\"id\":\"n_wlnbvxwu12e.o_wnruf4uvp2v\"}"
         maxTotalPicks: 0
-        limitReachedNext: 
+        limitReachedNext:
     - rid: 7469472207176990777
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -263,16 +263,14 @@ MonoBehaviour:
         editorPosition: {x: 1440, y: -115}
         extraJson: 
         speaker: dorman_tee
-        text: My family is healthy, don't worry. Luckily, they went on a family vacation
-          right before all this broke out. Of course, I couldn't go with them because
-          of my job. I wish I had dropped everything and gone
+        text: "Don't worry, my family's healthy. Luckily they all went on vacation just before this started. I couldn't go with them because of work, of course. I wish I'd dropped everything and gone with them."
         next: n_wlnbvxwu12e
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Ailem sa\u011Fl\u0131kl\u0131 merak etme. \u015Eansl\u0131lar ki tam bu olaylar patlak vermeden \xF6nce ailecek tatile \xE7\u0131kt\u0131lar. Ben tabi i\u015Fim y\xFCz\xFCnden \xE7\u0131kamad\u0131m onlarla. Ke\u015Fke her \u015Feyi b\u0131rak\u0131p gitseydim"
-          sourceText: "My family is healthy, don't worry. Luckily, they went on a family vacation right before all this broke out. Of course, I couldn't go with them because of my job. I wish I had dropped everything and gone"
+          sourceText: "Don't worry, my family's healthy. Luckily they all went on vacation just before this started. I couldn't go with them because of work, of course. I wish I'd dropped everything and gone with them."
     - rid: 7469472207176990778
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -306,7 +304,7 @@ MonoBehaviour:
             text: "Serbest B\u0131rak"
             sourceText: "Release"
           extraJson: '{"id":"n_wzf50d7u43c.o2"}'
-        - text: Do Another Test
+        - text: "Run Another Test"
           condition: 
           maxPicks: 2
           next: n_wlnbvxwu12e
@@ -316,7 +314,7 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "Yeni Bir Test Yap"
-            sourceText: "Do Another Test"
+            sourceText: "Run Another Test"
           extraJson: '{"id":"n_wzf50d7u43c.o_xhozqyxb84u"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -329,14 +327,14 @@ MonoBehaviour:
         editorPosition: {x: 1800, y: -115}
         extraJson: 
         speaker: dorman_tee
-        text: No! I'm not sick, please let me go!
+        text: "No! I'm not sick! Please let me go!"
         next: n_y3tisqs4i55
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Hay\u0131r! Ben hasta de\u011Filim l\xFCtfen beni b\u0131rak\u0131n!"
-          sourceText: "No! I'm not sick, please let me go!"
+          sourceText: "No! I'm not sick! Please let me go!"
     - rid: 7469472207176990780
       type: {class: EndNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -355,14 +353,61 @@ MonoBehaviour:
         editorPosition: {x: 900, y: 230}
         extraJson: 
         speaker: dorman_tee
-        text: My pulse will come out high, doctor. I have an irregular heartbeat, a rhythm disorder. I take a pill for it every morning.
+        text: "My pulse will be high, doctor. I have an irregular heartbeat. I take a pill for it every morning."
         next: n_wzf50d7u43c
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Nabz\u0131m y\u00fcksek \u00e7\u0131kacak doktor. Kalp ritim bozuklu\u011fum var. Bunun i\u00e7in her sabah bir hap al\u0131yorum."
-          sourceText: "My pulse will come out high, doctor. I have an irregular heartbeat, a rhythm disorder. I take a pill for it every morning."
+          sourceText: "My pulse will be high, doctor. I have an irregular heartbeat. I take a pill for it every morning."
+    - rid: 7469472207176990782
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: after_skip
+        onEnterEventKey:
+        waitForEnterEvent: 0
+        editorPosition: {x: 1440, y: 1500}
+        extraJson:
+        choices:
+        - text: "Quarantine"
+          condition:
+          maxPicks: 0
+          next: n_y25jqesrr51
+          isExit: 0
+          eventKey: quarantine_character
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Karantinaya Al"
+            sourceText: "Quarantine"
+          extraJson: "{\"id\":\"after_skip.o1\"}"
+        - text: "Release"
+          condition:
+          maxPicks: 0
+          next: n_y3tisqs4i55
+          isExit: 0
+          eventKey: release_character
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Serbest Bırak"
+            sourceText: "Release"
+          extraJson: "{\"id\":\"after_skip.o2\"}"
+        - text: "Back to tests"
+          condition:
+          maxPicks: 0
+          next: n_wlnbvxwu12e
+          isExit: 0
+          eventKey:
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Testlere Dön"
+            sourceText: "Back to tests"
+          extraJson: "{\"id\":\"after_skip.o3\"}"
+        maxTotalPicks: 0
+        limitReachedNext:
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0

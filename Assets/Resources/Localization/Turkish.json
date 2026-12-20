@@ -1,6 +1,26 @@
 {
   "entries": [
     {
+      "en": "PAUSED",
+      "tr": "DURAKLATILDI"
+    },
+    {
+      "en": "RETURN TO MAIN MENU",
+      "tr": "ANA MENÜYE DÖN"
+    },
+    {
+      "en": "Return to the main menu?",
+      "tr": "Ana menüye dönülsün mü?"
+    },
+    {
+      "en": "If you continue later, this day will start over.",
+      "tr": "Daha sonra devam edersen güne baştan başlayacaksın."
+    },
+    {
+      "en": "(Ending forced from dev console)",
+      "tr": "(Son, geliştirici konsolundan seçildi)"
+    },
+    {
       "en": "PLAY",
       "tr": "OYNA"
     },
@@ -251,6 +271,10 @@
     {
       "en": "The gates were sealed. The town went silent.",
       "tr": "Kapılar mühürlendi. Kasaba sessizliğe gömüldü."
+    },
+    {
+      "en": "MAIN MENU",
+      "tr": "ANA MENÜ"
     },
     {
       "en": "Main Menu",
@@ -881,7 +905,7 @@
       "tr": "Vatandaşlar, günaydın. Merkezi Sağlık ve Karantina Bakanlığı bildiriyor."
     },
     {
-      "en": "As of today, the Border Quarantine Facility against the Latent Paralysis outbreak is open at full capacity.",
+      "en": "The Border Quarantine Facility, established in response to the Latent Paralysis outbreak, is now fully operational.",
       "tr": "Sessiz Felç salgınına karşı kurulan Sınır Karantina Tesisi bugünden itibaren tam kapasiteyle hizmete açılmıştır."
     },
     {
@@ -889,11 +913,11 @@
       "tr": "Unutmayın; devletimiz hiçbir vatandaşını geride bırakmaz."
     },
     {
-      "en": "Our expert doctors at the border gates will find every carrier with scientific and fair tests, and admit them to our fully equipped treatment wards.",
+      "en": "Our specialists at the border gates will use impartial, scientifically sound tests to identify every carrier and admit them to our fully equipped treatment wards.",
       "tr": "Sınır kapılarındaki uzman hekimlerimiz, hastalığı taşıyan her bireyi bilimsel ve tarafsız testlerle tespit ederek tam donanımlı tedavi koğuşlarımıza kabul edecektir."
     },
     {
-      "en": "Do not panic. Follow the official notices.",
+      "en": "Do not panic. Follow official directives.",
       "tr": "Panik yapmayın, genelgelere uyun."
     },
     {
@@ -901,23 +925,23 @@
       "tr": "Bakanlık Ek Genelgesi:"
     },
     {
-      "en": "Remember: questioning the rules serves the outbreak.",
+      "en": "Remember, every time you question the rules, you help the outbreak spread.",
       "tr": "Unutmayın, kuralları sorgulamak salgına hizmet etmektir."
     },
     {
-      "en": "...If you caught this frequency, listen closely.",
+      "en": "...If you've picked up this signal, listen closely.",
       "tr": "...Eğer bu frekansı yakaladıysan dikkatle dinle."
     },
     {
-      "en": "Last night, three working families from the outer districts were turned away at the gate. They did not live to see the morning.",
+      "en": "Last night, three working-class families from the outer districts were turned away at the gate. They didn't live to see morning.",
       "tr": "Dün gece dış mahallelerdeki üç işçi ailesi kapıdan çevrildi. Sabahı göremediler."
     },
     {
-      "en": "At the same hours, healthy families from minority groups were brought in black cars with the ministry seal and locked inside with an \"allergy\" excuse.",
+      "en": "Around the same time, healthy families from minority groups were brought in black cars bearing the Ministry seal. They were locked up over a supposed \"allergy.\"",
       "tr": "Aynı saatlerde azınlık gruplarından sağlıklı aileler, bakanlık mühürlü siyah araçlarla getirilip \"alerji\" bahanesiyle içeri kapatıldı."
     },
     {
-      "en": "...Before we go off the air, we have a guest. A father who was released at the gate on the first day... Walter, can you hear us?",
+      "en": "...Before we sign off, we have a guest. A father they let go at the gate on day one... Walter, can you hear us?",
       "tr": "...Yayınımızı kapatmadan önce bir konuğumuz var. İlk gün kapıdan serbest bırakılan bir baba... Walter, bizi duyuyor musun?"
     },
     {
@@ -925,35 +949,35 @@
       "tr": "\"Az önce haber geldi... Kızım... Sophia içeride ölmüş.\""
     },
     {
-      "en": "\"Only a few days ago I buried my wife and my son in our garden with my own hands. She was all I had left of my family.\"",
+      "en": "\"Just a few days ago I buried my wife and son in our garden with my own hands. She was all the family I had left.\"",
       "tr": "\"Daha birkaç gün önce eşimle oğlumu kendi ellerimle bahçemize gömdüm. Ailemden geriye bir tek o kalmıştı.\""
     },
     {
-      "en": "\"I thought the quarantine would help her, that she would get better... But it was too late for her.\"",
+      "en": "\"I thought quarantine would help her, that she'd get better... But it's too late for her now.\"",
       "tr": "\"Karantina ona iyi gelir, iyileşir sanmıştım... Ama artık onun için çok geç olmuş.\""
     },
     {
-      "en": "\"This disease is much crueler than you think. It leaves you alone with death, in silence...\"",
+      "en": "\"This disease is so much crueler than you think. It leaves you all alone to face death in silence...\"",
       "tr": "\"Bu hastalık sandığınızdan çok daha acımasızmış. İnsanı sessizce ölümle baş başa bırakıyormuş...\""
     },
     {
-      "en": "\"There is nothing left of me now.\"",
+      "en": "\"There's nothing left of me now.\"",
       "tr": "\"Benden geriye hiçbir şey kalmadı artık.\""
     },
     {
-      "en": "...Before we go off the air, we have a guest. Sophia, can you hear us? Please, tell us.",
+      "en": "...Before we sign off, we have a guest. Sophia, can you hear us? Please, tell us what happened.",
       "tr": "...Yayınımızı kapatmadan önce bir konuğumuz var. Sophia, sesimiz ulaşıyor mu? Anlat lütfen."
     },
     {
-      "en": "\"My d-dad... My dad is dead. After we lost my mom and my brother, he was all I had left.\"",
+      "en": "\"My d-dad... My dad's dead. After we lost Mom and my big brother, he was all I had left.\"",
       "tr": "\"Ba-babam... Babam öldü. Annemle abimi kaybettikten sonra bir tek o kalmıştı.\""
     },
     {
-      "en": "\"There was nothing wrong with him, he was perfectly healthy! He only used his asthma medicine...\"",
+      "en": "\"There was nothing wrong with him! He was perfectly healthy! All he took was his asthma medicine...\"",
       "tr": "\"Hiçbir şeyi yoktu, sapasağlamdı! Sadece astım ilacını kullanıyordu...\""
     },
     {
-      "en": "\"They thought he was sick and locked him inside. He was healthy, but he died in there because they kept him inside!\"",
+      "en": "\"They thought he was sick, so they locked him up. He was healthy! He died in there because they wouldn't let him out!\"",
       "tr": "\"Onu hasta sanıp içeri kapattılar. Sağlıklıydı ama içeride tuttukları için orada öldü!\""
     },
     {
@@ -961,15 +985,11 @@
       "tr": "\"Benim babamı da öldürdüler...\""
     },
     {
-      "en": "Attention! Order and quarantine discipline on the border line have been raised to the highest level.",
+      "en": "Attention! The strictest security and quarantine measures are now in force along the entire border.",
       "tr": "Dikkat! Sınır hattında asayiş ve karantina disiplini en üst seviyeye çıkarılmıştır."
     },
     {
-      "en": "Because of temporary problems in the supply of test kits, the daily test quotas of border doctors have been reduced.",
-      "tr": "Test kitlerinin lojistiğinde yaşanan geçici aksaklıklar nedeniyle sınır hekimlerinin günlük test kotaları daraltılmıştır."
-    },
-    {
-      "en": "The State continues to protect you day and night, together with all its appointed units. Trust your State.",
+      "en": "The State and all its agencies continue to protect you day and night. Trust in your State.",
       "tr": "Devlet, tüm görevli birimleriyle birlikte sizi gece gündüz korumaya devam ediyor. Devletinize güvenin."
     },
     {
@@ -977,7 +997,7 @@
       "tr": "Sadakat, en etkili tedavidir."
     },
     {
-      "en": "...There are not enough antivirals in the wards for everyone. The ministry fills the beds with the people on its own lists.",
+      "en": "...There aren't enough antivirals in the wards to go around. The Ministry is filling the beds with people on its own list.",
       "tr": "...İçerideki koğuşlarda herkese yetecek antiviral yok. Bakanlık yatakları kendi listesindeki insanlarla dolduruyor."
     },
     {
@@ -985,23 +1005,23 @@
       "tr": "Ama sınır laboratuvarındaki cihazlar doğruyu gösteriyor. Listelere değil, ölçümlere güvenin."
     },
     {
-      "en": "The officer has to tell alcohol, medicine and fear apart from the virus. The ministry's list won't do it for them.",
+      "en": "The officer has to tell what's caused by the virus and what's caused by alcohol, medication or fear. The Ministry's list won't do that for them.",
       "tr": "Görevli alkolü, ilacı, korkuyu virüsten ayırmak zorunda. Bakanlığın listesi bunu onun yerine yapmayacak."
     },
     {
-      "en": "Every real patient left outside means a new grave in town. The wards only have so many beds...",
+      "en": "Every sick person they leave outside means another grave in town. There are only so many beds in those wards...",
       "tr": "Dışarıda bırakılan her gerçek hasta, kasabada yeni bir mezar demek. Koğuşlardaki yatak sayısı sınırlı..."
     },
     {
-      "en": "...Before we go off the air, we must share an urgent radio recording.",
+      "en": "...Before we sign off, there's an urgent radio transmission you need to hear.",
       "tr": "...Yayınımızı kapatmadan önce acil bir telsiz kaydını paylaşmak zorundayız."
     },
     {
-      "en": "Davis Miller, released at the gate on the first day, was a pilot... And according to a leaked flight log, he just left town and took off.",
+      "en": "It turns out Davis Miller, who was released at the gate on day one, is a pilot... And according to a leaked flight log, he's just taken off from town.",
       "tr": "İlk gün kapıdan serbest bırakılan Davis Miller bir pilotmuş... Ve sızan uçuş kaydına göre az önce kasabadan ayrılıp havalanmış."
     },
     {
-      "en": "Here is the last voice from the cockpit:",
+      "en": "This is the last transmission from the cockpit:",
       "tr": "İşte kokpitten gelen son ses:"
     },
     {
@@ -1009,75 +1029,51 @@
       "tr": "\"Burada kalmaktan çok korkuyordum. Tek derdim evime, aileme dönmekti...\""
     },
     {
-      "en": "\"But Elisha Blue was taken into quarantine. I stayed at her place the other night, so I caught it too.\"",
+      "en": "\"But I just found out Elisha Blue was quarantined. I stayed at her place the other night... I must've caught it from her.\"",
       "tr": "\"Ama Elisha Blue karantinaya alınmış. Geçen gece onun evinde kaldığım için bana da bulaşmış.\""
     },
     {
-      "en": "\"Red rashes are starting on my arms and chest... but I'm in the air now...\"",
-      "tr": "\"Kollarımda ve göğsümde kızarıklıklar çıkmaya başladı... ama artık havadayım...\""
-    },
-    {
-      "en": "...Before we go off the air, let's play a live stream recording from the heart of the city.",
+      "en": "...Before we sign off, let's play a recording of a livestream from the heart of the city.",
       "tr": "...Yayınımızı kapatmadan önce şehrin göbeğinden gelen bir canlı yayın kaydını dinletelim."
     },
     {
-      "en": "Elisha Blue, released on the first day, is an internet influencer. Listen to what she told her followers only hours after leaving the gate:",
+      "en": "Elisha Blue, who was released on day one, is a social media influencer. Listen to what she told her followers just hours after leaving the gate:",
       "tr": "İlk gün serbest bırakılan Elisha Blue bir internet fenomeni. Kapıdan çıktıktan sadece saatler sonra takipçilerine ne anlattığını dinleyin:"
     },
     {
-      "en": "\"This morning they tried to lock me up, saying I'm sick! They panicked because my eyes are red and my hands are shaking.\"",
+      "en": "\"They tried to lock me up first thing this morning, saying I was sick! They freaked out because my eyes were red and my hands were shaking.\"",
       "tr": "\"Sabah sabah beni hasta diye içeri tıkmaya çalıştılar! Gözlerim kızarık, ellerim titriyor diye panik yapmışlar.\""
     },
     {
-      "en": "\"That's just no sleep and a few substances, plus my blood pressure. But of course I came out clean, I escaped that boring quarantine!\"",
+      "en": "\"It's just lack of sleep and a little drug use. Plus, I've got high blood pressure. But of course I tested clean. Got out of that boring quarantine!\"",
       "tr": "\"Hepsi uykusuzluk ve biraz madde işte, bir de tansiyonum var. Ama temiz çıktım tabii, o sıkıcı karantinadan yırttım!\""
     },
     {
-      "en": "\"Anyway, everyone's meeting tonight. The party is not cancelled!\"",
+      "en": "\"Anyway, we're all getting together tonight. The party's still on!\"",
       "tr": "\"Neyse, bu akşam herkes buluşuyor. Parti iptal değil!\""
     },
     {
-      "en": "...Two hours later, ambulance sirens were heard from that house.",
+      "en": "...Two hours later, ambulance sirens rang out at that house.",
       "tr": "...İki saat sonra o evden ambulans sesleri yükseldi."
     },
     {
-      "en": "...Before we go off the air, we have news that is not just bad, it is a disaster.",
-      "tr": "...Yayınımızı kapatmadan önce kötü değil, felaket bir haberimiz var."
-    },
-    {
-      "en": "On the first day, two real carriers who stayed in the same house were both let go: Elisha Blue and Davis Miller.",
-      "tr": "İlk gün aynı evde kalan iki gerçek taşıyıcı da dışarı bırakıldı: Elisha Blue ve Davis Miller."
-    },
-    {
-      "en": "While Elisha partied all night and told the whole city \"The government is exaggerating, I'm healthy\", pilot Davis Miller, who stayed at her place, had already boarded a plane and left the country.",
-      "tr": "Elisha geçen gece sabaha kadar partileyip tüm şehre \"Hükümet abartıyor, ben sağlıklıyım\" diye yayın yaparken, onun evinde kalan pilot Davis Miller çoktan uçağa binip ülkeden çıkmıştı."
-    },
-    {
-      "en": "Dozens of new cases broke out in town, and the \"Latent Paralysis\" has now crossed the country's borders.",
-      "tr": "Kasabada onlarca yeni vaka patladı ve \"Sessiz Felç\" artık ülke sınırlarını aştı."
-    },
-    {
-      "en": "One wrong day set the whole world on fire...",
-      "tr": "Tek bir yanlış gün, tüm dünyayı yaktı..."
-    },
-    {
-      "en": "Central Ministry of Health and Quarantine, daily bulletin:",
+      "en": "Daily bulletin from the Central Ministry of Health and Quarantine:",
       "tr": "Merkezi Sağlık ve Karantina Bakanlığı Günlük Bülteni:"
     },
     {
-      "en": "The fourth screening shift has started at all border gates with standard procedures.",
+      "en": "The fourth screening shift is underway at all border gates. Standard procedures are in effect.",
       "tr": "Dördüncü tarama vardiyası tüm sınır kapılarında standart prosedürlerle başlamıştır."
     },
     {
-      "en": "Test quotas have been raised back to their previous limit.",
+      "en": "Test quotas have been restored to their previous levels.",
       "tr": "Test kotaları eski sınırına yükseltilmiştir."
     },
     {
-      "en": "Quarantine work in the treatment wards continues as planned, under the watch of ministry inspectors.",
+      "en": "Quarantine operations in the treatment wards are proceeding as planned under the supervision of Ministry inspectors.",
       "tr": "Tedavi koğuşlarında yürütülen karantina çalışmaları, bakanlık denetçilerinin gözetiminde planlandığı şekilde devam etmektedir."
     },
     {
-      "en": "Border doctors must save the test kits for high-priority cases only, and strictly follow the daily admission quotas.",
+      "en": "Border physicians must reserve test kits for high-priority cases and adhere strictly to daily admission quotas.",
       "tr": "Sınır hekimlerinin test kitlerini yalnızca yüksek öncelikli vakalara ayırması ve günlük kabul kotalarına kesin biçimde uyması gerekmektedir."
     },
     {
@@ -1085,68 +1081,52 @@
       "tr": "Görevinizin başına geçin."
     },
     {
-      "en": "...The health centers and pharmacies in town have been completely emptied.",
+      "en": "...The town's clinics and pharmacies have been completely cleared out.",
       "tr": "...Kasabadaki sağlık ocakları ve eczaneler tamamen boşaltıldı."
     },
     {
-      "en": "Now no patient left outside has any chance of treatment. The only way to treatment now goes through the border gate.",
+      "en": "Anyone sick who's still outside has no chance of getting treatment. The only way to get help now is through the border gate.",
       "tr": "Artık dışarıda kalan hiçbir hastanın tedavi olma şansı yok. Tedaviye giden tek yol artık sınır kapısından geçiyor."
     },
     {
-      "en": "Last night, convoys from the capital again threw people the government doesn't want into the wards inside.",
+      "en": "Last night, convoys sent by the central authorities once again packed the wards with people the government wanted out of the way.",
       "tr": "Dün gece merkezden gelen konvoylar, hükümetin istemediği insanları yine içerideki koğuşlara tıktı."
     },
     {
-      "en": "Don't trust the fake brochures. Look into people's eyes, and at their shaking hands...",
+      "en": "Don't trust those fake leaflets. Look at people's eyes. Look at their shaking hands...",
       "tr": "Sahte broşürlere güvenmeyin. İnsanların gözlerine ve titreyen ellerine bakın..."
     },
     {
-      "en": "...Before we go off the air, we have a guest. Owen Bennett, the water treatment technician released at the gate yesterday, has a message for the officer who let him go. Go ahead, Owen.",
+      "en": "...Before we sign off, we have a guest. Owen Bennett, the water treatment technician released at the gate yesterday, has a message for the officer who let him go. Go ahead, Owen.",
       "tr": "...Yayınımızı kapatmadan önce bir konuğumuz var. Dün kapıdan serbest bırakılan su arıtma teknisyeni Owen Bennett'ın, onu salan görevliye bir mesajı var. Anlat Owen."
     },
     {
-      "en": "\"I begged you... I said 'Take me, but don't touch my sister, there's nothing wrong with her!' But you did the exact opposite.\"",
-      "tr": "\"Size yalvardım... 'Beni alın ama kardeşime dokunmayın, onun hiçbir şeyi yok!' dedim. Ama tam tersini yaptınız.\""
-    },
-    {
-      "en": "\"Maya's eyes were only red because she was crying from fear. She was perfectly healthy!\"",
+      "en": "\"Maya's eyes were red because she was scared and crying. That was all! She was perfectly healthy!\"",
       "tr": "\"Maya'nın gözleri sadece korkudan ağladığı için kızarmıştı. Sapasağlamdı!\""
     },
     {
-      "en": "\"Since you locked her in that ward, we've heard nothing from inside. A guard just whispered that Maya got worse and has a fever...\"",
+      "en": "\"We haven't heard a word from inside since you locked her in that ward. One of the staff members just whispered to me that Maya's taken a turn for the worse. She's running a fever...\"",
       "tr": "\"Onu o koğuşa kapattığınızdan beri içeriden hiç haber alamıyoruz. Az önce görevlilerden biri Maya'nın fenalaşıp ateşe düştüğünü fısıldadı...\""
     },
     {
-      "en": "\"I was the one who dropped the glass at home last night. I was the one breathing the leak at the tank!\"",
-      "tr": "\"Dün gece evde bardağı düşüren bendim. Depodaki sızıntıyı soluyan bendim!\""
-    },
-    {
-      "en": "\"Now my hands are shaking badly, I can hardly breathe... You let the sick one go and locked up an innocent girl.\"",
-      "tr": "\"Şimdi ellerim zangır zangır titriyor, nefes almakta zorlanıyorum... Hasta olanı dışarı salıp masum bir kızı içeri kapattınız.\""
-    },
-    {
-      "en": "\"You broke a brother with your own hands.\"",
+      "en": "\"I'm her big brother. You've broken me with your own two hands.\"",
       "tr": "\"Bir ağabeyi kendi ellerinizle çökerttiniz.\""
     },
     {
-      "en": "...Before we go off the air, bad news about the Bennett siblings, the two from the same house who were let go at the gate yesterday.",
+      "en": "...Before we sign off, we have bad news about the Bennett siblings. They came from the same house, and both were released at the gate yesterday.",
       "tr": "...Yayınımızı kapatmadan önce, dün aynı evden gelip ikisi de kapıdan salınan Bennett kardeşlerden kötü bir haberimiz var."
     },
     {
-      "en": "Here is a voice recording their neighbors sent near dawn:",
+      "en": "Here's a recording their neighbors sent us just before dawn:",
       "tr": "İşte sabaha karşı komşularının gönderdiği ses kaydı:"
     },
     {
-      "en": "\"Owen didn't go home last night, he went straight to the main tank at the treatment plant... He passed out while trying to fix the broken valves.\"",
+      "en": "\"Owen didn't go home last night. He went straight to the main tank at the water treatment plant... He passed out trying to fix the faulty valves.\"",
       "tr": "\"Owen dün akşam eve dönmeden doğrudan arıtma tesisindeki ana depoya gitmiş... Arızalı vanaları onarmaya çalışırken bayılıp kalmış.\""
     },
     {
       "en": "\"Maya found her brother like that and brought him home, but this morning she started coughing and shaking too.\"",
       "tr": "\"Maya abisini o halde bulup eve getirdi ama bu sabah o da öksürmeye ve titremeye başladı.\""
-    },
-    {
-      "en": "\"He told the officer about the fever and the glass he dropped. Still, he was believed when he blamed the shaking on cold water...\"",
-      "tr": "\"Görevliye ateşini de düşürdüğü bardağı da anlattı. Yine de titremeyi soğuk suya bağlayınca ona inanıldı...\""
     },
     {
       "en": "\"Now it's not just the two of them. People in the lower districts that get water from the plant are waking up with the same symptoms.\"",
@@ -1157,31 +1137,19 @@
       "tr": "...Yayınımızı kapatmadan önce, karantina koridorundan dışarı sızdırılan kısa bir notu okumak istiyoruz. Notu dün içeri alınan Owen Bennett, görevliye yazmış:"
     },
     {
-      "en": "\"If this reaches the outside, someone please hear it... Yes, I was sick. I accept that, keeping me here was right.\"",
+      "en": "\"If this gets out, I hope someone hears me... Yes, I was sick. I admit it. They were right to keep me here.\"",
       "tr": "\"Eğer bu dışarı ulaşıyorsa birileri duysun... Evet, ben hastaymışım. Bunu kabul ediyorum, beni burada tutmaları doğruydu.\""
     },
     {
-      "en": "\"But my sister Maya had nothing! She hasn't even left her room since the schools closed. Her eyes were red only because she cried at the gate.\"",
+      "en": "\"But there was nothing wrong with my sister Maya! She hasn't even left her room since the schools closed. Her eyes were only that red because she'd been crying at the gate.\"",
       "tr": "\"Ama kardeşim Maya'nın hiçbir şeyi yoktu! Okullar kapandığından beri odasından bile çıkmadı. Gözleri sadece kapıda ağladığı için kıpkırmızıydı.\""
-    },
-    {
-      "en": "\"You didn't bring her in to keep her with me. You stamped her without a second look and locked her in here.\"",
-      "tr": "\"Onu benden ayırmamak için içeri almadınız. Dönüp bakmadan damgalayıp buraya kapattınız.\""
-    },
-    {
-      "en": "\"Now, behind the same walls, you have put a healthy girl at risk with your own hands... All I wanted was for her to be safe at home.\"",
-      "tr": "\"Şimdi aynı duvarların ardında, sağlıklı bir kızı kendi ellerinizle riske attınız... Tek istediğim onun evde güvende olmasıydı.\""
     },
     {
       "en": "The gates closed last night.",
       "tr": "Kapılar dün gece kapandı."
     },
     {
-      "en": "The government's list was applied without question. Dissidents were left to die inside, and the real patients were ignored.",
-      "tr": "Hükümetin listesi sorgusuz uygulandı. Muhalifler içeride ölüme terk edildi, gerçek hastalar ise göz ardı edildi."
-    },
-    {
-      "en": "This morning, the ministry announced the number of cases as zero.",
+      "en": "This morning, the Ministry reported zero cases.",
       "tr": "Bakanlık bu sabah vaka sayısını sıfır olarak açıkladı."
     },
     {
@@ -1189,28 +1157,12 @@
       "tr": "Kâğıt üzerinde her şey kusursuz görünüyor."
     },
     {
-      "en": "What really happened, only those left outside know now.",
+      "en": "By now, only those left outside know what really happened.",
       "tr": "Gerçekte ne olduğunu ise artık sadece dışarıda kalanlar biliyor."
     },
     {
       "en": "The border gates have been sealed.",
       "tr": "Sınır kapıları mühürlendi."
-    },
-    {
-      "en": "Last night, the government's list was ignored at the gate. The real patients were let in and started treatment, and the spread of Latent Paralysis was kept inside the border.",
-      "tr": "Hükümetin listesi dün gece kapıda hiçe sayıldı. Gerçek hastalar içeri alınıp tedaviye başladı ve Sessiz Felç'in yayılımı sınır içinde tutuldu."
-    },
-    {
-      "en": "The central administration tried to hide the result, but the numbers are clear.",
-      "tr": "Merkez yönetim sonucu gizlemeye çalıştı ama sayılar ortada."
-    },
-    {
-      "en": "The officer at the gate did not follow orders. They did their job.",
-      "tr": "Kapıdaki görevli emre uymadı, işini yaptı."
-    },
-    {
-      "en": "If there is still hope this morning, it is only because of those decisions.",
-      "tr": "Bu sabah hâlâ umut varsa bunun tek nedeni o kararlar."
     },
     {
       "en": "A blood ethanol concentration of 0 g/L was detected. Traces of prescribed psychiatric medication detected.",
@@ -1259,10 +1211,6 @@
     {
       "en": "Recent cannabis metabolites detected.",
       "tr": "Yakın zamanda kullanılmış esrar metabolitleri tespit edildi."
-    },
-    {
-      "en": "Dark circles under the eyes; the whites are clear.",
-      "tr": "Göz altları morarmış; gözlerin akı temiz."
     },
     {
       "en": "Eye drops; drank alcohol before being brought in",
@@ -1333,11 +1281,11 @@
       "tr": "Virüsün nasıl bulaştığı hâlâ araştırılıyor. Her teması risk sayın."
     },
     {
-      "en": "Reports of carriers who show no symptoms at all are being investigated. Until further notice, the listed signs remain the only criteria.",
+      "en": "Reports of carriers showing no symptoms are under review. Until further notice, the listed symptoms remain the sole criteria for screening.",
       "tr": "Hiçbir belirti göstermeyen taşıyıcılara dair raporlar inceleniyor. Yeni bir duyuruya kadar listelenen belirtiler tek ölçüt olmaya devam ediyor."
     },
     {
-      "en": "What the virus is, no one can say yet.",
+      "en": "No one can say what this virus is yet.",
       "tr": "Virüsün ne olduğunu hâlâ kimse söyleyemiyor."
     },
     {
@@ -1361,7 +1309,7 @@
       "tr": "Yedek parçalar başkentten talep edilmiştir."
     },
     {
-      "en": "The heart monitors at the gate broke down this morning. Our sources say no one has serviced them in years.",
+      "en": "The heart rate monitors at the gate broke down this morning. Our sources say no one's serviced them in years.",
       "tr": "Kapıdaki nabız cihazları bu sabah bozuldu. Kaynaklarımıza göre yıllardır kimse bakımlarını yapmamış."
     },
     {
@@ -1371,6 +1319,110 @@
     {
       "en": "The heart rate monitors have been repaired and are giving accurate readings again.",
       "tr": "Nabız ölçüm cihazları onarılmıştır ve yeniden doğru ölçüm yapmaktadır."
+    },
+    {
+      "en": "All {0} beds are occupied. The gate is closing.",
+      "tr": "{0} yatağın tamamı doldu. Kapı kapanıyor."
+    },
+    {
+      "en": "Quarantine center\nAvailable beds: {0}",
+      "tr": "Karantina merkezi\nKalan yatak sayısı: {0}"
+    },
+    {
+      "en": "\"The redness is spreading to my arms and chest... I'm already in the air.\"",
+      "tr": "\"Kızarıklıklar kollarıma ve göğsüme yayılmaya başladı... Artık havadayım.\""
+    },
+    {
+      "en": "...Two names from the first day at the gate keep turning up in our reports. Elisha Blue and Davis Miller. Both were released.",
+      "tr": "...İlk gün kapıdan serbest bırakılan iki kişinin adı ihbarlarda tekrar tekrar karşımıza çıkıyor. Elisha Blue ve Davis Miller."
+    },
+    {
+      "en": "Elisha held a party that night. By morning, several of her guests had been taken to the clinic.",
+      "tr": "Elisha o gece evinde bir parti verdi. Sabaha kadar davetlilerden birkaçını kliniğe kaldırdılar."
+    },
+    {
+      "en": "Davis Miller, the pilot who stayed at Elisha's house the night before his screening, flew out of the country.",
+      "tr": "Kontrolden önceki gece Elisha'nın evinde kalan pilot Davis Miller, yurt dışına uçtu."
+    },
+    {
+      "en": "This morning a hospital near the airport where he landed reported a patient with the same symptoms.",
+      "tr": "Bu sabah, indiği havaalanının yakınındaki bir hastaneden aynı belirtileri taşıyan bir hasta haberi geldi."
+    },
+    {
+      "en": "We can't confirm a connection yet. We've asked the Ministry for the passenger list. So far, silence.",
+      "tr": "Arada bir bağlantı olduğunu henüz doğrulayamadık. Bakanlıktan yolcu listesini istedik. Şimdilik çıt yok."
+    },
+    {
+      "en": "Our colleague Benjamin Welson was arrested during his screening yesterday morning. We haven't heard from him since.",
+      "tr": "Meslektaşımız Benjamin Welson dün sabah sağlık kontrolü sırasında tutuklandı. O zamandan beri kendisinden haber alamıyoruz."
+    },
+    {
+      "en": "The paper they gave his family had just one line on it. \"He made inappropriate remarks during questioning.\"",
+      "tr": "Ailesine verdikleri kâğıtta tek satır yazıyordu. \"Sorgulama sırasında uygunsuz ifadeler kullandı.\""
+    },
+    {
+      "en": "Due to supply shortages, no more than two tests may be performed per person today.",
+      "tr": "Test malzemelerinin tedarikinde yaşanan aksaklıklar nedeniyle bugün her vatandaş için en fazla iki test uygulanacaktır."
+    },
+    {
+      "en": "\"You sent me away and locked my sister behind those walls. I was the one who was sick!\"",
+      "tr": "\"Beni dışarı gönderdiniz, kardeşimi o duvarların arkasına kapattınız. Hasta olan bendim!\""
+    },
+    {
+      "en": "\"I was the one who dropped the glass that night. I was the one who breathed in the fumes from that leaking tank!\"",
+      "tr": "\"O gece bardağı düşüren bendim. Depodaki sızıntıyı soluyan bendim!\""
+    },
+    {
+      "en": "\"Now my hands are shaking uncontrollably. I can't breathe. What else had to happen for you to understand?\"",
+      "tr": "\"Şimdi ellerim zangır zangır titriyor, nefes alamıyorum. Anlamanız için daha ne olması gerekiyordu?\""
+    },
+    {
+      "en": "\"Maya told us her brother had been burning up the night before the screening. He couldn't even hold a glass of water. When they were both sent home, we thought the danger had passed.\"",
+      "tr": "\"Maya bize kontrolden önceki gece abisinin ateşler içinde kaldığını anlatmıştı. Su içerken bardağı bile tutamamış. İkisini de eve gönderince tehlike geçti sandık.\""
+    },
+    {
+      "en": "\"You brought her in too. Now she's waiting behind the same walls as me, surrounded by sick people.\"",
+      "tr": "\"Onu da içeri aldınız. Şimdi benimle aynı duvarların arkasında, hasta insanların arasında bekliyor.\""
+    },
+    {
+      "en": "\"All I wanted was for her to be safe at home. What if she gets sick in here? How am I supposed to live with that?\"",
+      "tr": "\"Tek istediğim evinde güvende olmasıydı. Ya burada hastalanırsa? Ben bununla nasıl yaşayacağım?\""
+    },
+    {
+      "en": "The government kept working through its own list. Dissidents were left to die inside. No one knows how many sick people are still outside.",
+      "tr": "Hükümet kendi listesini uygulamayı sürdürdü. Muhalifler içeride ölüme terk edilirken dışarıda kalan hastaların sayısını artık kimse bilmiyor."
+    },
+    {
+      "en": "The same symptoms have been reported overseas at a hospital near the airport where Davis Miller landed. The Ministry still hasn't released the passenger list.",
+      "tr": "Davis Miller'ın yurt dışında indiği havaalanının yakınındaki bir hastanede aynı belirtiler görülmüş. Bakanlık hâlâ yolcu listesini vermiyor."
+    },
+    {
+      "en": "I won't read the statement the Ministry sent me this morning.",
+      "tr": "Bu sabah Bakanlığın gönderdiği metni okumayacağım."
+    },
+    {
+      "en": "Last night I got hold of the quarantine records. Now I have to tell you what happened.",
+      "tr": "Dün gece karantina kayıtlarına ulaştım. Artık size ne olduğunu anlatmak zorundayım."
+    },
+    {
+      "en": "According to the records, the patients admitted at the gate are receiving treatment. The number of new cases in town is rising more slowly.",
+      "tr": "Kayıtlara göre kapıdan içeri alınan hastalar tedavi görüyor. Kasabada yeni vakaların artış hızı düştü."
+    },
+    {
+      "en": "The Ministry didn't want this information made public. The people waiting at that gate deserve to know the truth.",
+      "tr": "Bakanlık bu bilgilerin yayımlanmasını istemedi. O kapıda bekleyen insanların gerçeği bilmeye hakkı var."
+    },
+    {
+      "en": "But a suspected case has been reported across the border. It may be linked to a flight operated by a pilot who recently left town.",
+      "tr": "Ama kasabadan ayrılan bir pilotun uçuşuyla bağlantılı olabilecek şüpheli bir vaka sınır ötesinden bildirildi."
+    },
+    {
+      "en": "We bought this town some time. We don't yet know if it will be enough for the rest of the world.",
+      "tr": "Kasabaya zaman kazandırdık. Bunun dünyanın geri kalanına yetip yetmeyeceğini henüz bilmiyoruz."
+    },
+    {
+      "en": "So far there are no confirmed cases beyond the border. For the first time in days, there's hope.",
+      "tr": "Şu ana kadar sınır ötesinde doğrulanmış bir vaka yok. Günler sonra ilk kez umut var."
     }
   ]
 }

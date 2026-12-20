@@ -15,12 +15,12 @@ MonoBehaviour:
   channelType: 0
   frequency: 105.4
   lines:
-  - "Central Ministry of Health and Quarantine, daily bulletin:"
-  - "The fourth screening shift has started at all border gates with standard procedures."
-  - "Reports of carriers who show no symptoms at all are being investigated. Until further notice, the listed signs remain the only criteria."
-  - "Test quotas have been raised back to their previous limit."
-  - "Quarantine work in the treatment wards continues as planned, under the watch of ministry inspectors."
-  - "Border doctors must save the test kits for high-priority cases only, and strictly follow the daily admission quotas."
+  - "Daily bulletin from the Central Ministry of Health and Quarantine:"
+  - "The fourth screening shift is underway at all border gates. Standard procedures are in effect."
+  - "Reports of carriers showing no symptoms are under review. Until further notice, the listed symptoms remain the sole criteria for screening."
+  - "Test quotas have been restored to their previous levels."
+  - "Quarantine operations in the treatment wards are proceeding as planned under the supervision of Ministry inspectors."
+  - "Border physicians must reserve test kits for high-priority cases and adhere strictly to daily admission quotas."
   - "Take your posts."
   conditionalLines: []
   secondsPerCharacter: 0.06

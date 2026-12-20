@@ -78,6 +78,7 @@ namespace Playtest
         public int decisionsMade;
         public int correctDecisions;
         public float accuracyPercent;
+        public int arrested;
         public int diseasedQuarantined; // Correct
         public int healthyReleased;     // Correct
         public int healthyQuarantined;  // Wrong (false positive)
@@ -209,7 +210,7 @@ namespace Playtest
         public float arrivedT = -1f;
         public float decidedT = -1f;
         public float timeWithCharacterSec;  // Arrival -> decision
-        public string decision;             // quarantined / released / none
+        public string decision;             // quarantined / released / arrested / none
         public bool correct;
         public string decisionEventKey;     // Dialogue choice event that asked for the decision, if any
 

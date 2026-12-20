@@ -1,4 +1,5 @@
 using System;
+using GameOptions;
 using UIFeedback;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -24,6 +25,13 @@ namespace RadioSystem
         [SerializeField] private UISound tickSound = UISound.SliderTick;
         [SerializeField] private UISound limitSound = UISound.SliderLimit;
 
+        // The short pause at zero separates turns. The real tuning angle never changes.
+        private static readonly AnimationCurve FirstTurn = new(
+            new Keyframe(0f, 0f), new Keyframe(0.6f, 0f),
+            new Keyframe(1.05f, 16f), new Keyframe(1.65f, 0f),
+            new Keyframe(3.1f, 0f)) { postWrapMode = WrapMode.Loop };
+        private static string UsedKey => Application.isEditor ? "radio.knobUsed.editor" : "radio.knobUsed";
+
         //------------- State -------------\\
         public event Action<float> onValueChanged;
 
@@ -32,6 +40,9 @@ namespace RadioSystem
         private float angle;           // 0..maxAngle
         private float lastPointerAngle;
         private bool dragging;
+        private bool pressed;
+        private bool used;
+        private float hintTime;
         private int lastTick;
         private bool atLimit = true;
         private bool interactable = true;
@@ -46,7 +57,7 @@ namespace RadioSystem
             set
             {
                 interactable = value;
-                if (!value) dragging = false; // Cancels the current drag.
+                if (!value) ResetInteraction();
             }
         }
 
@@ -56,7 +67,30 @@ namespace RadioSystem
         {
             rectTransform = (RectTransform)transform;
             baseRotation = rectTransform.localEulerAngles.z;
+            used = PlayerPrefs.GetInt(UsedKey, 0) != 0;
             ApplyRotation();
+        }
+
+        private void OnDisable() => ResetInteraction();
+
+        private void ResetInteraction()
+        {
+            dragging = pressed = false;
+            hintTime = 0f;
+            ApplyRotation();
+        }
+
+        private void Update()
+        {
+            if (used || !interactable || pressed || dragging) return;
+            if (GameSettings.ReduceMotion || SettingsMenu.BlocksInput || Dev.DevConsole.BlocksInput)
+            {
+                if (hintTime > 0f) ResetInteraction();
+                return;
+            }
+
+            hintTime += UITween.DeltaTime;
+            ApplyRotation(FirstTurn.Evaluate(hintTime) * (Value < 0.5f ? 1f : -1f));
         }
 
 
@@ -74,16 +108,23 @@ namespace RadioSystem
             var newAngle = Mathf.Clamp(angle + degrees, 0f, maxAngle);
             if (Mathf.Approximately(newAngle, angle)) return;
 
+            if (!used)
+            {
+                used = true;
+                PlayerPrefs.SetInt(UsedKey, 1);
+            }
+
             angle = newAngle;
             ApplyRotation();
             PlayFeedback();
             onValueChanged?.Invoke(Value);
         }
 
-        private void ApplyRotation()
+        private void ApplyRotation(float visualOffset = 0f)
         {
             if (rectTransform == null) return;
-            rectTransform.localEulerAngles = new Vector3(0f, 0f, baseRotation + (clockwise ? -angle : angle));
+            var rotation = angle + visualOffset;
+            rectTransform.localEulerAngles = new Vector3(0f, 0f, baseRotation + (clockwise ? -rotation : rotation));
         }
 
         private void PlayFeedback()
@@ -112,6 +153,9 @@ namespace RadioSystem
         public void OnPointerDown(PointerEventData eventData)
         {
             if (!interactable || eventData.button != PointerEventData.InputButton.Left) return;
+            pressed = true;
+            hintTime = 0f;
+            ApplyRotation();
             dragging = TryGetPointerAngle(eventData, out lastPointerAngle);
         }
 
@@ -136,12 +180,12 @@ namespace RadioSystem
 
         public void OnPointerUp(PointerEventData eventData)
         {
-            dragging = false;
+            if (eventData.button == PointerEventData.InputButton.Left) pressed = dragging = false;
         }
 
         public void OnEndDrag(PointerEventData eventData)
         {
-            dragging = false;
+            OnPointerUp(eventData);
         }
 
         public void OnScroll(PointerEventData eventData)

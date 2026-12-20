@@ -84,12 +84,13 @@ details{border-bottom:1px solid var(--line)}small{letter-spacing:.12em}
     html += table(["Gün","Karakter","Hata","Serbest kalan hasta","İçerideki sağlıklı"],
         ([group[0]["day"],group[0]["name"],f"{sum(not v['correct'] for v in group)} / {len(group)}",
           sum(not v["correct"] and v["isDiseased"] for v in group),
-          sum(not v["correct"] and not v["isDiseased"] for v in group)]
-         for group in zip(*(r["characters"] for r in reports))))
+          sum(v["decision"]=="quarantined" and not v["isDiseased"] for v in group)]
+         for i in range(max(len(r["characters"]) for r in reports))
+         for group in [[r["characters"][i] for r in reports if i < len(r["characters"])]]))
     for r in reports:
         html += f"<details><summary>Ajan {r['agent']} · Kararlar ve yayınlar</summary>"
         html += table(["Ad","Karar","Sonuç","Bulgular","Ajan notu"],
-            ([x["name"],"Karantina" if x["decision"]=="quarantined" else "Serbest",
+            ([x["name"],{"quarantined":"Karantina","arrested":"Tutuklama","released":"Serbest"}[x["decision"]],
               "Doğru" if x["correct"] else "Hata"," · ".join(t["result"] for t in x["tests"]),
               x["choices"][-1]["note"]] for x in r["characters"]))
         html += table(["Gün","Kanal","MHz","Anons"],([b["day"],b["station"],b["mhz"]," ".join(b["lines"])] for b in r["radio"]))

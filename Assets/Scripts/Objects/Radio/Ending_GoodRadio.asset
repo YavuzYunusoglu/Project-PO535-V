@@ -15,13 +15,20 @@ MonoBehaviour:
   channelType: 0
   frequency: 105.4
   lines:
+  - "I won't read the statement the Ministry sent me this morning."
+  - "Last night I got hold of the quarantine records. Now I have to tell you what happened."
   - "The border gates have been sealed."
-  - "Last night, the government's list was ignored at the gate. The real patients were let in and started treatment, and the spread of Latent Paralysis was kept inside the border."
-  - "The central administration tried to hide the result, but the numbers are clear."
-  - "The officer at the gate did not follow orders. They did their job."
-  - "What the virus is, no one can say yet."
-  - "If there is still hope this morning, it is only because of those decisions."
-  conditionalLines: []
+  - "According to the records, the patients admitted at the gate are receiving treatment. The number of new cases in town is rising more slowly."
+  - "The Ministry didn't want this information made public. The people waiting at that gate deserve to know the truth."
+  - "No one can say what this virus is yet."
+  conditionalLines:
+  - condition: "davis == \"released\""
+    lines:
+    - "But a suspected case has been reported across the border. It may be linked to a flight operated by a pilot who recently left town."
+    - "We bought this town some time. We don't yet know if it will be enough for the rest of the world."
+  - condition: "davis != \"released\""
+    lines:
+    - "So far there are no confirmed cases beyond the border. For the first time in days, there's hope."
   secondsPerCharacter: 0.06
   minLineDuration: 2.5
   loop: 1

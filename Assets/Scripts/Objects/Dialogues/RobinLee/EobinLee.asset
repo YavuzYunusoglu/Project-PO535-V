@@ -59,6 +59,7 @@ MonoBehaviour:
   - rid: 4365749833046688002
   - rid: 4365749833046688003
   - rid: 4365749833046688004
+  - rid: 4365749833046688005
   database: {fileID: 11400000}
   sourceLanguage: en
   languages:
@@ -77,16 +78,14 @@ MonoBehaviour:
         editorPosition: {x: 0, y: 0}
         extraJson: '{"tags":["intro"]}'
         speaker: robin_lee
-        text: Ooo, if the uniforms are knocking at my door now, things must have
-          gotten pretty serious, darling. What's this about, an ID check or a health
-          screening?
+        text: "Well, if I've got people in uniform turning up on my doorstep, things must be getting serious, darling. What's it to be, an ID check or a health screening?"
         next: n_robichc106
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Ooo, \xFCniformal\u0131lar da kap\u0131ma dayanmaya ba\u015Flad\u0131ysa i\u015Fler baya\u011F\u0131 ciddile\u015Fmi\u015F demektir tatl\u0131m. Hay\u0131rd\u0131r, kimlik kontrol\xFC m\xFC yoksa sa\u011Fl\u0131k taramas\u0131 m\u0131?"
-          sourceText: "Ooo, if the uniforms are knocking at my door now, things must have gotten pretty serious, darling. What's this about, an ID check or a health screening?"
+          sourceText: "Well, if I've got people in uniform turning up on my doorstep, things must be getting serious, darling. What's it to be, an ID check or a health screening?"
     - rid: 4365749833046687990
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -109,8 +108,7 @@ MonoBehaviour:
             text: "Kasabada salg\u0131n var. Herkes gibi sen de sa\u011Fl\u0131k kontrol\xFCnden ge\xE7eceksin."
             sourceText: "There's an outbreak in town. You'll go through a health check like everyone else."
           extraJson: '{"id":"n_robichc106.o1"}'
-        - text: The records list you as male but your appearance is different. Give
-            accurate information and follow procedure.
+        - text: "Your appearance doesn't match what we have on file. You're listed as male. Answer truthfully and follow procedure."
           condition: 
           maxPicks: 0
           next: n_robiln1208
@@ -120,7 +118,7 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "Kay\u0131tlarda erkek g\xF6r\xFCn\xFCyorsun ama g\xF6r\xFCn\xFC\u015F\xFCn farkl\u0131. Do\u011Fru bilgi ver ve prosed\xFCre uy."
-            sourceText: "The records list you as male but your appearance is different. Give accurate information and follow procedure."
+            sourceText: "Your appearance doesn't match what we have on file. You're listed as male. Answer truthfully and follow procedure."
           extraJson: '{"id":"n_robichc106.o2"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -133,15 +131,14 @@ MonoBehaviour:
         editorPosition: {x: 720, y: -115}
         extraJson: 
         speaker: robin_lee
-        text: Oh, what outbreak, honey, nothing gets to me. I danced all night at
-          the club and had fun with the customers, I'm fit as a fiddle, honestly.
+        text: "Oh, what outbreak, honey? Nothing gets to me. I spent all night dancing and having fun with the customers at the club. I feel fantastic, I swear!"
         next: n_robichc209
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Ay ne salg\u0131n\u0131 hayat\u0131m, bana hi\xE7bir \u015Fey i\u015Flemez. B\xFCt\xFCn gece kul\xFCpte dans edip m\xFC\u015Fterilerle e\u011Flendim, turp gibiyim valla."
-          sourceText: "Oh, what outbreak, honey, nothing gets to me. I danced all night at the club and had fun with the customers, I'm fit as a fiddle, honestly."
+          sourceText: "Oh, what outbreak, honey? Nothing gets to me. I spent all night dancing and having fun with the customers at the club. I feel fantastic, I swear!"
     - rid: 4365749833046687992
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -151,16 +148,14 @@ MonoBehaviour:
         editorPosition: {x: 720, y: 115}
         extraJson: 
         speaker: robin_lee
-        text: Ayy, are you still stuck on the old ID? I'm a trans woman, sweetie,
-          I've been this way for as long as I can remember. Anyway, check whatever
-          you need to check and don't drag it out.
+        text: "Oh, honey, are we really still hung up on that old ID? I'm a trans woman. I've been this way for as long as I can remember. Now, check whatever you need to check and let's get on with it."
         next: n_robichc209
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Ayy hala eski kimli\u011Fe mi tak\u0131l\u0131yorsunuz siz? Ben trans kad\u0131n\u0131m \u015Fekerim, kendimi bildim bileli b\xF6yleyim. Neyse, ne bakacaksan\u0131z bak\u0131n da uzatmay\u0131n."
-          sourceText: "Ayy, are you still stuck on the old ID? I'm a trans woman, sweetie, I've been this way for as long as I can remember. Anyway, check whatever you need to check and don't drag it out."
+          sourceText: "Oh, honey, are we really still hung up on that old ID? I'm a trans woman. I've been this way for as long as I can remember. Now, check whatever you need to check and let's get on with it."
     - rid: 4365749833046687993
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -183,8 +178,7 @@ MonoBehaviour:
             text: "Mesle\u011Fin gere\u011Fi \xE7ok ki\u015Fiyle yak\u0131n temas halindesin. Son m\xFC\u015Fterilerinde hasta g\xF6r\xFCnen biri var m\u0131yd\u0131?"
             sourceText: "Your job puts you in close contact with many people. Did any of your recent customers look sick?"
           extraJson: '{"id":"n_robichc209.o1"}'
-        - text: Have you noticed any symptoms in yourself like weakness, shaking
-            or palpitations?
+        - text: "Have you noticed any weakness, shaking or heart palpitations?"
           condition: 
           maxPicks: 0
           next: n_robiln2211
@@ -194,7 +188,7 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "Kendinde halsizlik, titreme veya \xE7arp\u0131nt\u0131 gibi bir belirti fark ettin mi?"
-            sourceText: "Have you noticed any symptoms in yourself like weakness, shaking or palpitations?"
+            sourceText: "Have you noticed any weakness, shaking or heart palpitations?"
           extraJson: '{"id":"n_robichc209.o2"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -207,17 +201,14 @@ MonoBehaviour:
         editorPosition: {x: 1440, y: -115}
         extraJson: 
         speaker: robin_lee
-        text: A man who came last night was drenched in sweat, his hands were trembling
-          like crazy. At first I thought he was just nervous, but when he started
-          coughing I sent him off right away... Of course, we'd gotten pretty close
-          before that.
+        text: "A man came in last night drenched in sweat. His hands were shaking like crazy. I thought he was just nervous at first, but the second he started coughing, I sent him packing... Of course, by then we'd gotten pretty close."
         next: n_7upebbtukb
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "D\xFCn gece gelen bir adam ter i\xE7indeydi, elleri zang\u0131r zang\u0131r titriyordu. Ba\u015Fta heyecanland\u0131 sand\u0131m ama \xF6ks\xFCrmeye ba\u015Flay\u0131nca hemen g\xF6nderdim... Tabii \xF6ncesinde baya\u011F\u0131 yak\u0131nla\u015Ft\u0131k."
-          sourceText: "A man who came last night was drenched in sweat, his hands were trembling like crazy. At first I thought he was just nervous, but when he started coughing I sent him off right away... Of course, we'd gotten pretty close before that."
+          sourceText: "A man came in last night drenched in sweat. His hands were shaking like crazy. I thought he was just nervous at first, but the second he started coughing, I sent him packing... Of course, by then we'd gotten pretty close."
     - rid: 4365749833046687995
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -227,15 +218,14 @@ MonoBehaviour:
         editorPosition: {x: 1440, y: 115}
         extraJson: 
         speaker: robin_lee
-        text: I was up all night, I've got a bit of palpitations but that's from
-          lack of sleep. Other than that there's nothing wrong with me, sweetie.
+        text: "I was up till dawn. I've had a few palpitations, but that's just from missing sleep. Otherwise I'm fine, sweetie."
         next: n_7upebbtukb
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Sabaha kadar ayaktayd\u0131m, biraz \xE7arp\u0131nt\u0131m var ama o da uykusuzluktan. Onun d\u0131\u015F\u0131nda hi\xE7bir \u015Feyim yok \u015Fekerim."
-          sourceText: "I was up all night, I've got a bit of palpitations but that's from lack of sleep. Other than that there's nothing wrong with me, sweetie."
+          sourceText: "I was up till dawn. I've had a few palpitations, but that's just from missing sleep. Otherwise I'm fine, sweetie."
     - rid: 4365749833046687996
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -263,13 +253,13 @@ MonoBehaviour:
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
         id: n_robitest12
-        onEnterEventKey: 
+        onEnterEventKey:
         waitForEnterEvent: 0
         editorPosition: {x: 2168, y: -6.666664}
-        extraJson: 
+        extraJson:
         choices:
-        - text: ( Do Blood Test )
-          condition: 
+        - text: "( Do a Blood Test )"
+          condition:
           maxPicks: 1
           next: n_robidecs13
           isExit: 0
@@ -278,10 +268,10 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "( Kan Testi Yap )"
-            sourceText: "( Do Blood Test )"
-          extraJson: '{"id":"n_robitest12.o1"}'
-        - text: ( Urine Test )
-          condition: 
+            sourceText: "( Do a Blood Test )"
+          extraJson: "{\"id\":\"n_robitest12.o1\"}"
+        - text: "( Urine Test )"
+          condition:
           maxPicks: 1
           next: n_robidecs13
           isExit: 0
@@ -289,11 +279,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( \u0130drar Testi )"
+            text: "( İdrar Testi )"
             sourceText: "( Urine Test )"
-          extraJson: '{"id":"n_robitest12.o2"}'
-        - text: ( Pulse Test )
-          condition: 
+          extraJson: "{\"id\":\"n_robitest12.o2\"}"
+        - text: "( Pulse Test )"
+          condition:
           maxPicks: 1
           next: n_robitbpulse
           isExit: 0
@@ -301,11 +291,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( Nab\u0131z Testi )"
+            text: "( Nabız Testi )"
             sourceText: "( Pulse Test )"
-          extraJson: '{"id":"n_robitest12.o_wmk1sfuc92j"}'
-        - text: ( Eye Test )
-          condition: 
+          extraJson: "{\"id\":\"n_robitest12.o_wmk1sfuc92j\"}"
+        - text: "( Eye Test )"
+          condition:
           maxPicks: 1
           next: n_robitbeye
           isExit: 0
@@ -313,11 +303,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( G\xF6z Testi )"
+            text: "( Göz Testi )"
             sourceText: "( Eye Test )"
-          extraJson: '{"id":"n_robitest12.o_wmkiwl6v52m"}'
-        - text: ( Skin Test )
-          condition: 
+          extraJson: "{\"id\":\"n_robitest12.o_wmkiwl6v52m\"}"
+        - text: "( Skin Test )"
+          condition:
           maxPicks: 1
           next: n_robidecs13
           isExit: 0
@@ -327,9 +317,9 @@ MonoBehaviour:
           - language: tr
             text: "( Cilt Testi )"
             sourceText: "( Skin Test )"
-          extraJson: '{"id":"n_robitest12.o_wmpc5mbon2p"}'
-        - text: ( Hand Test )
-          condition: 
+          extraJson: "{\"id\":\"n_robitest12.o_wmpc5mbon2p\"}"
+        - text: "( Hand Test )"
+          condition:
           maxPicks: 1
           next: n_robitbhand
           isExit: 0
@@ -339,21 +329,21 @@ MonoBehaviour:
           - language: tr
             text: "( El Testi )"
             sourceText: "( Hand Test )"
-          extraJson: '{"id":"n_robitest12.o_wmpttwi5w2s"}'
-        - text: ( Continue Without Testing )
-          condition: 
+          extraJson: "{\"id\":\"n_robitest12.o_wmpttwi5w2s\"}"
+        - text: "( Continue Without Testing )"
+          condition:
           maxPicks: 1
-          next: n_robidecs13
+          next: after_skip
           isExit: 0
-          eventKey: 
+          eventKey:
           waitForEvent: 0
           translations:
           - language: tr
             text: "( Test Yapmadan Devam Et )"
             sourceText: "( Continue Without Testing )"
-          extraJson: '{"id":"n_robitest12.o_wnruf4uvp2v"}'
+          extraJson: "{\"id\":\"n_robitest12.o_wnruf4uvp2v\"}"
         maxTotalPicks: 0
-        limitReachedNext: 
+        limitReachedNext:
     - rid: 4365749833046687998
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -410,15 +400,14 @@ MonoBehaviour:
         editorPosition: {x: 2520, y: -115}
         extraJson: 
         speaker: robin_lee
-        text: Maybe I got excited with you staring at me so sternly, my pulse is
-          probably racing because of that!
+        text: "Maybe it's that stern look you're giving me. Enough to get my heart racing!"
         next: n_robidecs13
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Kar\u015F\u0131mda b\xF6yle sert bak\u0131nca heyecanland\u0131m belki, nabz\u0131m ondan h\u0131zl\u0131 at\u0131yordur!"
-          sourceText: "Maybe I got excited with you staring at me so sternly, my pulse is probably racing because of that!"
+          sourceText: "Maybe it's that stern look you're giving me. Enough to get my heart racing!"
     - rid: 4365749833046688000
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -428,15 +417,14 @@ MonoBehaviour:
         editorPosition: {x: 2520, y: 115}
         extraJson: 
         speaker: robin_lee
-        text: Did you get hung up on the redness in my eyes? I worked all night in
-          a smoky place, and when my makeup ran my eyes burned, of course.
+        text: "My eyes? Clear as glass, darling. A whole night in a smoky club and they still sparkle. Professional secret."
         next: n_robidecs13
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
-          text: "G\xF6zlerimdeki k\u0131zar\u0131kl\u0131\u011Fa m\u0131 tak\u0131ld\u0131n? Sabaha kadar duman alt\u0131 mekanda \xE7al\u0131\u015Ft\u0131m, makyaj da ak\u0131nca g\xF6zlerim yand\u0131 tabii."
-          sourceText: "Did you get hung up on the redness in my eyes? I worked all night in a smoky place, and when my makeup ran my eyes burned, of course."
+          text: "Gözlerim mi? Pırıl pırıl tatlım. Sabaha kadar duman altı mekanda çalıştım, yine de ışıl ışıl. Meslek sırrı."
+          sourceText: "My eyes? Clear as glass, darling. A whole night in a smoky club and they still sparkle. Professional secret."
     - rid: 4365749833046688001
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -446,15 +434,14 @@ MonoBehaviour:
         editorPosition: {x: 2520, y: 345}
         extraJson: 
         speaker: robin_lee
-        text: My hands are shaking from the cold and exhaustion, sweetie, do you
-          think it's easy standing in heels all night?
+        text: "My hands are shaking because I'm cold and tired, darling. You think it's easy spending all night in heels?"
         next: n_robidecs13
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Ellerim so\u011Fuktan ve yorgunluktan titriyor tatl\u0131m, b\xFCt\xFCn gece topuklular\u0131n \xFCst\xFCnde durmak kolay m\u0131 san\u0131yorsun?"
-          sourceText: "My hands are shaking from the cold and exhaustion, sweetie, do you think it's easy standing in heels all night?"
+          sourceText: "My hands are shaking because I'm cold and tired, darling. You think it's easy spending all night in heels?"
     - rid: 4365749833046688002
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -464,15 +451,14 @@ MonoBehaviour:
         editorPosition: {x: 2880, y: -115}
         extraJson: 
         speaker: robin_lee
-        text: Ay, don't you dare try to lock me up in that dingy room! I swear I'll
-          make a scene, I'm not sick or anything!
+        text: "Oh, don't you dare lock me in that dingy room! I swear I'll make a scene. I'm not sick!"
         next: n_robiend16
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Ay sak\u0131n beni o izbe odaya kapatmaya kalkmay\u0131n! Vallahi olay \xE7\u0131kar\u0131r\u0131m, ben hasta falan de\u011Filim!"
-          sourceText: "Ay, don't you dare try to lock me up in that dingy room! I swear I'll make a scene, I'm not sick or anything!"
+          sourceText: "Oh, don't you dare lock me in that dingy room! I swear I'll make a scene. I'm not sick!"
     - rid: 4365749833046688003
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -482,15 +468,14 @@ MonoBehaviour:
         editorPosition: {x: 2880, y: 115}
         extraJson: 
         speaker: robin_lee
-        text: Good job, sweetie, the right decision. See you at the club tonight
-          then!
+        text: "Well done, sweetie. You made the right call. See you at the club tonight, then!"
         next: n_robiend16
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Aferin \u015Fekerim, do\u011Fru karar. Ak\u015Fama kul\xFCpte g\xF6r\xFC\u015F\xFCr\xFCz o zaman!"
-          sourceText: "Good job, sweetie, the right decision. See you at the club tonight then!"
+          sourceText: "Well done, sweetie. You made the right call. See you at the club tonight, then!"
     - rid: 4365749833046688004
       type: {class: EndNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -500,3 +485,50 @@ MonoBehaviour:
         editorPosition: {x: 3240, y: 0}
         extraJson: 
         result: 
+    - rid: 4365749833046688005
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: after_skip
+        onEnterEventKey:
+        waitForEnterEvent: 0
+        editorPosition: {x: 2520, y: 1500}
+        extraJson:
+        choices:
+        - text: "Quarantine"
+          condition:
+          maxPicks: 0
+          next: n_robiqln14
+          isExit: 0
+          eventKey: quarantine_character
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Karantinaya Al"
+            sourceText: "Quarantine"
+          extraJson: "{\"id\":\"after_skip.o1\"}"
+        - text: "Release"
+          condition:
+          maxPicks: 0
+          next: n_robirln15
+          isExit: 0
+          eventKey: release_character
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Serbest Bırak"
+            sourceText: "Release"
+          extraJson: "{\"id\":\"after_skip.o2\"}"
+        - text: "Back to tests"
+          condition:
+          maxPicks: 0
+          next: n_robitest12
+          isExit: 0
+          eventKey:
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Testlere Dön"
+            sourceText: "Back to tests"
+          extraJson: "{\"id\":\"after_skip.o3\"}"
+        maxTotalPicks: 0
+        limitReachedNext:

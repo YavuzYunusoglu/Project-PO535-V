@@ -58,9 +58,12 @@ namespace GameOptions
         [SerializeField]
         private UISound openSound = UISound.None;
 
+        public event System.Action onEscape;
+        public event System.Action onClosed;
         public static bool IsOpen { get; private set; }
+        public static bool MenuActive { get; private set; }
         // Also true on the frame it closed, so the same Esc press doesn't reach other UI.
-        public static bool BlocksInput => IsOpen || closedFrame == Time.frameCount;
+        public static bool BlocksInput => IsOpen || MenuActive || closedFrame == Time.frameCount;
 
         private static int closedFrame = -1;
 
@@ -68,6 +71,7 @@ namespace GameOptions
         private static void ResetStatics()
         {
             IsOpen = false;
+            MenuActive = false;
             closedFrame = -1;
         }
 
@@ -75,6 +79,8 @@ namespace GameOptions
         private readonly List<string> languageCodes = new List<string>();
         private float previousTimeScale = 1f;
         private bool paused;
+        private bool previousAudioPause;
+        private bool unlockPending;
 
         //------------- Setup -------------\\
         private void Awake()
@@ -95,7 +101,8 @@ namespace GameOptions
 
         private void OnDisable()
         {
-            if (IsOpen) SetOpenState(false);
+            IsOpen = false;
+            SetMenuActive(false);
         }
 
         // Option texts made in code follow the language, the labels in the window do it themselves (LocalizedLabel).
@@ -109,9 +116,26 @@ namespace GameOptions
         {
             if (!toggleWithEscape || Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame) return;
             if (Dev.DevConsole.BlocksInput) return; // Esc closes the dev console first.
-            if (IsOpen) Close();
-            // Esc closes an open document or window (credits) first.
-            else if (!PopupDocument.AnyOpen && !PopupDocument.ClosedThisFrame && !UIModalWindow.BlocksEscape) Open();
+            if (IsOpen)
+            {
+                // The input module cancels an expanded dropdown first.
+                if (resolutionDropdown != null && resolutionDropdown.IsExpanded ||
+                    fpsDropdown != null && fpsDropdown.IsExpanded ||
+                    languageDropdown != null && languageDropdown.IsExpanded) return;
+                Close();
+                return;
+            }
+            if (closedFrame == Time.frameCount || PopupDocument.AnyOpen || PopupDocument.ClosedThisFrame || UIModalWindow.BlocksEscape) return;
+            if (onEscape != null) onEscape();
+            else Open();
+        }
+
+        // A submit that resumes the game must not advance a dialogue during the same Update.
+        private void LateUpdate()
+        {
+            if (!unlockPending) return;
+            unlockPending = false;
+            DialogueView.InputLocked = Dev.DevConsole.BlocksInput;
         }
 
         //------------- Open / Close -------------\\
@@ -122,6 +146,7 @@ namespace GameOptions
             SetOpenState(true);
             UIAudio.Play(openSound);
             UIPanelAnimator.ShowPanel(window);
+            if (MenuActive && uiVolumeSlider != null) uiVolumeSlider.Select();
         }
 
         public void Close()
@@ -130,6 +155,7 @@ namespace GameOptions
             GameSettings.Save();
             SetOpenState(false);
             UIPanelAnimator.HidePanel(window);
+            onClosed?.Invoke();
         }
 
         public void Toggle()
@@ -141,19 +167,35 @@ namespace GameOptions
         private void SetOpenState(bool open)
         {
             IsOpen = open;
+            UpdatePause();
+        }
+
+        public void SetMenuActive(bool active)
+        {
+            MenuActive = active;
+            UpdatePause();
+        }
+
+        private void UpdatePause()
+        {
+            var open = IsOpen || MenuActive;
             if (!open) closedFrame = Time.frameCount;
-            DialogueView.InputLocked = open || Dev.DevConsole.BlocksInput;
+            unlockPending = !open && isActiveAndEnabled;
+            DialogueView.InputLocked = open || unlockPending || Dev.DevConsole.BlocksInput;
 
             if (!pauseGame) return;
             if (open && !paused)
             {
                 previousTimeScale = Time.timeScale;
+                previousAudioPause = AudioListener.pause;
+                if (MenuActive) AudioListener.pause = true;
                 Time.timeScale = 0f;
                 paused = true;
             }
             else if (!open && paused)
             {
                 Time.timeScale = previousTimeScale;
+                AudioListener.pause = previousAudioPause;
                 paused = false;
             }
         }

@@ -1,97 +1,54 @@
-# Radyo Seçim Listesi
+# Radyo seçim listesi
 
-Oyuncunun içeri aldığı (karantina) ve serbest bıraktığı kişilere göre çalan radyo yayınları.
-Koşullu kısım korsan yayınının **sonuna** eklenir. Hiçbir koşul tutmazsa sadece ana yayın çalar.
+Bakanlık 105.4 MHz'de yayın yapar. Korsan frekans her gün değişir. Ana yayının ardından koşulu sağlanan tüm ek bölümler sırayla okunur. Yayınlar tekrar eder. İki dilde tam metin [Radyo Transkriptleri](../Radyo_Transkriptleri.pdf) dosyasındadır.
 
-Konsolda test: `decide <isim> q|r|none` ile kararı ver, `radio` ile hangi dalın çaldığını gör.
+Konsolda `decide <isim> q|r|none` ile kararı değiştir. Benjamin'in tutuklanması için `decide benjamin a` kullan. `radio` komutu o gün açılan dalları gösterir.
 
----
+## 1. gün
 
-## Gün 1
+Yalnızca Bakanlık tesisi tanıtır. Kişi başına üç test yapılabilir.
 
-| Kanal | İçerik |
-|---|---|
-| Devlet | Sınır Karantina Tesisi tam kapasiteyle açıldı, panik yapmayın. |
-| Korsan | **Yok** |
+## 2. gün
 
-Koşullu yayın yok.
+Bakanlık nabız cihazlarının arızasını duyurur. El testi çalışır. Kişi başına üç test yapılabilir. Korsan radyo işçi ailelerinin geri çevrilmesini, azınlık ailelerinin içeri kapatılmasını ve ihmal edilen cihazları anlatır.
 
-**Kural kitabı:** Göz, Cilt, El, Nabız
-
----
-
-## Gün 2
-
-| Kanal | İçerik |
-|---|---|
-| Devlet | Tanı kriterleri güncellendi: cilt kızarıklığı ve göz yanması yüksek risk, el titremesi tarama dışı. |
-| Korsan | İşçi aileleri kapıdan çevrildi, bürokratlar "alerji" bahanesiyle içeri alındı. |
-
-**Koşullu korsan kapanışı (1. gün kararları: Walter, Sophia):**
-
-| Walter | Sophia | Ne çalar |
+| Walter | Sophia | Korsan yayınının sonu |
 |---|---|---|
-| Serbest | Karantina | Walter konuk: Sophia içeride öldü, ailesinden kimse kalmadı. |
-| Karantina | Serbest | Sophia konuk: babası sağlıklıyken içeride öldü. |
-| Karantina | Karantina | Kapanış yok |
-| Serbest | Serbest | Kapanış yok |
+| Serbest | Karantinada | Walter, Sophia'nın ölümünü anlatır. |
+| Karantinada | Serbest | Sophia, babasının ölümünü anlatır. |
+| Aynı karar | Aynı karar | Ek bölüm yok. |
 
-**Kural kitabı:** Göz, Cilt, Nabız (El kuralı yok)
+## 3. gün
 
----
+Bakanlık kişi başına iki test sınırını ve nabız cihazlarının onarıldığını duyurur. Korsan yayın yatakların dağılımını sorgular ve ölçümlere güvenilmesini önerir.
 
-## Gün 3
+Benjamin tutuklandıysa ilk ek bölümde gazetecinin kaybolduğu duyurulur. Benjamin'in karantina veya serbest bırakma kararları bu bölümü açmaz. Sonraki bölüm ilk günün kararlarıyla belirlenir.
 
-| Kanal | İçerik |
-|---|---|
-| Devlet | Disiplin en üst seviyede, test kotaları düşürüldü, **el titremesi yeniden taramaya alındı**, kayıt dışı vakalara vatana ihanet soruşturması. |
-| Korsan | Antiviral yetersiz, laboratuvar verileri güvenilmez. Alkolü, ilacı ve korkuyu virüsten ayır. |
-
-**Test kotası:** Kişi başı en fazla 2 test (diğer günler 3).
-
-**Koşullu korsan kapanışı (1. gün kararları: Davis, Elisha):**
-
-| Davis | Elisha | Ne çalar |
+| Davis | Elisha | Korsan yayınının sonu |
 |---|---|---|
-| Serbest | Karantina | Davis'in kokpit kaydı: Elisha'dan kapmış, uçakla havalanmış. |
-| Karantina | Serbest | Elisha'nın canlı yayını: "Parti iptal değil!", iki saat sonra ambulans sesleri. |
-| Serbest | Serbest | Felaket: kasabada onlarca yeni vaka, hastalık ülke dışına çıktı. |
-| Karantina | Karantina | Kapanış yok |
+| Serbest | Karantinada | Davis kokpit kaydında döküntülerinin yayıldığını söyler. |
+| Karantinada | Serbest | Elisha partiyi duyurur. Sonra ambulans sesleri gelir. |
+| Serbest | Serbest | Partiden sonra bazı konuklar kliniğe kaldırılır. Davis'in indiği havaalanı yakınında şüpheli bir vaka vardır. Bağlantı henüz doğrulanmamıştır. |
+| Karantinada | Karantinada | Bu ikiliyle ilgili ek bölüm yok. |
 
-**Kural kitabı:** Göz, Cilt, El, Nabız
+## 4. gün
 
----
+Üçüncü gün 14. yatak dolduysa bu gün atlanır. Bakanlık test sayısını yeniden üçe çıkarır. Korsan yayın boşaltılan eczanelerden ve hükümetin koğuşlara zorla yerleştirdiği insanlardan söz eder.
 
-## Gün 4
-
-| Kanal | İçerik |
-|---|---|
-| Devlet | Standart prosedürler, test kotaları eski sınırına döndü. |
-| Korsan | Sağlık ocakları ve eczaneler boşaltıldı, koğuşlara yine sağlıklı yandaşlar yerleştirildi. |
-
-**Koşullu korsan kapanışı (3. gün kararları: Owen, Maya):**
-
-| Owen | Maya | Ne çalar |
+| Owen | Maya | Korsan yayınının sonu |
 |---|---|---|
-| Serbest | Karantina | Owen konuk: hasta olan kendisiydi, sağlıklı kız kardeşi içeride ateşlendi. |
-| Serbest | Serbest | Komşuların kaydı: Owen arıtma tesisinde bayıldı, Maya da hastalandı, alt mahallelerde aynı belirtiler. |
-| Karantina | Karantina | Owen'ın sızdırılan notu: kendisini almak doğruydu ama Maya'nın hiçbir şeyi yoktu. |
-| Karantina | Serbest | Kapanış yok |
+| Serbest | Karantinada | Owen canlı konuşur. Maya'nın ateşlendiğini ve kendisinin kötüleştiğini anlatır. |
+| Serbest | Serbest | Komşuların kaydında arıtma tesisi ve Maya'nın aktardığı bardak olayı duyulur. |
+| Karantinada | Karantinada | Sunucu Owen'ın dışarı kaçırılan mektubunu okur. |
+| Karantinada | Serbest | Ek bölüm yok. |
 
-**Kural kitabı:** Göz, Cilt, El, Nabız
+## 5. gün ve erken final
 
----
+14. kişi karantinaya alındığında vardiya biter. Kalan kişiler için karar yazılmaz. Ertesi sabah doğrudan 5. günün ev ekranı açılır. Tutuklama yatak tüketmez. Finalde yalnızca kazanılan kanal bulunur.
 
-## Gün 5 (Son gün)
+| Son | Koşul | Yayın |
+|---|---|---|
+| İyi | 12 hastadan en az 7'si içeride | Bakanlık spikeri resmî metni reddeder ve karantina kayıtlarını açıklar. Davis serbestse yurt dışında şüpheli vaka vardır. Aksi hâlde sınır ötesinde doğrulanmış vaka yoktur. |
+| Kötü | 12 hastadan en çok 6'sı içeride | Korsan radyo hükümetin uygulamasını ve sıfır vaka duyurusunu aktarır. Davis serbestse yurt dışından haber ve yolcu listesi talebi eklenir. |
 
-Karakter gelmez, sadece kazanılan sonun yayını çalar.
-
-| Son | Devlet | Korsan | İçerik |
-|---|---|---|---|
-| İyi son | Var | **Yok** | Kapılar mühürlendi, içeri alınan gerçek hastalar sayesinde salgın sınır içinde tutuldu. |
-| Kötü son | **Yok** | Var | Kapılar kapandı, bakanlık vaka sayısını sıfır açıkladı, gerçeği sadece dışarıda kalanlar biliyor. |
-
-**İyi son şartı:** Tüm hastaların yarısından fazlasını (12 hastadan en az 7'sini) içeri almak.
-Konsolda test: `ending good` / `ending bad` / `ending auto`.
-
-**Kural kitabı:** Göz, Cilt, El, Nabız
+İlk 14 kişinin 7'si hastadır. Hepsini karantinaya almak seçilen eşik gereği iyi sona yeter. Konsolda `ending good`, `ending bad` ve `ending auto` ile sonu kontrol edebilirsin.

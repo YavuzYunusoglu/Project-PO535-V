@@ -15,35 +15,35 @@ MonoBehaviour:
   channelType: 1
   frequency: 91.7
   lines:
-  - "...The health centers and pharmacies in town have been completely emptied."
-  - "Now no patient left outside has any chance of treatment. The only way to treatment now goes through the border gate."
-  - "Last night, convoys from the capital again threw people the government doesn't want into the wards inside."
-  - "Don't trust the fake brochures. Look into people's eyes, and at their shaking hands..."
+  - "...The town's clinics and pharmacies have been completely cleared out."
+  - "Anyone sick who's still outside has no chance of getting treatment. The only way to get help now is through the border gate."
+  - "Last night, convoys sent by the central authorities once again packed the wards with people the government wanted out of the way."
+  - "Don't trust those fake leaflets. Look at people's eyes. Look at their shaking hands..."
   conditionalLines:
   - condition: "owen == \"released\" && maya == \"quarantined\""
     lines:
-    - "...Before we go off the air, we have a guest. Owen Bennett, the water treatment technician released at the gate yesterday, has a message for the officer who let him go. Go ahead, Owen."
-    - "\"I begged you... I said 'Take me, but don't touch my sister, there's nothing wrong with her!' But you did the exact opposite.\""
-    - "\"Maya's eyes were only red because she was crying from fear. She was perfectly healthy!\""
-    - "\"Since you locked her in that ward, we've heard nothing from inside. A guard just whispered that Maya got worse and has a fever...\""
-    - "\"I was the one who dropped the glass at home last night. I was the one breathing the leak at the tank!\""
-    - "\"Now my hands are shaking badly, I can hardly breathe... You let the sick one go and locked up an innocent girl.\""
-    - "\"You broke a brother with your own hands.\""
+    - "...Before we sign off, we have a guest. Owen Bennett, the water treatment technician released at the gate yesterday, has a message for the officer who let him go. Go ahead, Owen."
+    - "\"You sent me away and locked my sister behind those walls. I was the one who was sick!\""
+    - "\"Maya's eyes were red because she was scared and crying. That was all! She was perfectly healthy!\""
+    - "\"We haven't heard a word from inside since you locked her in that ward. One of the staff members just whispered to me that Maya's taken a turn for the worse. She's running a fever...\""
+    - "\"I was the one who dropped the glass that night. I was the one who breathed in the fumes from that leaking tank!\""
+    - "\"Now my hands are shaking uncontrollably. I can't breathe. What else had to happen for you to understand?\""
+    - "\"I'm her big brother. You've broken me with your own two hands.\""
   - condition: "owen == \"released\" && maya == \"released\""
     lines:
-    - "...Before we go off the air, bad news about the Bennett siblings, the two from the same house who were let go at the gate yesterday."
-    - "Here is a voice recording their neighbors sent near dawn:"
-    - "\"Owen didn't go home last night, he went straight to the main tank at the treatment plant... He passed out while trying to fix the broken valves.\""
+    - "...Before we sign off, we have bad news about the Bennett siblings. They came from the same house, and both were released at the gate yesterday."
+    - "Here's a recording their neighbors sent us just before dawn:"
+    - "\"Owen didn't go home last night. He went straight to the main tank at the water treatment plant... He passed out trying to fix the faulty valves.\""
     - "\"Maya found her brother like that and brought him home, but this morning she started coughing and shaking too.\""
-    - "\"He told the officer about the fever and the glass he dropped. Still, he was believed when he blamed the shaking on cold water...\""
+    - "\"Maya told us her brother had been burning up the night before the screening. He couldn't even hold a glass of water. When they were both sent home, we thought the danger had passed.\""
     - "\"Now it's not just the two of them. People in the lower districts that get water from the plant are waking up with the same symptoms.\""
   - condition: "owen == \"quarantined\" && maya == \"quarantined\""
     lines:
     - "...Before we go off the air, we want to read a short note smuggled out of the quarantine corridor. Owen Bennett, who was taken in yesterday, wrote it to the officer:"
-    - "\"If this reaches the outside, someone please hear it... Yes, I was sick. I accept that, keeping me here was right.\""
-    - "\"But my sister Maya had nothing! She hasn't even left her room since the schools closed. Her eyes were red only because she cried at the gate.\""
-    - "\"You didn't bring her in to keep her with me. You stamped her without a second look and locked her in here.\""
-    - "\"Now, behind the same walls, you have put a healthy girl at risk with your own hands... All I wanted was for her to be safe at home.\""
+    - "\"If this gets out, I hope someone hears me... Yes, I was sick. I admit it. They were right to keep me here.\""
+    - "\"But there was nothing wrong with my sister Maya! She hasn't even left her room since the schools closed. Her eyes were only that red because she'd been crying at the gate.\""
+    - "\"You brought her in too. Now she's waiting behind the same walls as me, surrounded by sick people.\""
+    - "\"All I wanted was for her to be safe at home. What if she gets sick in here? How am I supposed to live with that?\""
   secondsPerCharacter: 0.06
   minLineDuration: 2
   loop: 1

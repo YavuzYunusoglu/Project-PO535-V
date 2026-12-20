@@ -29,6 +29,7 @@ namespace Core
         public TestManager testManager;
         public DayManager dayManager;
         public UIManager uiManager;
+        public GameMenus menus;
         public RadioManager radioManager;
         
         //------------- Code -------------\
@@ -37,7 +38,7 @@ namespace Core
 
         [Header("Shift End")]
         [Tooltip("Seconds after the last person leaves before the screen goes dark.")]
-        [SerializeField] private float shiftEndDelay = 1.5f;
+        [SerializeField] private float shiftEndDelay = 3f;
         [Tooltip("Shown on the dark screen before the home screen of the next day.")]
         [SerializeField] private string shiftEndText = "My shift is over for today.";
         [Tooltip("Seconds the text stays on the dark screen.")]
@@ -118,7 +119,7 @@ namespace Core
                 dialogueVariables = variables
             };
             foreach (var (character, decision, decisionDay) in story.Decisions)
-                data.decisions.Add(new SavedDecision { storyKey = character.StoryKey, day = decisionDay, quarantined = decision == Decision.Quarantined });
+                data.decisions.Add(new SavedDecision { storyKey = character.StoryKey, day = decisionDay, quarantined = decision == Decision.Quarantined, arrested = decision == Decision.Arrested });
             data.playtestReport = PlaytestRecorder.SnapshotJson(out data.playtestRunTime);
             GameSave.Write(data);
         }
@@ -137,8 +138,11 @@ namespace Core
             foreach (var saved in save.decisions)
             {
                 var character = FindCharacter(saved.storyKey);
-                if (character != null) story.Record(character, saved.day, saved.quarantined ? Decision.Quarantined : Decision.Released);
+                if (character != null) story.Record(character, saved.day, saved.arrested ? Decision.Arrested : saved.quarantined ? Decision.Quarantined : Decision.Released);
             }
+            // Existing saves can predate the bed limit. Preserve prior decisions and skip new admissions.
+            if (story.IsFull && !day.isFinalDay)
+                day = dayManager.days.Find(d => d != null && d.isFinalDay) ?? day;
             dayManager.currentDay = day;
             dayStartVariables[day.dayNumber] = DialogueVariableStore.Session.SaveToJson();
 
@@ -173,13 +177,15 @@ namespace Core
                 // Last day: leaving the house ends the story. The player confirms or stays home.
                 if (endingStarted) return;
                 PlaytestRecorder.FinalDoorPrompt();
-                uiManager.ShowFinalDoorConfirm(homeCanvas.transform, ShowEnding);
+                menus.ShowFinalDoorConfirm(ShowEnding);
                 return;
             }
+            var bedsLeft = StoryState.Capacity - story.QuarantinedCount;
+            var message = Loc.Format("Quarantine center\nAvailable beds: {0}", bedsLeft);
             UIScreenFader.Through(() =>
             {
                 // The radio lives on the home screen, its audio must not follow the player into the day.
-                if (radioManager != null && radioManager.IsOpen) radioManager.CloseRadio();
+                if (radioManager != null) radioManager.CloseRadioImmediately();
                 var firstDay = dayManager.currentDay == null || dayManager.currentDay == dayManager.days[0];
                 dayManager.Init();
                 PlaytestRecorder.ShiftStarted(dayManager.currentDay.dayNumber);
@@ -187,7 +193,7 @@ namespace Core
                 if (firstDay) StartGame();
                 else NextDay();
                 homeCanvas.SetActive(false);
-            }, UISound.Transition);
+            }, UISound.Transition, message, shiftEndTextDuration, uiManager.ScreenFont);
         }
 
         //------------- Shift End -------------\
@@ -205,7 +211,10 @@ namespace Core
             // Another fade would swallow this one and the day would never end.
             while (UIScreenFader.Instance != null && UIScreenFader.Instance.IsBusy) yield return null;
             shiftEnd = null;
-            UIScreenFader.Through(GoHome, UISound.Transition, Loc.T(shiftEndText), shiftEndTextDuration, uiManager.ScreenFont);
+            var message = story.IsFull
+                ? Loc.Format("All {0} beds are occupied. The gate is closing.", StoryState.Capacity)
+                : Loc.T(shiftEndText);
+            UIScreenFader.Through(GoHome, UISound.Transition, message, shiftEndTextDuration, uiManager.ScreenFont);
         }
 
         // Inside the fade: work screens away, the next day's home screen on.
@@ -252,11 +261,11 @@ namespace Core
         {
             endingStarted = true;
             GameSave.Delete(); // The story is over, there is nothing to continue.
-            if (radioManager != null) radioManager.CloseRadio();
+            if (radioManager != null) radioManager.CloseRadioImmediately();
             homeCanvas.SetActive(false);
             PlaytestRecorder.EndingReached(dayManager.IsGoodEnding(), dayManager.DiseasedLetInCount(), dayManager.TotalDiseasedCount(),
                 dayManager.endingOverride.HasValue);
-            uiManager.ShowEndingScreen(dayManager.IsGoodEnding(), dayManager.DiseasedLetInCount(), dayManager.TotalDiseasedCount(),
+            menus.ShowEndingScreen(dayManager.IsGoodEnding(), dayManager.DiseasedLetInCount(), dayManager.TotalDiseasedCount(),
                 dayManager.endingOverride.HasValue);
         }
 
@@ -272,12 +281,12 @@ namespace Core
             {
                 if (shiftEnd != null) StopCoroutine(shiftEnd);
                 shiftEnd = null;
-                if (radioManager != null && radioManager.IsOpen) radioManager.CloseRadio();
+                if (radioManager != null) radioManager.CloseRadioImmediately();
                 // A running dialogue would go on over the new day (its decision is dropped, nobody is there anymore).
                 characterManager.ClearForDayJump();
                 if (DialogueRunner.Main != null) DialogueRunner.Main.Stop();
                 uiManager.CloseWorkScreens();
-                uiManager.ClearEndingScreens();
+                menus.Clear();
                 uiManager.CloseDayOverPanel();
                 endingStarted = false;
 

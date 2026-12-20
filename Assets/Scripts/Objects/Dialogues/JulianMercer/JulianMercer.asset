@@ -57,6 +57,8 @@ MonoBehaviour:
   - rid: 4365749833046687931
   - rid: 4365749833046687932
   - rid: 4365749833046687933
+  - rid: 4365749833046687934
+  - rid: 4365749833046687935
   database: {fileID: 11400000}
   sourceLanguage: en
   languages:
@@ -93,8 +95,7 @@ MonoBehaviour:
         editorPosition: {x: 360, y: 0}
         extraJson: 
         choices:
-        - text: The quarantine rules apply to everyone in town, Mr. Mercer. We grant
-            no privileges.
+        - text: "Quarantine rules apply to everyone in town, Mr. Mercer. No special treatment."
           condition: 
           maxPicks: 0
           next: n_noraln1107
@@ -104,7 +105,7 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "Karantina kurallar\u0131 kasabadaki herkes i\xE7in ge\xE7erli Bay Mercer. Ayr\u0131cal\u0131k tan\u0131m\u0131yoruz."
-            sourceText: "The quarantine rules apply to everyone in town, Mr. Mercer. We grant no privileges."
+            sourceText: "Quarantine rules apply to everyone in town, Mr. Mercer. No special treatment."
           extraJson: '{"id":"n_norachc106.o1"}'
         - text: Your money and influence don't count here. Wait your turn and follow
             instructions.
@@ -125,20 +126,19 @@ MonoBehaviour:
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
         id: n_noraln1107
-        onEnterEventKey: 
+        onEnterEventKey:
         waitForEnterEvent: 0
         editorPosition: {x: 720, y: -115}
-        extraJson: 
+        extraJson:
         speaker: nora_sinclair
-        text: You can't treat me like ordinary folk. I have a private doctor at my
-          mansion, I was examined yesterday... So everything is fine.
-        next: n_norachc209
-        emotion: 
+        text: "You can't lump me in with the common people. I have a private physician at my estate. I had an examination just yesterday... So everything's in order."
+        next: set_julian_doctor_mentioned
+        emotion:
         voiceClip: {fileID: 0}
         translations:
         - language: tr
-          text: "Beni s\u0131radan halkla bir tutamazs\u0131n\u0131z. Malikanemde \xF6zel doktorum var, d\xFCn muayene oldum... Yani her \u015Fey yolunda."
-          sourceText: "You can't treat me like ordinary folk. I have a private doctor at my mansion, I was examined yesterday... So everything is fine."
+          text: "Beni sıradan halkla bir tutamazsınız. Malikanemde özel doktorum var, dün muayene oldum... Yani her şey yolunda."
+          sourceText: "You can't lump me in with the common people. I have a private physician at my estate. I had an examination just yesterday... So everything's in order."
     - rid: 4365749833046687923
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -161,38 +161,37 @@ MonoBehaviour:
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
         id: n_norachc209
-        onEnterEventKey: 
+        onEnterEventKey:
         waitForEnterEvent: 0
         editorPosition: {x: 1080, y: 0}
-        extraJson: 
+        extraJson:
         choices:
-        - text: Do you ship goods into town from outside? Who have you been in contact
-            with?
-          condition: 
+        - text: "Do you bring shipments into town? Who have you been in contact with?"
+          condition:
           maxPicks: 0
           next: n_noraln2110
           isExit: 0
-          eventKey: 
+          eventKey:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "D\u0131\u015Far\u0131dan kasabaya mal sevkiyat\u0131 yap\u0131yor musunuz? Kimlerle temas ettiniz?"
-            sourceText: "Do you ship goods into town from outside? Who have you been in contact with?"
-          extraJson: '{"id":"n_norachc209.o1"}'
-        - text: Where is your private doctor now? Why isn't he with you?
-          condition: 
+            text: "Dışarıdan kasabaya mal sevkiyatı yapıyor musunuz? Kimlerle temas ettiniz?"
+            sourceText: "Do you bring shipments into town? Who have you been in contact with?"
+          extraJson: "{\"id\":\"n_norachc209.o1\"}"
+        - text: "Where is your private doctor now? Why isn't he with you?"
+          condition: "julian_doctor_mentioned"
           maxPicks: 0
           next: n_noraln2211
           isExit: 0
-          eventKey: 
+          eventKey:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "\xD6zel doktorunuz \u015Fu an nerede? Neden sizinle de\u011Fil?"
+            text: "Özel doktorunuz şu an nerede? Neden sizinle değil?"
             sourceText: "Where is your private doctor now? Why isn't he with you?"
-          extraJson: '{"id":"n_norachc209.o2"}'
+          extraJson: "{\"id\":\"n_norachc209.o2\"}"
         maxTotalPicks: 0
-        limitReachedNext: 
+        limitReachedNext:
     - rid: 4365749833046687925
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -202,15 +201,14 @@ MonoBehaviour:
         editorPosition: {x: 1440, y: -115}
         extraJson: 
         speaker: nora_sinclair
-        text: I personally received the latest shipment that came via the old mine
-          road, but the containers were sealed! There was just a slight gas leak...
+        text: "I took delivery of the last shipment down the old mine road myself, but the containers were sealed! There was only a minor gas leak..."
         next: n_noratest12
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Eski maden yolundan gelen son sevkiyat\u0131 bizzat ben teslim ald\u0131m ama konteynerler m\xFCh\xFCrl\xFCyd\xFC! Sadece hafif bir gaz s\u0131z\u0131nt\u0131s\u0131 vard\u0131..."
-          sourceText: "I personally received the latest shipment that came via the old mine road, but the containers were sealed! There was just a slight gas leak..."
+          sourceText: "I took delivery of the last shipment down the old mine road myself, but the containers were sealed! There was only a minor gas leak..."
     - rid: 4365749833046687926
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -220,26 +218,25 @@ MonoBehaviour:
         editorPosition: {x: 1440, y: 115}
         extraJson: 
         speaker: nora_sinclair
-        text: Uhh... Well, last night after taking my temperature his face went white
-          as a sheet and he fled town without even taking his suitcase!
+        text: "Uh... Well, after he took my temperature last night, he went white as a sheet. He fled town without even taking his suitcase!"
         next: n_noratest12
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "I\u0131\u0131... \u015Eey, d\xFCn ak\u015Fam ate\u015Fimi \xF6l\xE7t\xFCkten sonra y\xFCz\xFC bembeyaz oldu ve bavulunu bile almadan kasabadan ka\xE7t\u0131!"
-          sourceText: "Uhh... Well, last night after taking my temperature his face went white as a sheet and he fled town without even taking his suitcase!"
+          sourceText: "Uh... Well, after he took my temperature last night, he went white as a sheet. He fled town without even taking his suitcase!"
     - rid: 4365749833046687927
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
         id: n_noratest12
-        onEnterEventKey: 
+        onEnterEventKey:
         waitForEnterEvent: 0
         editorPosition: {x: 1800, y: 0}
-        extraJson: 
+        extraJson:
         choices:
-        - text: ( Do Blood Test )
-          condition: 
+        - text: "( Do a Blood Test )"
+          condition:
           maxPicks: 1
           next: n_noradecs13
           isExit: 0
@@ -248,10 +245,10 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "( Kan Testi Yap )"
-            sourceText: "( Do Blood Test )"
-          extraJson: '{"id":"n_noratest12.o1"}'
-        - text: ( Urine Test )
-          condition: 
+            sourceText: "( Do a Blood Test )"
+          extraJson: "{\"id\":\"n_noratest12.o1\"}"
+        - text: "( Urine Test )"
+          condition:
           maxPicks: 1
           next: n_noradecs13
           isExit: 0
@@ -259,11 +256,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( \u0130drar Testi )"
+            text: "( İdrar Testi )"
             sourceText: "( Urine Test )"
-          extraJson: '{"id":"n_noratest12.o2"}'
-        - text: ( Pulse Test )
-          condition: 
+          extraJson: "{\"id\":\"n_noratest12.o2\"}"
+        - text: "( Pulse Test )"
+          condition:
           maxPicks: 1
           next: n_noratbpulse
           isExit: 0
@@ -271,11 +268,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( Nab\u0131z Testi )"
+            text: "( Nabız Testi )"
             sourceText: "( Pulse Test )"
-          extraJson: '{"id":"n_noratest12.o_wmk1sfuc92j"}'
-        - text: ( Eye Test )
-          condition: 
+          extraJson: "{\"id\":\"n_noratest12.o_wmk1sfuc92j\"}"
+        - text: "( Eye Test )"
+          condition:
           maxPicks: 1
           next: n_noradecs13
           isExit: 0
@@ -283,11 +280,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( G\xF6z Testi )"
+            text: "( Göz Testi )"
             sourceText: "( Eye Test )"
-          extraJson: '{"id":"n_noratest12.o_wmkiwl6v52m"}'
-        - text: ( Skin Test )
-          condition: 
+          extraJson: "{\"id\":\"n_noratest12.o_wmkiwl6v52m\"}"
+        - text: "( Skin Test )"
+          condition:
           maxPicks: 1
           next: n_noratbskin
           isExit: 0
@@ -297,9 +294,9 @@ MonoBehaviour:
           - language: tr
             text: "( Cilt Testi )"
             sourceText: "( Skin Test )"
-          extraJson: '{"id":"n_noratest12.o_wmpc5mbon2p"}'
-        - text: ( Hand Test )
-          condition: 
+          extraJson: "{\"id\":\"n_noratest12.o_wmpc5mbon2p\"}"
+        - text: "( Hand Test )"
+          condition:
           maxPicks: 1
           next: n_noradecs13
           isExit: 0
@@ -309,21 +306,21 @@ MonoBehaviour:
           - language: tr
             text: "( El Testi )"
             sourceText: "( Hand Test )"
-          extraJson: '{"id":"n_noratest12.o_wmpttwi5w2s"}'
-        - text: ( Continue Without Testing )
-          condition: 
+          extraJson: "{\"id\":\"n_noratest12.o_wmpttwi5w2s\"}"
+        - text: "( Continue Without Testing )"
+          condition:
           maxPicks: 1
-          next: n_noradecs13
+          next: after_skip
           isExit: 0
-          eventKey: 
+          eventKey:
           waitForEvent: 0
           translations:
           - language: tr
             text: "( Test Yapmadan Devam Et )"
             sourceText: "( Continue Without Testing )"
-          extraJson: '{"id":"n_noratest12.o_wnruf4uvp2v"}'
+          extraJson: "{\"id\":\"n_noratest12.o_wnruf4uvp2v\"}"
         maxTotalPicks: 0
-        limitReachedNext: 
+        limitReachedNext:
     - rid: 4365749833046687928
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -380,33 +377,31 @@ MonoBehaviour:
         editorPosition: {x: 2160, y: 0}
         extraJson: 
         speaker: nora_sinclair
-        text: Of course my pulse will be high! You dragged me here by the arm like
-          a criminal, my blood pressure shot up from rage!
+        text: "Of course my pulse is high! You grabbed me by the arm and dragged me here like a criminal. I was so furious my blood pressure shot up!"
         next: n_noradecs13
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Nabz\u0131m tabii ki y\xFCksek atacak! Beni bir su\xE7lu gibi kolumdan tutup buraya s\xFCr\xFCklediniz, sinirden tansiyonum f\u0131rlad\u0131!"
-          sourceText: "Of course my pulse will be high! You dragged me here by the arm like a criminal, my blood pressure shot up from rage!"
+          sourceText: "Of course my pulse is high! You grabbed me by the arm and dragged me here like a criminal. I was so furious my blood pressure shot up!"
     - rid: 4365749833046687930
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
         id: n_noratbskin
-        onEnterEventKey: 
+        onEnterEventKey:
         waitForEnterEvent: 0
         editorPosition: {x: 2160, y: 230}
-        extraJson: 
+        extraJson:
         speaker: nora_sinclair
-        text: Those bruises on my neck came from an allergy to an expensive cologne,
-          don't touch them!
+        text: "That redness on my neck is an allergic reaction to expensive cologne. Don't touch it!"
         next: n_noradecs13
-        emotion: 
+        emotion:
         voiceClip: {fileID: 0}
         translations:
         - language: tr
-          text: "Boynumdaki o morluklar pahal\u0131 bir kolonyaya alerjim y\xFCz\xFCnden \xE7\u0131kt\u0131, dokunmay\u0131n!"
-          sourceText: "Those bruises on my neck came from an allergy to an expensive cologne, don't touch them!"
+          text: "Boynumdaki o kızarıklık pahalı bir kolonyaya alerjimden oldu. Dokunmayın!"
+          sourceText: "That redness on my neck is an allergic reaction to expensive cologne. Don't touch it!"
     - rid: 4365749833046687931
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -450,3 +445,65 @@ MonoBehaviour:
         editorPosition: {x: 2880, y: 0}
         extraJson: 
         result: 
+    - rid: 4365749833046687934
+      type: {class: ActionNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: set_julian_doctor_mentioned
+        onEnterEventKey:
+        waitForEnterEvent: 0
+        editorPosition: {x: 1040, y: 850}
+        extraJson:
+        actions:
+        - type: set
+          variable: julian_doctor_mentioned
+          op: "="
+          value: "true"
+          extraJson:
+        next: n_norachc209
+    - rid: 4365749833046687935
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: after_skip
+        onEnterEventKey:
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: 1500}
+        extraJson:
+        choices:
+        - text: "Quarantine"
+          condition:
+          maxPicks: 0
+          next: n_noraqln14
+          isExit: 0
+          eventKey: quarantine_character
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Karantinaya Al"
+            sourceText: "Quarantine"
+          extraJson: "{\"id\":\"after_skip.o1\"}"
+        - text: "Release"
+          condition:
+          maxPicks: 0
+          next: n_norarln15
+          isExit: 0
+          eventKey: release_character
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Serbest Bırak"
+            sourceText: "Release"
+          extraJson: "{\"id\":\"after_skip.o2\"}"
+        - text: "Back to tests"
+          condition:
+          maxPicks: 0
+          next: n_noratest12
+          isExit: 0
+          eventKey:
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Testlere Dön"
+            sourceText: "Back to tests"
+          extraJson: "{\"id\":\"after_skip.o3\"}"
+        maxTotalPicks: 0
+        limitReachedNext:

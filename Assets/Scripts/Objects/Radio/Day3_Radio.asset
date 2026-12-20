@@ -15,11 +15,11 @@ MonoBehaviour:
   channelType: 0
   frequency: 105.4
   lines:
-  - "Attention! Order and quarantine discipline on the border line have been raised to the highest level."
+  - "Attention! The strictest security and quarantine measures are now in force along the entire border."
   - "How the virus spreads is still under investigation. Treat every contact as a risk."
-  - "Because of temporary problems in the supply of test kits, the daily test quotas of border doctors have been reduced."
+  - "Due to supply shortages, no more than two tests may be performed per person today."
   - "The heart rate monitors have been repaired and are giving accurate readings again."
-  - "The State continues to protect you day and night, together with all its appointed units. Trust your State."
+  - "The State and all its agencies continue to protect you day and night. Trust in your State."
   - "Loyalty is the most effective treatment."
   conditionalLines: []
   secondsPerCharacter: 0.06

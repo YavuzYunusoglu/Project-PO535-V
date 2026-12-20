@@ -20,6 +20,8 @@ namespace Character
         
         [Tooltip("Seconds to wait between one character leaving and the next arriving.")]
         public float nextCharacterDelay = 1f;
+        [Tooltip("Seconds after the shift opening fades away before the first arrival.")]
+        [SerializeField] private float firstCharacterDelay = 2f;
         public Vector2 characterPosition = new Vector2(-225f, 168.15f);
         
         private const string ExitAnimState = "ExitAnim";
@@ -41,35 +43,27 @@ namespace Character
 
         
 
-       public void QuarantineCharacter()
-       {
-           if (currentCharacter == null) return;
-           RecordDecision(Decision.Quarantined);
-           
-           // Remove character
-           queueCharacters.Remove(currentCharacter);
-           var selectedCharacter =  characters.Find(c => c.data == currentCharacter);
-           characters.Remove(selectedCharacter);
-           StartCoroutine(SwitchCharacter(selectedCharacter));
-       }
-       
-       public void ReleaseCharacter()
-       {
-           if (currentCharacter == null) return;
-           RecordDecision(Decision.Released);
-           
-           // Remove character
-           queueCharacters.Remove(currentCharacter);
-           var selectedCharacter =  characters.Find(c => c.data == currentCharacter);
-           characters.Remove(selectedCharacter);
-           StartCoroutine(SwitchCharacter(selectedCharacter));
-       }
+       public void QuarantineCharacter() => FinishCase(Decision.Quarantined);
+       public void ReleaseCharacter() => FinishCase(Decision.Released);
+       public void ArrestCharacter() => FinishCase(Decision.Arrested);
 
-       private void RecordDecision(Decision decision)
+       private void FinishCase(Decision decision)
        {
-           var day = GameManager.Instance.dayManager.currentDay;
-           GameManager.Instance.story.Record(currentCharacter, day != null ? day.dayNumber : 0, decision);
-           PlaytestRecorder.DecisionMade(currentCharacter, decision);
+           if (currentCharacter == null) return;
+           var game = GameManager.Instance;
+           var day = game.dayManager.currentDay;
+           if (!game.story.IsFull)
+           {
+               game.story.Record(currentCharacter, day != null ? day.dayNumber : 0, decision);
+               PlaytestRecorder.DecisionMade(currentCharacter, decision);
+           }
+
+           // The last bed ends the shift. Unseen people have no decision or test record.
+           if (game.story.IsFull) queueCharacters.Clear();
+           else queueCharacters.Remove(currentCharacter);
+           var selectedCharacter = characters.Find(c => c.data == currentCharacter);
+           characters.Remove(selectedCharacter);
+           StartCoroutine(SwitchCharacter(selectedCharacter));
        }
 
        private IEnumerator SwitchCharacter(CharacterScript leavingCharacter)
@@ -131,11 +125,18 @@ namespace Character
                GameManager.Instance.dayManager.DayOver();
                return;
            }
+           StartCoroutine(FirstArrival());
+       }
+
+       private IEnumerator FirstArrival()
+       {
+           while (UIFeedback.UIScreenFader.Instance != null && UIFeedback.UIScreenFader.Instance.IsBusy)
+               yield return null;
+           yield return new WaitForSeconds(firstCharacterDelay);
            InstantiateCharacter();
            GameManager.Instance.uiManager.ShowCharacterInformations();
        }
-       
-       
+
         private void InstantiateCharacter()
         {
             if(queueCharacters.Count == 0) return;

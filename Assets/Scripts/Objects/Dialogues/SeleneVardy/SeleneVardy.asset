@@ -57,6 +57,7 @@ MonoBehaviour:
   - rid: 4365749833046688016
   - rid: 4365749833046688017
   - rid: 4365749833046688018
+  - rid: 4365749833046688019
   database: {fileID: 11400000}
   sourceLanguage: en
   languages:
@@ -93,7 +94,7 @@ MonoBehaviour:
         editorPosition: {x: 360, y: 0}
         extraJson: 
         choices:
-        - text: Everyone who produces food is being checked first, Ms. Selene.
+        - text: "We're screening everyone who works in food production first, Ms. Vardy."
           condition: 
           maxPicks: 0
           next: n_seleln1107
@@ -103,10 +104,9 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "G\u0131da \xFCretimi yapan herkes \xF6ncelikli olarak kontrol ediliyor Selene Han\u0131m."
-            sourceText: "Everyone who produces food is being checked first, Ms. Selene."
+            sourceText: "We're screening everyone who works in food production first, Ms. Vardy."
           extraJson: '{"id":"n_selechc106.o1"}'
-        - text: Your face looks pure white and you're out of breath. Do you have
-            any complaints?
+        - text: "You're very pale and out of breath. Are you feeling unwell?"
           condition: 
           maxPicks: 0
           next: n_seleln1208
@@ -116,7 +116,7 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "Y\xFCz\xFCn\xFCz bembeyaz g\xF6r\xFCn\xFCyor ve nefes nefesesiniz. Bir \u015Fikayetiniz var m\u0131?"
-            sourceText: "Your face looks pure white and you're out of breath. Do you have any complaints?"
+            sourceText: "You're very pale and out of breath. Are you feeling unwell?"
           extraJson: '{"id":"n_selechc106.o2"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -147,15 +147,14 @@ MonoBehaviour:
         editorPosition: {x: 720, y: 115}
         extraJson: 
         speaker: selene_vardy
-        text: The flour on my face! I ran out when the soldiers knocked, I couldn't
-          even shake off my clothes.
+        text: "That's flour on my face! I came running when the soldiers knocked. I didn't even have time to brush myself off."
         next: n_selechc209
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Y\xFCz\xFCmdeki un! Askerler kap\u0131y\u0131 \xE7al\u0131nca ko\u015Farak \xE7\u0131kt\u0131m, \xFCst\xFCm\xFC bile silkeleyemedim."
-          sourceText: "The flour on my face! I ran out when the soldiers knocked, I couldn't even shake off my clothes."
+          sourceText: "That's flour on my face! I came running when the soldiers knocked. I didn't even have time to brush myself off."
     - rid: 4365749833046688009
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -165,7 +164,7 @@ MonoBehaviour:
         editorPosition: {x: 1080, y: 0}
         extraJson: 
         choices:
-        - text: Was any of yesterday's customers at the bakery sick?
+        - text: "Were any of your customers at the bakery sick yesterday?"
           condition: 
           maxPicks: 0
           next: n_seleln2110
@@ -175,9 +174,9 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "D\xFCn f\u0131r\u0131na gelen m\xFC\u015Fteriler aras\u0131nda hasta olan biri var m\u0131yd\u0131?"
-            sourceText: "Was any of yesterday's customers at the bakery sick?"
+            sourceText: "Were any of your customers at the bakery sick yesterday?"
           extraJson: '{"id":"n_selechc209.o1"}'
-        - text: Do you have any trembling in your hands or aches in your body?
+        - text: "Are your hands shaking? Any aches or pains?"
           condition: 
           maxPicks: 0
           next: n_seleln2211
@@ -187,7 +186,7 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "Ellerinizde titreme veya v\xFCcudunuzda a\u011Fr\u0131 var m\u0131?"
-            sourceText: "Do you have any trembling in your hands or aches in your body?"
+            sourceText: "Are your hands shaking? Any aches or pains?"
           extraJson: '{"id":"n_selechc209.o2"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -200,15 +199,14 @@ MonoBehaviour:
         editorPosition: {x: 1440, y: -115}
         extraJson: 
         speaker: selene_vardy
-        text: There's a glass partition in front of the counter, for two days I've
-          even been taking money with tongs. I haven't had contact with anyone.
+        text: "There's a glass partition at the counter. For the past two days I've even been taking money with tongs. I haven't had any contact with anyone."
         next: n_seletest12
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Tezgah\u0131n \xF6n\xFCnde cam b\xF6lme var, paray\u0131 bile ma\u015Fayla al\u0131yorum iki g\xFCnd\xFCr. Kimseyle temas\u0131m olmad\u0131."
-          sourceText: "There's a glass partition in front of the counter, for two days I've even been taking money with tongs. I haven't had contact with anyone."
+          sourceText: "There's a glass partition at the counter. For the past two days I've even been taking money with tongs. I haven't had any contact with anyone."
     - rid: 4365749833046688011
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -218,26 +216,25 @@ MonoBehaviour:
         editorPosition: {x: 1440, y: 115}
         extraJson: 
         speaker: selene_vardy
-        text: There's nothing wrong with me, I'm perfectly fit and healthy. Do whatever
-          test you want.
+        text: "I'm perfectly healthy and full of energy. Run any test you like."
         next: n_seletest12
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Hi\xE7bir \u015Feyim yok, gayet din\xE7 ve sa\u011Fl\u0131kl\u0131y\u0131m. \u0130stedi\u011Finiz testi yap\u0131n."
-          sourceText: "There's nothing wrong with me, I'm perfectly fit and healthy. Do whatever test you want."
+          sourceText: "I'm perfectly healthy and full of energy. Run any test you like."
     - rid: 4365749833046688012
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
         id: n_seletest12
-        onEnterEventKey: 
+        onEnterEventKey:
         waitForEnterEvent: 0
         editorPosition: {x: 1800, y: 0}
-        extraJson: 
+        extraJson:
         choices:
-        - text: ( Do Blood Test )
-          condition: 
+        - text: "( Do a Blood Test )"
+          condition:
           maxPicks: 1
           next: n_seledecs13
           isExit: 0
@@ -246,10 +243,10 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "( Kan Testi Yap )"
-            sourceText: "( Do Blood Test )"
-          extraJson: '{"id":"n_seletest12.o1"}'
-        - text: ( Urine Test )
-          condition: 
+            sourceText: "( Do a Blood Test )"
+          extraJson: "{\"id\":\"n_seletest12.o1\"}"
+        - text: "( Urine Test )"
+          condition:
           maxPicks: 1
           next: n_seledecs13
           isExit: 0
@@ -257,11 +254,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( \u0130drar Testi )"
+            text: "( İdrar Testi )"
             sourceText: "( Urine Test )"
-          extraJson: '{"id":"n_seletest12.o2"}'
-        - text: ( Pulse Test )
-          condition: 
+          extraJson: "{\"id\":\"n_seletest12.o2\"}"
+        - text: "( Pulse Test )"
+          condition:
           maxPicks: 1
           next: n_seletbpulse
           isExit: 0
@@ -269,11 +266,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( Nab\u0131z Testi )"
+            text: "( Nabız Testi )"
             sourceText: "( Pulse Test )"
-          extraJson: '{"id":"n_seletest12.o_wmk1sfuc92j"}'
-        - text: ( Eye Test )
-          condition: 
+          extraJson: "{\"id\":\"n_seletest12.o_wmk1sfuc92j\"}"
+        - text: "( Eye Test )"
+          condition:
           maxPicks: 1
           next: n_seledecs13
           isExit: 0
@@ -281,11 +278,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( G\xF6z Testi )"
+            text: "( Göz Testi )"
             sourceText: "( Eye Test )"
-          extraJson: '{"id":"n_seletest12.o_wmkiwl6v52m"}'
-        - text: ( Skin Test )
-          condition: 
+          extraJson: "{\"id\":\"n_seletest12.o_wmkiwl6v52m\"}"
+        - text: "( Skin Test )"
+          condition:
           maxPicks: 1
           next: n_seletbskin
           isExit: 0
@@ -295,9 +292,9 @@ MonoBehaviour:
           - language: tr
             text: "( Cilt Testi )"
             sourceText: "( Skin Test )"
-          extraJson: '{"id":"n_seletest12.o_wmpc5mbon2p"}'
-        - text: ( Hand Test )
-          condition: 
+          extraJson: "{\"id\":\"n_seletest12.o_wmpc5mbon2p\"}"
+        - text: "( Hand Test )"
+          condition:
           maxPicks: 1
           next: n_seledecs13
           isExit: 0
@@ -307,21 +304,21 @@ MonoBehaviour:
           - language: tr
             text: "( El Testi )"
             sourceText: "( Hand Test )"
-          extraJson: '{"id":"n_seletest12.o_wmpttwi5w2s"}'
-        - text: ( Continue Without Testing )
-          condition: 
+          extraJson: "{\"id\":\"n_seletest12.o_wmpttwi5w2s\"}"
+        - text: "( Continue Without Testing )"
+          condition:
           maxPicks: 1
-          next: n_seledecs13
+          next: after_skip
           isExit: 0
-          eventKey: 
+          eventKey:
           waitForEvent: 0
           translations:
           - language: tr
             text: "( Test Yapmadan Devam Et )"
             sourceText: "( Continue Without Testing )"
-          extraJson: '{"id":"n_seletest12.o_wnruf4uvp2v"}'
+          extraJson: "{\"id\":\"n_seletest12.o_wnruf4uvp2v\"}"
         maxTotalPicks: 0
-        limitReachedNext: 
+        limitReachedNext:
     - rid: 4365749833046688013
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -378,15 +375,14 @@ MonoBehaviour:
         editorPosition: {x: 2160, y: 0}
         extraJson: 
         speaker: selene_vardy
-        text: I just got up from beside a two-hundred-degree stone oven, of course
-          my body heat and pulse will be high!
+        text: "I just stepped away from a stone oven running at 200 degrees Celsius. Of course my temperature and pulse are high!"
         next: n_seledecs13
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "\u0130ki y\xFCz derecelik ta\u015F f\u0131r\u0131n\u0131n ba\u015F\u0131ndan yeni kalkt\u0131m, v\xFCcut \u0131s\u0131m ve nabz\u0131m tabii ki y\xFCksek \xE7\u0131kacak!"
-          sourceText: "I just got up from beside a two-hundred-degree stone oven, of course my body heat and pulse will be high!"
+          sourceText: "I just stepped away from a stone oven running at 200 degrees Celsius. Of course my temperature and pulse are high!"
     - rid: 4365749833046688015
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -396,15 +392,14 @@ MonoBehaviour:
         editorPosition: {x: 2160, y: 230}
         extraJson: 
         speaker: selene_vardy
-        text: The whiteness on my face and arms isn't pallor, it's wheat flour, you
-          know! You brought me here straight from the bakery.
+        text: "I'm not pale. That's plain old wheat flour on my face and arms! You brought me straight here from the bakery."
         next: n_seledecs13
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Y\xFCz\xFCmdeki ve kollar\u0131mdaki beyazl\u0131k solgunluk de\u011Fil, bildi\u011Fin bu\u011Fday unu! F\u0131r\u0131ndan do\u011Frudan buraya getirdiniz."
-          sourceText: "The whiteness on my face and arms isn't pallor, it's wheat flour, you know! You brought me here straight from the bakery."
+          sourceText: "I'm not pale. That's plain old wheat flour on my face and arms! You brought me straight here from the bakery."
     - rid: 4365749833046688016
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -414,15 +409,14 @@ MonoBehaviour:
         editorPosition: {x: 2520, y: -115}
         extraJson: 
         speaker: selene_vardy
-        text: If you shut me in here, the whole town will be left without bread,
-          have you lost your minds?!
+        text: "Lock me up and the whole town goes without bread. Have you lost your minds?!"
         next: n_seleend16
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Beni buraya kapat\u0131rsan\u0131z b\xFCt\xFCn kasaba ekmeksiz kalacak, akl\u0131n\u0131z\u0131 m\u0131 ka\xE7\u0131rd\u0131n\u0131z?!"
-          sourceText: "If you shut me in here, the whole town will be left without bread, have you lost your minds?!"
+          sourceText: "Lock me up and the whole town goes without bread. Have you lost your minds?!"
     - rid: 4365749833046688017
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -432,15 +426,14 @@ MonoBehaviour:
         editorPosition: {x: 2520, y: 115}
         extraJson: 
         speaker: selene_vardy
-        text: Thank goodness! The dough in the bakery must have proofed by now, I
-          have to hurry.
+        text: "Thank goodness! The dough must have risen by now. I've got to get back to the bakery!"
         next: n_seleend16
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "\xC7ok \u015F\xFCk\xFCr! F\u0131r\u0131ndaki hamurlar mayalanm\u0131\u015Ft\u0131r bile, hemen yeti\u015Fmem laz\u0131m."
-          sourceText: "Thank goodness! The dough in the bakery must have proofed by now, I have to hurry."
+          sourceText: "Thank goodness! The dough must have risen by now. I've got to get back to the bakery!"
     - rid: 4365749833046688018
       type: {class: EndNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -450,3 +443,50 @@ MonoBehaviour:
         editorPosition: {x: 2880, y: 0}
         extraJson: 
         result: 
+    - rid: 4365749833046688019
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: after_skip
+        onEnterEventKey:
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: 1500}
+        extraJson:
+        choices:
+        - text: "Quarantine"
+          condition:
+          maxPicks: 0
+          next: n_seleqln14
+          isExit: 0
+          eventKey: quarantine_character
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Karantinaya Al"
+            sourceText: "Quarantine"
+          extraJson: "{\"id\":\"after_skip.o1\"}"
+        - text: "Release"
+          condition:
+          maxPicks: 0
+          next: n_selerln15
+          isExit: 0
+          eventKey: release_character
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Serbest Bırak"
+            sourceText: "Release"
+          extraJson: "{\"id\":\"after_skip.o2\"}"
+        - text: "Back to tests"
+          condition:
+          maxPicks: 0
+          next: n_seletest12
+          isExit: 0
+          eventKey:
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Testlere Dön"
+            sourceText: "Back to tests"
+          extraJson: "{\"id\":\"after_skip.o3\"}"
+        maxTotalPicks: 0
+        limitReachedNext:

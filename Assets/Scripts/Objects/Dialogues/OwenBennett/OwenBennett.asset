@@ -57,6 +57,9 @@ MonoBehaviour:
   - rid: 4365749833046687986
   - rid: 4365749833046687987
   - rid: 4365749833046687988
+  - rid: 4365749833046687989
+  - rid: 4365749833046687990
+  - rid: 4365749833046687991
   database: {fileID: 11400000}
   sourceLanguage: en
   languages:
@@ -75,15 +78,14 @@ MonoBehaviour:
         editorPosition: {x: 0, y: 0}
         extraJson: '{"tags":["intro"]}'
         speaker: owen_bennet
-        text: Did you take my sister Maya too? She was shouting outside the door
-          last I saw, did something happen to her?
+        text: "Did you bring my sister Maya in too? Last I saw her, she was shouting outside the door. Did something happen to her?"
         next: n_owenchc106
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Karde\u015Fim Maya'y\u0131 da ald\u0131n\u0131z m\u0131? D\u0131\u015Far\u0131da kap\u0131n\u0131n \xF6n\xFCnde ba\u011F\u0131r\u0131yordu en son, ona bir \u015Fey oldu mu?"
-          sourceText: "Did you take my sister Maya too? She was shouting outside the door last I saw, did something happen to her?"
+          sourceText: "Did you bring my sister Maya in too? Last I saw her, she was shouting outside the door. Did something happen to her?"
     - rid: 4365749833046687976
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -93,8 +95,7 @@ MonoBehaviour:
         editorPosition: {x: 360, y: 0}
         extraJson: 
         choices:
-        - text: Calm down, Owen. Your sister will be checked like everyone else,
-            she's safe.
+        - text: "Calm down, Owen. Your sister's safe. We'll check her just like everyone else."
           condition: 
           maxPicks: 0
           next: n_owenln1107
@@ -104,10 +105,9 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "Sakin ol Owen. Karde\u015Fin de herkes gibi kontrol edilecek, g\xFCvende."
-            sourceText: "Calm down, Owen. Your sister will be checked like everyone else, she's safe."
+            sourceText: "Calm down, Owen. Your sister's safe. We'll check her just like everyone else."
           extraJson: '{"id":"n_owenchc106.o1"}'
-        - text: I can't give information about others. Focus on your own situation
-            now.
+        - text: "I can't give you information about anyone else. Focus on your own situation for now."
           condition: 
           maxPicks: 0
           next: n_owenln1208
@@ -117,7 +117,7 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "Ba\u015Fkalar\u0131 hakk\u0131nda bilgi veremem. \u015Eimdi kendi durumuna odaklan."
-            sourceText: "I can't give information about others. Focus on your own situation now."
+            sourceText: "I can't give you information about anyone else. Focus on your own situation for now."
           extraJson: '{"id":"n_owenchc106.o2"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -130,15 +130,14 @@ MonoBehaviour:
         editorPosition: {x: 720, y: -115}
         extraJson: 
         speaker: owen_bennet
-        text: She's very young and very scared. Even if one of us has to go into
-          quarantine, there's nothing wrong with her, let her go.
+        text: "She's so young, and she's terrified. Even if one of us has to stay in quarantine, there's nothing wrong with her. Please let her go."
         next: n_owenchc209
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "O daha \xE7ok gen\xE7 ve \xE7ok korkuyor. E\u011Fer birimiz karantinaya girecekse bile onun hi\xE7bir \u015Feyi yok, onu b\u0131rak\u0131n."
-          sourceText: "She's very young and very scared. Even if one of us has to go into quarantine, there's nothing wrong with her, let her go."
+          sourceText: "She's so young, and she's terrified. Even if one of us has to stay in quarantine, there's nothing wrong with her. Please let her go."
     - rid: 4365749833046687978
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -148,15 +147,14 @@ MonoBehaviour:
         editorPosition: {x: 720, y: 115}
         extraJson: 
         speaker: owen_bennet
-        text: I'm perfectly fine! You're the ones scaring Maya, ask whatever you're
-          going to ask and be quick about it.
+        text: "I'm fine! You're the ones scaring Maya. Whatever you want to ask me, make it quick."
         next: n_owenchc209
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Benim durumum gayet iyi! As\u0131l siz Maya'y\u0131 korkutuyorsunuz, ne soracaksan\u0131z \xE7abuk sorun."
-          sourceText: "I'm perfectly fine! You're the ones scaring Maya, ask whatever you're going to ask and be quick about it."
+          sourceText: "I'm fine! You're the ones scaring Maya. Whatever you want to ask me, make it quick."
     - rid: 4365749833046687979
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -178,7 +176,7 @@ MonoBehaviour:
             text: "Nerede \xE7al\u0131\u015F\u0131yorsun? Son g\xFCnlerde kimlerle temas ettin?"
             sourceText: "Where do you work? Who have you been in contact with recently?"
           extraJson: '{"id":"n_owenchc209.o1"}'
-        - text: Did either of you at home show any symptoms of illness?
+        - text: "Did either of you have any symptoms at home?"
           condition: 
           maxPicks: 0
           next: n_owenln2211
@@ -188,7 +186,7 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "Evde ikinizden birinde hastal\u0131k belirtisi var m\u0131yd\u0131?"
-            sourceText: "Did either of you at home show any symptoms of illness?"
+            sourceText: "Did either of you have any symptoms at home?"
           extraJson: '{"id":"n_owenchc209.o2"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -196,21 +194,19 @@ MonoBehaviour:
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
         id: n_owenln2110
-        onEnterEventKey: 
+        onEnterEventKey:
         waitForEnterEvent: 0
         editorPosition: {x: 1440, y: -115}
-        extraJson: 
+        extraJson:
         speaker: owen_bennet
-        text: I'm a technician at the town's water treatment plant. For two days
-          there's been a strange smell and a leak in the main storage room, I was
-          cleaning it up.
-        next: n_owentest12
-        emotion: 
+        text: "I'm a technician at the town's water treatment plant. There's been a strange smell and a leak in the main water tank for the past two days. I've been trying to clean it up."
+        next: set_owen_leak_explained
+        emotion:
         voiceClip: {fileID: 0}
         translations:
         - language: tr
-          text: "Kasaban\u0131n su ar\u0131tma tesisinde teknisyenim. \u0130ki g\xFCnd\xFCr ana depoda tuhaf bir koku ve s\u0131z\u0131nt\u0131 vard\u0131, onu temizliyordum."
-          sourceText: "I'm a technician at the town's water treatment plant. For two days there's been a strange smell and a leak in the main storage room, I was cleaning it up."
+          text: "Kasabanın su arıtma tesisinde teknisyenim. İki gündür ana depoda tuhaf bir koku ve sızıntı vardı, onu temizliyordum."
+          sourceText: "I'm a technician at the town's water treatment plant. There's been a strange smell and a leak in the main water tank for the past two days. I've been trying to clean it up."
     - rid: 4365749833046687981
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -233,13 +229,13 @@ MonoBehaviour:
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
         id: n_owentest12
-        onEnterEventKey: 
+        onEnterEventKey:
         waitForEnterEvent: 0
         editorPosition: {x: 1800, y: 0}
-        extraJson: 
+        extraJson:
         choices:
-        - text: ( Do Blood Test )
-          condition: 
+        - text: "( Do a Blood Test )"
+          condition:
           maxPicks: 1
           next: n_owendecs13
           isExit: 0
@@ -248,10 +244,10 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "( Kan Testi Yap )"
-            sourceText: "( Do Blood Test )"
-          extraJson: '{"id":"n_owentest12.o1"}'
-        - text: ( Urine Test )
-          condition: 
+            sourceText: "( Do a Blood Test )"
+          extraJson: "{\"id\":\"n_owentest12.o1\"}"
+        - text: "( Urine Test )"
+          condition:
           maxPicks: 1
           next: n_owendecs13
           isExit: 0
@@ -259,11 +255,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( \u0130drar Testi )"
+            text: "( İdrar Testi )"
             sourceText: "( Urine Test )"
-          extraJson: '{"id":"n_owentest12.o2"}'
-        - text: ( Pulse Test )
-          condition: 
+          extraJson: "{\"id\":\"n_owentest12.o2\"}"
+        - text: "( Pulse Test )"
+          condition:
           maxPicks: 1
           next: n_owentbpulse
           isExit: 0
@@ -271,11 +267,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( Nab\u0131z Testi )"
+            text: "( Nabız Testi )"
             sourceText: "( Pulse Test )"
-          extraJson: '{"id":"n_owentest12.o_wmk1sfuc92j"}'
-        - text: ( Eye Test )
-          condition: 
+          extraJson: "{\"id\":\"n_owentest12.o_wmk1sfuc92j\"}"
+        - text: "( Eye Test )"
+          condition:
           maxPicks: 1
           next: n_owendecs13
           isExit: 0
@@ -283,11 +279,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( G\xF6z Testi )"
+            text: "( Göz Testi )"
             sourceText: "( Eye Test )"
-          extraJson: '{"id":"n_owentest12.o_wmkiwl6v52m"}'
-        - text: ( Skin Test )
-          condition: 
+          extraJson: "{\"id\":\"n_owentest12.o_wmkiwl6v52m\"}"
+        - text: "( Skin Test )"
+          condition:
           maxPicks: 1
           next: n_owendecs13
           isExit: 0
@@ -297,9 +293,9 @@ MonoBehaviour:
           - language: tr
             text: "( Cilt Testi )"
             sourceText: "( Skin Test )"
-          extraJson: '{"id":"n_owentest12.o_wmpc5mbon2p"}'
-        - text: ( Hand Test )
-          condition: 
+          extraJson: "{\"id\":\"n_owentest12.o_wmpc5mbon2p\"}"
+        - text: "( Hand Test )"
+          condition:
           maxPicks: 1
           next: n_owentbhand
           isExit: 0
@@ -309,21 +305,21 @@ MonoBehaviour:
           - language: tr
             text: "( El Testi )"
             sourceText: "( Hand Test )"
-          extraJson: '{"id":"n_owentest12.o_wmpttwi5w2s"}'
-        - text: ( Continue Without Testing )
-          condition: 
+          extraJson: "{\"id\":\"n_owentest12.o_wmpttwi5w2s\"}"
+        - text: "( Continue Without Testing )"
+          condition:
           maxPicks: 1
-          next: n_owendecs13
+          next: after_skip
           isExit: 0
-          eventKey: 
+          eventKey:
           waitForEvent: 0
           translations:
           - language: tr
             text: "( Test Yapmadan Devam Et )"
             sourceText: "( Continue Without Testing )"
-          extraJson: '{"id":"n_owentest12.o_wnruf4uvp2v"}'
+          extraJson: "{\"id\":\"n_owentest12.o_wnruf4uvp2v\"}"
         maxTotalPicks: 0
-        limitReachedNext: 
+        limitReachedNext:
     - rid: 4365749833046687983
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -380,32 +376,31 @@ MonoBehaviour:
         editorPosition: {x: 2160, y: 0}
         extraJson: 
         speaker: owen_bennet
-        text: We climbed the stairs fast, that's why my heart is racing. I'm fine.
+        text: "We rushed up the stairs. That's why my heart's racing. I'm fine."
         next: n_owendecs13
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Merdivenleri h\u0131zl\u0131 \xE7\u0131kt\u0131k, o y\xFCzden kalbim h\u0131zl\u0131 at\u0131yor. Bir \u015Feyim yok."
-          sourceText: "We climbed the stairs fast, that's why my heart is racing. I'm fine."
+          sourceText: "We rushed up the stairs. That's why my heart's racing. I'm fine."
     - rid: 4365749833046687985
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
         id: n_owentbhand
-        onEnterEventKey: 
+        onEnterEventKey:
         waitForEnterEvent: 0
         editorPosition: {x: 2160, y: 230}
-        extraJson: 
+        extraJson:
         speaker: owen_bennet
-        text: My hands are shaking from the cold water and from holding the heavy
-          valve wrench, it's just muscle fatigue.
-        next: n_owendecs13
-        emotion: 
+        text: "It's the cold water and the weight of that valve wrench. That's why my hands are shaking. Just muscle fatigue."
+        next: set_owen_hand_tested
+        emotion:
         voiceClip: {fileID: 0}
         translations:
         - language: tr
-          text: "Ellerim so\u011Fuk sudan ve a\u011F\u0131r vana anahtar\u0131 tutmaktan titriyor, kas yorgunlu\u011Fu sadece."
-          sourceText: "My hands are shaking from the cold water and from holding the heavy valve wrench, it's just muscle fatigue."
+          text: "Ellerim soğuk sudan ve ağır vana anahtarı tutmaktan titriyor, kas yorgunluğu sadece."
+          sourceText: "It's the cold water and the weight of that valve wrench. That's why my hands are shaking. Just muscle fatigue."
     - rid: 4365749833046687986
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -427,19 +422,19 @@ MonoBehaviour:
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
         id: n_owenrln15
-        onEnterEventKey: 
+        onEnterEventKey:
         waitForEnterEvent: 0
         editorPosition: {x: 2520, y: 115}
-        extraJson: 
+        extraJson:
         speaker: owen_bennet
-        text: Thank you, I'll take my sister and go home right away.
+        text: "Thank you. I'll wait outside until you've seen Maya."
         next: n_owenend16
-        emotion: 
+        emotion:
         voiceClip: {fileID: 0}
         translations:
         - language: tr
-          text: "Te\u015Fekk\xFCrler, hemen karde\u015Fimi al\u0131p eve gidece\u011Fim."
-          sourceText: "Thank you, I'll take my sister and go home right away."
+          text: "Teşekkür ederim. Maya'nın kontrolü bitene kadar dışarıda beklerim."
+          sourceText: "Thank you. I'll wait outside until you've seen Maya."
     - rid: 4365749833046687988
       type: {class: EndNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -449,3 +444,80 @@ MonoBehaviour:
         editorPosition: {x: 2880, y: 0}
         extraJson: 
         result: 
+    - rid: 4365749833046687989
+      type: {class: ActionNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: set_owen_leak_explained
+        onEnterEventKey:
+        waitForEnterEvent: 0
+        editorPosition: {x: 1760, y: 850}
+        extraJson:
+        actions:
+        - type: set
+          variable: owen_leak_explained
+          op: "="
+          value: "true"
+          extraJson:
+        next: n_owentest12
+    - rid: 4365749833046687990
+      type: {class: ActionNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: set_owen_hand_tested
+        onEnterEventKey:
+        waitForEnterEvent: 0
+        editorPosition: {x: 2480, y: 1110}
+        extraJson:
+        actions:
+        - type: set
+          variable: owen_hand_tested
+          op: "="
+          value: "true"
+          extraJson:
+        next: n_owendecs13
+    - rid: 4365749833046687991
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: after_skip
+        onEnterEventKey:
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: 1500}
+        extraJson:
+        choices:
+        - text: "Quarantine"
+          condition:
+          maxPicks: 0
+          next: n_owenqln14
+          isExit: 0
+          eventKey: quarantine_character
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Karantinaya Al"
+            sourceText: "Quarantine"
+          extraJson: "{\"id\":\"after_skip.o1\"}"
+        - text: "Release"
+          condition:
+          maxPicks: 0
+          next: n_owenrln15
+          isExit: 0
+          eventKey: release_character
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Serbest Bırak"
+            sourceText: "Release"
+          extraJson: "{\"id\":\"after_skip.o2\"}"
+        - text: "Back to tests"
+          condition:
+          maxPicks: 0
+          next: n_owentest12
+          isExit: 0
+          eventKey:
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Testlere Dön"
+            sourceText: "Back to tests"
+          extraJson: "{\"id\":\"after_skip.o3\"}"
+        maxTotalPicks: 0
+        limitReachedNext:

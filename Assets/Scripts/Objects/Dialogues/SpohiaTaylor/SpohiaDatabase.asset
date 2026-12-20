@@ -56,6 +56,7 @@ MonoBehaviour:
   - rid: 7469472122140885002
   - rid: 7469472122140885003
   - rid: 7469472122140885004
+  - rid: 7469472122140885005
   database: {fileID: 11400000}
   sourceLanguage: en
   languages:
@@ -74,51 +75,49 @@ MonoBehaviour:
         editorPosition: {x: 0, y: 0}
         extraJson: 
         speaker: sophia_taylor
-        text: Wh-Where is my dad? I'm so scared, please take me to him.
+        text: "Where's my d-dad? I'm so scared. Please take me to him."
         next: n_2tc2nwpad1h
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Ba-Babam nerede? \xC7ok korkuyorum l\xFCtfen beni ona g\xF6t\xFCr\xFCn."
-          sourceText: "Wh-Where is my dad? I'm so scared, please take me to him."
+          sourceText: "Where's my d-dad? I'm so scared. Please take me to him."
     - rid: 7469472122140884993
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
         id: n_2tc2nwpad1h
-        onEnterEventKey: 
+        onEnterEventKey:
         waitForEnterEvent: 0
         editorPosition: {x: 360, y: 0}
-        extraJson: 
+        extraJson:
         choices:
-        - text: Don't be afraid, little girl. You and your dad are both safe. You're
-            just going to be checked.
-          condition: 
+        - text: "It's all right, Sophia. I'll explain what we're going to do."
+          condition:
           maxPicks: 0
           next: n_2ux2tk3d11n
           isExit: 0
-          eventKey: 
+          eventKey:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "Korkma k\xFC\xE7\xFCk k\u0131z. Baban da sen de g\xFCvendesiniz. Sadece kontrol edileceksin."
-            sourceText: "Don't be afraid, little girl. You and your dad are both safe. You're just going to be checked."
-          extraJson: '{"id":"n_2tc2nwpad1h.o_2tc2n95cr1i"}'
-        - text: You've been brought here to be checked. We're going to see if you're
-            sick.
-          condition: 
+            text: "Korkma Sophia. Sana ne yapacağımızı anlatacağım."
+            sourceText: "It's all right, Sophia. I'll explain what we're going to do."
+          extraJson: "{\"id\":\"n_2tc2nwpad1h.o_2tc2n95cr1i\"}"
+        - text: "You're here for a checkup. We're going to see if you're sick."
+          condition:
           maxPicks: 0
           next: n_2vm0sooh51p
           isExit: 0
-          eventKey: 
+          eventKey:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "Kontrol edilmeye getirildin. Hastal\u0131\u011F\u0131n var m\u0131 bakaca\u011F\u0131z."
-            sourceText: "You've been brought here to be checked. We're going to see if you're sick."
-          extraJson: '{"id":"n_2tc2nwpad1h.o_2u58ei9rq1k"}'
+            text: "Kontrol edilmeye getirildin. Hastalığın var mı bakacağız."
+            sourceText: "You're here for a checkup. We're going to see if you're sick."
+          extraJson: "{\"id\":\"n_2tc2nwpad1h.o_2u58ei9rq1k\"}"
         maxTotalPicks: 0
-        limitReachedNext: 
+        limitReachedNext:
     - rid: 7469472122140884994
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -141,91 +140,101 @@ MonoBehaviour:
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
         id: n_2vm0sooh51p
-        onEnterEventKey: 
+        onEnterEventKey:
         waitForEnterEvent: 0
         editorPosition: {x: 720, y: 115}
-        extraJson: 
+        extraJson:
         speaker: sophia_taylor
-        text: I'm not sick. My mom and my brother were sick. I want my dad.
+        text: "I'm not sick. My mom and my big brother were sick. I want my dad."
         next: n_2xjxqct831w
-        emotion: 
+        emotion:
         voiceClip: {fileID: 0}
         translations:
         - language: tr
-          text: "Ben hasta de\u011Filim annem ve karde\u015Fim hastayd\u0131. Ben babam\u0131 istiyorum."
-          sourceText: "I'm not sick. My mom and my brother were sick. I want my dad."
+          text: "Ben hasta değilim. Annemle abim hastaydı. Babamı istiyorum."
+          sourceText: "I'm not sick. My mom and my big brother were sick. I want my dad."
     - rid: 7469472122140884996
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
         id: n_2wxi2qrsc1t
-        onEnterEventKey: 
+        onEnterEventKey:
         waitForEnterEvent: 0
         editorPosition: {x: 1080, y: -115}
-        extraJson: 
+        extraJson:
         choices:
-        - text: No, we didn't do anything to your dad. He's going to be checked too.
-            There's nothing to worry about.
-          condition: 
+        - text: "We've finished checking your dad. We let him go. It's your turn now."
+          condition: "walter == \"released\""
           maxPicks: 0
           next: n_31yon0lrz2h
           isExit: 0
-          eventKey: 
+          eventKey:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "Hay\u0131r hi\xE7bir \u015Fey yapmad\u0131k babana. O da kontrol edilecek. Endi\u015Felenece\u011Fin bir \u015Fey yok."
-            sourceText: "No, we didn't do anything to your dad. He's going to be checked too. There's nothing to worry about."
-          extraJson: '{"id":"n_2wxi2qrsc1t.o_2wxi2c5vm1u"}'
-        - text: I'm not authorized to give information about anyone else. Calm down
-            and do what you're told.
-          condition: 
+            text: "Babanın kontrolü bitti. Gitmesine izin verdik. Şimdi sıra sende."
+            sourceText: "We've finished checking your dad. We let him go. It's your turn now."
+          extraJson: "{\"id\":\"n_2wxi2qrsc1t.o_2wxi2c5vm1u\"}"
+        - text: "We have to keep your dad under observation. Let's check you first."
+          condition: "walter == \"quarantined\""
           maxPicks: 0
           next: n_31yon0lrz2h
           isExit: 0
-          eventKey: 
+          eventKey:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "Ba\u015Fka birisi hakk\u0131nda bilgi verme yetkim yok. Sakin ol ve sana denileni yap."
+            text: "Babanı gözlem altında tutmamız gerekiyor. Önce seni kontrol edelim."
+            sourceText: "We have to keep your dad under observation. Let's check you first."
+          extraJson: "{\"id\":\"sophia.father_in\"}"
+        - text: "I'm not authorized to give information about anyone else. Calm down and do what you're told."
+          condition:
+          maxPicks: 0
+          next: n_31yon0lrz2h
+          isExit: 0
+          eventKey:
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Başka birisi hakkında bilgi verme yetkim yok. Sakin ol ve sana denileni yap."
             sourceText: "I'm not authorized to give information about anyone else. Calm down and do what you're told."
-          extraJson: '{"id":"n_2wxi2qrsc1t.o_31yong4sh2g"}'
+          extraJson: "{\"id\":\"n_2wxi2qrsc1t.o_31yong4sh2g\"}"
         maxTotalPicks: 0
-        limitReachedNext: 
+        limitReachedNext:
     - rid: 7469472122140884997
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
         id: n_2xjxqct831w
-        onEnterEventKey: 
+        onEnterEventKey:
         waitForEnterEvent: 0
         editorPosition: {x: 1080, y: 115}
-        extraJson: 
+        extraJson:
         choices:
-        - text: What happened to your mom and your brother?
-          condition: 
+        - text: "What happened to your mom and your brother?"
+          condition:
           maxPicks: 0
           next: n_2y8sdkeye22
           isExit: 0
-          eventKey: 
+          eventKey:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "Annene ve karde\u015Fine ne oldu?"
+            text: "Annene ve kardeşine ne oldu?"
             sourceText: "What happened to your mom and your brother?"
-          extraJson: '{"id":"n_2xjxqct831w.o_2xjxqr95w1x"}'
-        - text: I heard you lost them recently. How did it happen?
-          condition: 
+          extraJson: "{\"id\":\"n_2xjxqct831w.o_2xjxqr95w1x\"}"
+        - text: "I heard you lost them recently. How did it happen?"
+          condition: "walter_family_explained"
           maxPicks: 0
           next: n_2y8sdkeye22
           isExit: 0
-          eventKey: 
+          eventKey:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "Duydu\u011Fuma g\xF6re yak\u0131n zamanda kaybetmi\u015Fsin onlar\u0131. Nas\u0131l oldu bunlar?"
+            text: "Duyduğuma göre yakın zamanda kaybetmişsin onları. Nasıl oldu bunlar?"
             sourceText: "I heard you lost them recently. How did it happen?"
-          extraJson: '{"id":"n_2xjxqct831w.o_2xqcexkwi1z"}'
+          extraJson: "{\"id\":\"n_2xjxqct831w.o_2xqcexkwi1z\"}"
         maxTotalPicks: 0
-        limitReachedNext: 
+        limitReachedNext:
     - rid: 7469472122140884998
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -264,37 +273,37 @@ MonoBehaviour:
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
         id: n_2z53cnsl527
-        onEnterEventKey: 
+        onEnterEventKey:
         waitForEnterEvent: 0
         editorPosition: {x: 1800, y: 0}
-        extraJson: 
+        extraJson:
         choices:
-        - text: What? Who killed them?
-          condition: 
+        - text: "What? Who killed them?"
+          condition:
           maxPicks: 0
           next: n_30hwjv5qv2d
           isExit: 0
-          eventKey: 
+          eventKey:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "Ne? Kim \xF6ld\xFCrd\xFC onlar\u0131?"
+            text: "Ne? Kim öldürdü onları?"
             sourceText: "What? Who killed them?"
-          extraJson: '{"id":"n_2z53cnsl527.o_2z53cyoqc28"}'
-        - text: They were killed? Your dad said they got sick and died.
-          condition: 
+          extraJson: "{\"id\":\"n_2z53cnsl527.o_2z53cyoqc28\"}"
+        - text: "They were killed? Your dad said they got sick and died."
+          condition: "walter_family_explained"
           maxPicks: 0
           next: n_30hwjv5qv2d
           isExit: 0
-          eventKey: 
+          eventKey:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "\xD6ld\xFCr\xFCld\xFC m\xFC? Baban hastalan\u0131p \xF6ld\xFCklerini s\xF6yledi."
+            text: "Öldürüldü mü? Baban hastalanıp öldüklerini söyledi."
             sourceText: "They were killed? Your dad said they got sick and died."
-          extraJson: '{"id":"n_2z53cnsl527.o_2zfasmlsk2a"}'
+          extraJson: "{\"id\":\"n_2z53cnsl527.o_2zfasmlsk2a\"}"
         maxTotalPicks: 0
-        limitReachedNext: 
+        limitReachedNext:
     - rid: 7469472122140885001
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -304,26 +313,25 @@ MonoBehaviour:
         editorPosition: {x: 2160, y: 0}
         extraJson: 
         speaker: sophia_taylor
-        text: I don't know. Something got inside them and killed them. They had been
-          sneezing and coughing for 1 week.
+        text: "I don't know. Something got inside them and killed them. They'd been sneezing and coughing for a week."
         next: n_352mc8vd42m
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Bilmiyorum. \u0130\xE7lerine bir \u015Fey girdi ve \xF6ld\xFCrd\xFC onlar\u0131. 1 haftad\u0131r hap\u015Furup \xF6ks\xFCr\xFCyorlard\u0131."
-          sourceText: "I don't know. Something got inside them and killed them. They had been sneezing and coughing for 1 week."
+          sourceText: "I don't know. Something got inside them and killed them. They'd been sneezing and coughing for a week."
     - rid: 7469472122140885002
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
         id: n_352mc8vd42m
-        onEnterEventKey: 
+        onEnterEventKey:
         waitForEnterEvent: 0
         editorPosition: {x: 2520, y: 0}
-        extraJson: 
+        extraJson:
         choices:
-        - text: ( Do a Blood Test )
-          condition: 
+        - text: "( Do a Blood Test )"
+          condition:
           maxPicks: 1
           next: n_352mc4glj2n
           isExit: 0
@@ -333,9 +341,9 @@ MonoBehaviour:
           - language: tr
             text: "( Kan Testi Yap )"
             sourceText: "( Do a Blood Test )"
-          extraJson: '{"id":"n_352mc8vd42m.o1"}'
-        - text: ( Urine Test )
-          condition: 
+          extraJson: "{\"id\":\"n_352mc8vd42m.o1\"}"
+        - text: "( Urine Test )"
+          condition:
           maxPicks: 1
           next: n_352mc4glj2n
           isExit: 0
@@ -343,11 +351,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( \u0130drar Testi )"
+            text: "( İdrar Testi )"
             sourceText: "( Urine Test )"
-          extraJson: '{"id":"n_352mc8vd42m.o2"}'
-        - text: ( Pulse Test )
-          condition: 
+          extraJson: "{\"id\":\"n_352mc8vd42m.o2\"}"
+        - text: "( Pulse Test )"
+          condition:
           maxPicks: 1
           next: n_352mc4glj2n
           isExit: 0
@@ -355,11 +363,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( Nab\u0131z Testi )"
+            text: "( Nabız Testi )"
             sourceText: "( Pulse Test )"
-          extraJson: '{"id":"n_352mc8vd42m.o_wmk1sfuc92j"}'
-        - text: ( Eye Test )
-          condition: 
+          extraJson: "{\"id\":\"n_352mc8vd42m.o_wmk1sfuc92j\"}"
+        - text: "( Eye Test )"
+          condition:
           maxPicks: 1
           next: n_352mc4glj2n
           isExit: 0
@@ -367,11 +375,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( G\xF6z Testi )"
+            text: "( Göz Testi )"
             sourceText: "( Eye Test )"
-          extraJson: '{"id":"n_352mc8vd42m.o_wmkiwl6v52m"}'
-        - text: ( Skin Test )
-          condition: 
+          extraJson: "{\"id\":\"n_352mc8vd42m.o_wmkiwl6v52m\"}"
+        - text: "( Skin Test )"
+          condition:
           maxPicks: 1
           next: n_352mc4glj2n
           isExit: 0
@@ -381,9 +389,9 @@ MonoBehaviour:
           - language: tr
             text: "( Cilt Testi )"
             sourceText: "( Skin Test )"
-          extraJson: '{"id":"n_352mc8vd42m.o_wmpc5mbon2p"}'
-        - text: ( Hand Test )
-          condition: 
+          extraJson: "{\"id\":\"n_352mc8vd42m.o_wmpc5mbon2p\"}"
+        - text: "( Hand Test )"
+          condition:
           maxPicks: 1
           next: n_352mc4glj2n
           isExit: 0
@@ -393,21 +401,21 @@ MonoBehaviour:
           - language: tr
             text: "( El Testi )"
             sourceText: "( Hand Test )"
-          extraJson: '{"id":"n_352mc8vd42m.o_wmpttwi5w2s"}'
-        - text: ( Continue Without Testing )
-          condition: 
+          extraJson: "{\"id\":\"n_352mc8vd42m.o_wmpttwi5w2s\"}"
+        - text: "( Continue Without Testing )"
+          condition:
           maxPicks: 1
-          next: n_352mc4glj2n
+          next: after_skip
           isExit: 0
-          eventKey: 
+          eventKey:
           waitForEvent: 0
           translations:
           - language: tr
             text: "( Test Yapmadan Devam Et )"
             sourceText: "( Continue Without Testing )"
-          extraJson: '{"id":"n_352mc8vd42m.o_wnruf4uvp2v"}'
+          extraJson: "{\"id\":\"n_352mc8vd42m.o_wnruf4uvp2v\"}"
         maxTotalPicks: 0
-        limitReachedNext: 
+        limitReachedNext:
     - rid: 7469472122140885003
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -441,7 +449,7 @@ MonoBehaviour:
             text: "Serbest B\u0131rak"
             sourceText: "Release"
           extraJson: '{"id":"n_352mc4glj2n.o2"}'
-        - text: Do Another Test
+        - text: "Run Another Test"
           condition: 
           maxPicks: 2
           next: n_352mc8vd42m
@@ -451,7 +459,7 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "Yeni Bir Test Yap"
-            sourceText: "Do Another Test"
+            sourceText: "Run Another Test"
           extraJson: '{"id":"n_352mc4glj2n.o_xhozqyxb84u"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -464,3 +472,50 @@ MonoBehaviour:
         editorPosition: {x: 3240, y: 0}
         extraJson: 
         result: 
+    - rid: 7469472122140885005
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: after_skip
+        onEnterEventKey:
+        waitForEnterEvent: 0
+        editorPosition: {x: 2880, y: 1500}
+        extraJson:
+        choices:
+        - text: "Quarantine"
+          condition:
+          maxPicks: 0
+          next: n_352mcst802o
+          isExit: 0
+          eventKey: quarantine_character
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Karantinaya Al"
+            sourceText: "Quarantine"
+          extraJson: "{\"id\":\"after_skip.o1\"}"
+        - text: "Release"
+          condition:
+          maxPicks: 0
+          next: n_352mcst802o
+          isExit: 0
+          eventKey: release_character
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Serbest Bırak"
+            sourceText: "Release"
+          extraJson: "{\"id\":\"after_skip.o2\"}"
+        - text: "Back to tests"
+          condition:
+          maxPicks: 0
+          next: n_352mc8vd42m
+          isExit: 0
+          eventKey:
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Testlere Dön"
+            sourceText: "Back to tests"
+          extraJson: "{\"id\":\"after_skip.o3\"}"
+        maxTotalPicks: 0
+        limitReachedNext:

@@ -85,6 +85,13 @@ namespace Dialogue
             Decide(character, () => Play(character, playDecisionDialogues ? character.releaseDialogue : null, _ => Characters.ReleaseCharacter()));
         }
 
+        [DialogueEvent("arrest_character")]
+        private void RequestArrest(DialogueEventContext context)
+        {
+            if (context.Runner != Runner || Characters.currentCharacter == null) return;
+            Decide(Characters.currentCharacter, Characters.ArrestCharacter);
+        }
+
         // Runs the decision now, or after the running dialogue ends (a choice event can request it mid dialogue).
         private void Decide(CharacterData character, Action decision)
         {
@@ -141,12 +148,18 @@ namespace Dialogue
                 onComplete?.Invoke(null);
                 return;
             }
-            if (injectCharacterVariables) InjectVariables(target.Variables, character);
+            if (injectCharacterVariables) InjectVariables(target.Variables, character, dialogue);
             target.StartDialogue(dialogue, onComplete);
         }
 
-        private static void InjectVariables(DialogueVariableStore variables, CharacterData character)
+        private static void InjectVariables(DialogueVariableStore variables, CharacterData character, DialogueGraph dialogue)
         {
+            // Reset this speaker's disclosures when the case is replayed, including dev jumps.
+            foreach (var node in dialogue.nodes)
+                if (node is ActionNode action)
+                    foreach (var item in action.actions)
+                        if (item?.variable != null && item.variable.StartsWith(character.StoryKey + "_", StringComparison.Ordinal) && item.value == "true")
+                            variables.Set(item.variable, false);
             variables.Set("charName", character.charName);
             variables.Set("surname", character.surname);
             variables.Set("gender", character.gender);

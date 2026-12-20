@@ -57,6 +57,7 @@ MonoBehaviour:
   - rid: 4365749833046687959
   - rid: 4365749833046687960
   - rid: 4365749833046687961
+  - rid: 4365749833046687962
   database: {fileID: 11400000}
   sourceLanguage: en
   languages:
@@ -75,15 +76,14 @@ MonoBehaviour:
         editorPosition: {x: 0, y: 0}
         extraJson: '{"tags":["intro"]}'
         speaker: marcus_thorne
-        text: You dragged me here with the shovel still in my hands. There's work
-          waiting at the cemetery, what do you want?
+        text: "You hauled me in with the shovel still in my hands. I've got work waiting at the cemetery. What do you want?"
         next: n_marcchc106
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "K\xFCrek elimdeyken al\u0131p getirdiniz beni. Mezarl\u0131kta bekleyen i\u015Fler var, ne istiyorsunuz?"
-          sourceText: "You dragged me here with the shovel still in my hands. There's work waiting at the cemetery, what do you want?"
+          sourceText: "You hauled me in with the shovel still in my hands. I've got work waiting at the cemetery. What do you want?"
     - rid: 4365749833046687949
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -129,15 +129,14 @@ MonoBehaviour:
         editorPosition: {x: 720, y: -115}
         extraJson: 
         speaker: marcus_thorne
-        text: I've been at this cemetery for forty years. If I were going to catch
-          something from the dead, I'd have been under the ground long ago.
+        text: "Forty years I've worked that cemetery. If I could catch something from the dead, I'd have been six feet under long ago."
         next: n_marcchc209
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "K\u0131rk y\u0131ld\u0131r bu mezarl\u0131ktay\u0131m. \xD6l\xFClerden hastal\u0131k kapacak olsam \u015Fimdiye \xE7oktan topra\u011F\u0131n alt\u0131ndayd\u0131m."
-          sourceText: "I've been at this cemetery for forty years. If I were going to catch something from the dead, I'd have been under the ground long ago."
+          sourceText: "Forty years I've worked that cemetery. If I could catch something from the dead, I'd have been six feet under long ago."
     - rid: 4365749833046687951
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -164,7 +163,7 @@ MonoBehaviour:
         editorPosition: {x: 1080, y: 0}
         extraJson: 
         choices:
-        - text: Have burials gone up more than usual in recent days?
+        - text: "Have you seen an unusually sharp rise in burials lately?"
           condition: 
           maxPicks: 0
           next: n_marcln2110
@@ -174,9 +173,9 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "Son g\xFCnlerde defin say\u0131s\u0131 normalden fazla m\u0131 artt\u0131?"
-            sourceText: "Have burials gone up more than usual in recent days?"
+            sourceText: "Have you seen an unusually sharp rise in burials lately?"
           extraJson: '{"id":"n_marcchc209.o1"}'
-        - text: Do you feel any symptoms yourself?
+        - text: "Have you noticed any symptoms yourself?"
           condition: 
           maxPicks: 0
           next: n_marcln2211
@@ -186,7 +185,7 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "Kendinizde herhangi bir belirti hissediyor musunuz?"
-            sourceText: "Do you feel any symptoms yourself?"
+            sourceText: "Have you noticed any symptoms yourself?"
           extraJson: '{"id":"n_marcchc209.o2"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -199,15 +198,14 @@ MonoBehaviour:
         editorPosition: {x: 1440, y: -115}
         extraJson: 
         speaker: marcus_thorne
-        text: In the last three days I've buried more people than in the last six
-          months. Every one of their faces had gone stiff as stone.
+        text: "I've buried more people in the last three days than I did in the previous six months. Every last face was stiff as stone."
         next: n_marctest12
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Son \xFC\xE7 g\xFCnde son alt\u0131 ayda g\xF6md\xFC\u011F\xFCmden fazla insan g\xF6md\xFCm. Hepsinin y\xFCz\xFC kaskat\u0131 kesilmi\u015Fti."
-          sourceText: "In the last three days I've buried more people than in the last six months. Every one of their faces had gone stiff as stone."
+          sourceText: "I've buried more people in the last three days than I did in the previous six months. Every last face was stiff as stone."
     - rid: 4365749833046687954
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -217,26 +215,25 @@ MonoBehaviour:
         editorPosition: {x: 1440, y: 115}
         extraJson: 
         speaker: marcus_thorne
-        text: Just a stiff back, from swinging a pickaxe in the cold ground. No fever,
-          no shivering either.
+        text: "Just a stiff back from swinging a pickaxe in the cold ground. No fever. No shaking."
         next: n_marctest12
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Sadece s\u0131rt\u0131m tutulmu\u015F, o da so\u011Fuk toprakta kazma sallamaktan. Ate\u015Fim de yok, titremem de."
-          sourceText: "Just a stiff back, from swinging a pickaxe in the cold ground. No fever, no shivering either."
+          sourceText: "Just a stiff back from swinging a pickaxe in the cold ground. No fever. No shaking."
     - rid: 4365749833046687955
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
         id: n_marctest12
-        onEnterEventKey: 
+        onEnterEventKey:
         waitForEnterEvent: 0
         editorPosition: {x: 1800, y: 0}
-        extraJson: 
+        extraJson:
         choices:
-        - text: ( Do Blood Test )
-          condition: 
+        - text: "( Do a Blood Test )"
+          condition:
           maxPicks: 1
           next: n_marcdecs13
           isExit: 0
@@ -245,10 +242,10 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "( Kan Testi Yap )"
-            sourceText: "( Do Blood Test )"
-          extraJson: '{"id":"n_marctest12.o1"}'
-        - text: ( Urine Test )
-          condition: 
+            sourceText: "( Do a Blood Test )"
+          extraJson: "{\"id\":\"n_marctest12.o1\"}"
+        - text: "( Urine Test )"
+          condition:
           maxPicks: 1
           next: n_marcdecs13
           isExit: 0
@@ -256,11 +253,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( \u0130drar Testi )"
+            text: "( İdrar Testi )"
             sourceText: "( Urine Test )"
-          extraJson: '{"id":"n_marctest12.o2"}'
-        - text: ( Pulse Test )
-          condition: 
+          extraJson: "{\"id\":\"n_marctest12.o2\"}"
+        - text: "( Pulse Test )"
+          condition:
           maxPicks: 1
           next: n_marcdecs13
           isExit: 0
@@ -268,11 +265,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( Nab\u0131z Testi )"
+            text: "( Nabız Testi )"
             sourceText: "( Pulse Test )"
-          extraJson: '{"id":"n_marctest12.o_wmk1sfuc92j"}'
-        - text: ( Eye Test )
-          condition: 
+          extraJson: "{\"id\":\"n_marctest12.o_wmk1sfuc92j\"}"
+        - text: "( Eye Test )"
+          condition:
           maxPicks: 1
           next: n_marctbeye
           isExit: 0
@@ -280,11 +277,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( G\xF6z Testi )"
+            text: "( Göz Testi )"
             sourceText: "( Eye Test )"
-          extraJson: '{"id":"n_marctest12.o_wmkiwl6v52m"}'
-        - text: ( Skin Test )
-          condition: 
+          extraJson: "{\"id\":\"n_marctest12.o_wmkiwl6v52m\"}"
+        - text: "( Skin Test )"
+          condition:
           maxPicks: 1
           next: n_marctbskin
           isExit: 0
@@ -294,9 +291,9 @@ MonoBehaviour:
           - language: tr
             text: "( Cilt Testi )"
             sourceText: "( Skin Test )"
-          extraJson: '{"id":"n_marctest12.o_wmpc5mbon2p"}'
-        - text: ( Hand Test )
-          condition: 
+          extraJson: "{\"id\":\"n_marctest12.o_wmpc5mbon2p\"}"
+        - text: "( Hand Test )"
+          condition:
           maxPicks: 1
           next: n_marcdecs13
           isExit: 0
@@ -306,21 +303,21 @@ MonoBehaviour:
           - language: tr
             text: "( El Testi )"
             sourceText: "( Hand Test )"
-          extraJson: '{"id":"n_marctest12.o_wmpttwi5w2s"}'
-        - text: ( Continue Without Testing )
-          condition: 
+          extraJson: "{\"id\":\"n_marctest12.o_wmpttwi5w2s\"}"
+        - text: "( Continue Without Testing )"
+          condition:
           maxPicks: 1
-          next: n_marcdecs13
+          next: after_skip
           isExit: 0
-          eventKey: 
+          eventKey:
           waitForEvent: 0
           translations:
           - language: tr
             text: "( Test Yapmadan Devam Et )"
             sourceText: "( Continue Without Testing )"
-          extraJson: '{"id":"n_marctest12.o_wnruf4uvp2v"}'
+          extraJson: "{\"id\":\"n_marctest12.o_wnruf4uvp2v\"}"
         maxTotalPicks: 0
-        limitReachedNext: 
+        limitReachedNext:
     - rid: 4365749833046687956
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -372,20 +369,19 @@ MonoBehaviour:
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
         id: n_marctbeye
-        onEnterEventKey: 
+        onEnterEventKey:
         waitForEnterEvent: 0
         editorPosition: {x: 2160, y: 0}
-        extraJson: 
+        extraJson:
         speaker: marcus_thorne
-        text: I haven't slept a wink in three nights, there's no room left in the
-          cemetery. That's why I've got dark circles under my eyes.
+        text: "I haven't slept in three nights. There's no room left to dig another grave."
         next: n_marcdecs13
-        emotion: 
+        emotion:
         voiceClip: {fileID: 0}
         translations:
         - language: tr
-          text: "\xDC\xE7 gecedir g\xF6z\xFCme uyku girmedi, mezarl\u0131kta yer kalmad\u0131. G\xF6z altlar\u0131m\u0131n morarmas\u0131 bundan."
-          sourceText: "I haven't slept a wink in three nights, there's no room left in the cemetery. That's why I've got dark circles under my eyes."
+          text: "Üç gecedir gözüme uyku girmedi. Bir mezar daha kazacak yer kalmadı."
+          sourceText: "I haven't slept in three nights. There's no room left to dig another grave."
     - rid: 4365749833046687958
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -395,15 +391,14 @@ MonoBehaviour:
         editorPosition: {x: 2160, y: 230}
         extraJson: 
         speaker: marcus_thorne
-        text: The dirt stains on my nails and hands. My gloves tore while burying
-          the bodies, but we limed every one of them.
+        text: "That dirt on my hands and under my nails? My gloves tore while I was burying the bodies. We covered every last one of them in lime, though."
         next: n_marcdecs13
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "T\u0131rnaklar\u0131mdaki ve ellerimdeki toprak lekesi, cesetleri g\xF6merken eldivenlerim y\u0131rt\u0131ld\u0131 ama hepsini kire\xE7ledik."
-          sourceText: "The dirt stains on my nails and hands. My gloves tore while burying the bodies, but we limed every one of them."
+          sourceText: "That dirt on my hands and under my nails? My gloves tore while I was burying the bodies. We covered every last one of them in lime, though."
     - rid: 4365749833046687959
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -431,14 +426,14 @@ MonoBehaviour:
         editorPosition: {x: 2520, y: 115}
         extraJson: 
         speaker: marcus_thorne
-        text: Bless you, son. I need to get back to my work.
+        text: "Thanks, son. I'd best get back to work."
         next: n_marcend16
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Sa\u011F olas\u0131n evlat. \u0130\u015Fimin ba\u015F\u0131na d\xF6nmem gerek."
-          sourceText: "Bless you, son. I need to get back to my work."
+          sourceText: "Thanks, son. I'd best get back to work."
     - rid: 4365749833046687961
       type: {class: EndNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -448,3 +443,50 @@ MonoBehaviour:
         editorPosition: {x: 2880, y: 0}
         extraJson: 
         result: 
+    - rid: 4365749833046687962
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: after_skip
+        onEnterEventKey:
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: 1500}
+        extraJson:
+        choices:
+        - text: "Quarantine"
+          condition:
+          maxPicks: 0
+          next: n_marcqln14
+          isExit: 0
+          eventKey: quarantine_character
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Karantinaya Al"
+            sourceText: "Quarantine"
+          extraJson: "{\"id\":\"after_skip.o1\"}"
+        - text: "Release"
+          condition:
+          maxPicks: 0
+          next: n_marcrln15
+          isExit: 0
+          eventKey: release_character
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Serbest Bırak"
+            sourceText: "Release"
+          extraJson: "{\"id\":\"after_skip.o2\"}"
+        - text: "Back to tests"
+          condition:
+          maxPicks: 0
+          next: n_marctest12
+          isExit: 0
+          eventKey:
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Testlere Dön"
+            sourceText: "Back to tests"
+          extraJson: "{\"id\":\"after_skip.o3\"}"
+        maxTotalPicks: 0
+        limitReachedNext:

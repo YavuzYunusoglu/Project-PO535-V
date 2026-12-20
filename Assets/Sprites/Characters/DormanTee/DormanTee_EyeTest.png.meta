@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 8c0a50704084dc348936fe809b1babab
+guid: fefbae5f9fa84f4489edcfada4b116f5
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4622839387209953677
-    second: "hastal\u0131kl\u0131 el demo fln_0"
+      213: 1759002508112841192
+    second: "Di\u015Fdoktoruolanad\u0131n\u0131unuttu\u011Fumkarakter_G\xD6Z_0"
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: "hastal\u0131kl\u0131 el demo fln_0"
+      name: "Di\u015Fdoktoruolanad\u0131n\u0131unuttu\u011Fumkarakter_G\xD6Z_0"
       rect:
         serializedVersion: 2
-        x: 4
+        x: 0
         y: 0
-        width: 860
-        height: 915
+        width: 245
+        height: 245
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 37e8aa7f11068dfb0800000000000000
-      internalID: -4622839387209953677
+      spriteID: 8e94617267b396810800000000000000
+      internalID: 1759002508112841192
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      "hastal\u0131kl\u0131 el demo fln_0": -4622839387209953677
+      "Di\u015Fdoktoruolanad\u0131n\u0131unuttu\u011Fumkarakter_G\xD6Z_0": 1759002508112841192
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

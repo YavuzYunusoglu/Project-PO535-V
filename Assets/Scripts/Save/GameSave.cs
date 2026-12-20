@@ -94,5 +94,6 @@ namespace Save
         public string storyKey;
         public int day;
         public bool quarantined;
+        public bool arrested; // Absent in older saves.
     }
 }

@@ -118,7 +118,8 @@ namespace Dialogue
             {
                 var optionIndex = set.choices[i].optionIndex;
                 if (optionIndex < 0 || optionIndex >= node.choices.Count) continue;
-                var test = FindTest(node.choices[optionIndex].eventKey);
+                var key = node.choices[optionIndex].eventKey;
+                var test = FindTest(key);
                 if (test == null) continue;
 
                 // A test that is out of order today stays on screen but can't be picked (mouse or number key).

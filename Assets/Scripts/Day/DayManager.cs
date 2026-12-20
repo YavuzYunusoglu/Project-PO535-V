@@ -37,6 +37,11 @@ namespace Day
         // Moves to the next day, false when there is none. Called inside the shift end fade.
         public bool AdvanceDay()
         {
+            if (GameManager.Instance.story.IsFull && !currentDay.isFinalDay)
+            {
+                currentDay = days.Find(day => day != null && day.isFinalDay);
+                return currentDay != null;
+            }
             var index = days.IndexOf(currentDay);
             if (index < 0 || index + 1 >= days.Count) return false;
             currentDay = days[index + 1];

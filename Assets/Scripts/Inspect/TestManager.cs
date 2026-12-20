@@ -35,12 +35,18 @@ namespace Inspect
                 dialogueBridge.Interrogate();
         }
 
+        private static bool IsAvailable(TestData test)
+        {
+            var day = GameManager.Instance.dayManager.currentDay;
+            return test != null && day?.disabledTests?.Contains(test) != true;
+        }
+
         public void OnObservableTestRequested(string testName) // Triggers observable test request.
         {
             foreach (var item in GameManager.Instance.characterManager.currentCharacter.observableResults)
             {
                 var result = GameManager.Instance.characterManager.currentCharacter.GetObservableResult(item.def); // Check if it's name equals with defination name
-                if (result.def.testName == testName)
+                if (result.def.testName == testName && IsAvailable(result.def))
                 {
                     GameManager.Instance.uiManager.OnObservableTestRequested(result); // Send the request to ui manager
                 }
@@ -51,7 +57,7 @@ namespace Inspect
             foreach (var item in GameManager.Instance.characterManager.currentCharacter.valuableResults)
             {
                 var result = GameManager.Instance.characterManager.currentCharacter.GetValuableResult(item.def); // Check if it's name equals with defination name
-                if (result.def.testName == testName)
+                if (result.def.testName == testName && IsAvailable(result.def))
                 {
                     GameManager.Instance.uiManager.OnValuableTestRequested(result); // Send the request to ui manager
                 }

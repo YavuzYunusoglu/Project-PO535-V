@@ -9,7 +9,8 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-DECISIONS = {"quarantine_character": "quarantined", "release_character": "released"}
+DECISIONS = {"quarantine_character": "quarantined", "release_character": "released",
+             "arrest_character": "arrested"}
 FIELDS = "age weight height gender occupation chronicIllness allergies sleepPattern heartCondition".split()
 
 
@@ -22,15 +23,15 @@ def documents(path):
 
 def expression(condition):
     """StoryState subset actually used by the radio. Reject unsupported syntax."""
-    pairs = []
+    terms = []
     for term in (condition or "").split("&&"):
         if not term.strip() and not condition:
             continue
-        m = re.fullmatch(r'\s*(\w+)\s*==\s*"(released|quarantined|none)"\s*', term)
+        m = re.fullmatch(r'\s*(\w+)\s*(==|!=)\s*"(released|quarantined|arrested|none)"\s*', term)
         if not m:
             raise ValueError(f"Desteklenmeyen radyo koşulu: {term}")
-        pairs.append(m.groups())
-    return pairs
+        terms.append(m.groups())
+    return terms
 
 
 class Game:
@@ -52,6 +53,8 @@ class Game:
             "pirateMinSeparation", "pirateMinDailyShift", "pirateEdgeMargin")}
         self.medication = setting("medicationTest")
         self.substance = set(setting("substanceTests"))
+        story = (assets / "Scripts/Story/StoryState.cs").read_text(encoding="utf-8-sig")
+        self.capacity = int(re.search(r"const int Capacity = (\d+);", story)[1])
         self.assets = {}
         for path in sorted(obj.rglob("*.asset")):
             meta = Path(str(path) + ".meta").read_text("utf-8-sig")
@@ -71,7 +74,7 @@ class Game:
                 self.load_case(self.get(ref))
         for channel in self.assets.values():
             for branch in channel.get("conditionalLines", []):
-                for key, _ in expression(branch["condition"]):
+                for key, _, _ in expression(branch["condition"]):
                     if key not in self.cases:
                         raise ValueError(f"Bilinmeyen hikâye anahtarı: {key}")
         self.total = sum(x["data"]["isDiseased"] for x in self.cases.values())
@@ -97,7 +100,7 @@ class Game:
             ref = refs[item["rid"]]
             node = ref["data"]
             kind = ref["type"]["class"]
-            if kind not in ("LineNode", "ChoiceNode", "EndNode") or node.get("onEnterEventKey") or node.get("maxTotalPicks"):
+            if kind not in ("LineNode", "ChoiceNode", "EndNode", "ActionNode", "ConditionNode") or node.get("onEnterEventKey") or node.get("maxTotalPicks"):
                 raise ValueError(f"Desteklenmeyen düğüm: {key}/{kind}")
             nodes[node["id"]] = node
         tests = {}
@@ -108,11 +111,14 @@ class Game:
             raise ValueError(f"Test seti eksik: {key}")
         menus = {k for k, v in nodes.items() if any(o["eventKey"] in tests for o in v.get("choices", []))}
         for node in nodes.values():
-            if node.get("next") and node["next"] not in nodes:
+            for act in node.get("actions", []):
+                if (act["type"], act["op"], act["value"]) != ("set", "=", "true"):
+                    raise ValueError(f"Unsupported action: {act}")
+            if any(node.get(key) and node[key] not in nodes for key in ("next","ifTrue","ifFalse")):
                 raise ValueError(key)
             for option in node.get("choices", []):
                 event = option["eventKey"]
-                if option["condition"] or option["isExit"] or option["next"] not in nodes or (
+                if option["isExit"] or option["next"] not in nodes or (
                         event and event not in DECISIONS and event not in tests):
                     raise ValueError(f"Yeni seçim kuralı: {key}/{option['text']}")
         self.cases[key] = dict(data=ch, nodes=nodes, start=graph["startNodeId"], tests=tests, menus=menus)
@@ -134,11 +140,23 @@ class Session:
         self.broadcasts = []
         self.last_frequency = None
         self.step = 0
+        self.flags = set()
         self.day_index = -1
         self.new_day()
 
+    def matches(self, condition):
+        if condition and condition.isidentifier():
+            return condition in self.flags
+        return all((self.decisions.get(k, "none") == v) == (op == "==")
+                   for k, op, v in expression(condition))
+
+    def beds_left(self):
+        return self.g.capacity - sum(d == "quarantined" for d in self.decisions.values())
+
     def new_day(self):
         self.day_index += 1
+        if self.beds_left() <= 0:
+            self.day_index = next(i for i, d in enumerate(self.g.days) if d.get("isFinalDay"))
         self.day = self.g.days[self.day_index]
         self.phase = "radio"
         self.index = -1
@@ -161,7 +179,7 @@ class Session:
                 self.last_frequency = freq
             lines = list(ch["lines"])
             for branch in ch.get("conditionalLines",[]):
-                if all(self.decisions.get(k, "none") == v for k, v in expression(branch["condition"])):
+                if self.matches(branch["condition"]):
                     lines.extend(branch["lines"])
             self.channels[freq] = dict(day=self.day["dayNumber"], mhz=freq/10,
                 station="Korsan" if ch["channelType"] else "Devlet", lines=list(map(self.g.t, lines)))
@@ -173,13 +191,14 @@ class Session:
         return dict(correctDecisions=sum(r["correct"] for r in self.records),
                     diseasedLetIn=sum(r["isDiseased"] and r["correct"] for r in self.records),
                     totalDiseased=self.g.total, decisionsMade=len(self.records),
-                    healthyQuarantined=sum(not r["isDiseased"] and not r["correct"] for r in self.records),
+                    healthyQuarantined=sum(not r["isDiseased"] and r["decision"] == "quarantined" for r in self.records),
+                    arrested=sum(r["decision"] == "arrested" for r in self.records),
                     diseasedReleased=sum(r["isDiseased"] and not r["correct"] for r in self.records),
                     totalTestsRun=sum(len(r["tests"]) for r in self.records))
 
     def next_case(self):
         self.index += 1
-        if self.index == len(self.day["characters"]):
+        if self.beds_left() <= 0 or self.index == len(self.day["characters"]):
             self.new_day()
             return
         self.phase = "case"
@@ -199,6 +218,13 @@ class Session:
     def advance(self):
         for _ in range(100):
             node = self.case["nodes"][self.node]
+            if "actions" in node:
+                self.flags.update(act["variable"] for act in node["actions"])
+                self.node = node["next"]
+                continue
+            if "ifTrue" in node:
+                self.node = node["ifTrue" if self.matches(node["condition"]) else "ifFalse"]
+                continue
             if "choices" in node:
                 return
             if "text" in node:
@@ -211,7 +237,7 @@ class Session:
             self.decisions[self.key] = self.pending
             self.records.append(dict(day=self.day["dayNumber"], orderInDay=self.index+1,
                 name=self.name(), decision=self.pending, isDiseased=diseased,
-                correct=diseased == (self.pending == "quarantined"),
+                correct=self.pending != "arrested" and diseased == (self.pending == "quarantined"),
                 tests=self.tests, choices=self.picks, dialogue=self.dialogue))
             self.next_case()
             return
@@ -222,7 +248,10 @@ class Session:
 
     def choices(self):
         choices = []
+        disabled = {self.g.get(r)["dialogueEventKey"] for r in self.day.get("disabledTests", [])}
         for idx, opt in enumerate(self.case["nodes"][self.node]["choices"]):
+            if opt["eventKey"] in disabled or not self.matches(opt["condition"]):
+                continue
             if opt["maxPicks"] and self.counts[self.node, idx] >= opt["maxPicks"]:
                 continue
             choices.append((idx, opt))
@@ -240,7 +269,7 @@ class Session:
         retries = sum(max(0, opt["maxPicks"] - self.counts[k, i])
             for k, n in self.case["nodes"].items() for i, opt in enumerate(n.get("choices", []))
             if opt["next"] in self.case["menus"] and opt["maxPicks"])
-        return retries + int(self.node in self.case["menus"])
+        return retries + int(self.node in self.case["menus"] or self.node == "after_skip")
 
     def book(self):
         t = self.g.t
@@ -274,7 +303,7 @@ class Session:
             if event in self.g.tests:
                 action["test"] = self.g.tests[event]["testName"]
             public.append(action)
-        v.update(name=self.name(), file={k:self.g.t(self.ch.get(k)) for k in fields},
+        v.update(name=self.name(), bedsLeft=self.beds_left(), file={k:self.g.t(self.ch.get(k)) for k in fields},
                  tests=self.tests, dialogue=self.dialogue, choices=public, book=self.book())
         if self.tests or self.node in self.case["menus"]:
             v["remaining"] = self.budget()

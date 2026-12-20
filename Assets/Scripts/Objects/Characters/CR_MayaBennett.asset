@@ -38,10 +38,10 @@ MonoBehaviour:
     result: {fileID: 21300000, guid: ae22a06e779fabe47a111e74407755dd, type: 3}
     description: Eyes are noticeably red.
   - def: {fileID: 11400000, guid: f082a6174549d48468fcb5f8a14fd4e0, type: 2}
-    result: {fileID: 21300000, guid: 9c2b9d252d90c714a836ce469fc63c33, type: 3}
+    result: {fileID: 21300000, guid: 920bd59a499047440955280138596c0a, type: 3}
     description: Hands are steady.
   - def: {fileID: 11400000, guid: fa8eb7b2afd1c3d499726bcd05228226, type: 2}
-    result: {fileID: 21300000, guid: 8c0a50704084dc348936fe809b1babab, type: 3}
+    result: {fileID: 21300000, guid: 9c2b9d252d90c714a836ce469fc63c33, type: 3}
     description: Skin looks normal.
   valuableResults:
   - def: {fileID: 11400000, guid: 1b59c99dc87f7f2439a42d49eb470379, type: 2}

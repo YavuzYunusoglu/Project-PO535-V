@@ -29,6 +29,8 @@ MonoBehaviour:
   - rid: 7469472122140885015
   - rid: 7469472122140885016
   - rid: 7469472122140885017
+  - rid: 7469472122140885018
+  - rid: 7469472122140885019
   database: {fileID: 11400000}
   sourceLanguage: en
   languages:
@@ -99,15 +101,14 @@ MonoBehaviour:
         editorPosition: {x: 720, y: 0}
         extraJson: 
         speaker: walter_taylor
-        text: Where is my daughter? My daughter is all I have left of my family.
-          Please let me see my daughter.
+        text: "Where's my daughter? She's all I have left of my family. Please, let me see her."
         next: n_d27u0gy2f2y
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "K\u0131z\u0131m nerede? Ailemden sadece k\u0131z\u0131m kald\u0131 geriye. L\xFCtfen k\u0131z\u0131m\u0131 g\xF6rmeme izin verin."
-          sourceText: "Where is my daughter? My daughter is all I have left of my family. Please let me see my daughter."
+          sourceText: "Where's my daughter? She's all I have left of my family. Please, let me see her."
     - rid: 7469472122140885008
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -153,46 +154,42 @@ MonoBehaviour:
         editorPosition: {x: 1440, y: -115}
         extraJson: 
         speaker: walter_taylor
-        text: Please check me as soon as possible and leave me alone. I want to be
-          with my daughter again, she gets so scared without me.
+        text: "Please, just get it over with and leave me be. I want to be with my daughter. She gets so scared without me."
         next: n_i556ork2vs
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "L\xFCtfen bir an \xF6nce bak\u0131n ve rahat b\u0131rak\u0131n. K\u0131z\u0131ma kavu\u015Fmak istiyorum bensiz \xE7ok korkar o."
-          sourceText: "Please check me as soon as possible and leave me alone. I want to be with my daughter again, she gets so scared without me."
+          sourceText: "Please, just get it over with and leave me be. I want to be with my daughter. She gets so scared without me."
     - rid: 7469472122140885010
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
         id: n_hula6ni8o6
-        onEnterEventKey: 
+        onEnterEventKey:
         waitForEnterEvent: 0
         editorPosition: {x: 1440, y: 115}
-        extraJson: 
+        extraJson:
         speaker: walter_taylor
-        text: It was 2 days ago. When I woke up in the morning, my wife was lying
-          next to me with her back turned, not moving. I thought she was asleep.
-          5 hours passed, then my daughter came to me crying and said her big brother
-          wasn't talking. That morning, neither of them opened their eyes...
-        next: n_hzx4l18cra
-        emotion: 
+        text: "Two days ago. I woke up that morning and my wife was lying next to me, her back to me, perfectly still. I thought she was asleep. Five hours later my daughter came to me in tears. She said her big brother wouldn't speak. Neither of them woke up that morning..."
+        next: set_walter_family_explained
+        emotion:
         voiceClip: {fileID: 0}
         translations:
         - language: tr
-          text: "2 g\xFCn \xF6nceydi. Sabah uyand\u0131\u011F\u0131mda e\u015Fim yan\u0131mda arkas\u0131n\u0131 d\xF6nm\xFC\u015F ve hareket etmeden yat\u0131yordu. Uyuyor sanm\u0131\u015Ft\u0131m. 5 saat ge\xE7ti k\u0131z\u0131m a\u011Flayarak yan\u0131ma geldi abisinin konu\u015Fmad\u0131\u011F\u0131n\u0131 s\xF6yledi. O sabah ikisi de g\xF6z\xFCn\xFC a\xE7amad\u0131..."
-          sourceText: "It was 2 days ago. When I woke up in the morning, my wife was lying next to me with her back turned, not moving. I thought she was asleep. 5 hours passed, then my daughter came to me crying and said her big brother wasn't talking. That morning, neither of them opened their eyes..."
+          text: "2 gün önceydi. Sabah uyandığımda eşim yanımda arkasını dönmüş ve hareket etmeden yatıyordu. Uyuyor sanmıştım. 5 saat geçti kızım ağlayarak yanıma geldi abisinin konuşmadığını söyledi. O sabah ikisi de gözünü açamadı..."
+          sourceText: "Two days ago. I woke up that morning and my wife was lying next to me, her back to me, perfectly still. I thought she was asleep. Five hours later my daughter came to me in tears. She said her big brother wouldn't speak. Neither of them woke up that morning..."
     - rid: 7469472122140885011
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
         id: n_i556ork2vs
-        onEnterEventKey: 
+        onEnterEventKey:
         waitForEnterEvent: 0
         editorPosition: {x: 1800, y: -115}
-        extraJson: 
+        extraJson:
         choices:
-        - text: ( Do a Blood Test )
-          condition: 
+        - text: "( Do a Blood Test )"
+          condition:
           maxPicks: 1
           next: n_i556ob7set
           isExit: 0
@@ -202,9 +199,9 @@ MonoBehaviour:
           - language: tr
             text: "( Kan Testi Yap )"
             sourceText: "( Do a Blood Test )"
-          extraJson: '{"id":"n_i556ork2vs.o1"}'
-        - text: ( Urine Test )
-          condition: 
+          extraJson: "{\"id\":\"n_i556ork2vs.o1\"}"
+        - text: "( Urine Test )"
+          condition:
           maxPicks: 1
           next: n_i556ob7set
           isExit: 0
@@ -212,11 +209,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( \u0130drar Testi )"
+            text: "( İdrar Testi )"
             sourceText: "( Urine Test )"
-          extraJson: '{"id":"n_i556ork2vs.o2"}'
-        - text: ( Pulse Test )
-          condition: 
+          extraJson: "{\"id\":\"n_i556ork2vs.o2\"}"
+        - text: "( Pulse Test )"
+          condition:
           maxPicks: 1
           next: n_i556ob7set
           isExit: 0
@@ -224,11 +221,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( Nab\u0131z Testi )"
+            text: "( Nabız Testi )"
             sourceText: "( Pulse Test )"
-          extraJson: '{"id":"n_i556ork2vs.o_wmk1sfuc92j"}'
-        - text: ( Eye Test )
-          condition: 
+          extraJson: "{\"id\":\"n_i556ork2vs.o_wmk1sfuc92j\"}"
+        - text: "( Eye Test )"
+          condition:
           maxPicks: 1
           next: n_i556ob7set
           isExit: 0
@@ -236,11 +233,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( G\xF6z Testi )"
+            text: "( Göz Testi )"
             sourceText: "( Eye Test )"
-          extraJson: '{"id":"n_i556ork2vs.o_wmkiwl6v52m"}'
-        - text: ( Skin Test )
-          condition: 
+          extraJson: "{\"id\":\"n_i556ork2vs.o_wmkiwl6v52m\"}"
+        - text: "( Skin Test )"
+          condition:
           maxPicks: 1
           next: n_i556ob7set
           isExit: 0
@@ -250,9 +247,9 @@ MonoBehaviour:
           - language: tr
             text: "( Cilt Testi )"
             sourceText: "( Skin Test )"
-          extraJson: '{"id":"n_i556ork2vs.o_wmpc5mbon2p"}'
-        - text: ( Hand Test )
-          condition: 
+          extraJson: "{\"id\":\"n_i556ork2vs.o_wmpc5mbon2p\"}"
+        - text: "( Hand Test )"
+          condition:
           maxPicks: 1
           next: n_i556ob7set
           isExit: 0
@@ -262,21 +259,21 @@ MonoBehaviour:
           - language: tr
             text: "( El Testi )"
             sourceText: "( Hand Test )"
-          extraJson: '{"id":"n_i556ork2vs.o_wmpttwi5w2s"}'
-        - text: ( Continue Without Testing )
-          condition: 
+          extraJson: "{\"id\":\"n_i556ork2vs.o_wmpttwi5w2s\"}"
+        - text: "( Continue Without Testing )"
+          condition:
           maxPicks: 1
-          next: n_i556ob7set
+          next: after_skip
           isExit: 0
-          eventKey: 
+          eventKey:
           waitForEvent: 0
           translations:
           - language: tr
             text: "( Test Yapmadan Devam Et )"
             sourceText: "( Continue Without Testing )"
-          extraJson: '{"id":"n_i556ork2vs.o_wnruf4uvp2v"}'
+          extraJson: "{\"id\":\"n_i556ork2vs.o_wnruf4uvp2v\"}"
         maxTotalPicks: 0
-        limitReachedNext: 
+        limitReachedNext:
     - rid: 7469472122140885012
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -345,7 +342,7 @@ MonoBehaviour:
             text: "Serbest B\u0131rak"
             sourceText: "Release"
           extraJson: '{"id":"n_i556ob7set.o2"}'
-        - text: Do Another Test
+        - text: "Run Another Test"
           condition: 
           maxPicks: 2
           next: n_i556ork2vs
@@ -355,7 +352,7 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "Yeni Bir Test Yap"
-            sourceText: "Do Another Test"
+            sourceText: "Run Another Test"
           extraJson: '{"id":"n_i556ob7set.o_xhozqyxb84u"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -368,15 +365,14 @@ MonoBehaviour:
         editorPosition: {x: 2160, y: 230}
         extraJson: 
         speaker: walter_taylor
-        text: I buried them side by side in our garden. Why are you hurting me all
-          over again by asking these questions?
+        text: "I buried them side by side in our garden. Why make me go through it all again with these questions?"
         next: n_i34i9z1bxi
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Bah\xE7emize yan yana g\xF6md\xFCm. Bu sorular\u0131 sorup neden yaral\u0131yorsun beni tekrar."
-          sourceText: "I buried them side by side in our garden. Why are you hurting me all over again by asking these questions?"
+          sourceText: "I buried them side by side in our garden. Why make me go through it all again with these questions?"
     - rid: 7469472122140885015
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -386,15 +382,14 @@ MonoBehaviour:
         editorPosition: {x: 2160, y: 0}
         extraJson: 
         speaker: walter_taylor
-        text: I don't know. It went on for 1 week. I thought it was just an ordinary
-          cold. I don't know why they died.
+        text: "I don't know. It lasted a week. I thought it was just a cold. I don't know why they died."
         next: n_i556ork2vs
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Bilmiyorum. 1 hafta devam etti. S\u0131radan bir so\u011Fuk alg\u0131nl\u0131\u011F\u0131 diye d\xFC\u015F\xFCnm\xFC\u015Ft\xFCm. Neden \xF6ld\xFCler bilmiyorum."
-          sourceText: "I don't know. It went on for 1 week. I thought it was just an ordinary cold. I don't know why they died."
+          sourceText: "I don't know. It lasted a week. I thought it was just a cold. I don't know why they died."
     - rid: 7469472122140885016
       type: {class: EndNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -413,15 +408,76 @@ MonoBehaviour:
         editorPosition: {x: 2520, y: 115}
         extraJson: 
         speaker: walter_taylor
-        text: I thought their illness was just like an ordinary cold. It went on
-          like that for 1 week.
+        text: "I thought they just had a common cold. They were like that for a week."
         next: n_i556ork2vs
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "S\u0131radan bir so\u011Fuk alg\u0131nl\u0131\u011F\u0131 gibi d\xFC\u015F\xFCnm\xFC\u015Ft\xFCm hastal\u0131klar\u0131n\u0131. 1 hafta b\xF6yle devam etti."
-          sourceText: "I thought their illness was just like an ordinary cold. It went on like that for 1 week."
+          sourceText: "I thought they just had a common cold. They were like that for a week."
+    - rid: 7469472122140885018
+      type: {class: ActionNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: set_walter_family_explained
+        onEnterEventKey:
+        waitForEnterEvent: 0
+        editorPosition: {x: 1760, y: 850}
+        extraJson:
+        actions:
+        - type: set
+          variable: walter_family_explained
+          op: "="
+          value: "true"
+          extraJson:
+        next: n_hzx4l18cra
+    - rid: 7469472122140885019
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: after_skip
+        onEnterEventKey:
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: 1500}
+        extraJson:
+        choices:
+        - text: "Quarantine"
+          condition:
+          maxPicks: 0
+          next: n_kbuq8nkcg2
+          isExit: 0
+          eventKey: quarantine_character
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Karantinaya Al"
+            sourceText: "Quarantine"
+          extraJson: "{\"id\":\"after_skip.o1\"}"
+        - text: "Release"
+          condition:
+          maxPicks: 0
+          next: n_kbuq8nkcg2
+          isExit: 0
+          eventKey: release_character
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Serbest Bırak"
+            sourceText: "Release"
+          extraJson: "{\"id\":\"after_skip.o2\"}"
+        - text: "Back to tests"
+          condition:
+          maxPicks: 0
+          next: n_i556ork2vs
+          isExit: 0
+          eventKey:
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Testlere Dön"
+            sourceText: "Back to tests"
+          extraJson: "{\"id\":\"after_skip.o3\"}"
+        maxTotalPicks: 0
+        limitReachedNext:
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0

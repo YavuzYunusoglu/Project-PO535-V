@@ -51,6 +51,10 @@ namespace UIFeedback
             var canvas = canvasObject.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.sortingOrder = sortingOrder;
+            var scaler = canvasObject.AddComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920f, 1080f);
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
             group = canvasObject.GetComponent<CanvasGroup>();
 
             var imageObject = new GameObject("Fade", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
@@ -175,10 +179,8 @@ namespace UIFeedback
             var textObject = new GameObject("Caption", typeof(RectTransform));
             var rect = (RectTransform)textObject.transform;
             rect.SetParent(canvasObject.transform, false);
-            rect.anchorMin = new Vector2(0.1f, 0.3f);
-            rect.anchorMax = new Vector2(0.9f, 0.7f);
-            rect.offsetMin = Vector2.zero;
-            rect.offsetMax = Vector2.zero;
+            rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
+            rect.sizeDelta = new Vector2(1536f, 432f);
             caption = textObject.AddComponent<TextMeshProUGUI>();
             caption.fontSize = captionSize;
             caption.color = captionColor;

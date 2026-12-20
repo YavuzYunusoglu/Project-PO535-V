@@ -35,7 +35,7 @@ Ağ istemcileri için `POST /play` yolunda `Authorization: Bearer <anahtar>` ba�
 ## Simülasyonun kapsamı
 
 - Açılışta CoreScene sırası, Unity GUID bağlantıları, karakter, test, kural, radyo, öğretici, diyalog ve Türkçe metin varlıkları yeniden okunur. Değişiklikleri almak için sunucuyu yeniden başlat. C# akışının Python karşılığı kullanılır. C# davranışı veya veri şeması değişince testleri tekrar çalıştır.
-- Test hakları maxPicks ile hesaplanır. İlaç ve madde bilgileri testler yapılana kadar görünmez. Konuşma tepkileri ve seçimlere bağlı yayınlar korunur. İyi son eşiği tüm hastaların yarısından fazlasının karantinaya alınmasıdır.
+- Test hakları `maxPicks` ile hesaplanır. Test yapmadan karar ekranından geri dönmek hak tüketmez. O gün kullanılamayan testler simülasyonda seçilemez. 14. karantina kabulüyle doğrudan final sabahına geçilir. Benjamin’in tutuklanması yatak tüketmez. İlaç ve madde bilgileri testler yapılana kadar görünmez. Konuşma tepkileri ve seçimlere bağlı yayınlar korunur. İyi son eşiği tüm hastaların yarısından fazlasının karantinaya alınmasıdır.
 - Öğretici varsayılan olarak açık. Kapatmak için --skip-tutorial ekle. --seed 57 gibi bir değer temel tohumu sabitler. Her ajan sırayla farklı tohum alır. Model yanıtlarının birebir tekrarlanması garanti edilmez.
 - Metin modunda dosya ve defter otomatik görünür. Öğreticinin belge tıklamaları, süreler, fiziksel radyo düğmesi, parazit animasyonu, çizimler, ses, imleç ve pencere davranışı simüle edilmez. Tara komutu sıradaki yayını tek adımda okur. Korsan radyo frekansları sahnedeki aralıklara göre üretilir. Unity’nin rastgele sayı dizisi kopyalanmaz.
 - Her oturum 1–64 ajan destekleyen bir gruba aittir. Bu sınır donanım performansı garantisi değildir. Önce 3 ajanla dene.

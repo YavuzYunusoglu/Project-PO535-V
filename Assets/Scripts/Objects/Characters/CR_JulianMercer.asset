@@ -35,7 +35,7 @@ MonoBehaviour:
   storyKey: 
   observableResults:
   - def: {fileID: 11400000, guid: 452a3952975ffe4469598025d7a9a186, type: 2}
-    result: {fileID: -5443466064734638744, guid: c529ae3f9c47b444ea1bac16f6be23b8, type: 3}
+    result: {fileID: 21300000, guid: 10ae4c7a50e82b7468ad5a3aefd67d0c, type: 3}
     description: Eyes look normal.
   - def: {fileID: 11400000, guid: f082a6174549d48468fcb5f8a14fd4e0, type: 2}
     result: {fileID: 21300000, guid: b8456ecf06b7af443a6e0382ccd171ae, type: 3}

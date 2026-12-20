@@ -15,26 +15,26 @@ MonoBehaviour:
   channelType: 1
   frequency: 91.7
   lines:
-  - "...If you caught this frequency, listen closely."
-  - "Last night, three working families from the outer districts were turned away at the gate. They did not live to see the morning."
-  - "At the same hours, healthy families from minority groups were brought in black cars with the ministry seal and locked inside with an \"allergy\" excuse."
-  - "The heart monitors at the gate broke down this morning. Our sources say no one has serviced them in years."
+  - "...If you've picked up this signal, listen closely."
+  - "Last night, three working-class families from the outer districts were turned away at the gate. They didn't live to see morning."
+  - "Around the same time, healthy families from minority groups were brought in black cars bearing the Ministry seal. They were locked up over a supposed \"allergy.\""
+  - "The heart rate monitors at the gate broke down this morning. Our sources say no one's serviced them in years."
   - "They can't keep a single machine running, and they think they can fight a virus no one understands."
   conditionalLines:
   - condition: "walter == \"released\" && sophia == \"quarantined\""
     lines:
-    - "...Before we go off the air, we have a guest. A father who was released at the gate on the first day... Walter, can you hear us?"
+    - "...Before we sign off, we have a guest. A father they let go at the gate on day one... Walter, can you hear us?"
     - "\"I just got the news... My daughter... Sophia died inside.\""
-    - "\"Only a few days ago I buried my wife and my son in our garden with my own hands. She was all I had left of my family.\""
-    - "\"I thought the quarantine would help her, that she would get better... But it was too late for her.\""
-    - "\"This disease is much crueler than you think. It leaves you alone with death, in silence...\""
-    - "\"There is nothing left of me now.\""
+    - "\"Just a few days ago I buried my wife and son in our garden with my own hands. She was all the family I had left.\""
+    - "\"I thought quarantine would help her, that she'd get better... But it's too late for her now.\""
+    - "\"This disease is so much crueler than you think. It leaves you all alone to face death in silence...\""
+    - "\"There's nothing left of me now.\""
   - condition: "walter == \"quarantined\" && sophia == \"released\""
     lines:
-    - "...Before we go off the air, we have a guest. Sophia, can you hear us? Please, tell us."
-    - "\"My d-dad... My dad is dead. After we lost my mom and my brother, he was all I had left.\""
-    - "\"There was nothing wrong with him, he was perfectly healthy! He only used his asthma medicine...\""
-    - "\"They thought he was sick and locked him inside. He was healthy, but he died in there because they kept him inside!\""
+    - "...Before we sign off, we have a guest. Sophia, can you hear us? Please, tell us what happened."
+    - "\"My d-dad... My dad's dead. After we lost Mom and my big brother, he was all I had left.\""
+    - "\"There was nothing wrong with him! He was perfectly healthy! All he took was his asthma medicine...\""
+    - "\"They thought he was sick, so they locked him up. He was healthy! He died in there because they wouldn't let him out!\""
     - "\"They killed my dad too...\""
   secondsPerCharacter: 0.06
   minLineDuration: 2

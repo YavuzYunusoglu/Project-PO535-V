@@ -63,6 +63,7 @@ MonoBehaviour:
   - rid: 4365749833046688036
   - rid: 4365749833046688037
   - rid: 4365749833046688038
+  - rid: 4365749833046688039
   database: {fileID: 11400000}
   sourceLanguage: en
   languages:
@@ -81,15 +82,14 @@ MonoBehaviour:
         editorPosition: {x: 0, y: 0}
         extraJson: 
         speaker: thomas_o_kelly
-        text: There's no need to rush or be rough, son. Science always demands a
-          cool head. Why am I here?
+        text: "No need to rush or get rough, son. Science calls for a cool head. Now, why am I here?"
         next: n_7dvitohey2w
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Acele etmeye ve sert davranmaya gerek yok evlat. Bilim her zaman so\u011Fukkanl\u0131l\u0131k ister. Neden buraday\u0131m?"
-          sourceText: "There's no need to rush or be rough, son. Science always demands a cool head. Why am I here?"
+          sourceText: "No need to rush or get rough, son. Science calls for a cool head. Now, why am I here?"
     - rid: 4365749833046688020
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -99,8 +99,7 @@ MonoBehaviour:
         editorPosition: {x: 360, y: 0}
         extraJson: 
         choices:
-        - text: There's an outbreak in town. We're putting everyone through a health
-            screening.
+        - text: "There's an outbreak in town. We're screening everyone."
           condition: 
           maxPicks: 0
           next: n_7fdbfiyi030
@@ -110,7 +109,7 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "Kasabada salg\u0131n var. Herkesi sa\u011Fl\u0131k taramas\u0131ndan ge\xE7iriyoruz."
-            sourceText: "There's an outbreak in town. We're putting everyone through a health screening."
+            sourceText: "There's an outbreak in town. We're screening everyone."
           extraJson: '{"id":"n_7dvitohey2w.o1"}'
         - text: Stop asking questions and just follow procedure.
           condition: 
@@ -135,15 +134,14 @@ MonoBehaviour:
         editorPosition: {x: 720, y: -115}
         extraJson: 
         speaker: thomas_o_kelly
-        text: I know. As someone who has spent years on microbiology and chemistry,
-          I noticed how fast this pathogen spreads from day one.
+        text: "I know. I've devoted years to microbiology and chemistry. I could see how quickly this pathogen was spreading from the very first day."
         next: n_7hggp91pm33
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Biliyorum. Y\u0131llar\u0131n\u0131 mikrobiyoloji ve kimyaya vermi\u015F biri olarak bu patojenin yay\u0131l\u0131m h\u0131z\u0131n\u0131 ilk g\xFCnden fark ettim."
-          sourceText: "I know. As someone who has spent years on microbiology and chemistry, I noticed how fast this pathogen spreads from day one."
+          sourceText: "I know. I've devoted years to microbiology and chemistry. I could see how quickly this pathogen was spreading from the very first day."
     - rid: 4365749833046688022
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -153,16 +151,14 @@ MonoBehaviour:
         editorPosition: {x: 720, y: 115}
         extraJson: 
         speaker: thomas_o_kelly
-        text: Authority shouldn't make a person blind, young man. You're facing an
-          old man who has devoted forty years to science. I'm in no shape to run
-          away.
+        text: "Don't let your authority blind you, young man. You're looking at an old man who's devoted forty years to science. I'm hardly in any shape to run."
         next: n_7hh5gb3pm34
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Yetki insan\u0131 k\xF6rle\u015Ftirmemeli gen\xE7. Kar\u015F\u0131nda k\u0131rk y\u0131l\u0131n\u0131 bilime adam\u0131\u015F ya\u015Fl\u0131 bir adam var. Ka\xE7acak halim yok."
-          sourceText: "Authority shouldn't make a person blind, young man. You're facing an old man who has devoted forty years to science. I'm in no shape to run away."
+          sourceText: "Don't let your authority blind you, young man. You're looking at an old man who's devoted forty years to science. I'm hardly in any shape to run."
     - rid: 4365749833046688023
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -184,7 +180,7 @@ MonoBehaviour:
             text: "Vir\xFCs hakk\u0131nda ne biliyorsunuz?"
             sourceText: "What do you know about the virus?"
           extraJson: '{"id":"n_7hggp91pm33.o1"}'
-        - text: Have you noticed any symptoms in yourself in recent days?
+        - text: "Have you noticed any symptoms lately?"
           condition: 
           maxPicks: 0
           next: n_7jvlik6o638
@@ -194,7 +190,7 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "Son g\xFCnlerde kendinizde bir belirti fark ettiniz mi?"
-            sourceText: "Have you noticed any symptoms in yourself in recent days?"
+            sourceText: "Have you noticed any symptoms lately?"
           extraJson: '{"id":"n_7hggp91pm33.o2"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -207,7 +203,7 @@ MonoBehaviour:
         editorPosition: {x: 1080, y: 115}
         extraJson: 
         choices:
-        - text: You're right, I apologize. Do you have any complaints?
+        - text: "You're right. I apologize. Have you been feeling unwell?"
           condition: 
           maxPicks: 0
           next: n_7jvlik6o638
@@ -217,7 +213,7 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "Hakl\u0131s\u0131n\u0131z, kusura bakmay\u0131n. Herhangi bir \u015Fikayetiniz var m\u0131?"
-            sourceText: "You're right, I apologize. Do you have any complaints?"
+            sourceText: "You're right. I apologize. Have you been feeling unwell?"
           extraJson: '{"id":"n_7hh5gb3pm34.o1"}'
         - text: Being a scientist doesn't mean you're immune to the disease.
           condition: 
@@ -242,16 +238,14 @@ MonoBehaviour:
         editorPosition: {x: 1440, y: -230}
         extraJson: 
         speaker: thomas_o_kelly
-        text: It attacks the autonomic nervous system rapidly and spreads without
-          being noticed. But I haven't left my laboratory in days, I pose no risk
-          of transmission.
+        text: "It rapidly affects the autonomic nervous system and spreads undetected. But I haven't left my laboratory in days. There's no way I could have caught it."
         next: n_7n3qotc5e3e
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Otonom sinir sistemini h\u0131zla etkiliyor ve fark ettirmeden yay\u0131l\u0131yor. Ancak ben laboratuvar\u0131mdan g\xFCnlerdir \xE7\u0131kmad\u0131m, bula\u015F riskim yok."
-          sourceText: "It attacks the autonomic nervous system rapidly and spreads without being noticed. But I haven't left my laboratory in days, I pose no risk of transmission."
+          sourceText: "It rapidly affects the autonomic nervous system and spreads undetected. But I haven't left my laboratory in days. There's no way I could have caught it."
     - rid: 4365749833046688026
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -261,15 +255,14 @@ MonoBehaviour:
         editorPosition: {x: 1440, y: 0}
         extraJson: 
         speaker: thomas_o_kelly
-        text: I have an old heart, palpitations are a constant companion. I take
-          my medication regularly, other than that my health is perfectly fine.
+        text: "My heart is getting old. Palpitations are a constant companion. I take my medication regularly. Otherwise, I'm in excellent health."
         next: n_7n3vkgrqn3f
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Ya\u015Fl\u0131 bir kalbim var, \xE7arp\u0131nt\u0131m eksik olmuyor. \u0130la\xE7lar\u0131m\u0131 d\xFCzenli al\u0131yorum, bunun d\u0131\u015F\u0131nda tamamen sa\u011Fl\u0131\u011F\u0131m yerinde."
-          sourceText: "I have an old heart, palpitations are a constant companion. I take my medication regularly, other than that my health is perfectly fine."
+          sourceText: "My heart is getting old. Palpitations are a constant companion. I take my medication regularly. Otherwise, I'm in excellent health."
     - rid: 4365749833046688027
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -309,7 +302,7 @@ MonoBehaviour:
             text: "Laboratuvarda tam olarak ne \xFCzerine \xE7al\u0131\u015F\u0131yordunuz?"
             sourceText: "What exactly were you working on in the laboratory?"
           extraJson: '{"id":"n_7n3qotc5e3e.o1"}'
-        - text: Did you examine any sample of the virus?
+        - text: "Have you examined any samples of the virus?"
           condition: 
           maxPicks: 0
           next: n_7orogikcn3j
@@ -319,7 +312,7 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "Vir\xFCs \xFCzerine herhangi bir \xF6rnek incelediniz mi?"
-            sourceText: "Did you examine any sample of the virus?"
+            sourceText: "Have you examined any samples of the virus?"
           extraJson: '{"id":"n_7n3qotc5e3e.o2"}'
         maxTotalPicks: 0
         limitReachedNext: 
@@ -362,13 +355,13 @@ MonoBehaviour:
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
         id: n_7sabs1uue3q
-        onEnterEventKey: 
+        onEnterEventKey:
         waitForEnterEvent: 0
         editorPosition: {x: 1800, y: 230}
-        extraJson: 
+        extraJson:
         choices:
-        - text: ( Do Blood Test )
-          condition: 
+        - text: "( Do a Blood Test )"
+          condition:
           maxPicks: 1
           next: n_7sabssjvi3r
           isExit: 0
@@ -377,10 +370,10 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "( Kan Testi Yap )"
-            sourceText: "( Do Blood Test )"
-          extraJson: '{"id":"n_7sabs1uue3q.o1"}'
-        - text: ( Urine Test )
-          condition: 
+            sourceText: "( Do a Blood Test )"
+          extraJson: "{\"id\":\"n_7sabs1uue3q.o1\"}"
+        - text: "( Urine Test )"
+          condition:
           maxPicks: 1
           next: n_7sabssjvi3r
           isExit: 0
@@ -388,11 +381,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( \u0130drar Testi )"
+            text: "( İdrar Testi )"
             sourceText: "( Urine Test )"
-          extraJson: '{"id":"n_7sabs1uue3q.o2"}'
-        - text: ( Pulse Test )
-          condition: 
+          extraJson: "{\"id\":\"n_7sabs1uue3q.o2\"}"
+        - text: "( Pulse Test )"
+          condition:
           maxPicks: 1
           next: n_7vd57p9nz48
           isExit: 0
@@ -400,11 +393,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( Nab\u0131z Testi )"
+            text: "( Nabız Testi )"
             sourceText: "( Pulse Test )"
-          extraJson: '{"id":"n_7sabs1uue3q.o_wmk1sfuc92j"}'
-        - text: ( Eye Test )
-          condition: 
+          extraJson: "{\"id\":\"n_7sabs1uue3q.o_wmk1sfuc92j\"}"
+        - text: "( Eye Test )"
+          condition:
           maxPicks: 1
           next: n_7sabssjvi3r
           isExit: 0
@@ -412,11 +405,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( G\xF6z Testi )"
+            text: "( Göz Testi )"
             sourceText: "( Eye Test )"
-          extraJson: '{"id":"n_7sabs1uue3q.o_wmkiwl6v52m"}'
-        - text: ( Skin Test )
-          condition: 
+          extraJson: "{\"id\":\"n_7sabs1uue3q.o_wmkiwl6v52m\"}"
+        - text: "( Skin Test )"
+          condition:
           maxPicks: 1
           next: n_7sabssjvi3r
           isExit: 0
@@ -426,9 +419,9 @@ MonoBehaviour:
           - language: tr
             text: "( Cilt Testi )"
             sourceText: "( Skin Test )"
-          extraJson: '{"id":"n_7sabs1uue3q.o_wmpc5mbon2p"}'
-        - text: ( Hand Test )
-          condition: 
+          extraJson: "{\"id\":\"n_7sabs1uue3q.o_wmpc5mbon2p\"}"
+        - text: "( Hand Test )"
+          condition:
           maxPicks: 1
           next: n_7sabssjvi3r
           isExit: 0
@@ -438,21 +431,21 @@ MonoBehaviour:
           - language: tr
             text: "( El Testi )"
             sourceText: "( Hand Test )"
-          extraJson: '{"id":"n_7sabs1uue3q.o_wmpttwi5w2s"}'
-        - text: ( Continue Without Testing )
-          condition: 
+          extraJson: "{\"id\":\"n_7sabs1uue3q.o_wmpttwi5w2s\"}"
+        - text: "( Continue Without Testing )"
+          condition:
           maxPicks: 1
-          next: n_7sabssjvi3r
+          next: after_skip
           isExit: 0
-          eventKey: 
+          eventKey:
           waitForEvent: 0
           translations:
           - language: tr
             text: "( Test Yapmadan Devam Et )"
             sourceText: "( Continue Without Testing )"
-          extraJson: '{"id":"n_7sabs1uue3q.o_wnruf4uvp2v"}'
+          extraJson: "{\"id\":\"n_7sabs1uue3q.o_wnruf4uvp2v\"}"
         maxTotalPicks: 0
-        limitReachedNext: 
+        limitReachedNext:
     - rid: 4365749833046688031
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -462,15 +455,14 @@ MonoBehaviour:
         editorPosition: {x: 2160, y: -575}
         extraJson: 
         speaker: thomas_o_kelly
-        text: It had nothing to do with this outbreak. So it wouldn't be right for
-          me to describe my research.
+        text: "My work had nothing to do with this outbreak. It would be inappropriate to discuss my research."
         next: n_7sabs1uue3q
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Bu salg\u0131nla hi\xE7bir ilgisi yoktu. O y\xFCzden ara\u015Ft\u0131rmam\u0131 anlatmam do\u011Fru olmaz."
-          sourceText: "It had nothing to do with this outbreak. So it wouldn't be right for me to describe my research."
+          sourceText: "My work had nothing to do with this outbreak. It would be inappropriate to discuss my research."
     - rid: 4365749833046688032
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -515,15 +507,14 @@ MonoBehaviour:
         editorPosition: {x: 2160, y: 115}
         extraJson: 
         speaker: thomas_o_kelly
-        text: I live alone. Though two days ago I sent supplies to my neighbor, but
-          I didn't even go inside.
+        text: "I live alone. I did send some supplies over to my neighbor two days ago, but I never even went inside."
         next: n_7sabs1uue3q
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Yaln\u0131z ya\u015F\u0131yorum. Ancak iki g\xFCn \xF6nce kom\u015Fuma erzak g\xF6nderdim ama i\xE7eriye bile girmedim."
-          sourceText: "I live alone. Though two days ago I sent supplies to my neighbor, but I didn't even go inside."
+          sourceText: "I live alone. I did send some supplies over to my neighbor two days ago, but I never even went inside."
     - rid: 4365749833046688035
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -580,16 +571,14 @@ MonoBehaviour:
         editorPosition: {x: 2160, y: 575}
         extraJson: 
         speaker: thomas_o_kelly
-        text: It's perfectly normal for my pulse to come out high. I'm a chronic
-          heart patient, and on top of that I got excited being brought here in such
-          a hurry.
+        text: "A high pulse is perfectly normal for me. I have a chronic heart condition, and I got nervous when they rushed me over here."
         next: n_7sabssjvi3r
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Nabz\u0131m\u0131n y\xFCksek \xE7\u0131kmas\u0131 \xE7ok normal. Kronik kalp hastas\u0131y\u0131m, \xFCst\xFCne bir de acele bir \u015Fekilde buraya getirilince heyecanland\u0131m."
-          sourceText: "It's perfectly normal for my pulse to come out high. I'm a chronic heart patient, and on top of that I got excited being brought here in such a hurry."
+          sourceText: "A high pulse is perfectly normal for me. I have a chronic heart condition, and I got nervous when they rushed me over here."
     - rid: 4365749833046688037
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -617,3 +606,50 @@ MonoBehaviour:
         editorPosition: {x: 2520, y: 115}
         extraJson: 
         result: 
+    - rid: 4365749833046688039
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: after_skip
+        onEnterEventKey:
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: 1500}
+        extraJson:
+        choices:
+        - text: "Quarantine"
+          condition:
+          maxPicks: 0
+          next: n_7x67k7gbc4a
+          isExit: 0
+          eventKey: quarantine_character
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Karantinaya Al"
+            sourceText: "Quarantine"
+          extraJson: "{\"id\":\"after_skip.o1\"}"
+        - text: "Release"
+          condition:
+          maxPicks: 0
+          next: n_7sabsvobw3s
+          isExit: 0
+          eventKey: release_character
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Serbest Bırak"
+            sourceText: "Release"
+          extraJson: "{\"id\":\"after_skip.o2\"}"
+        - text: "Back to tests"
+          condition:
+          maxPicks: 0
+          next: n_7sabs1uue3q
+          isExit: 0
+          eventKey:
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Testlere Dön"
+            sourceText: "Back to tests"
+          extraJson: "{\"id\":\"after_skip.o3\"}"
+        maxTotalPicks: 0
+        limitReachedNext:

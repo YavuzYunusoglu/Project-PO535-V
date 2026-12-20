@@ -369,8 +369,8 @@ namespace Playtest
 
             record.decidedT = R(i.Now);
             record.timeWithCharacterSec = R(i.Now - record.arrivedT);
-            record.decision = decision == Decision.Quarantined ? StoryState.QuarantinedValue : StoryState.ReleasedValue;
-            record.correct = character.isDiseased == (decision == Decision.Quarantined);
+            record.decision = StoryState.ValueOf(decision);
+            record.correct = decision != Decision.Arrested && character.isDiseased == (decision == Decision.Quarantined);
             record.decisionEventKey = i.pendingDecisionEvent;
             if (i.lastTestT >= 0f && record == i.person) record.decisionAfterLastTestSec = R(i.Now - i.lastTestT);
 
@@ -717,7 +717,7 @@ namespace Playtest
         private void OnDialogueEvent(string key)
         {
             if (!IsRecording || string.IsNullOrEmpty(key)) return;
-            if (key == "quarantine_character" || key == "release_character") pendingDecisionEvent = key;
+            if (key == "quarantine_character" || key == "release_character" || key == "arrest_character") pendingDecisionEvent = key;
             Log("dialogue_event", key);
         }
 
@@ -759,7 +759,7 @@ namespace Playtest
                 if (day != null) day.timeInSettingsSec += dt;
                 if (person != null) person.timeInSettingsSec += dt;
             }
-            if (radioOpen && radioDay != null)
+            if (radioOpen && radioDay != null && !SettingsMenu.MenuActive)
             {
                 radioDay.radio.totalOpenSec += dt;
                 if (lockedRadio != null && radioChannels.TryGetValue(lockedRadio, out var channel)) channel.listenSec += dt;
@@ -804,6 +804,7 @@ namespace Playtest
             s.decisionsMade = decided.Count;
             s.correctDecisions = decided.Count(c => c.correct);
             s.accuracyPercent = decided.Count > 0 ? R(100f * s.correctDecisions / decided.Count) : 0f;
+            s.arrested = decided.Count(c => c.decision == StoryState.ArrestedValue);
             s.diseasedQuarantined = decided.Count(c => c.isDiseased && c.decision == StoryState.QuarantinedValue);
             s.healthyReleased = decided.Count(c => !c.isDiseased && c.decision == StoryState.ReleasedValue);
             s.healthyQuarantined = decided.Count(c => !c.isDiseased && c.decision == StoryState.QuarantinedValue);

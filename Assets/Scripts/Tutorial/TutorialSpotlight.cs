@@ -59,6 +59,7 @@ namespace Tutorial
         private float targetAlpha;
         // The callout is laid out again only when the target or the text changes.
         private Rect placedFor;
+        private Rect placedArea;
         private string placedText;
         private bool placedHasHole;
 
@@ -183,12 +184,13 @@ namespace Tutorial
         {
             if (callout == null || !callout.gameObject.activeSelf) return;
             var text = calloutText != null ? calloutText.text : null;
-            if (placedHasHole == hasHole && placedFor == holeTarget && placedText == text) return;
+            var area = SafeArea();
+            if (placedHasHole == hasHole && placedFor == holeTarget && placedText == text && placedArea == area) return;
+            placedArea = area;
             placedFor = holeTarget;
             placedText = text;
             placedHasHole = hasHole;
 
-            var area = SafeArea();
             if (!hasHole)
             {
                 var size = Resize(Mathf.Min(calloutMaxWidth, area.width));
@@ -217,7 +219,10 @@ namespace Tutorial
             }
             var bestFree = FreeSpace(best, area);
             var fallback = Resize(Mathf.Clamp(bestFree.width, calloutMinWidth, calloutMaxWidth));
-            Move(Corner(best, bestFree, fallback));
+            var corner = Corner(best, bestFree, fallback);
+            corner.x = Mathf.Clamp(corner.x, area.xMin, Mathf.Max(area.xMin, area.xMax - fallback.x));
+            corner.y = Mathf.Clamp(corner.y, area.yMin, Mathf.Max(area.yMin, area.yMax - fallback.y));
+            Move(corner);
         }
 
         // Screen minus the margins and the skip button's strip at the top.

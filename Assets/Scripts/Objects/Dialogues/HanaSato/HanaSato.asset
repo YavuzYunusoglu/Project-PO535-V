@@ -57,6 +57,10 @@ MonoBehaviour:
   - rid: 4365749833046687890
   - rid: 4365749833046687891
   - rid: 4365749833046687892
+  - rid: 4365749833046687893
+  - rid: 4365749833046687894
+  - rid: 4365749833046687895
+  - rid: 4365749833046687896
   database: {fileID: 11400000}
   sourceLanguage: en
   languages:
@@ -75,14 +79,14 @@ MonoBehaviour:
         editorPosition: {x: 0, y: 0}
         extraJson: '{"tags":["intro"]}'
         speaker: hana_sato
-        text: Please don't come near me! Stay behind the desk, keep your distance!
+        text: "Please don't come any closer! Stay behind the desk! Keep your distance!"
         next: n_hanachc106
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "L\xFCtfen bana yakla\u015Fmay\u0131n! Masan\u0131n arkas\u0131nda kal\u0131n, mesafeyi koruyun!"
-          sourceText: "Please don't come near me! Stay behind the desk, keep your distance!"
+          sourceText: "Please don't come any closer! Stay behind the desk! Keep your distance!"
     - rid: 4365749833046687880
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -92,7 +96,7 @@ MonoBehaviour:
         editorPosition: {x: 360, y: 0}
         extraJson: 
         choices:
-        - text: Why are you panicking so much? Are you sick?
+        - text: "Why are you so frightened? Are you sick?"
           condition: 
           maxPicks: 0
           next: n_hanaln1107
@@ -102,7 +106,7 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "Neden bu kadar panik halindesin? Hasta m\u0131s\u0131n?"
-            sourceText: "Why are you panicking so much? Are you sick?"
+            sourceText: "Why are you so frightened? Are you sick?"
           extraJson: '{"id":"n_hanachc106.o1"}'
         - text: Calm down and put your hands on the desk where I can see them.
           condition: 
@@ -127,33 +131,31 @@ MonoBehaviour:
         editorPosition: {x: 720, y: -115}
         extraJson: 
         speaker: hana_sato
-        text: I'm an assistant in the old town clinic's laboratory. I had an accident
-          while examining virus samples, but I'm not sure whether I got infected!
+        text: "I'm a lab assistant at the old town clinic. I had an accident while examining samples of the virus. I don't know if I caught it!"
         next: n_hanachc209
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Eski kasaba klini\u011Finin laboratuvar\u0131nda asistan\u0131m. Vir\xFCs \xF6rneklerini incelerken bir kaza ya\u015Fad\u0131m ama bula\u015F\u0131p bula\u015Fmad\u0131\u011F\u0131ndan emin de\u011Filim!"
-          sourceText: "I'm an assistant in the old town clinic's laboratory. I had an accident while examining virus samples, but I'm not sure whether I got infected!"
+          sourceText: "I'm a lab assistant at the old town clinic. I had an accident while examining samples of the virus. I don't know if I caught it!"
     - rid: 4365749833046687882
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
         id: n_hanaln1208
-        onEnterEventKey: 
+        onEnterEventKey:
         waitForEnterEvent: 0
         editorPosition: {x: 720, y: 115}
-        extraJson: 
+        extraJson:
         speaker: hana_sato
-        text: Look, my left hand is bandaged. Last evening a sample tube slipped
-          from my hand and broke, and it cut my palm.
-        next: n_hanachc209
-        emotion: 
+        text: "Look, my left hand's bandaged. Last night a sample tube slipped out of my hand and shattered. The glass cut my palm."
+        next: set_hana_cut_explained
+        emotion:
         voiceClip: {fileID: 0}
         translations:
         - language: tr
-          text: "Bak\u0131n, sol elim sarg\u0131l\u0131. D\xFCn ak\u015Fam bir numune t\xFCp\xFC elimden kay\u0131p k\u0131r\u0131ld\u0131 ve avucumu kesti."
-          sourceText: "Look, my left hand is bandaged. Last evening a sample tube slipped from my hand and broke, and it cut my palm."
+          text: "Bakın, sol elim sargılı. Dün akşam bir numune tüpü elimden kayıp kırıldı ve avucumu kesti."
+          sourceText: "Look, my left hand's bandaged. Last night a sample tube slipped out of my hand and shattered. The glass cut my palm."
     - rid: 4365749833046687883
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -163,7 +165,7 @@ MonoBehaviour:
         editorPosition: {x: 1080, y: 0}
         extraJson: 
         choices:
-        - text: What happened exactly? What were you working on, and have symptoms started?
+        - text: "What exactly happened? What were you working on? Have you developed any symptoms?"
           condition:
           maxPicks: 0
           next: n_hanaln2110
@@ -173,7 +175,7 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "Tam olarak ne oldu? Neyle \xE7al\u0131\u015F\u0131yordun, belirtiler ba\u015Flad\u0131 m\u0131?"
-            sourceText: "What happened exactly? What were you working on, and have symptoms started?"
+            sourceText: "What exactly happened? What were you working on? Have you developed any symptoms?"
           extraJson: '{"id":"n_hanachc209.o1"}'
         - text: Who have you been in contact with since the incident?
           condition: 
@@ -198,15 +200,14 @@ MonoBehaviour:
         editorPosition: {x: 1440, y: -115}
         extraJson: 
         speaker: hana_sato
-        text: It was a mutated blood sample... For an hour my heart has been pounding
-          like it's going to burst out of my chest and my ears are ringing.
+        text: "It was a mutated blood sample... For the past hour my heart's been pounding like it's about to burst out of my chest, and my ears are ringing."
         next: n_hanatest12
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Mutasyona u\u011Fram\u0131\u015F kan \xF6rne\u011Fiydi... Bir saattir kalbim g\xF6\u011Fs\xFCmden \xE7\u0131kacak gibi at\u0131yor ve kulaklar\u0131m u\u011Fulduyor."
-          sourceText: "It was a mutated blood sample... For an hour my heart has been pounding like it's going to burst out of my chest and my ears are ringing."
+          sourceText: "It was a mutated blood sample... For the past hour my heart's been pounding like it's about to burst out of my chest, and my ears are ringing."
     - rid: 4365749833046687885
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -216,38 +217,37 @@ MonoBehaviour:
         editorPosition: {x: 1440, y: 115}
         extraJson: 
         speaker: hana_sato
-        text: I didn't touch anyone! I locked myself in the storage room right away,
-          your soldiers broke down the door and brought me here.
+        text: "I didn't touch anyone! I locked myself in the storeroom right away. Your soldiers broke down the door and brought me here."
         next: n_hanatest12
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Kimseye dokunmad\u0131m! Hemen kendimi depoya kilitledim, askerleriniz kap\u0131y\u0131 k\u0131r\u0131p beni buraya getirdi."
-          sourceText: "I didn't touch anyone! I locked myself in the storage room right away, your soldiers broke down the door and brought me here."
+          sourceText: "I didn't touch anyone! I locked myself in the storeroom right away. Your soldiers broke down the door and brought me here."
     - rid: 4365749833046687886
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
         id: n_hanatest12
-        onEnterEventKey: 
+        onEnterEventKey:
         waitForEnterEvent: 0
         editorPosition: {x: 1800, y: 0}
-        extraJson: 
+        extraJson:
         choices:
-        - text: ( Do Blood Test )
-          condition: 
+        - text: "( Do a Blood Test )"
+          condition:
           maxPicks: 1
-          next: n_hanatbblood
+          next: if_hana_cut_explained
           isExit: 0
           eventKey: blood_test
           waitForEvent: 0
           translations:
           - language: tr
             text: "( Kan Testi Yap )"
-            sourceText: "( Do Blood Test )"
-          extraJson: '{"id":"n_hanatest12.o1"}'
-        - text: ( Urine Test )
-          condition: 
+            sourceText: "( Do a Blood Test )"
+          extraJson: "{\"id\":\"n_hanatest12.o1\"}"
+        - text: "( Urine Test )"
+          condition:
           maxPicks: 1
           next: n_hanadecs13
           isExit: 0
@@ -255,11 +255,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( \u0130drar Testi )"
+            text: "( İdrar Testi )"
             sourceText: "( Urine Test )"
-          extraJson: '{"id":"n_hanatest12.o2"}'
-        - text: ( Pulse Test )
-          condition: 
+          extraJson: "{\"id\":\"n_hanatest12.o2\"}"
+        - text: "( Pulse Test )"
+          condition:
           maxPicks: 1
           next: n_hanadecs13
           isExit: 0
@@ -267,11 +267,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( Nab\u0131z Testi )"
+            text: "( Nabız Testi )"
             sourceText: "( Pulse Test )"
-          extraJson: '{"id":"n_hanatest12.o_wmk1sfuc92j"}'
-        - text: ( Eye Test )
-          condition: 
+          extraJson: "{\"id\":\"n_hanatest12.o_wmk1sfuc92j\"}"
+        - text: "( Eye Test )"
+          condition:
           maxPicks: 1
           next: n_hanadecs13
           isExit: 0
@@ -279,11 +279,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( G\xF6z Testi )"
+            text: "( Göz Testi )"
             sourceText: "( Eye Test )"
-          extraJson: '{"id":"n_hanatest12.o_wmkiwl6v52m"}'
-        - text: ( Skin Test )
-          condition: 
+          extraJson: "{\"id\":\"n_hanatest12.o_wmkiwl6v52m\"}"
+        - text: "( Skin Test )"
+          condition:
           maxPicks: 1
           next: n_hanadecs13
           isExit: 0
@@ -293,9 +293,9 @@ MonoBehaviour:
           - language: tr
             text: "( Cilt Testi )"
             sourceText: "( Skin Test )"
-          extraJson: '{"id":"n_hanatest12.o_wmpc5mbon2p"}'
-        - text: ( Hand Test )
-          condition: 
+          extraJson: "{\"id\":\"n_hanatest12.o_wmpc5mbon2p\"}"
+        - text: "( Hand Test )"
+          condition:
           maxPicks: 1
           next: n_hanatbhand
           isExit: 0
@@ -305,21 +305,21 @@ MonoBehaviour:
           - language: tr
             text: "( El Testi )"
             sourceText: "( Hand Test )"
-          extraJson: '{"id":"n_hanatest12.o_wmpttwi5w2s"}'
-        - text: ( Continue Without Testing )
-          condition: 
+          extraJson: "{\"id\":\"n_hanatest12.o_wmpttwi5w2s\"}"
+        - text: "( Continue Without Testing )"
+          condition:
           maxPicks: 1
-          next: n_hanadecs13
+          next: after_skip
           isExit: 0
-          eventKey: 
+          eventKey:
           waitForEvent: 0
           translations:
           - language: tr
             text: "( Test Yapmadan Devam Et )"
             sourceText: "( Continue Without Testing )"
-          extraJson: '{"id":"n_hanatest12.o_wnruf4uvp2v"}'
+          extraJson: "{\"id\":\"n_hanatest12.o_wnruf4uvp2v\"}"
         maxTotalPicks: 0
-        limitReachedNext: 
+        limitReachedNext:
     - rid: 4365749833046687887
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -329,15 +329,14 @@ MonoBehaviour:
         editorPosition: {x: 2160, y: -230}
         extraJson: 
         speaker: hana_sato
-        text: That deviation in my blood values... Yesterday evening in the laboratory
-          I accidentally dropped a sample tube, the glass cut my hand!
+        text: "That abnormal blood test result... Late yesterday afternoon I dropped a sample tube by accident in the lab. The glass cut my hand!"
         next: n_hanadecs13
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Kan de\u011Ferlerimdeki o sapma... D\xFCn ak\u015Fam\xFCst\xFC laboratuvarda yanl\u0131\u015Fl\u0131kla bir numune t\xFCp\xFCn\xFC d\xFC\u015F\xFCrd\xFCm, cam elimi kesti!"
-          sourceText: "That deviation in my blood values... Yesterday evening in the laboratory I accidentally dropped a sample tube, the glass cut my hand!"
+          sourceText: "That abnormal blood test result... Late yesterday afternoon I dropped a sample tube by accident in the lab. The glass cut my hand!"
     - rid: 4365749833046687888
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -394,15 +393,14 @@ MonoBehaviour:
         editorPosition: {x: 2160, y: 230}
         extraJson: 
         speaker: hana_sato
-        text: Do you see this bandage on my hand? Because of the glass cut my fingers
-          have gone numb and they're trembling!
+        text: "See the bandage on my hand? My fingers have gone numb from the cut, and they're shaking!"
         next: n_hanadecs13
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Elimdeki \u015Fu sarg\u0131y\u0131 g\xF6r\xFCyor musunuz? Cam kesi\u011Fi y\xFCz\xFCnden parmaklar\u0131m uyu\u015Ftu ve titriyor!"
-          sourceText: "Do you see this bandage on my hand? Because of the glass cut my fingers have gone numb and they're trembling!"
+          sourceText: "See the bandage on my hand? My fingers have gone numb from the cut, and they're shaking!"
     - rid: 4365749833046687890
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -412,15 +410,14 @@ MonoBehaviour:
         editorPosition: {x: 2520, y: -115}
         extraJson: 
         speaker: hana_sato
-        text: I knew it... I knew there was no going back the moment the virus entered
-          the blood. Please don't let anyone near me!
+        text: "I knew it... I knew there was no going back once the virus got into my bloodstream. Please don't let anyone near me!"
         next: n_hanaend16
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Biliyordum... Vir\xFCs kana kar\u0131\u015Ft\u0131\u011F\u0131 an geri d\xF6n\xFC\u015F\xFC olmad\u0131\u011F\u0131n\u0131 biliyordum. L\xFCtfen kimseyi yan\u0131ma yakla\u015Ft\u0131rmay\u0131n!"
-          sourceText: "I knew it... I knew there was no going back the moment the virus entered the blood. Please don't let anyone near me!"
+          sourceText: "I knew it... I knew there was no going back once the virus got into my bloodstream. Please don't let anyone near me!"
     - rid: 4365749833046687891
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -430,14 +427,14 @@ MonoBehaviour:
         editorPosition: {x: 2520, y: 115}
         extraJson: 
         speaker: hana_sato
-        text: You're releasing me?! But... Well, it's up to you...
+        text: "You're letting me go?! But... Well, if you say so..."
         next: n_hanaend16
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Beni serbest mi b\u0131rak\u0131yorsunuz?! Ama... Peki, siz bilirsiniz..."
-          sourceText: "You're releasing me?! But... Well, it's up to you..."
+          sourceText: "You're letting me go?! But... Well, if you say so..."
     - rid: 4365749833046687892
       type: {class: EndNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -447,3 +444,93 @@ MonoBehaviour:
         editorPosition: {x: 2880, y: 0}
         extraJson: 
         result: 
+    - rid: 4365749833046687893
+      type: {class: ActionNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: set_hana_cut_explained
+        onEnterEventKey:
+        waitForEnterEvent: 0
+        editorPosition: {x: 1040, y: 850}
+        extraJson:
+        actions:
+        - type: set
+          variable: hana_cut_explained
+          op: "="
+          value: "true"
+          extraJson:
+        next: n_hanachc209
+    - rid: 4365749833046687894
+      type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: line_hana_cut_explained
+        onEnterEventKey:
+        waitForEnterEvent: 0
+        editorPosition: {x: 2770, y: 610}
+        extraJson:
+        speaker: hana_sato
+        text: "My white blood cell count is up? Could it have something to do with that cut I told you about?"
+        next: n_hanadecs13
+        emotion:
+        voiceClip: {fileID: 0}
+        translations:
+        - language: tr
+          text: "Akyuvar sayım mı artmış? Size anlattığım o kesikle bir ilgisi olabilir mi?"
+          sourceText: "My white blood cell count is up? Could it have something to do with that cut I told you about?"
+    - rid: 4365749833046687895
+      type: {class: ConditionNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: if_hana_cut_explained
+        onEnterEventKey:
+        waitForEnterEvent: 0
+        editorPosition: {x: 2400, y: 610}
+        extraJson:
+        condition: "hana_cut_explained"
+        ifTrue: line_hana_cut_explained
+        ifFalse: n_hanatbblood
+    - rid: 4365749833046687896
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: after_skip
+        onEnterEventKey:
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: 1500}
+        extraJson:
+        choices:
+        - text: "Quarantine"
+          condition:
+          maxPicks: 0
+          next: n_hanaqln14
+          isExit: 0
+          eventKey: quarantine_character
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Karantinaya Al"
+            sourceText: "Quarantine"
+          extraJson: "{\"id\":\"after_skip.o1\"}"
+        - text: "Release"
+          condition:
+          maxPicks: 0
+          next: n_hanarln15
+          isExit: 0
+          eventKey: release_character
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Serbest Bırak"
+            sourceText: "Release"
+          extraJson: "{\"id\":\"after_skip.o2\"}"
+        - text: "Back to tests"
+          condition:
+          maxPicks: 0
+          next: n_hanatest12
+          isExit: 0
+          eventKey:
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Testlere Dön"
+            sourceText: "Back to tests"
+          extraJson: "{\"id\":\"after_skip.o3\"}"
+        maxTotalPicks: 0
+        limitReachedNext:

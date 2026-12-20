@@ -57,6 +57,7 @@ MonoBehaviour:
   - rid: 4365749833046688050
   - rid: 4365749833046688051
   - rid: 4365749833046688052
+  - rid: 4365749833046688053
   database: {fileID: 11400000}
   sourceLanguage: en
   languages:
@@ -129,15 +130,14 @@ MonoBehaviour:
         editorPosition: {x: 720, y: -115}
         extraJson: 
         speaker: victor_kane
-        text: The waybill said pesticide, I left it at the old mine depot. The men
-          paid cash up front, I didn't ask questions.
+        text: "The waybill said pesticide. I dropped it off at the old mine depot. They paid up front. I didn't ask questions."
         next: n_victchc209
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "\u0130rsaliyede tar\u0131m ilac\u0131 yaz\u0131yordu, eski maden deposuna b\u0131rakt\u0131m. Adamlar paray\u0131 pe\u015Fin verdi, soru sormad\u0131m."
-          sourceText: "The waybill said pesticide, I left it at the old mine depot. The men paid cash up front, I didn't ask questions."
+          sourceText: "The waybill said pesticide. I dropped it off at the old mine depot. They paid up front. I didn't ask questions."
     - rid: 4365749833046688042
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -147,15 +147,14 @@ MonoBehaviour:
         editorPosition: {x: 720, y: 115}
         extraJson: 
         speaker: victor_kane
-        text: The truck's AC is broken, it was like a sauna inside! My voice is hoarse
-          from cigarettes too, I'm not sick or anything.
+        text: "The AC in my truck is busted. It was like a sauna in there! And it's the smoking that makes me hoarse. I'm not sick."
         next: n_victchc209
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Kamyonun klimas\u0131 bozuk, i\xE7erisi hamam gibiydi! Sesim de sigaradan k\u0131s\u0131ld\u0131, hasta falan de\u011Filim."
-          sourceText: "The truck's AC is broken, it was like a sauna inside! My voice is hoarse from cigarettes too, I'm not sick or anything."
+          sourceText: "The AC in my truck is busted. It was like a sauna in there! And it's the smoking that makes me hoarse. I'm not sick."
     - rid: 4365749833046688043
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -165,7 +164,7 @@ MonoBehaviour:
         editorPosition: {x: 1080, y: 0}
         extraJson: 
         choices:
-        - text: Did you have any direct contact with the cargo you carried?
+        - text: "Did you come into direct contact with the cargo?"
           condition:
           maxPicks: 0
           next: n_victln2110
@@ -175,7 +174,7 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "Ta\u015F\u0131d\u0131\u011F\u0131n y\xFCkle do\u011Frudan temas\u0131n oldu mu?"
-            sourceText: "Did you have any direct contact with the cargo you carried?"
+            sourceText: "Did you come into direct contact with the cargo?"
           extraJson: '{"id":"n_victchc209.o1"}'
         - text: Where else did you stop in the last 24 hours?
           condition: 
@@ -200,16 +199,14 @@ MonoBehaviour:
         editorPosition: {x: 1440, y: -115}
         extraJson: 
         speaker: victor_kane
-        text: On the road one of the barrels tipped over and its lid came loose...
-          While fixing it, a greenish liquid got on my hand, my nose started to burn,
-          but I washed it off with water.
+        text: "One of the barrels tipped over on the road and the lid came loose... When I set it upright, some greenish liquid got on my hand and the back of my throat started to burn. I rinsed my hand off with water."
         next: n_victtest12
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Yolda varillerden biri devrilip kapa\u011F\u0131 gev\u015Femi\u015F... D\xFCzeltirken elime ye\u015Filimsi bir s\u0131v\u0131 bula\u015Ft\u0131, genzim yanmaya ba\u015Flad\u0131 ama suyla y\u0131kad\u0131m."
-          sourceText: "On the road one of the barrels tipped over and its lid came loose... While fixing it, a greenish liquid got on my hand, my nose started to burn, but I washed it off with water."
+          sourceText: "One of the barrels tipped over on the road and the lid came loose... When I set it upright, some greenish liquid got on my hand and the back of my throat started to burn. I rinsed my hand off with water."
     - rid: 4365749833046688045
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -232,13 +229,13 @@ MonoBehaviour:
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
         id: n_victtest12
-        onEnterEventKey: 
+        onEnterEventKey:
         waitForEnterEvent: 0
         editorPosition: {x: 1800, y: 0}
-        extraJson: 
+        extraJson:
         choices:
-        - text: ( Do Blood Test )
-          condition: 
+        - text: "( Do a Blood Test )"
+          condition:
           maxPicks: 1
           next: n_victdecs13
           isExit: 0
@@ -247,10 +244,10 @@ MonoBehaviour:
           translations:
           - language: tr
             text: "( Kan Testi Yap )"
-            sourceText: "( Do Blood Test )"
-          extraJson: '{"id":"n_victtest12.o1"}'
-        - text: ( Urine Test )
-          condition: 
+            sourceText: "( Do a Blood Test )"
+          extraJson: "{\"id\":\"n_victtest12.o1\"}"
+        - text: "( Urine Test )"
+          condition:
           maxPicks: 1
           next: n_victdecs13
           isExit: 0
@@ -258,11 +255,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( \u0130drar Testi )"
+            text: "( İdrar Testi )"
             sourceText: "( Urine Test )"
-          extraJson: '{"id":"n_victtest12.o2"}'
-        - text: ( Pulse Test )
-          condition: 
+          extraJson: "{\"id\":\"n_victtest12.o2\"}"
+        - text: "( Pulse Test )"
+          condition:
           maxPicks: 1
           next: n_victtbpulse
           isExit: 0
@@ -270,11 +267,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( Nab\u0131z Testi )"
+            text: "( Nabız Testi )"
             sourceText: "( Pulse Test )"
-          extraJson: '{"id":"n_victtest12.o_wmk1sfuc92j"}'
-        - text: ( Eye Test )
-          condition: 
+          extraJson: "{\"id\":\"n_victtest12.o_wmk1sfuc92j\"}"
+        - text: "( Eye Test )"
+          condition:
           maxPicks: 1
           next: n_victtbeye
           isExit: 0
@@ -282,11 +279,11 @@ MonoBehaviour:
           waitForEvent: 0
           translations:
           - language: tr
-            text: "( G\xF6z Testi )"
+            text: "( Göz Testi )"
             sourceText: "( Eye Test )"
-          extraJson: '{"id":"n_victtest12.o_wmkiwl6v52m"}'
-        - text: ( Skin Test )
-          condition: 
+          extraJson: "{\"id\":\"n_victtest12.o_wmkiwl6v52m\"}"
+        - text: "( Skin Test )"
+          condition:
           maxPicks: 1
           next: n_victdecs13
           isExit: 0
@@ -296,9 +293,9 @@ MonoBehaviour:
           - language: tr
             text: "( Cilt Testi )"
             sourceText: "( Skin Test )"
-          extraJson: '{"id":"n_victtest12.o_wmpc5mbon2p"}'
-        - text: ( Hand Test )
-          condition: 
+          extraJson: "{\"id\":\"n_victtest12.o_wmpc5mbon2p\"}"
+        - text: "( Hand Test )"
+          condition:
           maxPicks: 1
           next: n_victdecs13
           isExit: 0
@@ -308,21 +305,21 @@ MonoBehaviour:
           - language: tr
             text: "( El Testi )"
             sourceText: "( Hand Test )"
-          extraJson: '{"id":"n_victtest12.o_wmpttwi5w2s"}'
-        - text: ( Continue Without Testing )
-          condition: 
+          extraJson: "{\"id\":\"n_victtest12.o_wmpttwi5w2s\"}"
+        - text: "( Continue Without Testing )"
+          condition:
           maxPicks: 1
-          next: n_victdecs13
+          next: after_skip
           isExit: 0
-          eventKey: 
+          eventKey:
           waitForEvent: 0
           translations:
           - language: tr
             text: "( Test Yapmadan Devam Et )"
             sourceText: "( Continue Without Testing )"
-          extraJson: '{"id":"n_victtest12.o_wnruf4uvp2v"}'
+          extraJson: "{\"id\":\"n_victtest12.o_wnruf4uvp2v\"}"
         maxTotalPicks: 0
-        limitReachedNext: 
+        limitReachedNext:
     - rid: 4365749833046688047
       type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -379,15 +376,14 @@ MonoBehaviour:
         editorPosition: {x: 2160, y: 0}
         extraJson: 
         speaker: victor_kane
-        text: My pulse is fast because of road fatigue and energy drinks, nothing
-          to make a fuss over.
+        text: "It's the long drive and the energy drink. That's why my pulse is up. Nothing to make a fuss about."
         next: n_victdecs13
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Yol yorgunlu\u011Fu ve enerji i\xE7ece\u011Fi y\xFCz\xFCnden nabz\u0131m h\u0131zl\u0131, abart\u0131lacak bir durum yok."
-          sourceText: "My pulse is fast because of road fatigue and energy drinks, nothing to make a fuss over."
+          sourceText: "It's the long drive and the energy drink. That's why my pulse is up. Nothing to make a fuss about."
     - rid: 4365749833046688049
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -397,15 +393,14 @@ MonoBehaviour:
         editorPosition: {x: 2160, y: 230}
         extraJson: 
         speaker: victor_kane
-        text: My eyes are bloodshot because I've been behind the wheel for fourteen
-          hours, it's nothing but lack of sleep!
+        text: "My eyes are bloodshot because I've been behind the wheel for fourteen hours. I just need some sleep!"
         next: n_victdecs13
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "G\xF6zlerim kan \xE7ana\u011F\u0131na d\xF6nm\xFC\u015F \xE7\xFCnk\xFC on d\xF6rt saattir direksiyon sall\u0131yorum, uykusuzluktan ba\u015Fka bir \u015Fey de\u011Fil!"
-          sourceText: "My eyes are bloodshot because I've been behind the wheel for fourteen hours, it's nothing but lack of sleep!"
+          sourceText: "My eyes are bloodshot because I've been behind the wheel for fourteen hours. I just need some sleep!"
     - rid: 4365749833046688050
       type: {class: LineNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -432,14 +427,14 @@ MonoBehaviour:
         editorPosition: {x: 2520, y: 115}
         extraJson: 
         speaker: victor_kane
-        text: Thanks, officer, I'm leaving town right away.
+        text: "Thanks, officer. I'm heading straight out of town."
         next: n_victend16
         emotion: 
         voiceClip: {fileID: 0}
         translations:
         - language: tr
           text: "Eyvallah memur bey, ben hemen kasabadan \xE7\u0131k\u0131yorum."
-          sourceText: "Thanks, officer, I'm leaving town right away."
+          sourceText: "Thanks, officer. I'm heading straight out of town."
     - rid: 4365749833046688052
       type: {class: EndNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
       data:
@@ -449,3 +444,50 @@ MonoBehaviour:
         editorPosition: {x: 2880, y: 0}
         extraJson: 
         result: 
+    - rid: 4365749833046688053
+      type: {class: ChoiceNode, ns: DialogueSystem, asm: DialogueSystem.Runtime}
+      data:
+        id: after_skip
+        onEnterEventKey:
+        waitForEnterEvent: 0
+        editorPosition: {x: 2160, y: 1500}
+        extraJson:
+        choices:
+        - text: "Quarantine"
+          condition:
+          maxPicks: 0
+          next: n_victqln14
+          isExit: 0
+          eventKey: quarantine_character
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Karantinaya Al"
+            sourceText: "Quarantine"
+          extraJson: "{\"id\":\"after_skip.o1\"}"
+        - text: "Release"
+          condition:
+          maxPicks: 0
+          next: n_victrln15
+          isExit: 0
+          eventKey: release_character
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Serbest Bırak"
+            sourceText: "Release"
+          extraJson: "{\"id\":\"after_skip.o2\"}"
+        - text: "Back to tests"
+          condition:
+          maxPicks: 0
+          next: n_victtest12
+          isExit: 0
+          eventKey:
+          waitForEvent: 0
+          translations:
+          - language: tr
+            text: "Testlere Dön"
+            sourceText: "Back to tests"
+          extraJson: "{\"id\":\"after_skip.o3\"}"
+        maxTotalPicks: 0
+        limitReachedNext:

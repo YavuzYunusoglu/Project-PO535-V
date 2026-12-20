@@ -11,17 +11,31 @@ namespace Story
     public enum Decision
     {
         Quarantined, // Let in
-        Released     // Sent away
+        Released,    // Sent away
+        Arrested     // In custody, outside the quarantine ward
     }
 
     // Every decision of the run, one per character. The ending, the dev console and the conditional radio read it.
-    // Each character also gets a dialogue variable (CharacterData.StoryKey) holding "none", "quarantined" or "released",
+    // Each character also gets a dialogue variable (CharacterData.StoryKey) holding "none", "quarantined", "released" or "arrested",
     // so dialogues and radio conditions can branch on it, e.g. walter == "released" && sophia == "quarantined".
     public class StoryState
     {
         public const string UndecidedValue = "none";
         public const string QuarantinedValue = "quarantined";
         public const string ReleasedValue = "released";
+
+        public const string ArrestedValue = "arrested";
+        public const int Capacity = 14;
+
+        public int QuarantinedCount => decisions.Count(pair => pair.Value.decision == Decision.Quarantined);
+        public bool IsFull => QuarantinedCount >= Capacity;
+
+        public static string ValueOf(Decision decision) => decision switch
+        {
+            Decision.Arrested => ArrestedValue,
+            Decision.Quarantined => QuarantinedValue,
+            _ => ReleasedValue
+        };
 
         private struct Entry
         {
@@ -67,7 +81,7 @@ namespace Story
         {
             if (character == null) return;
             decisions[character] = new Entry { decision = decision, day = day };
-            Variables.Set(character.StoryKey, decision == Decision.Quarantined ? QuarantinedValue : ReleasedValue);
+            Variables.Set(character.StoryKey, ValueOf(decision));
         }
 
         // Dev console: the character is undecided again.

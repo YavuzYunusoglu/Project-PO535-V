@@ -133,7 +133,8 @@ namespace RadioSystem
         private readonly StringBuilder builder = new();
         private AudioLowPassFilter voiceLowPass;
 
-        public bool IsOpen => radioLayout != null && radioLayout.activeSelf;
+        private UIPanelAnimator panelAnimator;
+        public bool IsOpen => radioLayout != null && radioLayout.activeInHierarchy && (panelAnimator == null || !panelAnimator.IsHiding);
         public bool IsLocked => lockedChannel != null;
         public bool IsTuned => nearest != null && Distance(nearest) <= lockTolerance;
         // Snapped to the exact frequency and static is gone -> broadcast can play.
@@ -169,7 +170,11 @@ namespace RadioSystem
             }
             if (transcriptText != null) transcriptText.richText = false; // Cipher chars must not be parsed as tags.
             SetHintAlpha(0f);
-            if (radioLayout != null) radioLayout.SetActive(false);
+            if (radioLayout != null)
+            {
+                panelAnimator = radioLayout.GetComponent<UIPanelAnimator>();
+                radioLayout.SetActive(false);
+            }
         }
 
 
@@ -182,16 +187,25 @@ namespace RadioSystem
             if (!SameRadios(day, dayRadios, branches)) Load(day, dayRadios, branches);
 
             UIPanelAnimator.ShowPanel(radioLayout);
+            if (frequencyKnob != null) frequencyKnob.Interactable = true;
             PlaytestRecorder.RadioOpened();
             StartAudio();
             Refresh(true);
         }
 
-        public void CloseRadio()
+        public void CloseRadio() => Close(false);
+
+        // Hiding the home canvas interrupts the panel coroutine before it can deactivate the radio.
+        public void CloseRadioImmediately() => Close(true);
+
+        private void Close(bool immediate)
         {
-            UIPanelAnimator.HidePanel(radioLayout);
+            if (radioLayout == null || !radioLayout.activeSelf) return;
+            if (frequencyKnob != null) frequencyKnob.Interactable = false;
             PlaytestRecorder.RadioClosed();
             StopAudio();
+            if (immediate) radioLayout.SetActive(false);
+            else UIPanelAnimator.HidePanel(radioLayout);
         }
 
         public void ToggleRadio()
@@ -229,17 +243,36 @@ namespace RadioSystem
                 loadedDay == null ? "No day." : $"Radio of day {loadedDay.dayNumber}{(loadedDay.isFinalDay ? " (final day)" : string.Empty)}:"
             };
             if (channels.Count == 0) info.Add("  No channels.");
-            foreach (var channel in channels)
+            for (var i = 0; i < channels.Count; i++)
             {
+                var channel = channels[i];
                 var data = channel.data;
                 var branch = channel.branches.Count > 0
                     ? string.Join(", ", channel.branches.ConvertAll(b => $"branch {b + 1}: {data.conditionalLines[b].condition}"))
                     : data.conditionalLines != null && data.conditionalLines.Count > 0 ? "no branch matched" : "no branches";
-                info.Add($"  {data.channelType} {data.name} @ {channel.frequency:0.0} MHz, {channel.lines.Count} lines ({branch})" +
+                info.Add($"  [{i + 1}] {data.channelType} {data.name} @ {channel.frequency:0.0} MHz, {channel.lines.Count} lines ({branch})" +
                          (channel.found ? ", found" : string.Empty));
             }
             return info;
         }
+
+        // Dev console: turns the dial onto a channel of the day (index as listed by DescribeCurrentDay). It locks like a
+        // player tuning in. The radio lives on the home screen, so it only works there.
+        public bool DevTune(int index)
+        {
+            LoadCurrentDay();
+            if (index < 0 || index >= channels.Count) return false;
+            if (!IsOpen) OpenRadio();
+            if (!IsOpen) return false;
+            lockedChannel = null;
+            pull = 0f;
+            holdTimer = 0f;
+            SetFrequency(channels[index].frequency);
+            nearest = FindNearest();
+            return true;
+        }
+
+        public int ChannelCount => channels.Count;
 
         // Radio can be used before the day starts (currentDay is set on door click), so fall back to the first day.
         private static DayData GetRadioDay()
